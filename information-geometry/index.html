@@ -1492,9 +1492,71 @@ L&#x27;(0)&amp;=a-\frac{\lambda}{\lambda}a=a-a=0.
 <div class="equation" data-tex="D(P,Q)=\mathbb E_P\!\left[\underbrace{-\log p_Q(X)+\log p_P(X)}_{\text{同じ観測に対する損失の差}}\right].">D(P,Q)=\mathbb E_P\!\left[\underbrace{-\log p_Q(X)+\log p_P(X)}_{\text{同じ観測に対する損失の差}}\right].</div>
 <p>正規密度の比では共通の <span class="inline-math" data-tex="1/\sqrt{2\pi}">1/\sqrt{2\pi}</span> が消えます。対数を取ると、指数にあった二つの平方が外に出ます。</p>
 <div class="equation" data-tex="\log\frac{p_P(x)}{p_Q(x)}=\log\frac r\sigma+\frac{(x-m)^2}{2r^2}-\frac{(x-\mu)^2}{2\sigma^2}.">\log\frac{p_P(x)}{p_Q(x)}=\log\frac r\sigma+\frac{(x-m)^2}{2r^2}-\frac{(x-\mu)^2}{2\sigma^2}.</div>
-<p><span class="inline-math" data-tex="X-m=(X-\mu)+(\mu-m)">X-m=(X-\mu)+(\mu-m)</span> と分けます。平方を展開して平均を取ると交差項は消えます。以下、<span class="inline-math" data-tex="A">A</span> はこの平均を表します。</p>
-<div class="equation" data-tex="\begin{aligned}A&amp;=\mathbb E_P[(X-m)^2]\\&amp;=\sigma^2+2(\mu-m)\underbrace{\mathbb E_P[X-\mu]}_{0}+(\mu-m)^2.\end{aligned}">\begin{aligned}A&amp;=\mathbb E_P[(X-m)^2]\\&amp;=\sigma^2+2(\mu-m)\underbrace{\mathbb E_P[X-\mu]}_{0}+(\mu-m)^2.\end{aligned}</div>
-<div class="equation" data-tex="D((\mu,\sigma),(m,r))=\log(r/\sigma)+\frac{A}{2r^2}-\frac12.">D((\mu,\sigma),(m,r))=\log(r/\sigma)+\frac{A}{2r^2}-\frac12.</div><h3>なぜ二階微分を取るのか</h3>
+<h3 id="normal-kl-derivation">平方を平均してKLを求める</h3>
+<p>まず、予測の平均 <span class="inline-math" data-tex="m">m</span> から測ったずれの二乗を、実際の分布 <span class="inline-math" data-tex="P">P</span> で平均します。この値を <span class="inline-math" data-tex="A:=\mathbb E_P[(X-m)^2]">A:=\mathbb E_P[(X-m)^2]</span> と置きます。平均を取る間、観測値 <span class="inline-math" data-tex="X">X</span> だけが変わり、<span class="inline-math" data-tex="\mu,\sigma,m,r">\mu,\sigma,m,r</span> は固定です。</p>
+<p><span class="inline-math" data-tex="-\mu+\mu">-\mu+\mu</span> を挟んで <span class="inline-math" data-tex="X-m">X-m</span> を二つに分けます。分けた式を二乗すると、二つの平方と、同じ積が二回出る交差項になります。</p>
+<div class="equation" data-tex="\begin{aligned}
+X-m&amp;=(X-\mu)+(\mu-m),\\
+(X-m)^2&amp;=(X-\mu)^2\\
+ &amp;\quad+2(X-\mu)(\mu-m)+(\mu-m)^2.
+\end{aligned}">\begin{aligned}
+X-m&amp;=(X-\mu)+(\mu-m),\\
+(X-m)^2&amp;=(X-\mu)^2\\
+ &amp;\quad+2(X-\mu)(\mu-m)+(\mu-m)^2.
+\end{aligned}</div>
+<p>三項を別々に平均します。交差項の <span class="inline-math" data-tex="2(\mu-m)">2(\mu-m)</span> は <span class="inline-math" data-tex="X">X</span> によらないので平均の外に出せます。最後の <span class="inline-math" data-tex="(\mu-m)^2">(\mu-m)^2</span> は定数なので、平均しても同じ値です。</p>
+<div class="equation" data-tex="\begin{aligned}
+A&amp;=\mathbb E_P[(X-\mu)^2]\\
+ &amp;\quad+2(\mu-m)\mathbb E_P[X-\mu]\\
+ &amp;\quad+(\mu-m)^2.
+\end{aligned}">\begin{aligned}
+A&amp;=\mathbb E_P[(X-\mu)^2]\\
+ &amp;\quad+2(\mu-m)\mathbb E_P[X-\mu]\\
+ &amp;\quad+(\mu-m)^2.
+\end{aligned}</div>
+<p><span class="inline-math" data-tex="P">P</span> の平均は <span class="inline-math" data-tex="\mathbb E_P[X]=\mu">\mathbb E_P[X]=\mu</span> なので、<span class="inline-math" data-tex="\mathbb E_P[X-\mu]=\mu-\mu=0">\mathbb E_P[X-\mu]=\mu-\mu=0</span> です。一方、<span class="inline-math" data-tex="\mathbb E_P[(X-\mu)^2]">\mathbb E_P[(X-\mu)^2]</span> は実際の平均からのずれの二乗の平均です。これは分散の定義で、標準偏差 <span class="inline-math" data-tex="\sigma">\sigma</span> の二乗に等しくなります。</p>
+<div class="equation" data-tex="A=\sigma^2
+    +2(\mu-m)\textcolor{#ffd479}{\underbrace{0}_{\text{中心からのずれの平均}}}
+    +(\mu-m)^2
+  =\sigma^2+(\mu-m)^2.">A=\sigma^2
+    +2(\mu-m)\textcolor{#ffd479}{\underbrace{0}_{\text{中心からのずれの平均}}}
+    +(\mu-m)^2
+  =\sigma^2+(\mu-m)^2.</div>
+<p>ここでKLに戻ります。上の対数密度比で <span class="inline-math" data-tex="x">x</span> を観測を表す確率変数 <span class="inline-math" data-tex="X">X</span> に置き換え、式全体を <span class="inline-math" data-tex="P">P</span> で平均します。</p>
+<div class="equation" data-tex="\begin{aligned}
+D(P,Q)&amp;=\mathbb E_P\!\left[\log\frac{p_P(X)}{p_Q(X)}\right]\\
+ &amp;=\mathbb E_P\!\left[\log\frac r\sigma
+        +\frac{(X-m)^2}{2r^2}-\frac{(X-\mu)^2}{2\sigma^2}\right].
+\end{aligned}">\begin{aligned}
+D(P,Q)&amp;=\mathbb E_P\!\left[\log\frac{p_P(X)}{p_Q(X)}\right]\\
+ &amp;=\mathbb E_P\!\left[\log\frac r\sigma
+        +\frac{(X-m)^2}{2r^2}-\frac{(X-\mu)^2}{2\sigma^2}\right].
+\end{aligned}</div>
+<p>対数の項は <span class="inline-math" data-tex="X">X</span> によらないのでそのままです。二つの分母も固定なので平均の外に出し、分子の平方だけを平均します。</p>
+<div class="equation" data-tex="\begin{aligned}
+D(P,Q)&amp;=\log\frac r\sigma
+    +\frac{\mathbb E_P[(X-m)^2]}{2r^2}
+    -\frac{\mathbb E_P[(X-\mu)^2]}{2\sigma^2}\\
+ &amp;=\log\frac r\sigma+\frac{A}{2r^2}
+    -\textcolor{#8bc5ff}{\underbrace{\frac{\sigma^2}{2\sigma^2}}_{\text{分散が約分される}}}.
+\end{aligned}">\begin{aligned}
+D(P,Q)&amp;=\log\frac r\sigma
+    +\frac{\mathbb E_P[(X-m)^2]}{2r^2}
+    -\frac{\mathbb E_P[(X-\mu)^2]}{2\sigma^2}\\
+ &amp;=\log\frac r\sigma+\frac{A}{2r^2}
+    -\textcolor{#8bc5ff}{\underbrace{\frac{\sigma^2}{2\sigma^2}}_{\text{分散が約分される}}}.
+\end{aligned}</div>
+<p>最後の分数は <span class="inline-math" data-tex="1/2">1/2</span> です。同じKLを、分布名の代わりに座標の組で書きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+D((\mu,\sigma),(m,r))
+  &amp;=\log\frac r\sigma+\frac{A}{2r^2}-\frac12\\
+  &amp;=\log\frac r\sigma+\frac{\sigma^2+(\mu-m)^2}{2r^2}-\frac12.
+\end{aligned}">\begin{aligned}
+D((\mu,\sigma),(m,r))
+  &amp;=\log\frac r\sigma+\frac{A}{2r^2}-\frac12\\
+  &amp;=\log\frac r\sigma+\frac{\sigma^2+(\mu-m)^2}{2r^2}-\frac12.
+\end{aligned}</div>
+<h3>なぜ二階微分を取るのか</h3>
 <h3 id="normal-kl-at-zero">出発点での値と傾きを計算する</h3>
 <p>実際の平均と標準偏差 <span class="inline-math" data-tex="(\mu,\sigma)">(\mu,\sigma)</span> は固定します。予測の平均を <span class="inline-math" data-tex="m(t)=\mu+at">m(t)=\mu+at</span>、標準偏差を <span class="inline-math" data-tex="r(t)=\sigma+bt">r(t)=\sigma+bt</span> とします。<span class="inline-math" data-tex="a,b">a,b</span> はそれぞれの変化率です。上の <span class="inline-math" data-tex="A">A</span> はこの経路では <span class="inline-math" data-tex="A(t)=\sigma^2+a^2t^2">A(t)=\sigma^2+a^2t^2</span> になります。</p>
 <div class="equation" data-tex="\begin{aligned}
@@ -1676,9 +1738,83 @@ L&#x27;(0)&amp;=\frac b\sigma+\underbrace{0}_{\text{平均の項}}-\frac{b\sigma
 <h3>出発点と比較する分布を選ぶ</h3>
 <p>第3章のKLに、有限のずれを代入します。<span class="inline-math" data-tex="t\in[-1,1]">t\in[-1,1]</span> はこの例の移動量で、<span class="inline-math" data-tex="Q_0=P">Q_0=P</span> です。左の分布を固定し、右の分布だけを動かします。</p><div class="equation" data-tex="(\mu,\sigma)=(0,1)">(\mu,\sigma)=(0,1)</div><p>予測分布 <span class="inline-math" data-tex="Q_t">Q_t</span> の座標は次のとおりです。</p><div class="equation" data-tex="(0.3t,1+0.2t)">(0.3t,1+0.2t)</div><p>正規密度の比では共通の <span class="inline-math" data-tex="1/\sqrt{2\pi}">1/\sqrt{2\pi}</span> が消えます。対数を取ると、指数にあった二つの平方が外に出ます。</p>
 <div class="equation" data-tex="\log\frac{p_P(x)}{p_Q(x)}=\log\frac r\sigma+\frac{(x-m)^2}{2r^2}-\frac{(x-\mu)^2}{2\sigma^2}.">\log\frac{p_P(x)}{p_Q(x)}=\log\frac r\sigma+\frac{(x-m)^2}{2r^2}-\frac{(x-\mu)^2}{2\sigma^2}.</div>
-<p><span class="inline-math" data-tex="X-m=(X-\mu)+(\mu-m)">X-m=(X-\mu)+(\mu-m)</span> と分けます。平方を展開して平均を取ると交差項は消えます。以下、<span class="inline-math" data-tex="A">A</span> はこの平均を表します。</p>
-<div class="equation" data-tex="\begin{aligned}A&amp;=\mathbb E_P[(X-m)^2]\\&amp;=\sigma^2+2(\mu-m)\underbrace{\mathbb E_P[X-\mu]}_{0}+(\mu-m)^2.\end{aligned}">\begin{aligned}A&amp;=\mathbb E_P[(X-m)^2]\\&amp;=\sigma^2+2(\mu-m)\underbrace{\mathbb E_P[X-\mu]}_{0}+(\mu-m)^2.\end{aligned}</div>
-<div class="equation" data-tex="D((\mu,\sigma),(m,r))=\log(r/\sigma)+\frac{A}{2r^2}-\frac12.">D((\mu,\sigma),(m,r))=\log(r/\sigma)+\frac{A}{2r^2}-\frac12.</div><h3>出発点での二次近似と比べる</h3>
+<h3 id="normal-kl-finite-derivation">平方を平均してKLを求める</h3>
+<p>まず、予測の平均 <span class="inline-math" data-tex="m">m</span> から測ったずれの二乗を、実際の分布 <span class="inline-math" data-tex="P">P</span> で平均します。この値を <span class="inline-math" data-tex="A:=\mathbb E_P[(X-m)^2]">A:=\mathbb E_P[(X-m)^2]</span> と置きます。平均を取る間、観測値 <span class="inline-math" data-tex="X">X</span> だけが変わり、<span class="inline-math" data-tex="\mu,\sigma,m,r">\mu,\sigma,m,r</span> は固定です。</p>
+<p><span class="inline-math" data-tex="-\mu+\mu">-\mu+\mu</span> を挟んで <span class="inline-math" data-tex="X-m">X-m</span> を二つに分けます。分けた式を二乗すると、二つの平方と、同じ積が二回出る交差項になります。</p>
+<div class="equation" data-tex="\begin{aligned}
+X-m&amp;=(X-\mu)+(\mu-m),\\
+(X-m)^2&amp;=(X-\mu)^2\\
+ &amp;\quad+2(X-\mu)(\mu-m)+(\mu-m)^2.
+\end{aligned}">\begin{aligned}
+X-m&amp;=(X-\mu)+(\mu-m),\\
+(X-m)^2&amp;=(X-\mu)^2\\
+ &amp;\quad+2(X-\mu)(\mu-m)+(\mu-m)^2.
+\end{aligned}</div>
+<p>三項を別々に平均します。交差項の <span class="inline-math" data-tex="2(\mu-m)">2(\mu-m)</span> は <span class="inline-math" data-tex="X">X</span> によらないので平均の外に出せます。最後の <span class="inline-math" data-tex="(\mu-m)^2">(\mu-m)^2</span> は定数なので、平均しても同じ値です。</p>
+<div class="equation" data-tex="\begin{aligned}
+A&amp;=\mathbb E_P[(X-\mu)^2]\\
+ &amp;\quad+2(\mu-m)\mathbb E_P[X-\mu]\\
+ &amp;\quad+(\mu-m)^2.
+\end{aligned}">\begin{aligned}
+A&amp;=\mathbb E_P[(X-\mu)^2]\\
+ &amp;\quad+2(\mu-m)\mathbb E_P[X-\mu]\\
+ &amp;\quad+(\mu-m)^2.
+\end{aligned}</div>
+<p><span class="inline-math" data-tex="P">P</span> の平均は <span class="inline-math" data-tex="\mathbb E_P[X]=\mu">\mathbb E_P[X]=\mu</span> なので、<span class="inline-math" data-tex="\mathbb E_P[X-\mu]=\mu-\mu=0">\mathbb E_P[X-\mu]=\mu-\mu=0</span> です。一方、<span class="inline-math" data-tex="\mathbb E_P[(X-\mu)^2]">\mathbb E_P[(X-\mu)^2]</span> は実際の平均からのずれの二乗の平均です。これは分散の定義で、標準偏差 <span class="inline-math" data-tex="\sigma">\sigma</span> の二乗に等しくなります。</p>
+<div class="equation" data-tex="A=\sigma^2
+    +2(\mu-m)\textcolor{#ffd479}{\underbrace{0}_{\text{中心からのずれの平均}}}
+    +(\mu-m)^2
+  =\sigma^2+(\mu-m)^2.">A=\sigma^2
+    +2(\mu-m)\textcolor{#ffd479}{\underbrace{0}_{\text{中心からのずれの平均}}}
+    +(\mu-m)^2
+  =\sigma^2+(\mu-m)^2.</div>
+<p>ここでKLに戻ります。上の対数密度比で <span class="inline-math" data-tex="x">x</span> を観測を表す確率変数 <span class="inline-math" data-tex="X">X</span> に置き換え、式全体を <span class="inline-math" data-tex="P">P</span> で平均します。</p>
+<div class="equation" data-tex="\begin{aligned}
+D(P,Q)&amp;=\mathbb E_P\!\left[\log\frac{p_P(X)}{p_Q(X)}\right]\\
+ &amp;=\mathbb E_P\!\left[\log\frac r\sigma
+        +\frac{(X-m)^2}{2r^2}-\frac{(X-\mu)^2}{2\sigma^2}\right].
+\end{aligned}">\begin{aligned}
+D(P,Q)&amp;=\mathbb E_P\!\left[\log\frac{p_P(X)}{p_Q(X)}\right]\\
+ &amp;=\mathbb E_P\!\left[\log\frac r\sigma
+        +\frac{(X-m)^2}{2r^2}-\frac{(X-\mu)^2}{2\sigma^2}\right].
+\end{aligned}</div>
+<p>対数の項は <span class="inline-math" data-tex="X">X</span> によらないのでそのままです。二つの分母も固定なので平均の外に出し、分子の平方だけを平均します。</p>
+<div class="equation" data-tex="\begin{aligned}
+D(P,Q)&amp;=\log\frac r\sigma
+    +\frac{\mathbb E_P[(X-m)^2]}{2r^2}
+    -\frac{\mathbb E_P[(X-\mu)^2]}{2\sigma^2}\\
+ &amp;=\log\frac r\sigma+\frac{A}{2r^2}
+    -\textcolor{#8bc5ff}{\underbrace{\frac{\sigma^2}{2\sigma^2}}_{\text{分散が約分される}}}.
+\end{aligned}">\begin{aligned}
+D(P,Q)&amp;=\log\frac r\sigma
+    +\frac{\mathbb E_P[(X-m)^2]}{2r^2}
+    -\frac{\mathbb E_P[(X-\mu)^2]}{2\sigma^2}\\
+ &amp;=\log\frac r\sigma+\frac{A}{2r^2}
+    -\textcolor{#8bc5ff}{\underbrace{\frac{\sigma^2}{2\sigma^2}}_{\text{分散が約分される}}}.
+\end{aligned}</div>
+<p>最後の分数は <span class="inline-math" data-tex="1/2">1/2</span> です。同じKLを、分布名の代わりに座標の組で書きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+D((\mu,\sigma),(m,r))
+  &amp;=\log\frac r\sigma+\frac{A}{2r^2}-\frac12\\
+  &amp;=\log\frac r\sigma+\frac{\sigma^2+(\mu-m)^2}{2r^2}-\frac12.
+\end{aligned}">\begin{aligned}
+D((\mu,\sigma),(m,r))
+  &amp;=\log\frac r\sigma+\frac{A}{2r^2}-\frac12\\
+  &amp;=\log\frac r\sigma+\frac{\sigma^2+(\mu-m)^2}{2r^2}-\frac12.
+\end{aligned}</div>
+<p>下の図の初期値 <span class="inline-math" data-tex="t=0.50">t=0.50</span> では、実際の座標は <span class="inline-math" data-tex="(\mu,\sigma)=(0,1)">(\mu,\sigma)=(0,1)</span>、予測の座標は <span class="inline-math" data-tex="(m,r)=(0.15,1.10)">(m,r)=(0.15,1.10)</span> です。まず <span class="inline-math" data-tex="A">A</span> を計算し、その値をKLの式に入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+A&amp;=1^2+(0-0.15)^2=1.0225,\\
+D(P,Q_{0.50})
+ &amp;=\log(1.10)+\frac{1.0225}{2(1.10)^2}-\frac12\\
+ &amp;\approx0.017831 .
+\end{aligned}">\begin{aligned}
+A&amp;=1^2+(0-0.15)^2=1.0225,\\
+D(P,Q_{0.50})
+ &amp;=\log(1.10)+\frac{1.0225}{2(1.10)^2}-\frac12\\
+ &amp;\approx0.017831 .
+\end{aligned}</div>
+<h3>出発点での二次近似と比べる</h3>
 <p>予測座標を <span class="inline-math" data-tex="t">t</span> で微分した係数を、出発点の座標基底に掛けます。その初速度が次の <span class="inline-math" data-tex="U">U</span> です。</p><div class="equation" data-tex="U=\dot Q_0=\left.(0.3\,\partial_\mu+0.2\,\partial_\sigma)\right|_P.">U=\dot Q_0=\left.(0.3\,\partial_\mu+0.2\,\partial_\sigma)\right|_P.</div><div class="equation" data-tex="g_P(U,U)=(0.3)^2+2(0.2)^2\simeq 0.17.">g_P(U,U)=(0.3)^2+2(0.2)^2\simeq 0.17.</div><p>この値を第3章の <span class="inline-math" data-tex="\tfrac12g_P(U,U)t^2">\tfrac12g_P(U,U)t^2</span> に入れたものが破線です。実線は上のKLの式をそのまま評価した値。両方とも縦軸は余分な平均損失（自然対数の単位 nat）です。</p><figure class="kl-compare" data-kl-compare data-g="0.170000000000" data-values='[0.12841894869,0.11325778289,0.09936286258,0.08665997036,0.07507971943,0.06455719507,0.05503162622,0.04644608434,0.038747207,0.031884944,0.02581232385,0.0204852389,0.01586224739,0.01190439099,0.00857502634,0.0058396696,0.0036658527,0.00202299041,0.00088225728,0.00021647366,0,0.00020863886,0.00081954387,0.00181113517,0.00316302085,0.00485592381,0.00687161371,0.0091928436,0.01180329079,0.01468750181,0.01783084096,0.02121944232,0.0248401649,0.02868055073,0.03272878564,0.0369736626,0.04140454733,0.04601134615,0.05078447582,0.05571483526,0.06079377902]'>
 <figcaption>同じずれに対するKLと二次近似</figcaption>
 <div class="kl-control"><label for="shift-normal">予測を動かす量 <i>t</i> <output for="shift-normal">+0.50</output></label><input id="shift-normal" type="range" min="-1" max="1" step=".05" value=".5"></div>
