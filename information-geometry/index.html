@@ -301,8 +301,22 @@ L(s)&amp;=L(0)+L&#x27;(0)s+\tfrac12L&#x27;&#x27;(0)s^2+o(s^2)\\
 <div class="equation" data-tex="\partial_qD=n\left(-\frac pq+\frac{1-p}{1-q}\right).">\partial_qD=n\left(-\frac pq+\frac{1-p}{1-q}\right).</div>
 <div class="equation" data-tex="\partial_q^2D=n\left(\frac p{q^2}+\frac{1-p}{(1-q)^2}\right).">\partial_q^2D=n\left(\frac p{q^2}+\frac{1-p}{(1-q)^2}\right).</div>
 <p><span class="inline-math" data-tex="q=p">q=p</span> を代入すると一階は <span class="inline-math" data-tex="n(-1+1)=0">n(-1+1)=0</span>。二階は次の一成分です。</p>
-<div class="equation" data-tex="g_{pp}=n\left(\frac1p+\frac1{1-p}\right)=\frac{n[(1-p)+p]}{p(1-p)}=\frac n{p(1-p)}.">g_{pp}=n\left(\frac1p+\frac1{1-p}\right)=\frac{n[(1-p)+p]}{p(1-p)}=\frac n{p(1-p)}.</div><p>予測座標はこの方向に速さ <span class="inline-math" data-tex="a">a</span> で変化します。一階微分では連鎖律で <span class="inline-math" data-tex="a">a</span> が一つ掛かります。<span class="inline-math" data-tex="a">a</span> は定数なので、もう一度微分すると、予測側の二階微分に <span class="inline-math" data-tex="a">a</span> がもう一つ掛かります。</p>
-<div class="equation" data-tex="L^{\prime\prime}(0)=a^2D_{qq}\big|_{q=p}=\frac{na^2}{p(1-p)}.">L^{\prime\prime}(0)=a^2D_{qq}\big|_{q=p}=\frac{na^2}{p(1-p)}.</div>
+<div class="equation" data-tex="g_{pp}=n\left(\frac1p+\frac1{1-p}\right)=\frac{n[(1-p)+p]}{p(1-p)}=\frac n{p(1-p)}.">g_{pp}=n\left(\frac1p+\frac1{1-p}\right)=\frac{n[(1-p)+p]}{p(1-p)}=\frac n{p(1-p)}.</div><p>実際の座標 <span class="inline-math" data-tex="p">p</span> は固定し、予測座標だけを <span class="inline-math" data-tex="q(s)=p+as">q(s)=p+as</span> と動かします。<span class="inline-math" data-tex="D_q">D_q</span> は予測座標 <span class="inline-math" data-tex="q">q</span> での一階偏微分、<span class="inline-math" data-tex="D_{qq}">D_{qq}</span> はその関数をもう一度 <span class="inline-math" data-tex="q">q</span> で微分したものです。</p>
+<div class="equation" data-tex="\begin{aligned}
+L&#x27;(s)&amp;=D_q(q(s))\,q&#x27;(s)\\
+     &amp;=aD_q(q(s)),\\
+L&#x27;&#x27;(s)&amp;=a\,\frac{\mathrm d}{\mathrm ds}D_q(q(s))\\
+      &amp;=a\,D_{qq}(q(s))\,q&#x27;(s)\\
+      &amp;=a^2D_{qq}(q(s)).
+\end{aligned}">\begin{aligned}
+L&#x27;(s)&amp;=D_q(q(s))\,q&#x27;(s)\\
+     &amp;=aD_q(q(s)),\\
+L&#x27;&#x27;(s)&amp;=a\,\frac{\mathrm d}{\mathrm ds}D_q(q(s))\\
+      &amp;=a\,D_{qq}(q(s))\,q&#x27;(s)\\
+      &amp;=a^2D_{qq}(q(s)).
+\end{aligned}</div>
+<p>一階微分では、予測座標が動く速さ <span class="inline-math" data-tex="q&#x27;(s)=a">q&#x27;(s)=a</span> を掛けました。二階微分では、外の <span class="inline-math" data-tex="a">a</span> は定数です。残る <span class="inline-math" data-tex="D_q(q(s))">D_q(q(s))</span> を連鎖律で微分するため、<span class="inline-math" data-tex="a">a</span> がもう一つ掛かります。最後に <span class="inline-math" data-tex="s=0">s=0</span> で <span class="inline-math" data-tex="q(0)=p">q(0)=p</span> を代入します。</p>
+<div class="equation" data-tex="L&#x27;&#x27;(0)=a^2 D_{qq}\big|_{q=p}=\frac{na^2}{p(1-p)}.">L&#x27;&#x27;(0)=a^2 D_{qq}\big|_{q=p}=\frac{na^2}{p(1-p)}.</div>
 <h3>この行列は何に作用するか</h3>
 <p><span class="inline-math" data-tex="P">P</span> を固定します。上の行列の行と列は、次式に並べた座標基底の順です。<span class="inline-math" data-tex="U,V\in T_P M">U,V\in T_P M</span> は同じ分布での二本の接ベクトル、<span class="inline-math" data-tex="u^a,v^a\in\mathbb R">u^a,v^a\in\mathbb R</span> はその基底での係数です。ここで <span class="inline-math" data-tex="M">M</span> はこのタブの分布族です。</p><div class="equation" data-tex="U=u^1\left.\frac{\partial}{\partial p}\right|_P">U=u^1\left.\frac{\partial}{\partial p}\right|_P</div><div class="equation" data-tex="V=v^1\left.\frac{\partial}{\partial p}\right|_P">V=v^1\left.\frac{\partial}{\partial p}\right|_P</div><div class="equation" data-tex="g_P(U,V)=\sum_{a=1}^1\sum_{b=1}^1 u^a g_{ab}v^b.">g_P(U,V)=\sum_{a=1}^1\sum_{b=1}^1 u^a g_{ab}v^b.</div><p><span class="inline-math" data-tex="V=U">V=U</span> とすると、<span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> はこの方向に分布を動かしたときの速さの二乗です。第7章では同じ式に数を入れ、実際のKLと比べます。</p>
 <details class="derivation-notes"><summary>途中式と補足の計算・図を開く</summary>
@@ -332,8 +346,22 @@ L(s)&amp;=L(0)+L&#x27;(0)s+\tfrac12L&#x27;&#x27;(0)s^2+o(s^2)\\
 <p><span class="inline-math" data-tex="\tfrac12">\tfrac12</span> が付くのは、<span class="inline-math" data-tex="s^2">s^2</span> を二度微分すると2になるからです。例えば <span class="inline-math" data-tex="L^{\prime\prime}(0)=4">L^{\prime\prime}(0)=4</span> なら、二次の部分は <span class="inline-math" data-tex="2s^2">2s^2</span>。その方向に予測を2倍ずらすと、平均損失はおよそ4倍になります。フィッシャー計量は、この二階微分が出発点と曲線の初速度だけで決まることを利用して、初速度の長さの二乗を定めます。</p>
 <p><a href="#binomial-kl-at-zero">この分布で出発点の値と傾きを計算する</a></p>
 <p>以下では、確率や密度の正の範囲は共通です。和や積分がある場合は、一般論の正則性の条件のもとで微分と和や積分を交換します。</p>
-<p>予測側の <span class="inline-math" data-tex="q_s">q_s</span> だけを微分します。点は観測値を固定した <span class="inline-math" data-tex="s">s</span> 微分です。負の対数を一度微分すると <span class="inline-math" data-tex="-\dot q_s/q_s">-\dot q_s/q_s</span>。これをさらに微分してから、<span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。</p>
-<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.">\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.</div>
+<p>観測値 <span class="inline-math" data-tex="x">x</span> を固定します。<span class="inline-math" data-tex="q_s(x)">q_s(x)</span> は予測分布がこの観測値に与える確率または密度です。<span class="inline-math" data-tex="\dot q_s(x)">\dot q_s(x)</span> はその <span class="inline-math" data-tex="s">s</span> 微分で、<span class="inline-math" data-tex="\ddot q_s(x)">\ddot q_s(x)</span> はさらに <span class="inline-math" data-tex="s">s</span> で微分した値です。実際の分布が与える <span class="inline-math" data-tex="p_P(x)">p_P(x)</span> は <span class="inline-math" data-tex="s">s</span> によらないため、損失の差の中で動くのは予測側の <span class="inline-math" data-tex="-\log q_s(x)">-\log q_s(x)</span> です。対数の連鎖律で一階微分が出ます。</p>
+<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).">\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).</div>
+<p>二階微分ではこの右辺を <span class="inline-math" data-tex="-\dot q_s(x)">-\dot q_s(x)</span> と <span class="inline-math" data-tex="1/q_s(x)">1/q_s(x)</span> の積として扱います。前の因子を微分した項に加え、後ろの因子にも連鎖律を使います。以下の式では全て同じ観測値 <span class="inline-math" data-tex="x">x</span> なので、引数の <span class="inline-math" data-tex="(x)">(x)</span> を省きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}</div>
+<p>一階・二階ともに、この観測値ごとの式を実際の分布 <span class="inline-math" data-tex="P">P</span> で平均し、そのあと <span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。<a href="#general-kl-first-derivative">一般論の途中式</a>では、平均の中に微分を入れる仮定と、重みが分母と相殺されるところも示しています。</p>
+
 <div class="equation" data-tex="\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\textcolor{#8bc5ff}{\underbrace{\mathbb E_P[(\dot q_0/p_P)^2]}_{\text{スコアの二乗平均}}}\\ &amp;\quad-\textcolor{#ffd479}{\underbrace{\mathbb E_P[\ddot q_0/p_P]}_{\text{正規化で 0}}}.\end{aligned}">\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\mathbb E_P[(\dot q_0/p_P)^2]-\mathbb E_P[\ddot q_0/p_P].\end{aligned}</div>
 <p>期待値の重み <span class="inline-math" data-tex="p_P">p_P</span> と分母の <span class="inline-math" data-tex="p_P">p_P</span> が消える項では、残るのは <span class="inline-math" data-tex="\dot q_0">\dot q_0</span> または <span class="inline-math" data-tex="\ddot q_0">\ddot q_0</span> の和や積分です。正規化の式の一階・二階微分なので、どちらも0です。残った項では、<span class="inline-math" data-tex="\dot q_0/p_P">\dot q_0/p_P</span> が <span class="inline-math" data-tex="s=0">s=0</span> での対数確率または対数密度の変化率になります。これを方向 <span class="inline-math" data-tex="U">U</span> のスコア <span class="inline-math" data-tex="S_U">S_U</span> と書くと、</p>
 <div class="equation" data-tex="\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}">\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}</div>
@@ -414,7 +442,23 @@ L(s)&amp;=L(0)+L&#x27;(0)s+\tfrac12L&#x27;&#x27;(0)s^2+o(s^2)\\
 
 <p>置換の途中では、成功回数に由来する分子と、試行回数に由来する分母が分かれます。</p>
 <div class="equation" data-tex="\begin{aligned}p^j(1-p)^{n-j} &amp;=\frac{e^{j\theta}}{(1+e^\theta)^j(1+e^\theta)^{n-j}}\\ &amp;=\frac{e^{j\theta}}{(1+e^\theta)^n} =\exp[j\theta-n\log(1+e^\theta)]. \end{aligned}">\begin{aligned}p^j(1-p)^{n-j} &amp;=\frac{e^{j\theta}}{(1+e^\theta)^j(1+e^\theta)^{n-j}}\\ &amp;=\frac{e^{j\theta}}{(1+e^\theta)^n} =\exp[j\theta-n\log(1+e^\theta)]. \end{aligned}</div>
-<p><span class="inline-math" data-tex="\psi&#x27;(\theta)=ne^\theta/(1+e^\theta)=np">\psi&#x27;(\theta)=ne^\theta/(1+e^\theta)=np</span> です。もう一度微分するとき、<span class="inline-math" data-tex="p&#x27;(\theta)=e^\theta/(1+e^\theta)^2=p(1-p)">p&#x27;(\theta)=e^\theta/(1+e^\theta)^2=p(1-p)</span> なので、<span class="inline-math" data-tex="\psi&#x27;&#x27;(\theta)=np(1-p)">\psi&#x27;&#x27;(\theta)=np(1-p)</span> が出ます。</p>
+<p>正規化関数 <span class="inline-math" data-tex="\psi(\theta)=n\log(1+e^\theta)">\psi(\theta)=n\log(1+e^\theta)</span> の対数の中身を微分すると <span class="inline-math" data-tex="e^\theta">e^\theta</span> が出ます。一度微分した値は <span class="inline-math" data-tex="np(\theta)">np(\theta)</span> です。もう一度微分するときは、<span class="inline-math" data-tex="p(\theta)=e^\theta/(1+e^\theta)">p(\theta)=e^\theta/(1+e^\theta)</span> の分子と分母を別々に微分して引きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+p&#x27;(\theta)
+ &amp;=\frac{e^\theta(1+e^\theta)-e^\theta e^\theta}
+         {(1+e^\theta)^2}\\
+ &amp;=\frac{e^\theta}{(1+e^\theta)^2}
+   =p(\theta)(1-p(\theta)),\\
+\psi&#x27;&#x27;(\theta)&amp;=n\,p&#x27;(\theta)=np(1-p).
+\end{aligned}">\begin{aligned}
+p&#x27;(\theta)
+ &amp;=\frac{e^\theta(1+e^\theta)-e^\theta e^\theta}
+         {(1+e^\theta)^2}\\
+ &amp;=\frac{e^\theta}{(1+e^\theta)^2}
+   =p(\theta)(1-p(\theta)),\\
+\psi&#x27;&#x27;(\theta)&amp;=n\,p&#x27;(\theta)=np(1-p).
+\end{aligned}</div>
+
 <p><a href="#binomial-geodesics">自然座標と期待値座標は、どちらも成功確率に戻せます。次章では同じ両端を二つの座標でそれぞれ補間し、計量で一定の速さを選んだ道と並べます。</a></p>
 </section>
 <section id="binomial-geodesics"><h2>6. 何を一定の速さで変えるか</h2>
@@ -673,8 +717,21 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
 <h3>どの方向にも使える係数を求める</h3>
 <p>行列の各成分を得るには、予測座標を一つずつ指定して偏微分します。二回の偏微分を並べた行列をヘッセ行列といいます。微分を済ませてから予測を実際の分布と一致させます。先に一致させると、ずっと0の関数を微分してしまいます。</p><p><span class="inline-math" data-tex="1\le a,b\le 2">1\le a,b\le 2</span> とします。<span class="inline-math" data-tex="q_a">q_a</span> を増やすと <span class="inline-math" data-tex="q_3">q_3</span> は同じ量だけ減ります。したがって一階微分には二つの項が残ります。</p>
 <div class="equation" data-tex="\frac{\partial D}{\partial q_a}=-\frac{p_a}{q_a}+\frac{p_3}{q_3}.">\frac{\partial D}{\partial q_a}=-\frac{p_a}{q_a}+\frac{p_3}{q_3}.</div>
-<p>さらに <span class="inline-math" data-tex="q_b">q_b</span> で微分します。<span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> は <span class="inline-math" data-tex="a=b">a=b</span> なら1、異なれば0。最後の確率はどの <span class="inline-math" data-tex="q_b">q_b</span> を変えても動きます。</p>
-<div class="equation" data-tex="\frac{\partial^2 D}{\partial q_b\,\partial q_a}=\delta_{ab}\frac{p_a}{q_a^2}+\frac{p_3}{q_3^2}.">\frac{\partial^2 D}{\partial q_b\,\partial q_a}=\delta_{ab}\frac{p_a}{q_a^2}+\frac{p_3}{q_3^2}.</div>
+<p>次に第 <span class="inline-math" data-tex="b">b</span> 予測座標で偏微分します。<span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> は <span class="inline-math" data-tex="a=b">a=b</span> なら <span class="inline-math" data-tex="1">1</span>、異なれば <span class="inline-math" data-tex="0">0</span> です。<span class="inline-math" data-tex="q_a">q_a</span> の微分は <span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> ですが、第3確率は <span class="inline-math" data-tex="q_3=1-\sum_{j=1}^{2}q_j">q_3=1-\sum_{j=1}^{2}q_j</span> なので、どの <span class="inline-math" data-tex="q_b">q_b</span> で微分しても <span class="inline-math" data-tex="-1">-1</span> です。二つとも逆数の微分を使います。</p>
+<div class="equation" data-tex="\begin{aligned}
+\partial_{q_b}(-p_a/q_a)
+   &amp;=-p_a(-q_a^{-2})\,\delta_{ab}
+     =\delta_{ab}\frac{p_a}{q_a^2},\\
+\partial_{q_b}(p_3/q_3)
+   &amp;=p_3(-q_3^{-2})(-1)=\frac{p_3}{q_3^2}.
+\end{aligned}">\begin{aligned}
+\partial_{q_b}(-p_a/q_a)
+   &amp;=-p_a(-q_a^{-2})\,\delta_{ab}
+     =\delta_{ab}\frac{p_a}{q_a^2},\\
+\partial_{q_b}(p_3/q_3)
+   &amp;=p_3(-q_3^{-2})(-1)=\frac{p_3}{q_3^2}.
+\end{aligned}</div>
+<p>この二つを足した値が <span class="inline-math" data-tex="\partial_{q_b}(\partial_{q_a}D)">\partial_{q_b}(\partial_{q_a}D)</span> です。例えば <span class="inline-math" data-tex="a=1,b=2">a=1,b=2</span> なら、<span class="inline-math" data-tex="q_1">q_1</span> の項は変化せず、<span class="inline-math" data-tex="q_3">q_3</span> の項だけが残ります。</p>
 <p><span class="inline-math" data-tex="q_i=p_i">q_i=p_i</span> で一階は <span class="inline-math" data-tex="-1+1=0">-1+1=0</span>。二階では分子の確率が一つ約分されます。</p>
 <div class="equation" data-tex="g_{ab}=\frac{\delta_{ab}}{p_a}+\frac1{p_3}.">g_{ab}=\frac{\delta_{ab}}{p_a}+\frac1{p_3}.</div>
 <p>この行列の <span class="inline-math" data-tex="g_{11}">g_{11}</span> は第1座標を動かす操作を二度入れた値、<span class="inline-math" data-tex="g_{12}">g_{12}</span> は第1・第2座標を一度ずつ入れた値です。先ほどの数値例の <span class="inline-math" data-tex="p_1=0.2,\ p_3=0.5">p_1=0.2,\ p_3=0.5</span> を使います。<span class="inline-math" data-tex="g_{11}">g_{11}</span> では第1確率と第3確率の両方が寄与し、<span class="inline-math" data-tex="g_{12}">g_{12}</span> では二つの操作に共通する第3確率だけが寄与します。</p>
@@ -685,19 +742,34 @@ g_{12}&amp;=\frac1{0.5}=2.
 g_{11}&amp;=\frac1{0.2}+\frac1{0.5}=7,\\
 g_{12}&amp;=\frac1{0.5}=2.
 \end{aligned}</div>
-<p><span class="inline-math" data-tex="L(t)">L(t)</span> の一階微分では、各予測座標 <span class="inline-math" data-tex="q_a">q_a</span> の偏微分に速度 <span class="inline-math" data-tex="u_a">u_a</span> を掛けて足します。二階微分では <span class="inline-math" data-tex="u_a">u_a</span> は定数なので、偏微分の中の <span class="inline-math" data-tex="q_b">q_b</span> が動く分だけがもう一つ加わります。一致点でのその係数を <span class="inline-math" data-tex="g_{ab}">g_{ab}</span> と書くと、次の計算になります。</p>
+<p>自由に動く予測座標は <span class="inline-math" data-tex="q_1,\ldots,q_2">q_1,\ldots,q_2</span> です。第3確率はその和から決まるので、独立な引数には含めません。第 <span class="inline-math" data-tex="a">a</span> 予測座標で偏微分した関数を <span class="inline-math" data-tex="D_a=\partial D/\partial q_a">D_a=\partial D/\partial q_a</span>、さらに第 <span class="inline-math" data-tex="b">b</span> 座標で偏微分した関数を <span class="inline-math" data-tex="D_{ab}=\partial D_a/\partial q_b">D_{ab}=\partial D_a/\partial q_b</span> とします。どちらも、偏微分してから予測の座標 <span class="inline-math" data-tex="q(t)">q(t)</span> を入れます。</p>
+<p>まず <span class="inline-math" data-tex="L(t)=D(p,q(t))">L(t)=D(p,q(t))</span> を微分します。実際の <span class="inline-math" data-tex="p">p</span> は固定です。連鎖律で、<span class="inline-math" data-tex="q_a">q_a</span> を動かす効果 <span class="inline-math" data-tex="D_a">D_a</span> に、その座標の速度 <span class="inline-math" data-tex="q_a&#x27;(t)=u_a">q_a&#x27;(t)=u_a</span> を掛けて足します。</p>
+<div class="equation" data-tex="L&#x27;(t)=\sum_{a=1}^{2}D_a(q(t))\,q_a&#x27;(t)
+      =\sum_{a=1}^{2}u_aD_a(q(t)).">L&#x27;(t)=\sum_{a=1}^{2}D_a(q(t))\,q_a&#x27;(t)
+      =\sum_{a=1}^{2}u_aD_a(q(t)).</div>
+<p>各 <span class="inline-math" data-tex="u_a">u_a</span> は定数です。そこで <span class="inline-math" data-tex="a">a</span> を一つ固定して <span class="inline-math" data-tex="D_a(q(t))">D_a(q(t))</span> だけを微分します。これも、動く全ての予測座標を通して <span class="inline-math" data-tex="t">t</span> に依存します。次の和の <span class="inline-math" data-tex="b">b</span> は、そのどの座標を経由する変化かを表します。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_a(q(t))
+  &amp;=\sum_{b=1}^{2}\frac{\partial D_a}{\partial q_b}(q(t))\,q_b&#x27;(t)\\
+  &amp;=\sum_{b=1}^{2}D_{ab}(q(t))u_b.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_a(q(t))
+  &amp;=\sum_{b=1}^{2}\frac{\partial D_a}{\partial q_b}(q(t))\,q_b&#x27;(t)\\
+  &amp;=\sum_{b=1}^{2}D_{ab}(q(t))u_b.
+\end{aligned}</div>
+<p>元の <span class="inline-math" data-tex="a">a</span> の和に戻し、<span class="inline-math" data-tex="t=0">t=0</span> で <span class="inline-math" data-tex="q(0)=p">q(0)=p</span> を入れると <span class="inline-math" data-tex="D_{ab}(p)=g_{ab}">D_{ab}(p)=g_{ab}</span> です。<span class="inline-math" data-tex="g_{ab}">g_{ab}</span> のうち <span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> がある部分は <span class="inline-math" data-tex="a=b">a=b</span> のときだけ残ります。全ての組にある <span class="inline-math" data-tex="1/p_3">1/p_3</span> の部分では、<span class="inline-math" data-tex="u_a u_b">u_a u_b</span> を全て足すと和の二乗になります。</p>
 <div class="equation" data-tex="\begin{aligned}
 L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{2}u_a g_{ab}u_b\\
       &amp;=\sum_{a=1}^{2}\frac{u_a^2}{p_a}
-           +\frac{(\sum_{a=1}^{2}u_a)^2}{p_3}\\
+         +\frac{(\sum_{a=1}^{2}u_a)^2}{p_3}\\
       &amp;=\sum_{i=1}^{3}\frac{u_i^2}{p_i}.
 \end{aligned}">\begin{aligned}
 L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{2}u_a g_{ab}u_b\\
       &amp;=\sum_{a=1}^{2}\frac{u_a^2}{p_a}
-           +\frac{(\sum_{a=1}^{2}u_a)^2}{p_3}\\
+         +\frac{(\sum_{a=1}^{2}u_a)^2}{p_3}\\
       &amp;=\sum_{i=1}^{3}\frac{u_i^2}{p_i}.
 \end{aligned}</div>
-<p>二行目では対角の項と、全ての成分にある <span class="inline-math" data-tex="1/p_3">1/p_3</span> の項を分けました。最後の行は <span class="inline-math" data-tex="u_3=-\sum_{a=1}^{2}u_a">u_3=-\sum_{a=1}^{2}u_a</span> を使っています。</p>
+<p>最後に <span class="inline-math" data-tex="u_3=-(u_1+\cdots+u_2)">u_3=-(u_1+\cdots+u_2)</span> を使いました。負号は二乗で消え、第3確率の寄与 <span class="inline-math" data-tex="u_3^2/p_3">u_3^2/p_3</span> になります。</p>
 <h3>この行列は何に作用するか</h3>
 <p><span class="inline-math" data-tex="P">P</span> を固定します。上の行列の行と列は、次式に並べた座標基底の順です。<span class="inline-math" data-tex="U,V\in T_P M">U,V\in T_P M</span> は同じ分布での二本の接ベクトル、<span class="inline-math" data-tex="u^a,v^a\in\mathbb R">u^a,v^a\in\mathbb R</span> はその基底での係数です。ここで <span class="inline-math" data-tex="M">M</span> はこのタブの分布族です。</p><div class="equation" data-tex="U=u^1\left.\frac{\partial}{\partial \rho_1}\right|_P+u^2\left.\frac{\partial}{\partial \rho_2}\right|_P">U=u^1\left.\frac{\partial}{\partial \rho_1}\right|_P+u^2\left.\frac{\partial}{\partial \rho_2}\right|_P</div><div class="equation" data-tex="V=v^1\left.\frac{\partial}{\partial \rho_1}\right|_P+v^2\left.\frac{\partial}{\partial \rho_2}\right|_P">V=v^1\left.\frac{\partial}{\partial \rho_1}\right|_P+v^2\left.\frac{\partial}{\partial \rho_2}\right|_P</div><div class="equation" data-tex="g_P(U,V)=\sum_{a=1}^2\sum_{b=1}^2 u^a g_{ab}v^b.">g_P(U,V)=\sum_{a=1}^2\sum_{b=1}^2 u^a g_{ab}v^b.</div><p><span class="inline-math" data-tex="V=U">V=U</span> とすると、<span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> はこの方向に分布を動かしたときの速さの二乗です。第7章では同じ式に数を入れ、実際のKLと比べます。</p>
 <details class="derivation-notes"><summary>途中式と補足の計算・図を開く</summary>
@@ -1198,8 +1270,21 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
 <h3>どの方向にも使える係数を求める</h3>
 <p>行列の各成分を得るには、予測座標を一つずつ指定して偏微分します。二回の偏微分を並べた行列をヘッセ行列といいます。微分を済ませてから予測を実際の分布と一致させます。先に一致させると、ずっと0の関数を微分してしまいます。</p><p><span class="inline-math" data-tex="1\le a,b\le 3">1\le a,b\le 3</span> とします。<span class="inline-math" data-tex="q_a">q_a</span> を増やすと <span class="inline-math" data-tex="q_4">q_4</span> は同じ量だけ減ります。したがって一階微分には二つの項が残ります。</p>
 <div class="equation" data-tex="\frac{\partial D}{\partial q_a}=-\frac{p_a}{q_a}+\frac{p_4}{q_4}.">\frac{\partial D}{\partial q_a}=-\frac{p_a}{q_a}+\frac{p_4}{q_4}.</div>
-<p>さらに <span class="inline-math" data-tex="q_b">q_b</span> で微分します。<span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> は <span class="inline-math" data-tex="a=b">a=b</span> なら1、異なれば0。最後の確率はどの <span class="inline-math" data-tex="q_b">q_b</span> を変えても動きます。</p>
-<div class="equation" data-tex="\frac{\partial^2 D}{\partial q_b\,\partial q_a}=\delta_{ab}\frac{p_a}{q_a^2}+\frac{p_4}{q_4^2}.">\frac{\partial^2 D}{\partial q_b\,\partial q_a}=\delta_{ab}\frac{p_a}{q_a^2}+\frac{p_4}{q_4^2}.</div>
+<p>次に第 <span class="inline-math" data-tex="b">b</span> 予測座標で偏微分します。<span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> は <span class="inline-math" data-tex="a=b">a=b</span> なら <span class="inline-math" data-tex="1">1</span>、異なれば <span class="inline-math" data-tex="0">0</span> です。<span class="inline-math" data-tex="q_a">q_a</span> の微分は <span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> ですが、第4確率は <span class="inline-math" data-tex="q_4=1-\sum_{j=1}^{3}q_j">q_4=1-\sum_{j=1}^{3}q_j</span> なので、どの <span class="inline-math" data-tex="q_b">q_b</span> で微分しても <span class="inline-math" data-tex="-1">-1</span> です。二つとも逆数の微分を使います。</p>
+<div class="equation" data-tex="\begin{aligned}
+\partial_{q_b}(-p_a/q_a)
+   &amp;=-p_a(-q_a^{-2})\,\delta_{ab}
+     =\delta_{ab}\frac{p_a}{q_a^2},\\
+\partial_{q_b}(p_4/q_4)
+   &amp;=p_4(-q_4^{-2})(-1)=\frac{p_4}{q_4^2}.
+\end{aligned}">\begin{aligned}
+\partial_{q_b}(-p_a/q_a)
+   &amp;=-p_a(-q_a^{-2})\,\delta_{ab}
+     =\delta_{ab}\frac{p_a}{q_a^2},\\
+\partial_{q_b}(p_4/q_4)
+   &amp;=p_4(-q_4^{-2})(-1)=\frac{p_4}{q_4^2}.
+\end{aligned}</div>
+<p>この二つを足した値が <span class="inline-math" data-tex="\partial_{q_b}(\partial_{q_a}D)">\partial_{q_b}(\partial_{q_a}D)</span> です。例えば <span class="inline-math" data-tex="a=1,b=2">a=1,b=2</span> なら、<span class="inline-math" data-tex="q_1">q_1</span> の項は変化せず、<span class="inline-math" data-tex="q_4">q_4</span> の項だけが残ります。</p>
 <p><span class="inline-math" data-tex="q_i=p_i">q_i=p_i</span> で一階は <span class="inline-math" data-tex="-1+1=0">-1+1=0</span>。二階では分子の確率が一つ約分されます。</p>
 <div class="equation" data-tex="g_{ab}=\frac{\delta_{ab}}{p_a}+\frac1{p_4}.">g_{ab}=\frac{\delta_{ab}}{p_a}+\frac1{p_4}.</div>
 <p>この行列の <span class="inline-math" data-tex="g_{11}">g_{11}</span> は第1座標を動かす操作を二度入れた値、<span class="inline-math" data-tex="g_{12}">g_{12}</span> は第1・第2座標を一度ずつ入れた値です。先ほどの数値例の <span class="inline-math" data-tex="p_1=0.2,\ p_4=0.4">p_1=0.2,\ p_4=0.4</span> を使います。<span class="inline-math" data-tex="g_{11}">g_{11}</span> では第1確率と第4確率の両方が寄与し、<span class="inline-math" data-tex="g_{12}">g_{12}</span> では二つの操作に共通する第4確率だけが寄与します。</p>
@@ -1210,19 +1295,34 @@ g_{12}&amp;=\frac1{0.4}=2.5.
 g_{11}&amp;=\frac1{0.2}+\frac1{0.4}=7.5,\\
 g_{12}&amp;=\frac1{0.4}=2.5.
 \end{aligned}</div>
-<p><span class="inline-math" data-tex="L(t)">L(t)</span> の一階微分では、各予測座標 <span class="inline-math" data-tex="q_a">q_a</span> の偏微分に速度 <span class="inline-math" data-tex="u_a">u_a</span> を掛けて足します。二階微分では <span class="inline-math" data-tex="u_a">u_a</span> は定数なので、偏微分の中の <span class="inline-math" data-tex="q_b">q_b</span> が動く分だけがもう一つ加わります。一致点でのその係数を <span class="inline-math" data-tex="g_{ab}">g_{ab}</span> と書くと、次の計算になります。</p>
+<p>自由に動く予測座標は <span class="inline-math" data-tex="q_1,\ldots,q_3">q_1,\ldots,q_3</span> です。第4確率はその和から決まるので、独立な引数には含めません。第 <span class="inline-math" data-tex="a">a</span> 予測座標で偏微分した関数を <span class="inline-math" data-tex="D_a=\partial D/\partial q_a">D_a=\partial D/\partial q_a</span>、さらに第 <span class="inline-math" data-tex="b">b</span> 座標で偏微分した関数を <span class="inline-math" data-tex="D_{ab}=\partial D_a/\partial q_b">D_{ab}=\partial D_a/\partial q_b</span> とします。どちらも、偏微分してから予測の座標 <span class="inline-math" data-tex="q(t)">q(t)</span> を入れます。</p>
+<p>まず <span class="inline-math" data-tex="L(t)=D(p,q(t))">L(t)=D(p,q(t))</span> を微分します。実際の <span class="inline-math" data-tex="p">p</span> は固定です。連鎖律で、<span class="inline-math" data-tex="q_a">q_a</span> を動かす効果 <span class="inline-math" data-tex="D_a">D_a</span> に、その座標の速度 <span class="inline-math" data-tex="q_a&#x27;(t)=u_a">q_a&#x27;(t)=u_a</span> を掛けて足します。</p>
+<div class="equation" data-tex="L&#x27;(t)=\sum_{a=1}^{3}D_a(q(t))\,q_a&#x27;(t)
+      =\sum_{a=1}^{3}u_aD_a(q(t)).">L&#x27;(t)=\sum_{a=1}^{3}D_a(q(t))\,q_a&#x27;(t)
+      =\sum_{a=1}^{3}u_aD_a(q(t)).</div>
+<p>各 <span class="inline-math" data-tex="u_a">u_a</span> は定数です。そこで <span class="inline-math" data-tex="a">a</span> を一つ固定して <span class="inline-math" data-tex="D_a(q(t))">D_a(q(t))</span> だけを微分します。これも、動く全ての予測座標を通して <span class="inline-math" data-tex="t">t</span> に依存します。次の和の <span class="inline-math" data-tex="b">b</span> は、そのどの座標を経由する変化かを表します。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_a(q(t))
+  &amp;=\sum_{b=1}^{3}\frac{\partial D_a}{\partial q_b}(q(t))\,q_b&#x27;(t)\\
+  &amp;=\sum_{b=1}^{3}D_{ab}(q(t))u_b.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_a(q(t))
+  &amp;=\sum_{b=1}^{3}\frac{\partial D_a}{\partial q_b}(q(t))\,q_b&#x27;(t)\\
+  &amp;=\sum_{b=1}^{3}D_{ab}(q(t))u_b.
+\end{aligned}</div>
+<p>元の <span class="inline-math" data-tex="a">a</span> の和に戻し、<span class="inline-math" data-tex="t=0">t=0</span> で <span class="inline-math" data-tex="q(0)=p">q(0)=p</span> を入れると <span class="inline-math" data-tex="D_{ab}(p)=g_{ab}">D_{ab}(p)=g_{ab}</span> です。<span class="inline-math" data-tex="g_{ab}">g_{ab}</span> のうち <span class="inline-math" data-tex="\delta_{ab}">\delta_{ab}</span> がある部分は <span class="inline-math" data-tex="a=b">a=b</span> のときだけ残ります。全ての組にある <span class="inline-math" data-tex="1/p_4">1/p_4</span> の部分では、<span class="inline-math" data-tex="u_a u_b">u_a u_b</span> を全て足すと和の二乗になります。</p>
 <div class="equation" data-tex="\begin{aligned}
 L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{3}u_a g_{ab}u_b\\
       &amp;=\sum_{a=1}^{3}\frac{u_a^2}{p_a}
-           +\frac{(\sum_{a=1}^{3}u_a)^2}{p_4}\\
+         +\frac{(\sum_{a=1}^{3}u_a)^2}{p_4}\\
       &amp;=\sum_{i=1}^{4}\frac{u_i^2}{p_i}.
 \end{aligned}">\begin{aligned}
 L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{3}u_a g_{ab}u_b\\
       &amp;=\sum_{a=1}^{3}\frac{u_a^2}{p_a}
-           +\frac{(\sum_{a=1}^{3}u_a)^2}{p_4}\\
+         +\frac{(\sum_{a=1}^{3}u_a)^2}{p_4}\\
       &amp;=\sum_{i=1}^{4}\frac{u_i^2}{p_i}.
 \end{aligned}</div>
-<p>二行目では対角の項と、全ての成分にある <span class="inline-math" data-tex="1/p_4">1/p_4</span> の項を分けました。最後の行は <span class="inline-math" data-tex="u_4=-\sum_{a=1}^{3}u_a">u_4=-\sum_{a=1}^{3}u_a</span> を使っています。</p>
+<p>最後に <span class="inline-math" data-tex="u_4=-(u_1+\cdots+u_3)">u_4=-(u_1+\cdots+u_3)</span> を使いました。負号は二乗で消え、第4確率の寄与 <span class="inline-math" data-tex="u_4^2/p_4">u_4^2/p_4</span> になります。</p>
 <h3>この行列は何に作用するか</h3>
 <p><span class="inline-math" data-tex="P">P</span> を固定します。上の行列の行と列は、次式に並べた座標基底の順です。<span class="inline-math" data-tex="U,V\in T_P M">U,V\in T_P M</span> は同じ分布での二本の接ベクトル、<span class="inline-math" data-tex="u^a,v^a\in\mathbb R">u^a,v^a\in\mathbb R</span> はその基底での係数です。ここで <span class="inline-math" data-tex="M">M</span> はこのタブの分布族です。</p><div class="equation" data-tex="U=u^1\left.\frac{\partial}{\partial \rho_1}\right|_P+u^2\left.\frac{\partial}{\partial \rho_2}\right|_P+u^3\left.\frac{\partial}{\partial \rho_3}\right|_P">U=u^1\left.\frac{\partial}{\partial \rho_1}\right|_P+u^2\left.\frac{\partial}{\partial \rho_2}\right|_P+u^3\left.\frac{\partial}{\partial \rho_3}\right|_P</div><div class="equation" data-tex="V=v^1\left.\frac{\partial}{\partial \rho_1}\right|_P+v^2\left.\frac{\partial}{\partial \rho_2}\right|_P+v^3\left.\frac{\partial}{\partial \rho_3}\right|_P">V=v^1\left.\frac{\partial}{\partial \rho_1}\right|_P+v^2\left.\frac{\partial}{\partial \rho_2}\right|_P+v^3\left.\frac{\partial}{\partial \rho_3}\right|_P</div><div class="equation" data-tex="g_P(U,V)=\sum_{a=1}^3\sum_{b=1}^3 u^a g_{ab}v^b.">g_P(U,V)=\sum_{a=1}^3\sum_{b=1}^3 u^a g_{ab}v^b.</div><p><span class="inline-math" data-tex="V=U">V=U</span> とすると、<span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> はこの方向に分布を動かしたときの速さの二乗です。第7章では同じ式に数を入れ、実際のKLと比べます。</p>
 <details class="derivation-notes"><summary>途中式と補足の計算・図を開く</summary>
@@ -1252,8 +1352,22 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{3}u_a g_{ab}u_b\\
 <p><span class="inline-math" data-tex="\tfrac12">\tfrac12</span> が付くのは、<span class="inline-math" data-tex="s^2">s^2</span> を二度微分すると2になるからです。例えば <span class="inline-math" data-tex="L^{\prime\prime}(0)=4">L^{\prime\prime}(0)=4</span> なら、二次の部分は <span class="inline-math" data-tex="2s^2">2s^2</span>。その方向に予測を2倍ずらすと、平均損失はおよそ4倍になります。フィッシャー計量は、この二階微分が出発点と曲線の初速度だけで決まることを利用して、初速度の長さの二乗を定めます。</p>
 <p><a href="#four-kl-at-zero">この分布で出発点の値と傾きを計算する</a></p>
 <p>以下では、確率や密度の正の範囲は共通です。和や積分がある場合は、一般論の正則性の条件のもとで微分と和や積分を交換します。</p>
-<p>予測側の <span class="inline-math" data-tex="q_s">q_s</span> だけを微分します。点は観測値を固定した <span class="inline-math" data-tex="s">s</span> 微分です。負の対数を一度微分すると <span class="inline-math" data-tex="-\dot q_s/q_s">-\dot q_s/q_s</span>。これをさらに微分してから、<span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。</p>
-<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.">\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.</div>
+<p>観測値 <span class="inline-math" data-tex="x">x</span> を固定します。<span class="inline-math" data-tex="q_s(x)">q_s(x)</span> は予測分布がこの観測値に与える確率または密度です。<span class="inline-math" data-tex="\dot q_s(x)">\dot q_s(x)</span> はその <span class="inline-math" data-tex="s">s</span> 微分で、<span class="inline-math" data-tex="\ddot q_s(x)">\ddot q_s(x)</span> はさらに <span class="inline-math" data-tex="s">s</span> で微分した値です。実際の分布が与える <span class="inline-math" data-tex="p_P(x)">p_P(x)</span> は <span class="inline-math" data-tex="s">s</span> によらないため、損失の差の中で動くのは予測側の <span class="inline-math" data-tex="-\log q_s(x)">-\log q_s(x)</span> です。対数の連鎖律で一階微分が出ます。</p>
+<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).">\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).</div>
+<p>二階微分ではこの右辺を <span class="inline-math" data-tex="-\dot q_s(x)">-\dot q_s(x)</span> と <span class="inline-math" data-tex="1/q_s(x)">1/q_s(x)</span> の積として扱います。前の因子を微分した項に加え、後ろの因子にも連鎖律を使います。以下の式では全て同じ観測値 <span class="inline-math" data-tex="x">x</span> なので、引数の <span class="inline-math" data-tex="(x)">(x)</span> を省きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}</div>
+<p>一階・二階ともに、この観測値ごとの式を実際の分布 <span class="inline-math" data-tex="P">P</span> で平均し、そのあと <span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。<a href="#general-kl-first-derivative">一般論の途中式</a>では、平均の中に微分を入れる仮定と、重みが分母と相殺されるところも示しています。</p>
+
 <div class="equation" data-tex="\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\textcolor{#8bc5ff}{\underbrace{\mathbb E_P[(\dot q_0/p_P)^2]}_{\text{スコアの二乗平均}}}\\ &amp;\quad-\textcolor{#ffd479}{\underbrace{\mathbb E_P[\ddot q_0/p_P]}_{\text{正規化で 0}}}.\end{aligned}">\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\mathbb E_P[(\dot q_0/p_P)^2]-\mathbb E_P[\ddot q_0/p_P].\end{aligned}</div>
 <p>期待値の重み <span class="inline-math" data-tex="p_P">p_P</span> と分母の <span class="inline-math" data-tex="p_P">p_P</span> が消える項では、残るのは <span class="inline-math" data-tex="\dot q_0">\dot q_0</span> または <span class="inline-math" data-tex="\ddot q_0">\ddot q_0</span> の和や積分です。正規化の式の一階・二階微分なので、どちらも0です。残った項では、<span class="inline-math" data-tex="\dot q_0/p_P">\dot q_0/p_P</span> が <span class="inline-math" data-tex="s=0">s=0</span> での対数確率または対数密度の変化率になります。これを方向 <span class="inline-math" data-tex="U">U</span> のスコア <span class="inline-math" data-tex="S_U">S_U</span> と書くと、</p>
 <div class="equation" data-tex="\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}">\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}</div>
@@ -1495,8 +1609,22 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
 <p>行列の各成分を得るには、予測座標を一つずつ指定して偏微分します。二回の偏微分を並べた行列をヘッセ行列といいます。微分を済ませてから予測を実際の分布と一致させます。先に一致させると、ずっと0の関数を微分してしまいます。</p><p><span class="inline-math" data-tex="\lambda\log(\lambda/\kappa)=\lambda\log\lambda-\lambda\log\kappa">\lambda\log(\lambda/\kappa)=\lambda\log\lambda-\lambda\log\kappa</span> と分けると、<span class="inline-math" data-tex="\kappa">\kappa</span> に依存する項だけが残ります。</p>
 <div class="equation" data-tex="\partial_\kappa D=1-\lambda/\kappa,\qquad \partial_\kappa^2D=\lambda/\kappa^2.">\partial_\kappa D=1-\lambda/\kappa,\qquad \partial_\kappa^2D=\lambda/\kappa^2.</div>
 <p><span class="inline-math" data-tex="\kappa=\lambda">\kappa=\lambda</span> なら一階は <span class="inline-math" data-tex="1-1=0">1-1=0</span>、二階は次の値です。</p>
-<div class="equation" data-tex="g_{\lambda\lambda}=\lambda/\lambda^2=1/\lambda.">g_{\lambda\lambda}=\lambda/\lambda^2=1/\lambda.</div><p>予測座標はこの方向に速さ <span class="inline-math" data-tex="a">a</span> で変化します。一階微分では連鎖律で <span class="inline-math" data-tex="a">a</span> が一つ掛かります。<span class="inline-math" data-tex="a">a</span> は定数なので、もう一度微分すると、予測側の二階微分に <span class="inline-math" data-tex="a">a</span> がもう一つ掛かります。</p>
-<div class="equation" data-tex="L^{\prime\prime}(0)=a^2D_{\kappa\kappa}\big|_{\kappa=\lambda}=\frac{a^2}{\lambda}.">L^{\prime\prime}(0)=a^2D_{\kappa\kappa}\big|_{\kappa=\lambda}=\frac{a^2}{\lambda}.</div>
+<div class="equation" data-tex="g_{\lambda\lambda}=\lambda/\lambda^2=1/\lambda.">g_{\lambda\lambda}=\lambda/\lambda^2=1/\lambda.</div><p>実際の座標 <span class="inline-math" data-tex="\lambda">\lambda</span> は固定し、予測座標だけを <span class="inline-math" data-tex="\kappa(t)=\lambda+at">\kappa(t)=\lambda+at</span> と動かします。<span class="inline-math" data-tex="D_\kappa">D_\kappa</span> は予測座標 <span class="inline-math" data-tex="\kappa">\kappa</span> での一階偏微分、<span class="inline-math" data-tex="D_{\kappa\kappa}">D_{\kappa\kappa}</span> はその関数をもう一度 <span class="inline-math" data-tex="\kappa">\kappa</span> で微分したものです。</p>
+<div class="equation" data-tex="\begin{aligned}
+L&#x27;(t)&amp;=D_\kappa(\kappa(t))\,\kappa&#x27;(t)\\
+     &amp;=aD_\kappa(\kappa(t)),\\
+L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
+      &amp;=a\,D_{\kappa\kappa}(\kappa(t))\,\kappa&#x27;(t)\\
+      &amp;=a^2D_{\kappa\kappa}(\kappa(t)).
+\end{aligned}">\begin{aligned}
+L&#x27;(t)&amp;=D_\kappa(\kappa(t))\,\kappa&#x27;(t)\\
+     &amp;=aD_\kappa(\kappa(t)),\\
+L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
+      &amp;=a\,D_{\kappa\kappa}(\kappa(t))\,\kappa&#x27;(t)\\
+      &amp;=a^2D_{\kappa\kappa}(\kappa(t)).
+\end{aligned}</div>
+<p>一階微分では、予測座標が動く速さ <span class="inline-math" data-tex="\kappa&#x27;(t)=a">\kappa&#x27;(t)=a</span> を掛けました。二階微分では、外の <span class="inline-math" data-tex="a">a</span> は定数です。残る <span class="inline-math" data-tex="D_\kappa(\kappa(t))">D_\kappa(\kappa(t))</span> を連鎖律で微分するため、<span class="inline-math" data-tex="a">a</span> がもう一つ掛かります。最後に <span class="inline-math" data-tex="t=0">t=0</span> で <span class="inline-math" data-tex="\kappa(0)=\lambda">\kappa(0)=\lambda</span> を代入します。</p>
+<div class="equation" data-tex="L&#x27;&#x27;(0)=a^2 D_{\kappa\kappa}\big|_{\kappa=\lambda}=\frac{a^2}{\lambda}.">L&#x27;&#x27;(0)=a^2 D_{\kappa\kappa}\big|_{\kappa=\lambda}=\frac{a^2}{\lambda}.</div>
 <h3>この行列は何に作用するか</h3>
 <p><span class="inline-math" data-tex="P">P</span> を固定します。上の行列の行と列は、次式に並べた座標基底の順です。<span class="inline-math" data-tex="U,V\in T_P M">U,V\in T_P M</span> は同じ分布での二本の接ベクトル、<span class="inline-math" data-tex="u^a,v^a\in\mathbb R">u^a,v^a\in\mathbb R</span> はその基底での係数です。ここで <span class="inline-math" data-tex="M">M</span> はこのタブの分布族です。</p><div class="equation" data-tex="U=u^1\left.\frac{\partial}{\partial \lambda}\right|_P">U=u^1\left.\frac{\partial}{\partial \lambda}\right|_P</div><div class="equation" data-tex="V=v^1\left.\frac{\partial}{\partial \lambda}\right|_P">V=v^1\left.\frac{\partial}{\partial \lambda}\right|_P</div><div class="equation" data-tex="g_P(U,V)=\sum_{a=1}^1\sum_{b=1}^1 u^a g_{ab}v^b.">g_P(U,V)=\sum_{a=1}^1\sum_{b=1}^1 u^a g_{ab}v^b.</div><p><span class="inline-math" data-tex="V=U">V=U</span> とすると、<span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> はこの方向に分布を動かしたときの速さの二乗です。第7章では同じ式に数を入れ、実際のKLと比べます。</p>
 <details class="derivation-notes"><summary>途中式と補足の計算・図を開く</summary>
@@ -1526,8 +1654,22 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
 <p><span class="inline-math" data-tex="\tfrac12">\tfrac12</span> が付くのは、<span class="inline-math" data-tex="s^2">s^2</span> を二度微分すると2になるからです。例えば <span class="inline-math" data-tex="L^{\prime\prime}(0)=4">L^{\prime\prime}(0)=4</span> なら、二次の部分は <span class="inline-math" data-tex="2s^2">2s^2</span>。その方向に予測を2倍ずらすと、平均損失はおよそ4倍になります。フィッシャー計量は、この二階微分が出発点と曲線の初速度だけで決まることを利用して、初速度の長さの二乗を定めます。</p>
 <p><a href="#poisson-kl-at-zero">この分布で出発点の値と傾きを計算する</a></p>
 <p>以下では、確率や密度の正の範囲は共通です。和や積分がある場合は、一般論の正則性の条件のもとで微分と和や積分を交換します。</p>
-<p>予測側の <span class="inline-math" data-tex="q_s">q_s</span> だけを微分します。点は観測値を固定した <span class="inline-math" data-tex="s">s</span> 微分です。負の対数を一度微分すると <span class="inline-math" data-tex="-\dot q_s/q_s">-\dot q_s/q_s</span>。これをさらに微分してから、<span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。</p>
-<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.">\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.</div>
+<p>観測値 <span class="inline-math" data-tex="x">x</span> を固定します。<span class="inline-math" data-tex="q_s(x)">q_s(x)</span> は予測分布がこの観測値に与える確率または密度です。<span class="inline-math" data-tex="\dot q_s(x)">\dot q_s(x)</span> はその <span class="inline-math" data-tex="s">s</span> 微分で、<span class="inline-math" data-tex="\ddot q_s(x)">\ddot q_s(x)</span> はさらに <span class="inline-math" data-tex="s">s</span> で微分した値です。実際の分布が与える <span class="inline-math" data-tex="p_P(x)">p_P(x)</span> は <span class="inline-math" data-tex="s">s</span> によらないため、損失の差の中で動くのは予測側の <span class="inline-math" data-tex="-\log q_s(x)">-\log q_s(x)</span> です。対数の連鎖律で一階微分が出ます。</p>
+<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).">\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).</div>
+<p>二階微分ではこの右辺を <span class="inline-math" data-tex="-\dot q_s(x)">-\dot q_s(x)</span> と <span class="inline-math" data-tex="1/q_s(x)">1/q_s(x)</span> の積として扱います。前の因子を微分した項に加え、後ろの因子にも連鎖律を使います。以下の式では全て同じ観測値 <span class="inline-math" data-tex="x">x</span> なので、引数の <span class="inline-math" data-tex="(x)">(x)</span> を省きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}</div>
+<p>一階・二階ともに、この観測値ごとの式を実際の分布 <span class="inline-math" data-tex="P">P</span> で平均し、そのあと <span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。<a href="#general-kl-first-derivative">一般論の途中式</a>では、平均の中に微分を入れる仮定と、重みが分母と相殺されるところも示しています。</p>
+
 <div class="equation" data-tex="\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\textcolor{#8bc5ff}{\underbrace{\mathbb E_P[(\dot q_0/p_P)^2]}_{\text{スコアの二乗平均}}}\\ &amp;\quad-\textcolor{#ffd479}{\underbrace{\mathbb E_P[\ddot q_0/p_P]}_{\text{正規化で 0}}}.\end{aligned}">\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\mathbb E_P[(\dot q_0/p_P)^2]-\mathbb E_P[\ddot q_0/p_P].\end{aligned}</div>
 <p>期待値の重み <span class="inline-math" data-tex="p_P">p_P</span> と分母の <span class="inline-math" data-tex="p_P">p_P</span> が消える項では、残るのは <span class="inline-math" data-tex="\dot q_0">\dot q_0</span> または <span class="inline-math" data-tex="\ddot q_0">\ddot q_0</span> の和や積分です。正規化の式の一階・二階微分なので、どちらも0です。残った項では、<span class="inline-math" data-tex="\dot q_0/p_P">\dot q_0/p_P</span> が <span class="inline-math" data-tex="s=0">s=0</span> での対数確率または対数密度の変化率になります。これを方向 <span class="inline-math" data-tex="U">U</span> のスコア <span class="inline-math" data-tex="S_U">S_U</span> と書くと、</p>
 <div class="equation" data-tex="\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}">\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}</div>
@@ -1875,20 +2017,49 @@ L(t)&amp;=\underbrace{L(0)}_{0}
 \lim_{t\to0}\frac{2L(t)}{t^2}&amp;=L&#x27;&#x27;(0).
 \end{aligned}</div>
 <p><span class="inline-math" data-tex="o(t^2)">o(t^2)</span> は、<span class="inline-math" data-tex="t^2">t^2</span> で割ると <span class="inline-math" data-tex="0">0</span> に近づく残りです。二階微分を取る理由は、予測のずれを小さくしたときに残るこの増え方を正確に取り出すためです。次は、平均と標準偏差をどんな割合で動かしても、その値を求められるようにします。</p>
-<h3>一つの方向での計算を、どの方向にも使える形にする</h3>
-<p><span class="inline-math" data-tex="L(t)=D(P,Q_t)">L(t)=D(P,Q_t)</span> では、実際の座標 <span class="inline-math" data-tex="(\mu,\sigma)">(\mu,\sigma)</span> を固定したまま予測の座標 <span class="inline-math" data-tex="(m,r)">(m,r)</span> を動かします。<span class="inline-math" data-tex="D_m,D_r">D_m,D_r</span> を、予測の平均・標準偏差それぞれでの偏微分とします。連鎖律で、各偏微分にその座標の速度を掛けると一階微分です。<span class="inline-math" data-tex="a,b">a,b</span> は一定なので、もう一度微分するときは <span class="inline-math" data-tex="D_m,D_r">D_m,D_r</span> にだけ連鎖律を使います。<span class="inline-math" data-tex="D_{mr}">D_{mr}</span> などの添字二つは、二階偏微分を表します。</p>
+<h3 id="normal-kl-chain-rule">二階微分を連鎖律で一項ずつ求める</h3>
+<p>実際の分布 <span class="inline-math" data-tex="P">P</span> を固定し、予測の座標だけを引数に取る関数を、ここでは <span class="inline-math" data-tex="D(m,r)=D_{\rm KL}(P\Vert P_{m,r})">D(m,r)=D_{\rm KL}(P\Vert P_{m,r})</span> と書きます。予測を <span class="inline-math" data-tex="Q_t=P_{m(t),r(t)}">Q_t=P_{m(t),r(t)}</span> とすると、<span class="inline-math" data-tex="L(t)=D(m(t),r(t))">L(t)=D(m(t),r(t))</span> です。<span class="inline-math" data-tex="t">t</span> が変わると、予測の第1座標 <span class="inline-math" data-tex="m(t)">m(t)</span> と第2座標 <span class="inline-math" data-tex="r(t)">r(t)</span> が同時に動きます。その速度はそれぞれ <span class="inline-math" data-tex="m&#x27;(t)=a">m&#x27;(t)=a</span> と <span class="inline-math" data-tex="r&#x27;(t)=b">r&#x27;(t)=b</span> です。</p>
+<p><span class="inline-math" data-tex="D_m">D_m</span> は <span class="inline-math" data-tex="r">r</span> を固定して <span class="inline-math" data-tex="m">m</span> で偏微分した関数、<span class="inline-math" data-tex="D_r">D_r</span> は <span class="inline-math" data-tex="m">m</span> を固定して <span class="inline-math" data-tex="r">r</span> で偏微分した関数です。どちらも偏微分したあとで <span class="inline-math" data-tex="(m(t),r(t))">(m(t),r(t))</span> を代入します。以下では同じ点での評価を繰り返すので、<span class="inline-math" data-tex="D_m,D_r">D_m,D_r</span> の引数を省きます。</p>
 <div class="equation" data-tex="\begin{aligned}
-L&#x27;(t)&amp;=D_m\,a+D_r\,b,\\
-L&#x27;&#x27;(t)&amp;=(D_{mm}a+D_{mr}b)a\\
-      &amp;\quad+(D_{rm}a+D_{rr}b)b\\
+L&#x27;(t)&amp;=\frac{\partial D}{\partial m}(m(t),r(t))\,m&#x27;(t)\\
+     &amp;\quad+\frac{\partial D}{\partial r}(m(t),r(t))\,r&#x27;(t)\\
+     &amp;=aD_m+bD_r .
+\end{aligned}">\begin{aligned}
+L&#x27;(t)&amp;=\frac{\partial D}{\partial m}(m(t),r(t))\,m&#x27;(t)\\
+     &amp;\quad+\frac{\partial D}{\partial r}(m(t),r(t))\,r&#x27;(t)\\
+     &amp;=aD_m+bD_r .
+\end{aligned}</div>
+<p>この式を <span class="inline-math" data-tex="t">t</span> で微分します。<span class="inline-math" data-tex="a,b">a,b</span> は定数なので、その微分は <span class="inline-math" data-tex="0">0</span> です。動くのは <span class="inline-math" data-tex="D_m">D_m</span> と <span class="inline-math" data-tex="D_r">D_r</span> の値です。例えば <span class="inline-math" data-tex="D_m">D_m</span> も、予測の点 <span class="inline-math" data-tex="(m(t),r(t))">(m(t),r(t))</span> を入れると <span class="inline-math" data-tex="t">t</span> の関数になるので、もう一度連鎖律が必要です。</p>
+<div class="equation" data-tex="L&#x27;&#x27;(t)=a\,\frac{\mathrm d}{\mathrm dt}D_m(m(t),r(t))
+        +b\,\frac{\mathrm d}{\mathrm dt}D_r(m(t),r(t)).">L&#x27;&#x27;(t)=a\,\frac{\mathrm d}{\mathrm dt}D_m(m(t),r(t))
+        +b\,\frac{\mathrm d}{\mathrm dt}D_r(m(t),r(t)).</div>
+<p>添字を二つ付けるときは、左の添字が先に微分した変数、右の添字が次に微分する変数です。例えば <span class="inline-math" data-tex="D_{mr}=\partial_r(D_m)">D_{mr}=\partial_r(D_m)</span> は、先に <span class="inline-math" data-tex="m">m</span> で微分してできた関数を、今度は <span class="inline-math" data-tex="m">m</span> を固定して <span class="inline-math" data-tex="r">r</span> で微分した値です。<span class="inline-math" data-tex="D_{rm}=\partial_m(D_r)">D_{rm}=\partial_m(D_r)</span> は順番が逆です。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_m(m(t),r(t))
+ &amp;=\partial_m(D_m)\,m&#x27;(t)+\partial_r(D_m)\,r&#x27;(t)\\
+ &amp;=D_{mm}a+D_{mr}b,\\[0.35em]
+\frac{\mathrm d}{\mathrm dt}D_r(m(t),r(t))
+ &amp;=\partial_m(D_r)\,m&#x27;(t)+\partial_r(D_r)\,r&#x27;(t)\\
+ &amp;=D_{rm}a+D_{rr}b.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_m(m(t),r(t))
+ &amp;=\partial_m(D_m)\,m&#x27;(t)+\partial_r(D_m)\,r&#x27;(t)\\
+ &amp;=D_{mm}a+D_{mr}b,\\[0.35em]
+\frac{\mathrm d}{\mathrm dt}D_r(m(t),r(t))
+ &amp;=\partial_m(D_r)\,m&#x27;(t)+\partial_r(D_r)\,r&#x27;(t)\\
+ &amp;=D_{rm}a+D_{rr}b.
+\end{aligned}</div>
+<p>二つを <span class="inline-math" data-tex="L&#x27;&#x27;(t)">L&#x27;&#x27;(t)</span> に代入します。括弧を開くと四項です。混合項は、この滑らかな <span class="inline-math" data-tex="D">D</span> では偏微分の順番を交換できるため、<span class="inline-math" data-tex="D_{mr}=D_{rm}">D_{mr}=D_{rm}</span> としてまとめられます。</p>
+<div class="equation" data-tex="\begin{aligned}
+L&#x27;&#x27;(t)&amp;=a(D_{mm}a+D_{mr}b)+b(D_{rm}a+D_{rr}b)\\
+      &amp;=D_{mm}a^2+D_{mr}ab+D_{rm}ab+D_{rr}b^2\\
       &amp;=D_{mm}a^2+2D_{mr}ab+D_{rr}b^2.
 \end{aligned}">\begin{aligned}
-L&#x27;(t)&amp;=D_m\,a+D_r\,b,\\
-L&#x27;&#x27;(t)&amp;=(D_{mm}a+D_{mr}b)a\\
-      &amp;\quad+(D_{rm}a+D_{rr}b)b\\
+L&#x27;&#x27;(t)&amp;=a(D_{mm}a+D_{mr}b)+b(D_{rm}a+D_{rr}b)\\
+      &amp;=D_{mm}a^2+D_{mr}ab+D_{rm}ab+D_{rr}b^2\\
       &amp;=D_{mm}a^2+2D_{mr}ab+D_{rr}b^2.
 \end{aligned}</div>
-<p>偏微分は <span class="inline-math" data-tex="(m,r)=(m(t),r(t))">(m,r)=(m(t),r(t))</span> で評価します。最後の行では、滑らかなKLの式で微分の順番を入れ替えられるので <span class="inline-math" data-tex="D_{rm}=D_{mr}">D_{rm}=D_{mr}</span> としました。つまり、三つの二階偏微分が分かれば、どの <span class="inline-math" data-tex="a,b">a,b</span> でも <span class="inline-math" data-tex="L&#x27;&#x27;(0)">L&#x27;&#x27;(0)</span> が出ます。</p>
+<p>ここまでは任意の <span class="inline-math" data-tex="t">t</span> での計算です。一致点の <span class="inline-math" data-tex="L&#x27;&#x27;(0)">L&#x27;&#x27;(0)</span> を出すには、最後に <span class="inline-math" data-tex="(m(0),r(0))=(\mu,\sigma)">(m(0),r(0))=(\mu,\sigma)</span> を代入します。このあと、必要な偏微分を実際に計算します。</p>
 <h3>三つの係数を計算する</h3>
 <p>先ほどの <span class="inline-math" data-tex="A=\sigma^2+(m-\mu)^2">A=\sigma^2+(m-\mu)^2</span> は、<span class="inline-math" data-tex="m">m</span> で微分すると <span class="inline-math" data-tex="2(m-\mu)">2(m-\mu)</span>、<span class="inline-math" data-tex="r">r</span> では変わらないので <span class="inline-math" data-tex="0">0</span> です。<span class="inline-math" data-tex="D_m">D_m</span> では分子 <span class="inline-math" data-tex="A">A</span> だけ、<span class="inline-math" data-tex="D_r">D_r</span> では対数と因子 <span class="inline-math" data-tex="r^{-2}">r^{-2}</span> だけが動きます。</p>
 <div class="equation" data-tex="\begin{aligned}
@@ -1900,18 +2071,29 @@ D_m&amp;=\frac{2(m-\mu)}{2r^2}=\frac{m-\mu}{r^2},\\
 D_r&amp;=\frac1r+\tfrac12 A(-2)r^{-3}
      =\frac1r-\frac{A}{r^3}.
 \end{aligned}</div>
-<p><span class="inline-math" data-tex="D_m">D_m</span> を <span class="inline-math" data-tex="m">m</span> で微分すると分子の微分は <span class="inline-math" data-tex="1">1</span>。<span class="inline-math" data-tex="r">r</span> で微分する場合は <span class="inline-math" data-tex="r^{-2}">r^{-2}</span> だけを微分します。<span class="inline-math" data-tex="D_r">D_r</span> を <span class="inline-math" data-tex="r">r</span> で微分するときも <span class="inline-math" data-tex="A">A</span> は固定です。</p>
+<p>次は <span class="inline-math" data-tex="D_m">D_m</span> から出る二つの偏微分です。<span class="inline-math" data-tex="m">m</span> で微分する場合は分母を固定して分子 <span class="inline-math" data-tex="m-\mu">m-\mu</span> を微分します。<span class="inline-math" data-tex="r">r</span> で微分する場合は分子を固定して <span class="inline-math" data-tex="r^{-2}">r^{-2}</span> を微分します。</p>
 <div class="equation" data-tex="\begin{aligned}
-D_{mm}&amp;=\frac{1}{r^2},\\
-D_{mr}&amp;=(m-\mu)(-2)r^{-3}=-\frac{2(m-\mu)}{r^3},\\
-D_{rr}&amp;=-\frac1{r^2}-A(-3)r^{-4}
-      =-\frac1{r^2}+\frac{3A}{r^4}.
+D_{mm}&amp;=\partial_m[(m-\mu)r^{-2}]=r^{-2},\\
+D_{mr}&amp;=\partial_r[(m-\mu)r^{-2}]
+       =-2(m-\mu)r^{-3}.
 \end{aligned}">\begin{aligned}
-D_{mm}&amp;=\frac{1}{r^2},\\
-D_{mr}&amp;=(m-\mu)(-2)r^{-3}=-\frac{2(m-\mu)}{r^3},\\
-D_{rr}&amp;=-\frac1{r^2}-A(-3)r^{-4}
-      =-\frac1{r^2}+\frac{3A}{r^4}.
+D_{mm}&amp;=\partial_m[(m-\mu)r^{-2}]=r^{-2},\\
+D_{mr}&amp;=\partial_r[(m-\mu)r^{-2}]
+       =-2(m-\mu)r^{-3}.
 \end{aligned}</div>
+<p><span class="inline-math" data-tex="D_r">D_r</span> からも計算します。<span class="inline-math" data-tex="m">m</span> で微分すると、<span class="inline-math" data-tex="1/r">1/r</span> は定数で、<span class="inline-math" data-tex="A">A</span> だけが動きます。<span class="inline-math" data-tex="r">r</span> で微分するときは <span class="inline-math" data-tex="A">A</span> を固定して、<span class="inline-math" data-tex="r^{-1}">r^{-1}</span> と <span class="inline-math" data-tex="r^{-3}">r^{-3}</span> を別々に微分します。</p>
+<div class="equation" data-tex="\begin{aligned}
+D_{rm}&amp;=\partial_m[r^{-1}-Ar^{-3}]
+       =-2(m-\mu)r^{-3},\\
+D_{rr}&amp;=\partial_r[r^{-1}-Ar^{-3}]
+       =-r^{-2}+3Ar^{-4}.
+\end{aligned}">\begin{aligned}
+D_{rm}&amp;=\partial_m[r^{-1}-Ar^{-3}]
+       =-2(m-\mu)r^{-3},\\
+D_{rr}&amp;=\partial_r[r^{-1}-Ar^{-3}]
+       =-r^{-2}+3Ar^{-4}.
+\end{aligned}</div>
+<p>従って、この式でも <span class="inline-math" data-tex="D_{mr}">D_{mr}</span> と <span class="inline-math" data-tex="D_{rm}">D_{rm}</span> が実際に同じ値になることが確かめられました。</p>
 <p>微分を終えたので、ここで予測を実際と一致させます。<span class="inline-math" data-tex="m=\mu,\ r=\sigma">m=\mu,\ r=\sigma</span> だから <span class="inline-math" data-tex="A=\sigma^2">A=\sigma^2</span> です。二階偏微分を平均・標準偏差の順に並べた行列をヘッセ行列と呼び、この一致点での値がフィッシャー計量の行列になります。</p>
 <div class="equation" data-tex="\begin{aligned}
 D_{mm}\big|_{Q=P}&amp;=\frac1{\sigma^2},\\
@@ -2277,14 +2459,77 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
     &amp;=\tfrac12L&#x27;&#x27;(0)t^2+o(t^2).
 \end{aligned}</div>
 <p><span class="inline-math" data-tex="o(t^2)">o(t^2)</span> は <span class="inline-math" data-tex="t^2">t^2</span> で割ると <span class="inline-math" data-tex="0">0</span> に近づく残りです。十分小さくずらしたとき、<span class="inline-math" data-tex="L(t)/t^2">L(t)/t^2</span> に残る値は <span class="inline-math" data-tex="\tfrac12L&#x27;&#x27;(0)">\tfrac12L&#x27;&#x27;(0)</span> です。どの方向でこの値が大きいかを知るために、予測側をもう一度微分します。</p>
-<h3>どの方向にも使える係数を求める</h3>
-<p>行列の各成分を得るには、予測座標を一つずつ指定して偏微分します。二回の偏微分を並べた行列をヘッセ行列といいます。微分を済ませてから予測を実際の分布と一致させます。先に一致させると、ずっと0の関数を微分してしまいます。</p><p><span class="inline-math" data-tex="\psi(h)=(\log\Gamma)&#x27;(h)">\psi(h)=(\log\Gamma)&#x27;(h)</span>、<span class="inline-math" data-tex="\psi_1(h)=\psi&#x27;(h)">\psi_1(h)=\psi&#x27;(h)</span> と書きます。形状で微分する行と、尺度で微分する行を分けます。</p>
-<div class="equation" data-tex="\begin{aligned}D_h&amp;=-\psi(k)+\psi(h)+\log(r/\theta),\\D_r&amp;=h/r-k\theta/r^2.\end{aligned}">\begin{aligned}D_h&amp;=-\psi(k)+\psi(h)+\log(r/\theta),\\D_r&amp;=h/r-k\theta/r^2.\end{aligned}</div>
-<p><span class="inline-math" data-tex="D_h">D_h</span> を <span class="inline-math" data-tex="r">r</span> で微分すると <span class="inline-math" data-tex="\log r">\log r</span> から <span class="inline-math" data-tex="1/r">1/r</span> が残ります。同じ値が <span class="inline-math" data-tex="D_r">D_r</span> を <span class="inline-math" data-tex="h">h</span> で微分しても出ます。</p>
-<div class="equation" data-tex="\begin{aligned}D_{hh}&amp;=\psi_1(h),\qquad D_{hr}=D_{rh}=1/r,\\D_{rr}&amp;=-h/r^2+2k\theta/r^3.\end{aligned}">\begin{aligned}D_{hh}&amp;=\psi_1(h),\qquad D_{hr}=D_{rh}=1/r,\\D_{rr}&amp;=-h/r^2+2k\theta/r^3.\end{aligned}</div>
-<p><span class="inline-math" data-tex="h=k,\ r=\theta">h=k,\ r=\theta</span> で一階はともに0。最後の成分は <span class="inline-math" data-tex="-k/\theta^2+2k/\theta^2=k/\theta^2">-k/\theta^2+2k/\theta^2=k/\theta^2</span> です。</p>
-<div class="equation" data-tex="(g_{ab})=\begin{pmatrix}\psi_1(k)&amp;1/\theta\\1/\theta&amp;k/\theta^2\end{pmatrix}.">(g_{ab})=\begin{pmatrix}\psi_1(k)&amp;1/\theta\\1/\theta&amp;k/\theta^2\end{pmatrix}.</div><p>予測の形状 <span class="inline-math" data-tex="h">h</span> の速度は <span class="inline-math" data-tex="a">a</span>、尺度 <span class="inline-math" data-tex="r">r</span> の速度は <span class="inline-math" data-tex="b">b</span> です。連鎖律でまず <span class="inline-math" data-tex="L&#x27;(t)=aD_h+bD_r">L&#x27;(t)=aD_h+bD_r</span>。もう一度微分すると、<span class="inline-math" data-tex="D_h">D_h</span> から <span class="inline-math" data-tex="aD_{hh}+bD_{hr}">aD_{hh}+bD_{hr}</span>、<span class="inline-math" data-tex="D_r">D_r</span> から <span class="inline-math" data-tex="aD_{rh}+bD_{rr}">aD_{rh}+bD_{rr}</span> が出ます。<span class="inline-math" data-tex="D_{hr}=D_{rh}">D_{hr}=D_{rh}</span> を使ってまとめ、一致点の値を入れます。</p>
-<div class="equation" data-tex="\begin{aligned}L^{\prime\prime}(0)&amp;=a^2 D_{hh}+2abD_{hr}+b^2D_{rr}\\&amp;=a^2\psi_1(k)+\frac{2ab}{\theta}+\frac{kb^2}{\theta^2}.\end{aligned}">\begin{aligned}L^{\prime\prime}(0)&amp;=a^2 D_{hh}+2abD_{hr}+b^2D_{rr}\\&amp;=a^2\psi_1(k)+\frac{2ab}{\theta}+\frac{kb^2}{\theta^2}.\end{aligned}</div>
+<h3 id="gamma-kl-chain-rule">二階微分を連鎖律で一項ずつ求める</h3>
+<p>実際の分布 <span class="inline-math" data-tex="P">P</span> を固定し、予測の座標だけを引数に取る関数を、ここでは <span class="inline-math" data-tex="D(h,r)=D_{\rm KL}(P\Vert P_{h,r})">D(h,r)=D_{\rm KL}(P\Vert P_{h,r})</span> と書きます。予測を <span class="inline-math" data-tex="Q_t=P_{h(t),r(t)}">Q_t=P_{h(t),r(t)}</span> とすると、<span class="inline-math" data-tex="L(t)=D(h(t),r(t))">L(t)=D(h(t),r(t))</span> です。<span class="inline-math" data-tex="t">t</span> が変わると、予測の第1座標 <span class="inline-math" data-tex="h(t)">h(t)</span> と第2座標 <span class="inline-math" data-tex="r(t)">r(t)</span> が同時に動きます。その速度はそれぞれ <span class="inline-math" data-tex="h&#x27;(t)=a">h&#x27;(t)=a</span> と <span class="inline-math" data-tex="r&#x27;(t)=b">r&#x27;(t)=b</span> です。</p>
+<p><span class="inline-math" data-tex="D_h">D_h</span> は <span class="inline-math" data-tex="r">r</span> を固定して <span class="inline-math" data-tex="h">h</span> で偏微分した関数、<span class="inline-math" data-tex="D_r">D_r</span> は <span class="inline-math" data-tex="h">h</span> を固定して <span class="inline-math" data-tex="r">r</span> で偏微分した関数です。どちらも偏微分したあとで <span class="inline-math" data-tex="(h(t),r(t))">(h(t),r(t))</span> を代入します。以下では同じ点での評価を繰り返すので、<span class="inline-math" data-tex="D_h,D_r">D_h,D_r</span> の引数を省きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+L&#x27;(t)&amp;=\frac{\partial D}{\partial h}(h(t),r(t))\,h&#x27;(t)\\
+     &amp;\quad+\frac{\partial D}{\partial r}(h(t),r(t))\,r&#x27;(t)\\
+     &amp;=aD_h+bD_r .
+\end{aligned}">\begin{aligned}
+L&#x27;(t)&amp;=\frac{\partial D}{\partial h}(h(t),r(t))\,h&#x27;(t)\\
+     &amp;\quad+\frac{\partial D}{\partial r}(h(t),r(t))\,r&#x27;(t)\\
+     &amp;=aD_h+bD_r .
+\end{aligned}</div>
+<p>この式を <span class="inline-math" data-tex="t">t</span> で微分します。<span class="inline-math" data-tex="a,b">a,b</span> は定数なので、その微分は <span class="inline-math" data-tex="0">0</span> です。動くのは <span class="inline-math" data-tex="D_h">D_h</span> と <span class="inline-math" data-tex="D_r">D_r</span> の値です。例えば <span class="inline-math" data-tex="D_h">D_h</span> も、予測の点 <span class="inline-math" data-tex="(h(t),r(t))">(h(t),r(t))</span> を入れると <span class="inline-math" data-tex="t">t</span> の関数になるので、もう一度連鎖律が必要です。</p>
+<div class="equation" data-tex="L&#x27;&#x27;(t)=a\,\frac{\mathrm d}{\mathrm dt}D_h(h(t),r(t))
+        +b\,\frac{\mathrm d}{\mathrm dt}D_r(h(t),r(t)).">L&#x27;&#x27;(t)=a\,\frac{\mathrm d}{\mathrm dt}D_h(h(t),r(t))
+        +b\,\frac{\mathrm d}{\mathrm dt}D_r(h(t),r(t)).</div>
+<p>添字を二つ付けるときは、左の添字が先に微分した変数、右の添字が次に微分する変数です。例えば <span class="inline-math" data-tex="D_{hr}=\partial_r(D_h)">D_{hr}=\partial_r(D_h)</span> は、先に <span class="inline-math" data-tex="h">h</span> で微分してできた関数を、今度は <span class="inline-math" data-tex="h">h</span> を固定して <span class="inline-math" data-tex="r">r</span> で微分した値です。<span class="inline-math" data-tex="D_{rh}=\partial_h(D_r)">D_{rh}=\partial_h(D_r)</span> は順番が逆です。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_h(h(t),r(t))
+ &amp;=\partial_h(D_h)\,h&#x27;(t)+\partial_r(D_h)\,r&#x27;(t)\\
+ &amp;=D_{hh}a+D_{hr}b,\\[0.35em]
+\frac{\mathrm d}{\mathrm dt}D_r(h(t),r(t))
+ &amp;=\partial_h(D_r)\,h&#x27;(t)+\partial_r(D_r)\,r&#x27;(t)\\
+ &amp;=D_{rh}a+D_{rr}b.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}D_h(h(t),r(t))
+ &amp;=\partial_h(D_h)\,h&#x27;(t)+\partial_r(D_h)\,r&#x27;(t)\\
+ &amp;=D_{hh}a+D_{hr}b,\\[0.35em]
+\frac{\mathrm d}{\mathrm dt}D_r(h(t),r(t))
+ &amp;=\partial_h(D_r)\,h&#x27;(t)+\partial_r(D_r)\,r&#x27;(t)\\
+ &amp;=D_{rh}a+D_{rr}b.
+\end{aligned}</div>
+<p>二つを <span class="inline-math" data-tex="L&#x27;&#x27;(t)">L&#x27;&#x27;(t)</span> に代入します。括弧を開くと四項です。混合項は、この滑らかな <span class="inline-math" data-tex="D">D</span> では偏微分の順番を交換できるため、<span class="inline-math" data-tex="D_{hr}=D_{rh}">D_{hr}=D_{rh}</span> としてまとめられます。</p>
+<div class="equation" data-tex="\begin{aligned}
+L&#x27;&#x27;(t)&amp;=a(D_{hh}a+D_{hr}b)+b(D_{rh}a+D_{rr}b)\\
+      &amp;=D_{hh}a^2+D_{hr}ab+D_{rh}ab+D_{rr}b^2\\
+      &amp;=D_{hh}a^2+2D_{hr}ab+D_{rr}b^2.
+\end{aligned}">\begin{aligned}
+L&#x27;&#x27;(t)&amp;=a(D_{hh}a+D_{hr}b)+b(D_{rh}a+D_{rr}b)\\
+      &amp;=D_{hh}a^2+D_{hr}ab+D_{rh}ab+D_{rr}b^2\\
+      &amp;=D_{hh}a^2+2D_{hr}ab+D_{rr}b^2.
+\end{aligned}</div>
+<p>ここまでは任意の <span class="inline-math" data-tex="t">t</span> での計算です。一致点の <span class="inline-math" data-tex="L&#x27;&#x27;(0)">L&#x27;&#x27;(0)</span> を出すには、最後に <span class="inline-math" data-tex="(h(0),r(0))=(k,\theta)">(h(0),r(0))=(k,\theta)</span> を代入します。このあと、必要な偏微分を実際に計算します。</p>
+<p>
+<h3>形状と尺度で別々に偏微分する</h3></p>
+<p>第3章で使った <span class="inline-math" data-tex="\psi(x)=(\log\Gamma)&#x27;(x)">\psi(x)=(\log\Gamma)&#x27;(x)</span> の導関数を <span class="inline-math" data-tex="\psi_1(x)=\psi&#x27;(x)">\psi_1(x)=\psi&#x27;(x)</span> と書きます。<span class="inline-math" data-tex="h">h</span> で微分する場合は、<span class="inline-math" data-tex="(k-h)\psi(k)">(k-h)\psi(k)</span>、<span class="inline-math" data-tex="\log\Gamma(h)">\log\Gamma(h)</span>、<span class="inline-math" data-tex="h\log(r/\theta)">h\log(r/\theta)</span> が動きます。<span class="inline-math" data-tex="r">r</span> で微分する場合は、<span class="inline-math" data-tex="h\log(r/\theta)">h\log(r/\theta)</span> と <span class="inline-math" data-tex="k(\theta/r-1)">k(\theta/r-1)</span> が動きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+D_h&amp;=-\psi(k)+\psi(h)+\log(r/\theta),\\
+D_r&amp;=h/r-k\theta/r^2.
+\end{aligned}">\begin{aligned}
+D_h&amp;=-\psi(k)+\psi(h)+\log(r/\theta),\\
+D_r&amp;=h/r-k\theta/r^2.
+\end{aligned}</div>
+<p><span class="inline-math" data-tex="D_h">D_h</span> のうち <span class="inline-math" data-tex="h">h</span> で変わるのは <span class="inline-math" data-tex="\psi(h)">\psi(h)</span>、<span class="inline-math" data-tex="r">r</span> で変わるのは <span class="inline-math" data-tex="\log(r/\theta)">\log(r/\theta)</span> です。<span class="inline-math" data-tex="D_r">D_r</span> では、<span class="inline-math" data-tex="h">h</span> で微分すると <span class="inline-math" data-tex="h/r">h/r</span> から <span class="inline-math" data-tex="1/r">1/r</span>、<span class="inline-math" data-tex="r">r</span> で微分すると逆数と逆数の二乗の両方から項が出ます。</p>
+<div class="equation" data-tex="\begin{aligned}
+D_{hh}&amp;=\partial_h(D_h)=\psi_1(h),\\
+D_{hr}&amp;=\partial_r(D_h)=1/r,\\
+D_{rh}&amp;=\partial_h(D_r)=1/r,\\
+D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
+      &amp;=-hr^{-2}+2k\theta r^{-3}.
+\end{aligned}">\begin{aligned}
+D_{hh}&amp;=\partial_h(D_h)=\psi_1(h),\\
+D_{hr}&amp;=\partial_r(D_h)=1/r,\\
+D_{rh}&amp;=\partial_h(D_r)=1/r,\\
+D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
+      &amp;=-hr^{-2}+2k\theta r^{-3}.
+\end{aligned}</div>
+<p>ここで <span class="inline-math" data-tex="h=k,\ r=\theta">h=k,\ r=\theta</span> を代入します。<span class="inline-math" data-tex="D_{rr}">D_{rr}</span> は <span class="inline-math" data-tex="-k/\theta^2+2k/\theta^2=k/\theta^2">-k/\theta^2+2k/\theta^2=k/\theta^2</span> です。先に微分する座標を行に、次に微分する座標を列にして並べた一致点での行列がフィッシャー行列です。</p>
+<div class="equation" data-tex="(g_{ab})=\begin{pmatrix}\psi_1(k)&amp;1/\theta\\1/\theta&amp;k/\theta^2\end{pmatrix}.">(g_{ab})=\begin{pmatrix}\psi_1(k)&amp;1/\theta\\1/\theta&amp;k/\theta^2\end{pmatrix}.</div>
+<p>連鎖律の式にこの各成分を入れると、方向 <span class="inline-math" data-tex="(a,b)">(a,b)</span> に対する二階微分になります。交差項 <span class="inline-math" data-tex="2ab/\theta">2ab/\theta</span> は、先に形状を微分した場合と先に尺度を微分した場合の両方が寄与した結果です。</p>
+<div class="equation" data-tex="L&#x27;&#x27;(0)=a^2\psi_1(k)+\frac{2ab}{\theta}+\frac{kb^2}{\theta^2}.">L&#x27;&#x27;(0)=a^2\psi_1(k)+\frac{2ab}{\theta}+\frac{kb^2}{\theta^2}.</div>
 <h3>この行列は何に作用するか</h3>
 <p><span class="inline-math" data-tex="P">P</span> を固定します。上の行列の行と列は、次式に並べた座標基底の順です。<span class="inline-math" data-tex="U,V\in T_P M">U,V\in T_P M</span> は同じ分布での二本の接ベクトル、<span class="inline-math" data-tex="u^a,v^a\in\mathbb R">u^a,v^a\in\mathbb R</span> はその基底での係数です。ここで <span class="inline-math" data-tex="M">M</span> はこのタブの分布族です。</p><div class="equation" data-tex="U=u^1\left.\frac{\partial}{\partial k}\right|_P+u^2\left.\frac{\partial}{\partial \theta}\right|_P">U=u^1\left.\frac{\partial}{\partial k}\right|_P+u^2\left.\frac{\partial}{\partial \theta}\right|_P</div><div class="equation" data-tex="V=v^1\left.\frac{\partial}{\partial k}\right|_P+v^2\left.\frac{\partial}{\partial \theta}\right|_P">V=v^1\left.\frac{\partial}{\partial k}\right|_P+v^2\left.\frac{\partial}{\partial \theta}\right|_P</div><div class="equation" data-tex="g_P(U,V)=\sum_{a=1}^2\sum_{b=1}^2 u^a g_{ab}v^b.">g_P(U,V)=\sum_{a=1}^2\sum_{b=1}^2 u^a g_{ab}v^b.</div><p><span class="inline-math" data-tex="V=U">V=U</span> とすると、<span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> はこの方向に分布を動かしたときの速さの二乗です。第7章では同じ式に数を入れ、実際のKLと比べます。</p>
 <details class="derivation-notes"><summary>途中式と補足の計算・図を開く</summary>
@@ -2314,8 +2559,22 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
 <p><span class="inline-math" data-tex="\tfrac12">\tfrac12</span> が付くのは、<span class="inline-math" data-tex="s^2">s^2</span> を二度微分すると2になるからです。例えば <span class="inline-math" data-tex="L^{\prime\prime}(0)=4">L^{\prime\prime}(0)=4</span> なら、二次の部分は <span class="inline-math" data-tex="2s^2">2s^2</span>。その方向に予測を2倍ずらすと、平均損失はおよそ4倍になります。フィッシャー計量は、この二階微分が出発点と曲線の初速度だけで決まることを利用して、初速度の長さの二乗を定めます。</p>
 <p><a href="#gamma-kl-at-zero">この分布で出発点の値と傾きを計算する</a></p>
 <p>以下では、確率や密度の正の範囲は共通です。和や積分がある場合は、一般論の正則性の条件のもとで微分と和や積分を交換します。</p>
-<p>予測側の <span class="inline-math" data-tex="q_s">q_s</span> だけを微分します。点は観測値を固定した <span class="inline-math" data-tex="s">s</span> 微分です。負の対数を一度微分すると <span class="inline-math" data-tex="-\dot q_s/q_s">-\dot q_s/q_s</span>。これをさらに微分してから、<span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。</p>
-<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.">\frac{\mathrm d}{\mathrm ds}(-\dot q_s/q_s)=(\dot q_s/q_s)^2-\ddot q_s/q_s.</div>
+<p>観測値 <span class="inline-math" data-tex="x">x</span> を固定します。<span class="inline-math" data-tex="q_s(x)">q_s(x)</span> は予測分布がこの観測値に与える確率または密度です。<span class="inline-math" data-tex="\dot q_s(x)">\dot q_s(x)</span> はその <span class="inline-math" data-tex="s">s</span> 微分で、<span class="inline-math" data-tex="\ddot q_s(x)">\ddot q_s(x)</span> はさらに <span class="inline-math" data-tex="s">s</span> で微分した値です。実際の分布が与える <span class="inline-math" data-tex="p_P(x)">p_P(x)</span> は <span class="inline-math" data-tex="s">s</span> によらないため、損失の差の中で動くのは予測側の <span class="inline-math" data-tex="-\log q_s(x)">-\log q_s(x)</span> です。対数の連鎖律で一階微分が出ます。</p>
+<div class="equation" data-tex="\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).">\frac{\mathrm d}{\mathrm ds}[-\log q_s(x)]
+   =-\frac{1}{q_s(x)}\,\dot q_s(x).</div>
+<p>二階微分ではこの右辺を <span class="inline-math" data-tex="-\dot q_s(x)">-\dot q_s(x)</span> と <span class="inline-math" data-tex="1/q_s(x)">1/q_s(x)</span> の積として扱います。前の因子を微分した項に加え、後ろの因子にも連鎖律を使います。以下の式では全て同じ観測値 <span class="inline-math" data-tex="x">x</span> なので、引数の <span class="inline-math" data-tex="(x)">(x)</span> を省きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}">\begin{aligned}
+\frac{\mathrm d}{\mathrm ds}\left[-\frac{\dot q_s}{q_s}\right]
+ &amp;=-\ddot q_s\,q_s^{-1}+(-\dot q_s)(-q_s^{-2}\dot q_s)\\
+ &amp;=-\frac{\ddot q_s}{q_s}+\frac{(\dot q_s)^2}{q_s^2}.
+\end{aligned}</div>
+<p>一階・二階ともに、この観測値ごとの式を実際の分布 <span class="inline-math" data-tex="P">P</span> で平均し、そのあと <span class="inline-math" data-tex="q_0=p_P">q_0=p_P</span> を代入します。<a href="#general-kl-first-derivative">一般論の途中式</a>では、平均の中に微分を入れる仮定と、重みが分母と相殺されるところも示しています。</p>
+
 <div class="equation" data-tex="\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\textcolor{#8bc5ff}{\underbrace{\mathbb E_P[(\dot q_0/p_P)^2]}_{\text{スコアの二乗平均}}}\\ &amp;\quad-\textcolor{#ffd479}{\underbrace{\mathbb E_P[\ddot q_0/p_P]}_{\text{正規化で 0}}}.\end{aligned}">\begin{aligned} L^{\prime}(0)&amp;=-\mathbb E_P[\dot q_0/p_P],\\ L^{\prime\prime}(0)&amp;=\mathbb E_P[(\dot q_0/p_P)^2]-\mathbb E_P[\ddot q_0/p_P].\end{aligned}</div>
 <p>期待値の重み <span class="inline-math" data-tex="p_P">p_P</span> と分母の <span class="inline-math" data-tex="p_P">p_P</span> が消える項では、残るのは <span class="inline-math" data-tex="\dot q_0">\dot q_0</span> または <span class="inline-math" data-tex="\ddot q_0">\ddot q_0</span> の和や積分です。正規化の式の一階・二階微分なので、どちらも0です。残った項では、<span class="inline-math" data-tex="\dot q_0/p_P">\dot q_0/p_P</span> が <span class="inline-math" data-tex="s=0">s=0</span> での対数確率または対数密度の変化率になります。これを方向 <span class="inline-math" data-tex="U">U</span> のスコア <span class="inline-math" data-tex="S_U">S_U</span> と書くと、</p>
 <div class="equation" data-tex="\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}">\begin{aligned}S_U&amp;=\left.\frac{\mathrm d}{\mathrm ds}\log q_s\right|_{s=0}=\dot q_0/p_P,\\g_P(U,U)&amp;=L^{\prime\prime}(0)=\mathbb E_P[S_U^2].\end{aligned}</div>
@@ -2449,7 +2708,20 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
 <p>同じ形状 <span class="inline-math" data-tex="k">k</span> で尺度が <span class="inline-math" data-tex="\theta,\tau">\theta,\tau</span> のとき、対数密度の差は <span class="inline-math" data-tex="k\log(\tau/\theta)+x(1/\tau-1/\theta)">k\log(\tau/\theta)+x(1/\tau-1/\theta)</span>。前者の分布で <span class="inline-math" data-tex="\mathbb E[X]=k\theta">\mathbb E[X]=k\theta</span> なので、</p>
 
 <div class="equation" data-tex="D_{\rm KL}(P_{k,\theta}\Vert P_{k,\tau})=k[\log(\tau/\theta)+\theta/\tau-1].">D_{\rm KL}(P_{k,\theta}\Vert P_{k,\tau})=k[\log(\tau/\theta)+\theta/\tau-1].</div>
-<p><span class="inline-math" data-tex="\tau">\tau</span> を変えて二度微分すると <span class="inline-math" data-tex="k[-1/\tau^2+2\theta/\tau^3]">k[-1/\tau^2+2\theta/\tau^3]</span>、<span class="inline-math" data-tex="\tau=\theta">\tau=\theta</span> を代入すると <span class="inline-math" data-tex="k/\theta^2">k/\theta^2</span>。これは第3章の尺度方向の計量成分です。</p>
+<p>実際の形状 <span class="inline-math" data-tex="k">k</span> と尺度 <span class="inline-math" data-tex="\theta">\theta</span> は固定し、予測の尺度 <span class="inline-math" data-tex="\tau">\tau</span> だけを微分します。<span class="inline-math" data-tex="\log(\tau/\theta)">\log(\tau/\theta)</span> の微分は <span class="inline-math" data-tex="1/\tau">1/\tau</span>、<span class="inline-math" data-tex="\theta/\tau=\theta\tau^{-1}">\theta/\tau=\theta\tau^{-1}</span> の微分は <span class="inline-math" data-tex="-\theta/\tau^2">-\theta/\tau^2</span> です。次にこの二項を別々にもう一度微分します。</p>
+<div class="equation" data-tex="\begin{aligned}
+\partial_\tau D&amp;=k(\tau^{-1}-\theta\tau^{-2}),\\
+\partial_\tau^2D&amp;=k(-\tau^{-2}+2\theta\tau^{-3}),\\
+\left.\partial_\tau^2D\right|_{\tau=\theta}
+ &amp;=k(-\theta^{-2}+2\theta\theta^{-3})=k/\theta^2 .
+\end{aligned}">\begin{aligned}
+\partial_\tau D&amp;=k(\tau^{-1}-\theta\tau^{-2}),\\
+\partial_\tau^2D&amp;=k(-\tau^{-2}+2\theta\tau^{-3}),\\
+\left.\partial_\tau^2D\right|_{\tau=\theta}
+ &amp;=k(-\theta^{-2}+2\theta\theta^{-3})=k/\theta^2 .
+\end{aligned}</div>
+<p>最後に予測の尺度を実際と揃えたので、第3章で求めた尺度方向の計量成分に戻りました。</p>
+
 
 <p>二度目の微分だけで結論を出す前に、一度目も確かめます。<span class="inline-math" data-tex="k,\theta">k,\theta</span> を固定して <span class="inline-math" data-tex="\tau">\tau</span> を動かすので、</p>
 <div class="equation" data-tex="\begin{aligned}\partial_\tau D&amp;=k(1/\tau-\theta/\tau^2),\\ \left.\partial_\tau D\right|_{\tau=\theta}&amp;=k(1/\theta-1/\theta)=0,\\ \left.\partial_\tau^2 D\right|_{\tau=\theta}&amp;=k(-1/\theta^2+2/\theta^2)=k/\theta^2. \end{aligned}">\begin{aligned}\partial_\tau D&amp;=k(1/\tau-\theta/\tau^2),\\ \left.\partial_\tau D\right|_{\tau=\theta}&amp;=k(1/\theta-1/\theta)=0,\\ \left.\partial_\tau^2 D\right|_{\tau=\theta}&amp;=k(-1/\theta^2+2/\theta^2)=k/\theta^2. \end{aligned}</div>
@@ -2523,8 +2795,23 @@ L(t)&amp;=L(0)+L&#x27;(0)t+\tfrac12L&#x27;&#x27;(0)t^2+o(t^2)\\
 <p>正規化の微分は、各確率や密度を動かしても全体が1である、という事実の微分です。先ほどの記号で書くと、</p>
 <div class="equation" data-tex="\begin{aligned}0&amp;=\left.\frac{\mathrm d}{\mathrm ds}\textcolor{#ffd479}{\underbrace{\mathcal I[p_{\gamma(s)}]}_{\text{常に 1}}}\right|_0\\&amp;=\mathcal I\!\left[\textcolor{#8bc5ff}{\underbrace{\left.\frac{\mathrm d}{\mathrm ds}p_{\gamma(s)}\right|_0}_{\text{固定した観測値で微分}}}\right]\\&amp;=\mathcal I[Up].\end{aligned}">0=\left.\frac{\mathrm d}{\mathrm ds}\mathcal I[p_{\gamma(s)}]\right|_{0} =\mathcal I\!\left[\left.\frac{\mathrm d}{\mathrm ds}p_{\gamma(s)}\right|_0\right] =\mathcal I[Up].</div>
 <p>中央の等号で、第1節の「和や積分の中で微分できる」という仮定を使いました。</p>
-<p>今度は <span class="inline-math" data-tex="R\mapsto\log p_R(x)">R\mapsto\log p_R(x)</span> を <span class="inline-math" data-tex="U">U</span> に渡します。連鎖律を使うと、<span class="inline-math" data-tex="x">x</span> での対数密度の変化率は</p>
-<div class="equation" data-tex="U\log p(x)=\frac{Up(x)}{p_P(x)}.">U\log p(x)=\frac{Up(x)}{p_P(x)}.</div>
+<p>今度は分布 <span class="inline-math" data-tex="R">R</span> から <span class="inline-math" data-tex="\log p_R(x)">\log p_R(x)</span> を読む関数を <span class="inline-math" data-tex="U">U</span> に渡します。<span class="inline-math" data-tex="U(\log p)(x)">U(\log p)(x)</span> は、この関数を曲線 <span class="inline-math" data-tex="\gamma">\gamma</span> に沿って <span class="inline-math" data-tex="s=0">s=0</span> で微分した値です。微分する前の密度は <span class="inline-math" data-tex="p_{\gamma(s)}(x)">p_{\gamma(s)}(x)</span> です。対数の微分を取り、その中身の微分を掛けてから <span class="inline-math" data-tex="s=0">s=0</span> を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+U(\log p)(x)
+ &amp;=\left.\frac{\mathrm d}{\mathrm ds}
+       \log p_{\gamma(s)}(x)\right|_{s=0}\\
+ &amp;=\left.\frac{1}{p_{\gamma(s)}(x)}
+        \frac{\mathrm d}{\mathrm ds} p_{\gamma(s)}(x)\right|_{s=0}\\
+ &amp;=\frac{Up(x)}{p_P(x)}.
+\end{aligned}">\begin{aligned}
+U(\log p)(x)
+ &amp;=\left.\frac{\mathrm d}{\mathrm ds}
+       \log p_{\gamma(s)}(x)\right|_{s=0}\\
+ &amp;=\left.\frac{1}{p_{\gamma(s)}(x)}
+        \frac{\mathrm d}{\mathrm ds} p_{\gamma(s)}(x)\right|_{s=0}\\
+ &amp;=\frac{Up(x)}{p_P(x)}.
+\end{aligned}</div>
+<p>最後は <span class="inline-math" data-tex="\gamma(0)=P">\gamma(0)=P</span> と、密度の変化率を <span class="inline-math" data-tex="Up(x)">Up(x)</span> と書く約束を使いました。</p>
 <p>座標基底ごとの対数密度の変化率 <span class="inline-math" data-tex="S_a(x)=\partial_a\log p_\vartheta(x)">S_a(x)=\partial_a\log p_\vartheta(x)</span> をスコアと呼びます。以降、<span class="inline-math" data-tex="\partial_a">\partial_a</span> は座標値 <span class="inline-math" data-tex="\vartheta^a">\vartheta^a</span> での偏微分です。したがって <span class="inline-math" data-tex="U\log p(x)=\sum_a u^a S_a(x)">U\log p(x)=\sum_a u^a S_a(x)</span> です。</p>
 </section>
 <section id="general-fisher"><h2>3. 予測の損失からフィッシャー計量へ</h2>
@@ -2816,19 +3103,37 @@ g_{ij}^{\mathrm{new}}
 <p>分布の種類に依存しない形で計量を求めました。各分布タブで使った「予測座標で二階偏微分する」計算にもつなげます。ここでは座標写像を <span class="inline-math" data-tex="\pi">\pi</span>、予測の座標値を <span class="inline-math" data-tex="z=(z^1,\ldots,z^d)">z=(z^1,\ldots,z^d)</span>、座標の数を <span class="inline-math" data-tex="d">d</span> とし、予測を座標から作り直して <span class="inline-math" data-tex="F(z)=D_{\rm KL}(P\Vert\pi^{-1}(z))">F(z)=D_{\rm KL}(P\Vert\pi^{-1}(z))</span> と置きます。</p>
 <p>出発点の座標を <span class="inline-math" data-tex="z_0=\pi(P)">z_0=\pi(P)</span>、初速度の座標成分を <span class="inline-math" data-tex="u=(u^1,\ldots,u^d)">u=(u^1,\ldots,u^d)</span> とします。予測を座標で <span class="inline-math" data-tex="z(s)=z_0+su">z(s)=z_0+su</span> と動かすと、その予測分布は <span class="inline-math" data-tex="\pi^{-1}(z(s))">\pi^{-1}(z(s))</span> で、この曲線の損失は <span class="inline-math" data-tex="L(s)=F(z(s))">L(s)=F(z(s))</span> です。</p>
 
-<p>まず連鎖律で <span class="inline-math" data-tex="F">F</span> の第 <span class="inline-math" data-tex="a">a</span> 座標の偏微分に、その座標の速度 <span class="inline-math" data-tex="u^a">u^a</span> を掛けて足します。続けてもう一度微分します。<span class="inline-math" data-tex="u^a">u^a</span> は定数なので、今度は偏微分された <span class="inline-math" data-tex="F">F</span> にだけ連鎖律を使います。</p>
+<p>座標番号を <span class="inline-math" data-tex="a,b=1,\ldots,d">a,b=1,\ldots,d</span> とします。第 <span class="inline-math" data-tex="a">a</span> 座標での一階偏微分を <span class="inline-math" data-tex="F_a(z)=\partial F/\partial z^a">F_a(z)=\partial F/\partial z^a</span>、その関数を第 <span class="inline-math" data-tex="b">b</span> 座標で偏微分した値を <span class="inline-math" data-tex="F_{ab}(z)=\partial F_a/\partial z^b">F_{ab}(z)=\partial F_a/\partial z^b</span> とします。どちらも、座標 <span class="inline-math" data-tex="z">z</span> で偏微分してから曲線上の座標 <span class="inline-math" data-tex="z(s)">z(s)</span> を代入します。</p>
+<p><span class="inline-math" data-tex="L(s)=F(z(s))">L(s)=F(z(s))</span> を <span class="inline-math" data-tex="s">s</span> で一度微分します。<span class="inline-math" data-tex="z^a(s)=z_0^a+su^a">z^a(s)=z_0^a+su^a</span> なので、<span class="inline-math" data-tex="z^a">z^a</span> の変化率は <span class="inline-math" data-tex="u^a">u^a</span> です。</p>
+<div class="equation" data-tex="L&#x27;(s)=\sum_{a=1}^d F_a(z(s))\frac{\mathrm dz^a}{\mathrm ds}
+       =\sum_{a=1}^d u^a F_a(z(s)).">L&#x27;(s)=\sum_{a=1}^d F_a(z(s))\frac{\mathrm dz^a}{\mathrm ds}
+       =\sum_{a=1}^d u^a F_a(z(s)).</div>
+<p>もう一度微分すると、各 <span class="inline-math" data-tex="u^a">u^a</span> は定数なので外に残せます。<span class="inline-math" data-tex="a">a</span> を一つ固定して <span class="inline-math" data-tex="F_a(z(s))">F_a(z(s))</span> を微分します。この関数も全ての座標を引数に取るため、今度は <span class="inline-math" data-tex="b">b</span> について連鎖律で足します。</p>
 <div class="equation" data-tex="\begin{aligned}
-L&#x27;(s)&amp;=\sum_{a=1}^d \frac{\partial F}{\partial z^a}(z(s))\,u^a,\\
-L&#x27;&#x27;(s)&amp;=\sum_{a,b=1}^d u^a
- \frac{\partial}{\partial z^b}
- \left(\frac{\partial F}{\partial z^a}\right)(z(s))\,u^b .
+\frac{\mathrm d}{\mathrm ds}F_a(z(s))
+ &amp;=\sum_{b=1}^d\frac{\partial F_a}{\partial z^b}(z(s))
+                  \frac{\mathrm dz^b}{\mathrm ds}\\
+ &amp;=\sum_{b=1}^d F_{ab}(z(s))u^b.
 \end{aligned}">\begin{aligned}
-L&#x27;(s)&amp;=\sum_{a=1}^d \frac{\partial F}{\partial z^a}(z(s))\,u^a,\\
-L&#x27;&#x27;(s)&amp;=\sum_{a,b=1}^d u^a
- \frac{\partial}{\partial z^b}
- \left(\frac{\partial F}{\partial z^a}\right)(z(s))\,u^b .
+\frac{\mathrm d}{\mathrm ds}F_a(z(s))
+ &amp;=\sum_{b=1}^d\frac{\partial F_a}{\partial z^b}(z(s))
+                  \frac{\mathrm dz^b}{\mathrm ds}\\
+ &amp;=\sum_{b=1}^d F_{ab}(z(s))u^b.
 \end{aligned}</div>
-<p><span class="inline-math" data-tex="s=0">s=0</span> では <span class="inline-math" data-tex="z(s)=z_0">z(s)=z_0</span> です。そこで評価した二階偏微分を行と列に並べたものがヘッセ行列です。この計算で <span class="inline-math" data-tex="L&#x27;&#x27;(0)">L&#x27;&#x27;(0)</span> が得られ、先ほど確率・密度の式から求めた <span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> と同じです。どの初速度 <span class="inline-math" data-tex="u">u</span> を選んでも一致するので、対称なヘッセ行列の成分も、その座標でのフィッシャー行列の成分と一致します。</p>
+<p>この値を <span class="inline-math" data-tex="a">a</span> の和へ代入します。最後に <span class="inline-math" data-tex="s=0">s=0</span> を入れると <span class="inline-math" data-tex="z(0)=z_0">z(0)=z_0</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+L&#x27;&#x27;(s)&amp;=\sum_{a=1}^d u^a
+                   \frac{\mathrm d}{\mathrm ds}F_a(z(s))\\
+      &amp;=\sum_{a,b=1}^d u^a F_{ab}(z(s))u^b,\\
+L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^d u^a F_{ab}(z_0)u^b.
+\end{aligned}">\begin{aligned}
+L&#x27;&#x27;(s)&amp;=\sum_{a=1}^d u^a
+                   \frac{\mathrm d}{\mathrm ds}F_a(z(s))\\
+      &amp;=\sum_{a,b=1}^d u^a F_{ab}(z(s))u^b,\\
+L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^d u^a F_{ab}(z_0)u^b.
+\end{aligned}</div>
+<p><span class="inline-math" data-tex="F_{ab}(z_0)">F_{ab}(z_0)</span> を行 <span class="inline-math" data-tex="a">a</span>、列 <span class="inline-math" data-tex="b">b</span> に並べたものが、一致点でのヘッセ行列です。第 <span class="inline-math" data-tex="a">a</span> 座標だけを速度 <span class="inline-math" data-tex="1">1</span> で動かせば、和では <span class="inline-math" data-tex="a">a</span> 行 <span class="inline-math" data-tex="a">a</span> 列だけが残ります。異なる第 <span class="inline-math" data-tex="a,b">a,b</span> 座標を両方速度 <span class="inline-math" data-tex="1">1</span> で動かすと、二つの対角成分と二つの混合成分が出ます。偏微分の順番を交換できるため、対角成分を引いて <span class="inline-math" data-tex="2">2</span> で割れば <span class="inline-math" data-tex="F_{ab}(z_0)">F_{ab}(z_0)</span> が取り出せます。</p>
+<p>先ほど確率・密度から求めた <span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> も、この同じ <span class="inline-math" data-tex="L&#x27;&#x27;(0)">L&#x27;&#x27;(0)</span> です。したがって同じ手順で各成分を取り出せば、<span class="inline-math" data-tex="g_{ab}(P)=F_{ab}(z_0)">g_{ab}(P)=F_{ab}(z_0)</span> です。</p>
 <p>次節では、ここで得た内積を平方根写像で書き換え、一点での速さから曲線全体の長さを測ります。</p>
 </section>
 <section id="general-sphere"><h2>4. 平方根写像と球面</h2>
