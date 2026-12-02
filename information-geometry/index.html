@@ -2170,19 +2170,44 @@ g_P(U,V)&amp;=\begin{pmatrix}a&amp;b\end{pmatrix}
 <div class="equation" data-tex="\sqrt{g_{c(t)}(\dot c,\dot c)}
   =\frac{\sqrt{\dot\mu(t)^2+2\dot\sigma(t)^2}}{\sigma(t)}.">\sqrt{g_{c(t)}(\dot c,\dot c)}
   =\frac{\sqrt{\dot\mu(t)^2+2\dot\sigma(t)^2}}{\sigma(t)}.</div>
-<p>この速さを積分した長さを <span class="inline-math" data-tex="\ell_g(c)">\ell_g(c)</span> と書きます。まず非負の <span class="inline-math" data-tex="\dot\mu^2">\dot\mu^2</span> を外して下からおさえます。さらに絶対値の積分は積分の絶対値以上で、<span class="inline-math" data-tex="\dot\sigma/\sigma">\dot\sigma/\sigma</span> は <span class="inline-math" data-tex="\log\sigma">\log\sigma</span> の微分です。</p>
+<h4 id="normal-distance-bound">どんな道でも下回れない長さを求める</h4>
+<p>出発点と到着点の平均が同じでも、途中で平均を変える道は描けます。その道も含めてどれが一番短いかを決めたいので、まず任意の道の長さを下からおさえます。ドットは曲線をたどる変数 <var>t</var> での微分です。以下の積分の中では、点ごとの値であることを表す引数 <var>t</var> を省略します。</p>
+<p>上で求めた速さを、出発時の 0 から到着時の 1 まで積分します。この長さを <span class="inline-math" data-tex="\ell_g(c)">ℓg(c)</span> と書きます。</p>
+<div class="equation" data-tex="\ell_g(c)=\int_0^1\frac{\sqrt{\dot\mu^2+2\dot\sigma^2}}{\sigma}\,\mathrm dt.">ℓg(c) = 速さを t = 0 から 1 まで積分した長さ</div>
+<p>まず、平方根の中で平均の変化を表す <span class="inline-math" data-tex="\dot\mu^2">μ̇²</span> は 0 以上です。これを外すと中身は小さくなるか等しくなります。平方根は 0 以上で増加し、分母の標準偏差も <span class="inline-math" data-tex="\sigma>0">σ &gt; 0</span> なので、不等号の向きはそのままです。</p>
 <div class="equation" data-tex="\begin{aligned}
-\ell_g(c)&amp;=\int_0^1\frac{\sqrt{\dot\mu^2+2\dot\sigma^2}}{\sigma}\,\mathrm dt\\
-  &amp;\ge\sqrt2\int_0^1\left|\frac{\dot\sigma}{\sigma}\right|\mathrm dt\\
-  &amp;\ge\sqrt2\left|\int_0^1\frac{\dot\sigma}{\sigma}\,\mathrm dt\right|\\
-  &amp;=\sqrt2\left|\log\sigma(1)-\log\sigma(0)\right|.
-\end{aligned}">\begin{aligned}
-\ell_g(c)&amp;=\int_0^1\frac{\sqrt{\dot\mu^2+2\dot\sigma^2}}{\sigma}\,\mathrm dt\\
-  &amp;\ge\sqrt2\int_0^1\left|\frac{\dot\sigma}{\sigma}\right|\mathrm dt\\
-  &amp;\ge\sqrt2\left|\int_0^1\frac{\dot\sigma}{\sigma}\,\mathrm dt\right|\\
-  &amp;=\sqrt2\left|\log\sigma(1)-\log\sigma(0)\right|.
-\end{aligned}</div>
-<p>端点の平均が同じなら、途中も平均を固定できます。また <span class="inline-math" data-tex="\log\sigma(t)=(1-t)\log\sigma(0)+t\log\sigma(1)">\log\sigma(t)=(1-t)\log\sigma(0)+t\log\sigma(1)</span> とすれば、<span class="inline-math" data-tex="\dot\sigma/\sigma">\dot\sigma/\sigma</span> の符号が途中で変わりません。こうすると二つの不等号がともに等号なので、この長さより短い道はなく、実際にこの長さの道が取れます。</p>
+\frac{\sqrt{\dot\mu^2+2\dot\sigma^2}}{\sigma}
+&amp;\ge\frac{\sqrt{2\dot\sigma^2}}{\sigma}\\
+&amp;=\frac{\sqrt2\,|\dot\sigma|}{\sigma}
+=\sqrt2\left|\frac{\dot\sigma}{\sigma}\right|.
+\end{aligned}">μ̇² ≥ 0 なので速さは √2 |σ̇/σ| 以上</div>
+<p>二行目では、平方根が非負だから <span class="inline-math" data-tex="\sqrt{\dot\sigma^2}=|\dot\sigma|">√(σ̇²) = |σ̇|</span> としました。この大小関係が各時刻で成り立つので、積分しても大小関係は保たれます。</p>
+<div class="equation" data-tex="\ell_g(c)\ge\sqrt2\int_0^1\left|\frac{\dot\sigma}{\sigma}\right|\,\mathrm dt.">ℓg(c) ≥ √2 × |σ̇/σ| の積分</div>
+<p>次に、その積分から端点だけで決まる量を取り出します。<span class="inline-math" data-tex="f(t)=\dot\sigma(t)/\sigma(t)">f(t) = σ̇(t)/σ(t)</span> と置くと、各時刻で <span class="inline-math" data-tex="-|f(t)|\le f(t)\le |f(t)|">−|f(t)| ≤ f(t) ≤ |f(t)|</span> です。三つを同じ区間で積分すると、真ん中の積分は右端の値とその符号を反転した値の間にあります。したがって、真ん中の積分の絶対値は右端以下です。</p>
+<div class="equation" data-tex="\begin{aligned}
+-\int_0^1 |f(t)|\,\mathrm dt
+&amp;\le\int_0^1 f(t)\,\mathrm dt
+\le\int_0^1 |f(t)|\,\mathrm dt,\\
+\left|\int_0^1 f(t)\,\mathrm dt\right|
+&amp;\le\int_0^1 |f(t)|\,\mathrm dt.
+\end{aligned}">|f の積分| ≤ |f| の積分</div>
+<p>対数を <var>t</var> で微分すると、外側の対数の微分が <span class="inline-math" data-tex="1/\sigma(t)">1/σ(t)</span>、内側の標準偏差の微分が <span class="inline-math" data-tex="\dot\sigma(t)">σ̇(t)</span> で、連鎖律によりその積が出ます。つまり <span class="inline-math" data-tex="f(t)">f(t)</span> の積分は、微積分の基本定理で端点での対数の差になります。</p>
+<div class="equation" data-tex="\begin{aligned}
+\int_0^1 f(t)\,\mathrm dt
+&amp;=\int_0^1\frac{1}{\sigma(t)}\,\dot\sigma(t)\,\mathrm dt\\
+&amp;=\int_0^1\frac{\mathrm d}{\mathrm dt}\log\sigma(t)\,\mathrm dt\\
+&amp;=\log\sigma(1)-\log\sigma(0).
+\end{aligned}">σ̇/σ の積分 = log σ(1) − log σ(0)</div>
+<p>ここまでの不等式をつなぐと、どの曲線でも次の長さ以上になります。</p>
+<div class="equation" data-tex="\ell_g(c)\ge\sqrt2\,|\log\sigma(1)-\log\sigma(0)|.">ℓg(c) ≥ √2 |log σ(1) − log σ(0)|</div>
+<h4>この長さで実際に結ぶ</h4>
+<p>端点の平均が同じなので、途中も <span class="inline-math" data-tex="\mu(t)=\mu(0)">μ(t) = μ(0)</span> に固定できます。すると <span class="inline-math" data-tex="\dot\mu(t)=0">μ̇(t) = 0</span> となり、速さを下からおさえた最初の不等号が等号になります。次の不等号も等号にするには、積分の途中で正負の打ち消しが起こらないようにします。そのために、標準偏差の対数を端点間で一定の割合で変えます。</p>
+<div class="equation" data-tex="\begin{aligned}
+\log\sigma(t)&amp;=(1-t)\log\sigma(0)+t\log\sigma(1),\\
+f(t)=\frac{\dot\sigma(t)}{\sigma(t)}
+&amp;=-\log\sigma(0)+\log\sigma(1).
+\end{aligned}">log σ(t) を直線補間すると、変化率 f(t) は端点の対数の差で一定</div>
+<p>上の一行目を指数関数に入れて得る <span class="inline-math" data-tex="\sigma(t)">σ(t)</span> は正で、<span class="inline-math" data-tex="t=0,1">t = 0, 1</span> で元の標準偏差に戻ります。二行目の <span class="inline-math" data-tex="f(t)">f(t)</span> は一定なので、絶対値を取ってから積分しても、積分してから絶対値を取っても同じです。この曲線は二つの等号を満たすので、先ほどの下限がそのまま正規分布の中での最短距離になります。</p>
 <h3>球面に写して速さを照合する</h3>
 <p>分布 <span class="inline-math" data-tex="P">P</span> を、観測値 <span class="inline-math" data-tex="x">x</span> ごとに <span class="inline-math" data-tex="F(P)(x)=2\sqrt{p_P(x)}">F(P)(x)=2\sqrt{p_P(x)}</span> を返す関数に写します。関数の長さの二乗を、その二乗の積分で測ると <span class="inline-math" data-tex="\int_{\mathbb R}F(P)(x)^2\,\mathrm dx=4\int_{\mathbb R}p_P(x)\,\mathrm dx=4">\int_{\mathbb R}F(P)(x)^2\,\mathrm dx=4\int_{\mathbb R}p_P(x)\,\mathrm dx=4</span> です。したがって像は半径 <span class="inline-math" data-tex="2">2</span> の球面上にあります。</p>
 <p>第2章の曲線の密度を <span class="inline-math" data-tex="q_t(x)=p_{\gamma(t)}(x)">q_t(x)=p_{\gamma(t)}(x)</span>、その <span class="inline-math" data-tex="t">t</span> 微分を <span class="inline-math" data-tex="\dot q_t(x)">\dot q_t(x)</span> と書きます。平方根を微分すると、写した速度は <span class="inline-math" data-tex="\dot q_t/\sqrt{q_t}">\dot q_t/\sqrt{q_t}</span> です。<span class="inline-math" data-tex="t=0">t=0</span> で、その二乗を積分すれば像の速さの二乗です。</p>
