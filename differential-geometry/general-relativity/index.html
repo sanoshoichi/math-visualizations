@@ -54,6 +54,7 @@
 <section id="sphere-basis" class="sr-topic">
 <h2>単位球面の座標基底</h2>
 <p>単位球面の点を <span class="inline-math" data-tex="P=F(\theta,\phi)">P=F(θ,φ)</span> と書く。<span class="inline-math" data-tex="\theta">θ</span> は北極からの角度、<span class="inline-math" data-tex="\phi">φ</span> は経度で、<span class="inline-math" data-tex="+x">+x</span> 方向から <span class="inline-math" data-tex="+y">+y</span> 方向に測る。</p>
+<p>北極から角度 θ だけ下ると、高さは cos θ、水平面への射影の半径は sin θ になる。その水平成分を経度 φ で分ければ、x 方向と y 方向の成分が順に出る。ここで得る位置を角度で微分して、次に接ベクトルを作る。</p>
 <div class="equation" data-tex="F(\theta,\phi)=(\sin\theta\cos\phi,\;\sin\theta\sin\phi,\;\cos\theta)">F(θ,φ)=(sin θ cos φ, sin θ sin φ, cos θ)</div>
 <p>二本の矢印は、片方の角度を固定して、もう片方を増やすときの接ベクトル。三次元の図では、点 <span class="inline-math" data-tex="P">P</span> での座標基底を、<span class="inline-math" data-tex="F">F</span> を各角度で偏微分した矢印として描く。</p>
 <div class="equation" data-tex="\begin{aligned} e_\theta=\left.\frac{\partial}{\partial\theta}\right|_P &amp;\quad\longleftrightarrow\quad \frac{\partial F}{\partial\theta}=(\cos\theta\cos\phi,\;\cos\theta\sin\phi,\;-\sin\theta),\\ e_\phi=\left.\frac{\partial}{\partial\phi}\right|_P &amp;\quad\longleftrightarrow\quad \frac{\partial F}{\partial\phi}=(-\sin\theta\sin\phi,\;\sin\theta\cos\phi,\;0).\end{aligned}">eθ＝∂F/∂θ、eφ＝∂F/∂φ（三次元での表示）</div>

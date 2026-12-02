@@ -50,6 +50,20 @@
       "列車では " + (dtPrime > 0 ? "F が E" : "E が F") +
       " より " + signed(Math.abs(dtPrime)).slice(1) + " 秒先に光る。";
 
+    const multiplier = gamma.toFixed(4);
+    document.getElementById("factor-work").textContent =
+      `β = ${betaText}、γ = 1/√(1 − β²) ≈ ${multiplier}。以下の数値は丸めて表示。`;
+    for (const [name, event] of [["F", f], ["E", e]]) {
+      const [x, t] = event;
+      const result = coordinates(boost(event, beta, gamma));
+      document.getElementById(name.toLowerCase() + "-work").textContent =
+        `${name} の (x′, t′) = (γ(x − βct), γ(t − βx/c)) ≈ ` +
+        `(${multiplier} × (${x} − β × ${t}), ${multiplier} × (${t} − β × ${x})) ≈ ${result}`;
+    }
+    document.getElementById("difference-work").textContent =
+      `F から E へ　Δx′ = γ(2.75 − β × 1.25) ≈ ${signed(dxPrime)} 光秒、` +
+      `Δt′ = γ(1.25 − β × 2.75) ≈ ${signed(isSimultaneous ? 0 : dtPrime)} 秒`;
+
     const width = Math.floor(svg.getBoundingClientRect().width);
     if (width < 100) return;
     const scale = (width - 48) / 5.25;

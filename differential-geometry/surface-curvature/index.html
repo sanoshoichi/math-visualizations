@@ -50,7 +50,7 @@
 <div class="figure-legend" role="group" aria-label="図の凡例"><strong>凡例</strong><ul><li><span class="figure-key " style="--key:#83bcff" aria-hidden="true"></span><span>切断平面と曲面の交線</span></li><li><span class="figure-key " style="--key:var(--muted)" aria-hidden="true"></span><span>接方向・法線方向の軸</span></li><li><span class="figure-key point" style="--key:var(--ink)" aria-hidden="true"></span><span>切断の基準点 <span class="inline-math" data-tex="P">P</span></span></li></ul></div>
 <p id="reading" aria-live="polite"></p>
 <p>断面に沿って測った弧長を <span class="inline-math" data-tex="s">s</span> とし、<span class="inline-math" data-tex="s=0">s = 0</span> で <span class="inline-math" data-tex="P">P</span>、そこから正の向きにたどる曲線を <span class="inline-math" data-tex="c(s)">c(s)</span> とする。単位速さでたどるので <span class="inline-math" data-tex="c&#x27;(0)=u">c′(0) = u</span>。進行方向の変化 <span class="inline-math" data-tex="c&#x27;&#x27;(0)">c″(0)</span> が法線を向くか、反対を向くかを内積で読む。</p>
-<div class="equation" data-tex="k_n(u)=\langle c&#x27;&#x27;(0),n\rangle.">法曲率 kₙ(u) = ⟨c″(0), n⟩。</div>
+<p>速度の長さが 1 なので、その二乗を s で微分すると 2⟨c′,c″⟩＝0 です。従って c″(0) は接方向 u に垂直です。しかも c は u と n が張る平面内の曲線なので、c″(0) は n 方向です。そこで内積を取ると、その方向の符号付き成分が得られます。</p><div class="equation" data-tex="k_n(u)=\langle c&#x27;&#x27;(0),n\rangle.">法曲率 kₙ(u) = ⟨c″(0), n⟩。</div>
 <p>接方向を一周変えたときの法曲率の最大値を <span class="inline-math" data-tex="k_1">k₁</span>、最小値を <span class="inline-math" data-tex="k_2">k₂</span> と呼ぶ。この二つが主曲率である。球面・円柱の法線は内向き、鞍型の法線は上向きに取る。</p>
 <table>
 <thead><tr><th scope="col">点 <span class="inline-math" data-tex="P"><i>P</i></span> での曲率</th><th scope="col">値</th></tr></thead>
@@ -61,9 +61,10 @@
 <tr><th scope="row">ガウス曲率 <span class="inline-math" data-tex="K = k_{1} \times  k_{2}"><i>K</i> = <i>k</i><sub>1</sub> × <i>k</i><sub>2</sub></span></th><td id="gauss"></td></tr>
 </tbody>
 </table>
-<details><summary>式と曲面の設定</summary>
+<p><output id="kn-work" aria-label="現在の角度を使った法曲率の計算"></output></p><details><summary>式と曲面の設定</summary>
 <p>法曲率が最大になる接方向（第1主方向）から測った角度を <span class="inline-math" data-tex="\theta"><i>θ</i></span> とする。その方向の法曲率は、二つの主曲率から求められる。</p><div class="display-equation" data-tex="k_n(\theta)=\textcolor{#8bc5ff}{\underbrace{k_1\cos^2\theta}_{\text{第1主方向}}}+\textcolor{#d9b8ff}{\underbrace{k_2\sin^2\theta}_{\text{第2主方向}}}"><i>k</i><sub><i>n</i></sub>(<i>θ</i>) = <i>k</i><sub>1</sub> cos²<i>θ</i> + <i>k</i><sub>2</sub> sin²<i>θ</i></div><p>点 <span class="inline-math" data-tex="P"><i>P</i></span> におけるガウス曲率は、二つの主曲率の積である。</p><div class="display-equation" data-tex="K = k_{1} k_{2}"><i>K</i> = <i>k</i><sub>1</sub> <i>k</i><sub>2</sub></div>
-<div id="shape-sphere"><p>球面では点 <span class="inline-math" data-tex="P"><i>P</i></span> から中心に向く単位法線を選ぶ。すべての方向の法曲率が等しいので、図では接平面内に 0° の基準方向を一つ決める。この直線を含む平面は、切る向きを変えても球の中心を通る。したがって、断面はどの向きでも同じ半径 1 の大円になる。</p><div class="display-equation" data-tex="k_{1} = k_{2} = 1,\quad K = 1"><i>k</i><sub>1</sub> = <i>k</i><sub>2</sub> = 1,　<i>K</i> = 1</div><p>スライダーを動かすと上の切断平面は回るが、下の断面の形と法曲率は変わらない。</p></div>
+<p>図の三つの曲面では、接平面に沿う二方向を x,y、法線向きを z とすると、点 P の近くで曲面を高さ z=h(x,y) として書けます。断面上の横方向の座標を w とすれば、断面の高さは h(w cos θ,w sin θ)。P では高さの一階微分がゼロなので、そこでの横方向の速さは弧長に対して 1 です。弧長で二度微分すると、高さの一階微分を含む項が消え、法曲率は w による高さの二階微分になります。</p><div class="equation" data-tex="\left.\frac{\mathrm d^2}{\mathrm dw^2}h(w\cos\theta,w\sin\theta)\right|_{0}=h_{xx}(0,0)\cos^2\theta+2h_{xy}(0,0)\cos\theta\sin\theta+h_{yy}(0,0)\sin^2\theta.">\left.\frac{\mathrm d^2}{\mathrm dw^2}h(w\cos\theta,w\sin\theta)\right|_{0}=h_{xx}(0,0)\cos^2\theta+2h_{xy}(0,0)\cos\theta\sin\theta+h_{yy}(0,0)\sin^2\theta.</div>
+<p>ここで下付き文字は高さを偏微分する変数です。図の曲面はどれも x と y の符号を別々に反転しても高さが同じため、原点で混合偏微分はゼロです。残る二係数は、それぞれ 0° と 90° の断面の法曲率です。</p><div id="shape-sphere"><p>球面では点 <span class="inline-math" data-tex="P"><i>P</i></span> から中心に向く単位法線を選ぶ。すべての方向の法曲率が等しいので、図では接平面内に 0° の基準方向を一つ決める。この直線を含む平面は、切る向きを変えても球の中心を通る。したがって、断面はどの向きでも同じ半径 1 の大円になる。</p><div class="display-equation" data-tex="k_{1} = k_{2} = 1,\quad K = 1"><i>k</i><sub>1</sub> = <i>k</i><sub>2</sub> = 1,　<i>K</i> = 1</div><p>スライダーを動かすと上の切断平面は回るが、下の断面の形と法曲率は変わらない。</p></div>
 <div id="shape-cylinder" hidden><p>円柱を周方向（<span class="inline-math" data-tex="0^{\circ}">0°</span>）に切ると、断面は半径 1 の円になる。軸方向（<span class="inline-math" data-tex="90^{\circ}">90°</span>）に切ると、点 <span class="inline-math" data-tex="P"><i>P</i></span> を通る断面の枝は直線になる。法線は円柱の軸に向ける。</p><div class="display-equation" data-tex="k_1=1,\quad k_2=0,\qquad K=1\times\textcolor{#ffd479}{\underbrace{0}_{\text{軸に沿う曲率}}}=0"><i>k</i><sub>1</sub> = 1,　<i>k</i><sub>2</sub> = 0,　<i>K</i> = 1 × 0 = 0</div><p><span class="inline-math" data-tex="0^{\circ}">0°</span> から <span class="inline-math" data-tex="90^{\circ}">90°</span> に動かすと、点 <span class="inline-math" data-tex="P"><i>P</i></span> での法曲率が 1 から 0 に下がる。円柱の側面には周方向の曲がりがあり、ガウス曲率は軸方向の主曲率が 0 なので 0 になる。</p></div>
 <div id="shape-saddle" hidden><p>次式で定める曲面の原点を点 <span class="inline-math" data-tex="P"><i>P</i></span> とし、法線は上向きにとる。</p><div class="display-equation" data-tex="z = (x^{2} - y^{2})/2"><i>z</i> = (<i>x</i>² − <i>y</i>²)/2</div><p><span class="inline-math" data-tex="0^{\circ}">0°</span> では断面が上向きに、<span class="inline-math" data-tex="90^{\circ}">90°</span> では下向きに曲がる。<span class="inline-math" data-tex="45^{\circ}">45°</span> では二つの二乗項が等しくなり、断面は直線になる。</p><div class="display-equation" data-tex="k_1=1,\quad k_2=-1,\qquad K=1\times\textcolor{#ff9aaf}{\underbrace{(-1)}_{\text{逆向きに曲がる}}}=-1"><i>k</i><sub>1</sub> = 1,　<i>k</i><sub>2</sub> = −1,　<i>K</i> = −1</div><p><span class="inline-math" data-tex="45^{\circ}">45°</span> の方向の法曲率は 0 だが、ガウス曲率は二つの主曲率の積なので −1 のままである。</p></div>
 <p>表の曲率はいずれも点 <span class="inline-math" data-tex="P"><i>P</i></span> における値である。</p>
@@ -130,6 +131,9 @@ function draw(){
   get("k1").textContent = surface.k1;
   get("k2").textContent = surface.k2;
   get("kn").textContent = Math.abs(k)<.0005 ? "0.000" : k.toFixed(3);
+  get("kn-work").textContent = "kₙ(θ) = k₁ cos²θ + k₂ sin²θ = " +
+    surface.k1 + " × cos²(" + degrees + "°) + (" + surface.k2 + ") × sin²(" +
+    degrees + "°) ≈ " + get("kn").textContent;
   get("gauss").textContent = surface.k1+" × ("+surface.k2+") = "+surface.k1*surface.k2;
   get("reading").textContent = Math.abs(k)<1e-10 ? "この方向では、P での法曲率は 0。" : k>0 ? "P の近くで、断面は法線の向きに曲がる。" : "P の近くで、断面は法線と反対向きに曲がる。";
   const points = Array.from({length:81},(_,i)=>{

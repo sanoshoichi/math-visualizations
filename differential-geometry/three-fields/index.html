@@ -19,6 +19,7 @@ body{max-width:55rem;margin:auto;padding:1rem;font:1rem/1.55 system-ui,sans-seri
 </div>
 <div class="formula" data-tex="(\text{横成分},\text{縦成分})=(\cos\theta,\sin\theta)">(横成分, 縦成分) = (cos θ, sin θ)</div>
 <p>図で動かすベクトルを <span class="inline-math" data-tex="v">v</span>、二本の接ベクトルを受け取る計量を <span class="inline-math" data-tex="g">g</span> と書く。各図の数値は <span class="inline-math" data-tex="g(v,v)">g(v,v)</span>。ユークリッド平面と統計モデルでは長さの二乗、時空では符号をもつ二次形式の値になる。</p>
+<p>同じ成分をどの式に入れるかを確認しよう。平面では横と縦の成分をそれぞれ二乗して足す。時空では縦の時間成分の二乗を引く。統計モデルでは、それぞれの成分の二乗に、現在の分布での計量の係数を掛けて足す。図の軸をそろえているので、この違いを同じ矢印で比較できる。</p>
 <div class="views">
 <figure><figcaption>純粋数学：Euclid 平面</figcaption><svg id="euclid" viewBox="0 0 220 155" role="img" aria-label="Euclid 計量の単位円と接ベクトル"></svg>
 <div class="figure-legend" role="group" aria-label="図の凡例"><strong>凡例</strong><ul><li><span class="figure-key arrow" style="--key:var(--v)" aria-hidden="true"></span><span>接ベクトル <span class="inline-math" data-tex="v">v</span></span></li><li><span class="figure-key " style="--key:var(--level)" aria-hidden="true"></span><span>Euclid 計量の単位円</span></li><li><span class="figure-key " style="--key:var(--muted)" aria-hidden="true"></span><span>接ベクトルの成分軸</span></li></ul></div><div class="formula"><span class="inline-math" data-tex="g(v,v) ="><i>g</i>(<i>v</i>,<i>v</i>) =</span> <output id="e"></output></div><p>赤は長さ 1 のベクトルの集合。方向を変えても、青い矢印の長さは 1。</p></figure>

@@ -31,7 +31,8 @@
 <p>基底の微分も同じ点の基底で展開できる。その係数をクリストッフェル記号と呼ぶ。</p>
 <div class="equation" data-tex="\left.\nabla_{\partial/\partial x^\alpha}\frac{\partial}{\partial x^\beta}\right|_p=\sum_\mu\Gamma^\mu_{\alpha\beta}(p)\left.\frac{\partial}{\partial x^\mu}\right|_p.">座標基底の共変微分を、同じ点の座標基底で展開する。</div>
 <p>速度の展開を曲線に沿って微分する。係数を微分すると座標加速度、基底を微分すると上のクリストッフェル記号が現れる。</p>
-<div class="equation" data-tex="\nabla_W W=\sum_\mu\left(\textcolor{#8bc5ff}{\ddot{x}^\mu}+\textcolor{#d9b8ff}{\sum_{\alpha,\beta}\Gamma^\mu_{\alpha\beta}(p)\dot{x}^\alpha\dot{x}^\beta}\right)\left.\frac{\partial}{\partial x^\mu}\right|_p.">各基底の係数＝座標加速度＋基底の変化から出る補正。</div>
+<p>一時的に、座標基底を eβ＝∂/∂xᵝ と書く。曲線に沿って速度の展開を微分すると、積の微分で次の二つの和に分かれる。各基底を微分する方向 W にも速度の展開を代入する。</p><div class="equation" data-tex="\begin{aligned}\nabla_W W&amp;=\sum_\beta \ddot x^\beta e_\beta+\sum_\beta\dot x^\beta\nabla_W e_\beta,\\\nabla_W e_\beta&amp;=\sum_\alpha\dot x^\alpha\nabla_{e_\alpha}e_\beta\\&amp;=\sum_{\alpha,\mu}\dot x^\alpha\Gamma^\mu_{\alpha\beta}(p)e_\mu.\end{aligned}">\begin{aligned}\nabla_W W&amp;=\sum_\beta \ddot x^\beta e_\beta+\sum_\beta\dot x^\beta\nabla_W e_\beta,\\\nabla_W e_\beta&amp;=\sum_\alpha\dot x^\alpha\nabla_{e_\alpha}e_\beta\\&amp;=\sum_{\alpha,\mu}\dot x^\alpha\Gamma^\mu_{\alpha\beta}(p)e_\mu.\end{aligned}</div>
+<p>二行目の結果を一行目に入れ、同じ基底に掛かる係数を集める。</p><div class="equation" data-tex="\nabla_W W=\sum_\mu\left(\textcolor{#8bc5ff}{\ddot{x}^\mu}+\textcolor{#d9b8ff}{\sum_{\alpha,\beta}\Gamma^\mu_{\alpha\beta}(p)\dot{x}^\alpha\dot{x}^\beta}\right)\left.\frac{\partial}{\partial x^\mu}\right|_p.">各基底の係数＝座標加速度＋基底の変化から出る補正。</div>
 <p>基底は一次独立だから、このベクトルがゼロになるには、各基底の係数がそれぞれゼロになればよい。各 <span class="inline-math" data-tex="\mu">μ</span> について一本の方程式を得る。</p>
 <div class="equation" data-tex="\ddot x^\mu+\sum_{\alpha,\beta}\Gamma^\mu_{\alpha\beta}\,\dot x^\alpha\dot x^\beta=0.">座標の二階微分 ＋ 接続による補正 ＝ 0</div>
 <p>足し合わせる添字 <span class="inline-math" data-tex="\alpha,\beta">α, β</span> は座標のすべての組を動く。計量成分 <span class="inline-math" data-tex="g_{\mu\nu}">gμν</span> を行列に並べ、その逆行列の成分を <span class="inline-math" data-tex="g^{\mu\nu}">g^μν</span> とする。記号 <span class="inline-math" data-tex="\partial_\alpha">∂α</span> は座標 <span class="inline-math" data-tex="x^\alpha">xᵅ</span> による偏微分。これで接続係数を次のように計算できる。</p>
@@ -41,6 +42,7 @@
 <section aria-labelledby="two-dimensional">
 <h3 id="two-dimensional">2. 二次元時空では、時刻と位置の二本</h3>
 <p>座標を <span class="inline-math" data-tex="(t,x)">(t,x)</span> にすると、<span class="inline-math" data-tex="\mu">\mu</span> は <span class="inline-math" data-tex="t">t</span> と <span class="inline-math" data-tex="x">x</span> のどちらか。足し合わせる組は <span class="inline-math" data-tex="(t,t),(t,x),(x,t),(x,x)">(t,t),(t,x),(x,t),(x,x)</span> の四つになる。<span class="inline-math" data-tex="\Gamma^\mu_{tx}=\Gamma^\mu_{xt}">\Gamma^\mu_{tx}=\Gamma^\mu_{xt}</span> なので、真ん中の二項をまとめる。</p>
+<p>例えば時刻の式の真ん中の二項は、順に (t,x) と (x,t) から出る。速度成分の積は掛ける順序を入れ替えられ、ねじれのない接続では二つの係数も等しい。</p><div class="equation" data-tex="\Gamma^t_{tx}\dot t\dot x+\Gamma^t_{xt}\dot x\dot t=2\Gamma^t_{tx}\dot t\dot x.">\Gamma^t_{tx}\dot t\dot x+\Gamma^t_{xt}\dot x\dot t=2\Gamma^t_{tx}\dot t\dot x.</div>
 <div class="equation" data-tex="\begin{aligned}\ddot t+\Gamma^t_{tt}\dot t^2+\textcolor{#d9b8ff}{\underbrace{2\Gamma^t_{tx}\dot t\dot x}_{\text{対称な二項をまとめる}}}+\Gamma^t_{xx}\dot x^2&amp;=0,\\\ddot x+\Gamma^x_{tt}\dot t^2+\textcolor{#d9b8ff}{2\Gamma^x_{tx}\dot t\dot x}+\Gamma^x_{xx}\dot x^2&amp;=0.\end{aligned}">時刻 t の方程式と、位置 x の方程式</div>
 <p>たとえば <span class="inline-math" data-tex="\lambda=\tau">\lambda=\tau</span> を選ぶと、未知なのは <span class="inline-math" data-tex="t(\tau)">t(\tau)</span> と <span class="inline-math" data-tex="x(\tau)">x(\tau)</span>。物体の時計が <span class="inline-math" data-tex="\tau">\tau</span> を示すとき、時空図のどの点 <span class="inline-math" data-tex="(t,x)">(t,x)</span> にいるかを二本の式で求める。</p>
 </section>
@@ -174,7 +176,7 @@ g_p(V,V)
 <p><var>(t,x)</var> での計量成分はどの点でも同じ。したがって計量成分の偏微分はすべてゼロになり、それを使うクリストッフェル記号もすべてゼロになる。第2節の二本の式に代入すると、</p>
 <div class="equation" data-tex="\ddot t=0,\qquad \ddot x=0.">t と x の固有時による二階微分はゼロ</div>
 <p>初期の値を <span class="inline-math" data-tex="t_0,x_0,\dot t_0,\dot x_0">t₀, x₀, ṫ₀, ẋ₀</span> とし、固有時の原点をそこで合わせる。一回積分すると速度の二成分が一定になり、もう一回積分すると、</p>
-<div class="equation" data-tex="t(\tau)=t_0+\dot t_0\tau,\qquad x(\tau)=x_0+\dot x_0\tau.">t(τ) = t₀ + ṫ₀τ, x(τ) = x₀ + ẋ₀τ</div>
+<p>初期速度とは固有時 τ＝0 での微分値。たとえば時間座標では、一回目の積分で ṫ(τ)−ṫ(0)＝0 の積分＝0。そこで一定の値 ṫ₀ をさらに積分すると t(τ)−t(0)＝ṫ₀τ になる。位置座標にも同じ二回の積分を行う。</p><div class="equation" data-tex="t(\tau)=t_0+\dot t_0\tau,\qquad x(\tau)=x_0+\dot x_0\tau.">t(τ) = t₀ + ṫ₀τ, x(τ) = x₀ + ẋ₀τ</div>
 <p>未来向きの物体では <span class="inline-math" data-tex="\dot t_0>0">ṫ₀ &gt; 0</span>。時間の式から <span class="inline-math" data-tex="\tau=(t-t_0)/\dot t_0">τ = (t − t₀)/ṫ₀</span> を求め、位置の式に代入すると、</p>
 <div class="equation" data-tex="x(t)=x_0+\textcolor{#83dfb2}{\underbrace{\frac{\dot x_0}{\dot t_0}}_{\text{座標時刻で見た速度}}}(t-t_0).">x(t) = x₀ + (ẋ₀/ṫ₀)(t − t₀)</div>
 <p>座標時刻で測った速度 <span class="inline-math" data-tex="dx/dt=\dot x_0/\dot t_0">dx/dt = ẋ₀/ṫ₀</span> が一定なので、自由粒子は等速直線運動をする。光の進む方向では接ベクトルの二次形式がゼロになる。地上の時刻でパラメータ付けし、位置の変化率を <var>v</var> とすると、3節と同じ計算で <span class="inline-math" data-tex="-c^2+v^2=0">−c² + v² = 0</span> となる。光速の大きさは <var>c</var> となる。</p>
