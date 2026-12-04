@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "katex": "0.16.22"
+  },
+  "name": "math-visualizations",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "private": true
+}

@@ -1,0 +1,304 @@
+const assert = require('node:assert/strict');
+const { readdirSync, readFileSync, statSync } = require('node:fs');
+const { join, resolve, relative, sep } = require('node:path');
+const { test } = require('node:test');
+const vm = require('node:vm');
+const { JSDOM, ResourceLoader, VirtualConsole } = require('jsdom');
+const katex = require('katex');
+
+const root = resolve(__dirname, '..');
+const base = new URL('https://math.test/math-visualizations/');
+const archive = 'differential-geometry/general-relativity/backup/index.html';
+const archivedAssets = 'assets/eman-archive/';
+const katexURL = 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js';
+
+function files(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (entry.name.startsWith('.') || ['node_modules', 'tests'].includes(entry.name)) return [];
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? files(path) : [relative(root, path).split(sep).join('/')];
+  });
+}
+
+function nodes(doc, selector) {
+  const matches = [...doc.querySelectorAll(selector)];
+  for (const template of doc.querySelectorAll('template')) {
+    matches.push(...nodes(template.content, selector));
+  }
+  return matches;
+}
+
+function localPath(url) {
+  if (url.origin !== base.origin) return null;
+  assert.ok(url.pathname.startsWith(base.pathname), url.href + ' escapes the project path');
+  const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
+  const file = resolve(root, path);
+  assert.ok(file === root || file.startsWith(root + sep), url.href);
+  return statSync(file).isDirectory() ? join(file, 'index.html') : file;
+}
+
+const pages = new Map(files(root).filter(path => path.endsWith('.html')).map(path => {
+  const url = new URL(path.endsWith('/index.html') || path === 'index.html'
+    ? path.slice(0, -'index.html'.length) : path, base);
+  const dom = new JSDOM(readFileSync(join(root, path), 'utf8'), { url: url.href });
+  return [path, dom];
+}));
+
+function targetExists(path, id) {
+  const doc = pages.get(path)?.window.document;
+  if (!doc) return false;
+  if (doc.getElementById(id)) return true;
+  if (path === 'differential-geometry/foundations/index.html') {
+    return nodes(doc, 'template[data-chapter]').some(node => node.dataset.chapter === id);
+  }
+  if (path === archive) {
+    // The archived chapter selector is populated by JavaScript. The runtime
+    // test below exercises its numeric fragment convention.
+    return /^(?:[1-9]|1[0-6])$/.test(id) && !!doc.getElementById('topic');
+  }
+  if (path === 'differential-geometry/covariant-derivative/index.html') {
+    return ['circle', 'sphere'].includes(id) && !!doc.getElementById(id + '-panel');
+  }
+  return false;
+}
+
+test('internal navigation reaches every current lesson', () => {
+  const visited = new Set();
+  function visit(path) {
+    if (visited.has(path) || !pages.has(path)) return;
+    visited.add(path);
+    const { document } = pages.get(path).window;
+    for (const link of nodes(document, 'a[href]')) {
+      try {
+        const file = localPath(new URL(link.getAttribute('href'), document.URL));
+        if (file) visit(relative(root, file));
+      } catch {
+        // The page-level link test reports the bad URL and its source.
+      }
+    }
+  }
+  visit('index.html');
+  const lessons = [...pages].filter(([path, dom]) =>
+    path !== archive && !dom.window.document.querySelector('meta[http-equiv="refresh"]'));
+  assert.deepEqual(lessons.map(([path]) => path).filter(path => !visited.has(path)), []);
+});
+
+for (const [path, dom] of pages) {
+  const doc = dom.window.document;
+  const redirect = doc.querySelector('meta[http-equiv="refresh"]');
+  test(path + ' links and markup', () => {
+    const errors = [];
+    const ids = [...doc.querySelectorAll('[id]')].map(node => node.id);
+    assert.equal(new Set(ids).size, ids.length, 'duplicate IDs');
+    assert.ok(doc.title.trim(), 'missing title');
+    assert.equal(doc.documentElement.lang, 'ja');
+    assert.ok(doc.querySelector('meta[name="viewport"]'), 'missing viewport');
+    if (!redirect && path !== archive) assert.equal(doc.querySelectorAll('h1').length, 1, 'one h1');
+    const references = nodes(doc, 'a[href], link[href], script[src], img[src], source[src]')
+      .map(n => n.getAttribute('href') ?? n.getAttribute('src'));
+    if (redirect) references.push(redirect.content.match(/;\s*url\s*=\s*(.+)$/i)?.[1]);
+    for (const ref of references) {
+      try {
+        assert.ok(ref, 'empty reference');
+        const url = new URL(ref, doc.URL);
+        const file = localPath(url);
+        if (!file) continue;
+        assert.ok(statSync(file).isFile());
+        if (url.hash && file.endsWith('.html')) {
+          assert.ok(targetExists(relative(root, file), decodeURIComponent(url.hash.slice(1))), 'unknown anchor');
+        }
+      } catch (error) {
+        errors.push(ref + ': ' + error.message);
+      }
+    }
+    if (path !== archive) {
+      for (const tab of doc.querySelectorAll('[role="tab"]')) {
+        const panel = doc.getElementById(tab.getAttribute('aria-controls'));
+        if (panel?.getAttribute('role') !== 'tabpanel') errors.push('invalid tab panel: ' + tab.id);
+      }
+    }
+    assert.deepEqual(errors, []);
+  });
+
+  if (redirect) continue;
+  test(path + ' TeX and inline JavaScript', () => {
+    const errors = [];
+    const formulas = new Set(nodes(doc, '[data-tex]').map(node => node.dataset.tex));
+    for (const tex of formulas) {
+      try {
+        katex.renderToString(tex, { throwOnError: true, strict: 'ignore' });
+      } catch (error) {
+        errors.push(error.message + ' | ' + tex.slice(0, 150));
+      }
+    }
+    for (const script of doc.querySelectorAll('script:not([src])')) {
+      if (!script.type || script.type === 'text/javascript') {
+        new vm.Script(script.textContent, { filename: path });
+      }
+    }
+    assert.deepEqual(errors, []);
+  });
+}
+
+test('local classic scripts compile', () => {
+  for (const path of files(root).filter(path => path.endsWith('.js') && !path.startsWith(archivedAssets))) {
+    new vm.Script(readFileSync(join(root, path), 'utf8'), { filename: path });
+  }
+});
+
+class SiteResources extends ResourceLoader {
+  fetch(rawURL) {
+    const url = new URL(rawURL);
+    if (url.href === katexURL) {
+      return Promise.resolve(readFileSync(require.resolve('katex/dist/katex.min.js')));
+    }
+    const file = localPath(url);
+    return file ? Promise.resolve(readFileSync(file)) : null;
+  }
+}
+
+async function runPage(path, run) {
+  const source = pages.get(path).window.document;
+  const console = new VirtualConsole();
+  const errors = [];
+  console.on('jsdomError', error => errors.push(error.message));
+  console.on('error', (...args) => errors.push(args.map(String).join(' ')));
+  const dom = new JSDOM(readFileSync(join(root, path), 'utf8'), {
+    url: source.URL,
+    resources: new SiteResources(),
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    virtualConsole: console,
+    beforeParse(window) {
+      window.ResizeObserver = class {
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      };
+      window.HTMLElement.prototype.scrollIntoView = function () {};
+      window.SVGElement.prototype.getComputedTextLength = function () {
+        return this.textContent.length * 7;
+      };
+      Object.defineProperty(window.SVGElement.prototype, 'points', {
+        get() {
+          const values = (this.getAttribute('points') ?? '').trim().split(/[\s,]+/).map(Number);
+          return { getItem: index => ({ x: values[2 * index], y: values[2 * index + 1] }) };
+        },
+      });
+      window.SVGElement.prototype.getBoundingClientRect = () => ({ width: 360, height: 180 });
+      Object.defineProperty(window.SVGElement.prototype, 'clientWidth', { get: () => 360 });
+      Object.defineProperty(window.SVGElement.prototype, 'clientHeight', { get: () => 180 });
+    },
+  });
+  try {
+    await new Promise(done => dom.window.addEventListener('load', done, { once: true }));
+    await run(dom.window);
+    assert.deepEqual(errors, []);
+  } finally {
+    dom.window.close();
+  }
+}
+
+function setRange(window, input, value) {
+  input.value = String(value);
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+}
+
+function changeHash(window, hash) {
+  window.history.replaceState(null, '', '#' + hash);
+  window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+}
+
+const get = (window, selector) => window.document.querySelector(selector);
+
+for (const [path, dom] of pages) {
+  if (dom.window.document.querySelector('meta[http-equiv="refresh"]')) continue;
+  test(path + ' renders and handles sliders', async () => {
+    await runPage(path, window => {
+      const doc = window.document;
+      const badNumbers = /\b(?:NaN|Infinity|undefined)\b/;
+      for (const slider of doc.querySelectorAll('input[type="range"]')) {
+        const initial = slider.value;
+        for (const value of [slider.min || 0, slider.max || 100, initial]) {
+          setRange(window, slider, value);
+          const readouts = [...doc.querySelectorAll('output, svg polyline, svg path')];
+          for (const element of readouts) {
+            const result = element.getAttribute('d') ?? element.getAttribute('points') ?? element.textContent;
+            assert.doesNotMatch(result, badNumbers, (slider.id || slider.outerHTML) + ' at ' + value);
+          }
+        }
+      }
+      assert.equal(doc.querySelectorAll('.math-error').length, 0);
+      if (path === 'information-geometry/index.html') checkNormal(window);
+      if (path === archive || path === 'differential-geometry/foundations/index.html') {
+        const count = doc.querySelector('#topic').options.length;
+        assert.equal(count, 16);
+        for (let chapter = 1; chapter <= count; chapter++) {
+          changeHash(window, chapter);
+          assert.ok(get(window, '#title').textContent.startsWith(chapter + '. '));
+          assert.equal(doc.querySelectorAll('.math-error').length, 0, 'chapter ' + chapter);
+        }
+      }
+    });
+  });
+}
+
+function checkNormal(window) {
+  changeHash(window, 'normal-distance-bound');
+  assert.equal(get(window, '#chapter-select').value, 'normal-sphere');
+  assert.equal(get(window, '#normal-course').hidden, false);
+  setRange(window, get(window, '#normal-sigma'), 2);
+  assert.equal(get(window, '[data-normal-length-mu]').textContent, (1 / 2).toFixed(3));
+  assert.equal(get(window, '[data-normal-length-sigma]').textContent, (Math.sqrt(2) / 2).toFixed(3));
+  assert.match(get(window, '[data-normal-sigma-formula]').textContent, /√2 \/ 2\.00 ≈/);
+  changeHash(window, 'normal-kl-chain-rule');
+  assert.equal(get(window, '#chapter-select').value, 'normal-metric');
+}
+
+test('relativity figure uses the boost and switches the event order', () =>
+  runPage('relativity/special/index.html', window => {
+    assert.equal(get(window, '#delta-x').textContent, '+2.50');
+    assert.equal(get(window, '#delta-t').textContent, '−0.50');
+    get(window, '#simultaneous-speed').click();
+    assert.equal(get(window, '#delta-t').textContent, '0');
+    assert.match(get(window, '#event-order').textContent, /同時/);
+    setRange(window, get(window, '#speed'), 0);
+    assert.equal(get(window, '#delta-t').textContent, '+1.25');
+  }));
+
+test('saddle section at 45 degrees has zero normal curvature and K = -1', () =>
+  runPage('differential-geometry/surface-curvature/index.html', window => {
+    get(window, '[data-shape="saddle"]').click();
+    setRange(window, get(window, '#direction'), 45);
+    assert.match(get(window, '#kn-work').textContent, /45°.*0\.000/);
+    assert.equal(get(window, '#gauss').textContent, '1 × (-1) = -1');
+  }));
+
+test('the same component pair gives the three metrics at 45 degrees', () =>
+  runPage('differential-geometry/three-fields/index.html', window => {
+    setRange(window, get(window, '#angle'), 45);
+    setRange(window, get(window, '#prob'), .2);
+    assert.equal(get(window, '#e').textContent, '1.000');
+    assert.equal(get(window, '#l').textContent, '0.000');
+    assert.equal(get(window, '#f').textContent, (.5 / (.2 * .8) + .5 / (.5 * .5)).toFixed(3));
+    assert.match(get(window, '#f-work').textContent, /0\.20.*0\.50/);
+  }));
+
+test('category geodesic figures show the second probability at the midpoint', () => {
+  const { document } = pages.get('information-geometry/index.html').window;
+  const cases = [
+    ['dual-geodesics', [.20, .30, .50], [.78, .02, .20]],
+    ['four-geodesics', [.10, .20, .30, .40], [.40, .20, .30, .10]],
+  ];
+  for (const [id, p, q] of cases) {
+    const affinity = p.reduce((sum, value, i) => sum + Math.sqrt(value * q[i]), 0);
+    const exponential = Math.sqrt(p[1] * q[1]) / affinity;
+    const mixture = (p[1] + q[1]) / 2;
+    const metric = (Math.sqrt(p[1]) + Math.sqrt(q[1])) ** 2 / (2 + 2 * affinity);
+    const figure = document.querySelector('#' + id + ' figure.geometry-lab:has(svg[aria-label*="第2"])');
+    assert.match(figure.querySelector('svg').getAttribute('aria-label'), /第2/);
+    const values = [...figure.querySelectorAll('.ig-legend li')].map(item =>
+      item.textContent.trim().match(/\d\.\d{3}$/)?.[0]);
+    assert.deepEqual(values, [exponential, mixture, metric].map(value => value.toFixed(3)), id);
+  }
+});

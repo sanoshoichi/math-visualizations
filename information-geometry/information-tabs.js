@@ -150,6 +150,8 @@
     const mu = muInput.valueAsNumber, sigma = sigmaInput.valueAsNumber;
     muOutput.value = mu.toFixed(2);
     sigmaOutput.value = sigma.toFixed(2);
+    lab.querySelector('[data-normal-mu-formula]').textContent = '1 / ' + sigma.toFixed(2) + ' ≈ ';
+    lab.querySelector('[data-normal-sigma-formula]').textContent = '√2 / ' + sigma.toFixed(2) + ' ≈ ';
     muLength.textContent = (1 / sigma).toFixed(3);
     sigmaLength.textContent = (Math.SQRT2 / sigma).toFixed(3);
     plane.replaceChildren();
