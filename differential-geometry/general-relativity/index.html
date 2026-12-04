@@ -176,6 +176,9 @@
 <h2>5.4 接続係数を一点でゼロにする</h2>
 <p>座標を変えると接続係数には変換の二階微分が入る。元の座標で点 <span class="inline-math" data-tex="p">p</span> を原点に移し、そこでの一次微分が単位行列になる変換を選ぶ。接続がねじれを持たない場合、二次の項を次のように取ればその点で二つの項が打ち消し合う。</p>
 <div class="equation" data-tex="x&#x27;^k=x^k+\tfrac12\Gamma^k_{ij}(p)x^ix^j,\qquad\Gamma&#x27;^k_{ij}(p)=0.">x&#x27;^k=x^k+\tfrac12\Gamma^k_{ij}(p)x^ix^j,\qquad\Gamma&#x27;^k_{ij}(p)=0.</div>
+<p>打ち消しを確認するため、点 <var>p</var> を通る測地線を一つ取る。ドットはその曲線のアフィンパラメータでの微分とする。座標変換を曲線に沿って二度微分すると、一次微分を掛けた加速度と、二次微分を掛けた速度の積が出る。点 <var>p</var> では、変換の一次微分は単位行列で、二次微分は<span class="inline-math" data-tex="\Gamma^k_{ij}(p)">Γ</span>になる。二次の項の係数 1/2 は、下の添字が対称なので、積を二度微分するときの二通りの項で消える。</p>
+<div class="equation" data-tex="\left.\ddot x&#x27;^k\right|_p=\left.\ddot x^k\right|_p+\left.\sum_{i,j}\Gamma^k_{ij}(p)\dot x^i\dot x^j\right|_p=0.">点 p で新座標の加速度は、元の座標の測地線方程式の左辺なのでゼロ。</div>
+<p>最後の等号には元の座標での測地線方程式を使った。この点では初期速度をどの方向にも取れるので、新しい座標の測地線方程式で速度の積に掛かる対称な係数はすべてゼロになる。</p>
 <p>例として直線上の距離座標 <span class="inline-math" data-tex="X">X</span> を <span class="inline-math" data-tex="X=x+x^2/2">X=x+x^2/2</span> と書き換える。<span class="inline-math" data-tex="x&gt;-1">x&gt;-1</span> で <span class="inline-math" data-tex="g_{xx}=(1+x)^2">g_{xx}=(1+x)^2</span>、<span class="inline-math" data-tex="\Gamma^x_{xx}=1/(1+x)">\Gamma^x_{xx}=1/(1+x)</span>。同じ平坦な直線でも <span class="inline-math" data-tex="x=0">x=0</span> で接続係数は 1、距離座標 <span class="inline-math" data-tex="X">X</span> では 0 になる。曲率のある空間でも一点で接続を消せるが、その近くの曲率は残る。</p>
 <figure class="sr-lab" data-gr-lab="normal">
   <figcaption>同じ直線に二通りの座標目盛りを置く</figcaption>
@@ -318,6 +321,10 @@
 <h2>5.8 ビアンキの恒等式と発散の消える組</h2>
 <p>第二ビアンキ恒等式は、曲率を三つの方向で微分したときの循環和がゼロになることを述べる。<span class="inline-math" data-tex="\Gamma(p)=0">\Gamma(p)=0</span> の座標ではその点で共変微分が偏微分になり、曲率の二次項を微分したものも消える。残る二階微分は順序を入れ替えると対で打ち消し合う。</p>
 <div class="equation" data-tex="\nabla_\lambda R^\rho{}_{\sigma\mu\nu}+\nabla_\mu R^\rho{}_{\sigma\nu\lambda}+\nabla_\nu R^\rho{}_{\sigma\lambda\mu}=0.">\nabla_\lambda R^\rho{}_{\sigma\mu\nu}+\nabla_\mu R^\rho{}_{\sigma\nu\lambda}+\nabla_\nu R^\rho{}_{\sigma\lambda\mu}=0.</div>
+<p>縮約の順序を追う。まず上添字 ρ と下添字 μ を同じ添字にして和を取る。第一項はリッチテンソルの微分になる。第三項は曲率の最後の二添字を交換すると負号が付くので、第二項だけにリーマン曲率が残る。</p>
+<div class="equation" data-tex="\nabla_\lambda R_{\sigma\nu}+\nabla_\rho R^\rho{}_{\sigma\nu\lambda}-\nabla_\nu R_{\sigma\lambda}=0.">上添字 ρ と下添字 μ を縮約。第三項は曲率の最後の二添字を交換して負号。</div>
+<p>次に逆計量を用いて σ と ν を縮約する。逆計量の共変微分はゼロなので、逆計量を微分の内側に入れられる。第一項はスカラー曲率の微分。第二項では曲率の上添字を一度下げ、最初の二添字を交換すると、リッチテンソルの縮約に負号が付く。第三項も同じリッチテンソルの発散になる。</p>
+<div class="equation" data-tex="\begin{aligned}g^{\sigma\nu}R_{\alpha\sigma\nu\lambda}&amp;=-g^{\sigma\nu}R_{\sigma\alpha\nu\lambda}=-R_{\alpha\lambda},\\0&amp;=\partial_\lambda R-\nabla^\rho R_{\rho\lambda}-\nabla^\nu R_{\nu\lambda}\\&amp;=\partial_\lambda R-2\nabla^\nu R_{\nu\lambda}.\end{aligned}">逆計量で縮約すると、スカラー曲率の微分からリッチテンソルの発散を二回引いた式になる。</div>
 <p>これを二回縮約し <span class="inline-math" data-tex="\nabla g=0">\nabla g=0</span> を使うと <span class="inline-math" data-tex="\nabla^\mu R_{\mu\nu}=\tfrac12\partial_\nu R">\nabla^\mu R_{\mu\nu}=\tfrac12\partial_\nu R</span>。従って <span class="inline-math" data-tex="G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}">G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}</span> は <span class="inline-math" data-tex="\nabla^\mu G_{\mu\nu}=0">\nabla^\mu G_{\mu\nu}=0</span> を満たす。係数 <span class="inline-math" data-tex="1/2">1/2</span> は二つの発散を打ち消す。</p>
 <figure class="sr-lab" data-gr-lab="bianchi">
   <figcaption>スカラー曲率が場所によって変わるとき</figcaption>
