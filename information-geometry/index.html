@@ -27,7 +27,7 @@
   </style>
 <link rel="stylesheet" href="geometry-labs.css?v=visual-legends">
 <link rel="stylesheet" href="information-tabs.css?v=why-second">
-<script defer src="information-tabs.js?v=axis-labels"></script>
+<script defer src="information-tabs.js?v=distance-chapters"></script>
 <script defer src="distribution-labs.js?v=figure-formulas"></script>
 <script defer src="information-examples.js"></script>
 <script defer src="basis.js?v=coordinate-notation"></script>
@@ -406,15 +406,25 @@ L&#x27;&#x27;(s)&amp;=a\,\frac{\mathrm d}{\mathrm ds}D_q(q(s))\\
 <p><span class="inline-math" data-tex="p">p</span> を速さ <span class="inline-math" data-tex="a">a</span> で動かす速度 <span class="inline-math" data-tex="a\left.\partial/\partial p\right|_{P_p}">a\left.\partial/\partial p\right|_{P_p}</span> の長さの二乗は <span class="inline-math" data-tex="a^2g_{pp}">a^2g_{pp}</span> です。内積の二つの引数にそれぞれ <span class="inline-math" data-tex="a">a</span> が掛かるためです。</p>
 
 </details>
-<p>次章では、成功回数ごとの確率の平方根を取り、ここで得た速さを曲線全体の長さにつなげます。</p>
+<p>次章では、ここで得た速さを積分し、二つの成功確率の間の距離を求めます。</p>
 </section>
-<section id="binomial-sphere"><h2>4. 平方根写像と距離</h2>
+<section id="binomial-sphere"><h2>4. 成功確率を変えて距離を測る</h2>
+<p>第3章では、成功確率を少し変えるときの速さを計量から測れるようになりました。ここでは試行回数を固定し、成功確率を p から q まで変える道のうち、最も短い道の長さを求めます。</p>
+<p>成功確率に沿った長さを測るには、計量の係数の平方根を成功確率で積分します。この積分を求めるには、成功確率をある角度の正弦の二乗と置くと、分母の二つの平方根が約分できます。</p>
+<p>曲線の速さは計量から <span class="inline-math" data-tex="\sqrt{n/[p(1-p)]}\,|\dot p|">\sqrt{n/[p(1-p)]}\,|\dot p|</span> です。<span class="inline-math" data-tex="u(p)=2\sqrt n\arcsin\sqrt p">u(p)=2\sqrt n\arcsin\sqrt p</span> と置けば <span class="inline-math" data-tex="u&#x27;(p)=\sqrt{n/[p(1-p)]}">u&#x27;(p)=\sqrt{n/[p(1-p)]}</span> なので、速さは <span class="inline-math" data-tex="|\dot u|">|\dot u|</span>。よってモデル内の距離は <span class="inline-math" data-tex="|u(q)-u(p)|">|u(q)-u(p)|</span> です。</p>
+
+<p><span class="inline-math" data-tex="u&#x27;(p)">u&#x27;(p)</span> の計算は、外側の逆正弦と内側の平方根を順に微分します。</p>
+<div class="equation" data-tex="u&#x27;(p)=2\sqrt n\cdot\frac{1}{\sqrt{1-p}}\cdot\frac{1}{2\sqrt p}=\sqrt{\frac{n}{p(1-p)}}.">u&#x27;(p)=2\sqrt n\cdot\frac{1}{\sqrt{1-p}}\cdot\frac{1}{2\sqrt p}=\sqrt{\frac{n}{p(1-p)}}.</div>
+<p><span class="inline-math" data-tex="\dot p">\dot p</span> は曲線に沿った成功確率の変化率、<span class="inline-math" data-tex="\dot u">\dot u</span> は同じ曲線を <span class="inline-math" data-tex="u">u</span> 座標で見た変化率です。任意の曲線で、その長さ <span class="inline-math" data-tex="\int|\dot u|\,\mathrm dt">\int|\dot u|\,\mathrm dt</span> は <span class="inline-math" data-tex="\left|\int\dot u\,\mathrm dt\right|=|u(q)-u(p)|">\left|\int\dot u\,\mathrm dt\right|=|u(q)-u(p)|</span> 以上です。途中で向きを変えない曲線なら、この下限に届きます。</p>
+<p>たとえば <span class="inline-math" data-tex="p">p</span> から <span class="inline-math" data-tex="q">q</span> まで途中で逆戻りせずに動けば、<span class="inline-math" data-tex="u">u</span> でも同じ向きに進むため、速さ <span class="inline-math" data-tex="|\dot u|">|\dot u|</span> を積分した値は端点の差の絶対値になります。</p>
+<details id="binomial-sqrt-map">
+<summary>補足　成功回数ごとの確率を平方根で写すと</summary>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_n">P\in M_n</span><small>平方根を取る前の分布。</small></dd></div>
   <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F(P)\in \mathbb R^{n+1}">F(P)\in \mathbb R^{n+1}</span><small>平方根写像で出る座標の組。</small></dd></div>
 </dl>
 <p>観測値は成功回数 <span class="inline-math" data-tex="j=0,\ldots,n">j=0,\ldots,n</span> です。前章の計量で測った二つの速度の内積を、平方根を取った後のふつうの内積として読みます。</p><div class="equation" data-tex="F(P)_j=2\sqrt{P(X=j)},\qquad \sum_{j=0}^n F(P)_j^2=4.">F(P)_j=2\sqrt{P(X=j)},\qquad \sum_{j=0}^n F(P)_j^2=4.</div><p>各回数の確率の和が1なので、像は半径2の球面上にあります。モデルの中で許された動きは、成功確率を動かす一本の曲線に沿います。</p>
-<p>ここで知りたいのは、二つの成功確率を結ぶ道全体の長さです。第3章の計量をそのまま使っても計算できますが、確率を平方根で写すと、同じ速さを普通の内積で測れます。まずなぜ平方根が現れるかを3カテゴリの考え方で確かめます。一つの成分の確率を <span class="inline-math" data-tex="q">q</span>、その変化率を <span class="inline-math" data-tex="\dot q">\dot q</span> とすると、計量への寄与は <span class="inline-math" data-tex="(\dot q)^2/q">(\dot q)^2/q</span> です。写した成分を <span class="inline-math" data-tex="f(q)">f(q)</span> とすれば、普通の速さの二乗への寄与は <span class="inline-math" data-tex="(f&#x27;(q)\dot q)^2">(f&#x27;(q)\dot q)^2</span>。両方が一致するように <span class="inline-math" data-tex="f&#x27;(q)=1/\sqrt q">f&#x27;(q)=1/\sqrt q</span> と選ぶと、<span class="inline-math" data-tex="f(q)=2\sqrt q">f(q)=2\sqrt q</span> が得られます。</p>
+<p><a href="#fisher-geodesic">3カテゴリで導いた平方根写像</a>を使い、普通の内積で同じ速さを測れることを確かめます。一つの成分の確率を <span class="inline-math" data-tex="q">q</span>、その変化率を <span class="inline-math" data-tex="\dot q">\dot q</span> とすると、計量への寄与は <span class="inline-math" data-tex="(\dot q)^2/q">(\dot q)^2/q</span> です。写した成分を <span class="inline-math" data-tex="f(q)">f(q)</span> とすれば、普通の速さの二乗への寄与は <span class="inline-math" data-tex="(f&#x27;(q)\dot q)^2">(f&#x27;(q)\dot q)^2</span>。両方が一致するように <span class="inline-math" data-tex="f&#x27;(q)=1/\sqrt q">f&#x27;(q)=1/\sqrt q</span> と選ぶと、<span class="inline-math" data-tex="f(q)=2\sqrt q">f(q)=2\sqrt q</span> が得られます。</p>
 <p>成功回数の確率を <span class="inline-math" data-tex="b_j(p)=P_p(X=j)">b_j(p)=P_p(X=j)</span> と書きます。平方根写像は <span class="inline-math" data-tex="F(P_p)=(2\sqrt{b_0(p)},\ldots,2\sqrt{b_n(p)})">F(P_p)=(2\sqrt{b_0(p)},\ldots,2\sqrt{b_n(p)})</span> です。<span class="inline-math" data-tex="n=1">n=1</span> では半径2の円の一部、<span class="inline-math" data-tex="n=2">n=2</span> では半径2の球面上の曲線になります。</p>
 
 <p><span class="inline-math" data-tex="n=2">n=2</span> で実際に平方根を取ると <span class="inline-math" data-tex="F(P_p)=2(1-p,\sqrt{2p(1-p)},p)">F(P_p)=2(1-p,\sqrt{2p(1-p)},p)</span>。この3成分には <span class="inline-math" data-tex="F_1^2=2F_0F_2">F_1^2=2F_0F_2</span> という制約があり、球面上でも動けるのは1方向です。</p>
@@ -422,12 +432,7 @@ L&#x27;&#x27;(s)&amp;=a\,\frac{\mathrm d}{\mathrm ds}D_q(q(s))\\
 <p>平方根を取っても計量で測る速さが保たれることを、成分で確かめられます。<span class="inline-math" data-tex="j">j</span> 番目の成分 <span class="inline-math" data-tex="2\sqrt{b_j}">2\sqrt{b_j}</span> を <span class="inline-math" data-tex="p">p</span> で微分すると <span class="inline-math" data-tex="b_j&#x27;/\sqrt{b_j}">b_j&#x27;/\sqrt{b_j}</span>。二乗して足すと、</p>
 <div class="equation" data-tex="\sum_{j=0}^n\frac{(b&#x27;_j)^2}{b_j}=\sum_{j=0}^n b_j\left(\frac{b&#x27;_j}{b_j}\right)^2=\mathbb E[S_p(X)^2].">\sum_{j=0}^n\frac{(b&#x27;_j)^2}{b_j}=\sum_{j=0}^n b_j\left(\frac{b&#x27;_j}{b_j}\right)^2=\mathbb E[S_p(X)^2].</div>
 <p>右辺は前章で求めた <span class="inline-math" data-tex="g_{pp}">g_{pp}</span> です。</p>
-<p>曲線の速さは計量から <span class="inline-math" data-tex="\sqrt{n/[p(1-p)]}\,|\dot p|">\sqrt{n/[p(1-p)]}\,|\dot p|</span> です。<span class="inline-math" data-tex="u(p)=2\sqrt n\arcsin\sqrt p">u(p)=2\sqrt n\arcsin\sqrt p</span> と置けば <span class="inline-math" data-tex="u&#x27;(p)=\sqrt{n/[p(1-p)]}">u&#x27;(p)=\sqrt{n/[p(1-p)]}</span> なので、速さは <span class="inline-math" data-tex="|\dot u|">|\dot u|</span>。よってモデル内の距離は <span class="inline-math" data-tex="|u(q)-u(p)|">|u(q)-u(p)|</span> です。</p>
-
-<p><span class="inline-math" data-tex="u&#x27;(p)">u&#x27;(p)</span> の計算は、外側の逆正弦と内側の平方根を順に微分します。</p>
-<div class="equation" data-tex="u&#x27;(p)=2\sqrt n\cdot\frac{1}{\sqrt{1-p}}\cdot\frac{1}{2\sqrt p}=\sqrt{\frac{n}{p(1-p)}}.">u&#x27;(p)=2\sqrt n\cdot\frac{1}{\sqrt{1-p}}\cdot\frac{1}{2\sqrt p}=\sqrt{\frac{n}{p(1-p)}}.</div>
-<p><span class="inline-math" data-tex="\dot p">\dot p</span> は曲線に沿った成功確率の変化率、<span class="inline-math" data-tex="\dot u">\dot u</span> は同じ曲線を <span class="inline-math" data-tex="u">u</span> 座標で見た変化率です。任意の曲線で、その長さ <span class="inline-math" data-tex="\int|\dot u|\,\mathrm dt">\int|\dot u|\,\mathrm dt</span> は <span class="inline-math" data-tex="\left|\int\dot u\,\mathrm dt\right|=|u(q)-u(p)|">\left|\int\dot u\,\mathrm dt\right|=|u(q)-u(p)|</span> 以上です。途中で向きを変えない曲線なら、この下限に届きます。</p>
-<p>たとえば <span class="inline-math" data-tex="p">p</span> から <span class="inline-math" data-tex="q">q</span> まで途中で逆戻りせずに動けば、<span class="inline-math" data-tex="u">u</span> でも同じ向きに進むため、速さ <span class="inline-math" data-tex="|\dot u|">|\dot u|</span> を積分した値は端点の差の絶対値になります。</p>
+</details>
 <p><a href="#binomial-dual">速さを一定にするには、成功確率そのものを一定に変える以外の方法もありました。次章では、別の二つの座標を導入して補間の違いを見ます。</a></p>
 </section>
 <section id="binomial-dual"><h2>5. 指数型分布族と双対座標</h2>
@@ -878,26 +883,27 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{2}u_a g_{ab}u_b\\
 <div class="equation" data-tex="\cos\theta=\frac{g_{12}}{\sqrt{g_{11}g_{22}}}.">\cos\theta=\frac{g_{12}}{\sqrt{g_{11}g_{22}}}.</div>
 
 </details>
-<p>次章では、三つの確率を平方根で球面へ写すと、今の内積で測った速さが保たれることを確かめます。</p>
+<p>次章では、この計量で各時刻の速さを測り、三角形の中で二つの分布を結ぶ最短の道を探します。</p>
 </section>
-<section id="fisher-geodesic"><h2>4. 平方根写像と球面</h2>
+<section id="fisher-geodesic"><h2>4. 三角形の中の最短経路を探す</h2>
+<p>三角形にある二つの分布を、フィッシャー計量で測って最短になる道で結びます。まず曲線一本の長さを書き、次に、同じ長さを保ったまま最短経路が分かる場所へ移せるか考えます。</p>
+<p>第3章で測ったのは、一点での速度の長さです。ここでは区間 <span class="inline-math" data-tex="[0,1]">[0,1]</span> 上の滑らかな曲線 <span class="inline-math" data-tex="c">c</span> を取り、その上を動きます。各時刻の確率を <span class="inline-math" data-tex="q_i(t)=\rho_i(c(t))">q_i(t)=\rho_i(c(t))</span> とすれば、第2章の連鎖律を各点 <span class="inline-math" data-tex="c(t)">c(t)</span> で使えます。</p>
+<div class="equation" data-tex="\dot c(t)=q_1&#x27;(t)\left.\frac{\partial}{\partial\rho_1}\right|_{c(t)}+q_2&#x27;(t)\left.\frac{\partial}{\partial\rho_2}\right|_{c(t)}.">\dot c(t)=q_1&#x27;(t)\left.\frac{\partial}{\partial\rho_1}\right|_{c(t)}+q_2&#x27;(t)\left.\frac{\partial}{\partial\rho_2}\right|_{c(t)}.</div>
+<div class="equation" data-tex="\begin{aligned}\ell_g(c)&amp;=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt\\&amp;=\int_0^1\sqrt{\sum_{i=1}^3\frac{q_i&#x27;(t)^2}{q_i(t)}}\,\mathrm dt.\end{aligned}">\begin{aligned}\ell_g(c)&amp;=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt\\&amp;=\int_0^1\sqrt{\sum_{i=1}^3\frac{q_i&#x27;(t)^2}{q_i(t)}}\,\mathrm dt.\end{aligned}</div>
+<h3>長さを保つために確率の平方根を取る</h3>
+<p>曲線の長さを求めるには、各点でフィッシャー計量を使って速度の長さを測り、それを積分します。同じ計算をユークリッド空間の内積でできるように、各確率 <span class="inline-math" data-tex="q">q</span> を実数 <span class="inline-math" data-tex="f(q)">f(q)</span> に移すと考えます。</p>
+<p>確率が <span class="inline-math" data-tex="u_i">u_i</span> の速さで変化するなら、新しい成分の速さは連鎖律から <span class="inline-math" data-tex="f&#x27;(P(A_i))u_i">f&#x27;(P(A_i))u_i</span> です。この速さを二乗して足したものを、第3章の <span class="inline-math" data-tex="\sum_i u_i^2/P(A_i)">\sum_i u_i^2/P(A_i)</span> と一致させたいので、<span class="inline-math" data-tex="f&#x27;(q)=1/\sqrt q">f&#x27;(q)=1/\sqrt q</span> と取ります。積分して定数を0に選ぶと <span class="inline-math" data-tex="f(q)=2\sqrt q">f(q)=2\sqrt q</span> です。</p>
+<p>どの関数を使うかを決めた式を、一成分について書くと <span class="inline-math" data-tex="[f&#x27;(q)u]^2=u^2/q">[f&#x27;(q)u]^2=u^2/q</span> です。両辺で <span class="inline-math" data-tex="u^2">u^2</span> が共通なので <span class="inline-math" data-tex="f&#x27;(q)^2=1/q">f&#x27;(q)^2=1/q</span>。確率とともに増える写像を選んで <span class="inline-math" data-tex="f&#x27;(q)=q^{-1/2}">f&#x27;(q)=q^{-1/2}</span> とすると、これを積分した値は <span class="inline-math" data-tex="2q^{1/2}">2q^{1/2}</span> に定数を足したものです。定数は0にします。</p>
+<div class="equation" data-tex="F(P)=2\bigl(\sqrt{P(A_1)},\sqrt{P(A_2)},\sqrt{P(A_3)}\bigr).">F(P)=2\bigl(\sqrt{P(A_1)},\sqrt{P(A_2)},\sqrt{P(A_3)}\bigr).</div>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_3">P\in M_3</span><small>平方根を取る前の分布。</small></dd></div>
   <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F(P)\in \mathbb R^3">F(P)\in \mathbb R^3</span><small>平方根写像で出る座標の組。</small></dd></div>
 </dl>
-<p>確率を足す範囲は三つの結果 <span class="inline-math" data-tex="A_1,A_2,A_3">A_1,A_2,A_3</span> です。前章の計量で測った二つの速度の内積を、平方根を取った後のふつうの内積として読みます。</p><div class="equation" data-tex="F(P)_i=2\sqrt{P(A_i)},\qquad \sum_{i=1}^3 F(P)_i^2=4.">F(P)_i=2\sqrt{P(A_i)},\qquad \sum_{i=1}^3 F(P)_i^2=4.</div><p>和が1になる三つの確率は、半径2の球面の正の部分と一対一に対応します。この例では、球面上の短い弧をたどっても途中の点すべてを分布に戻せます。</p>
 <div class="slider-bar">
 <label for="sphere-control">弧を進んだ割合 t <output for="sphere-control">0.50</output></label>
 <input type="range" id="sphere-control" min="0" max="1" value="0.50" step="0.01">
 </div>
 
-<p>第3章で測ったのは、一点での速度の長さです。ここでは区間 <span class="inline-math" data-tex="[0,1]">[0,1]</span> 上の滑らかな曲線 <span class="inline-math" data-tex="c">c</span> を取り、その上を動きます。各時刻の確率を <span class="inline-math" data-tex="q_i(t)=\rho_i(c(t))">q_i(t)=\rho_i(c(t))</span> とすれば、第2章の連鎖律を各点 <span class="inline-math" data-tex="c(t)">c(t)</span> で使えます。</p>
-<div class="equation" data-tex="\dot c(t)=q_1&#x27;(t)\left.\frac{\partial}{\partial\rho_1}\right|_{c(t)}+q_2&#x27;(t)\left.\frac{\partial}{\partial\rho_2}\right|_{c(t)}.">\dot c(t)=q_1&#x27;(t)\left.\frac{\partial}{\partial\rho_1}\right|_{c(t)}+q_2&#x27;(t)\left.\frac{\partial}{\partial\rho_2}\right|_{c(t)}.</div>
-<div class="equation" data-tex="\begin{aligned}\ell_g(c)&amp;=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt\\&amp;=\int_0^1\sqrt{\sum_{i=1}^3\frac{q_i&#x27;(t)^2}{q_i(t)}}\,\mathrm dt.\end{aligned}">\begin{aligned}\ell_g(c)&amp;=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt\\&amp;=\int_0^1\sqrt{\sum_{i=1}^3\frac{q_i&#x27;(t)^2}{q_i(t)}}\,\mathrm dt.\end{aligned}</div>
-<p>曲線の長さを求めるには、各点でフィッシャー計量を使って速度の長さを測り、それを積分します。同じ計算をユークリッド空間の内積でできるように、各確率 <span class="inline-math" data-tex="q">q</span> を実数 <span class="inline-math" data-tex="f(q)">f(q)</span> に移すと考えます。</p>
-<p>確率が <span class="inline-math" data-tex="u_i">u_i</span> の速さで変化するなら、新しい成分の速さは連鎖律から <span class="inline-math" data-tex="f&#x27;(P(A_i))u_i">f&#x27;(P(A_i))u_i</span> です。この速さを二乗して足したものを、前節の <span class="inline-math" data-tex="\sum_i u_i^2/P(A_i)">\sum_i u_i^2/P(A_i)</span> と一致させたいので、<span class="inline-math" data-tex="f&#x27;(q)=1/\sqrt q">f&#x27;(q)=1/\sqrt q</span> と取ります。積分して定数を0に選ぶと <span class="inline-math" data-tex="f(q)=2\sqrt q">f(q)=2\sqrt q</span> です。</p>
-<div class="equation" data-tex="F(P)=2\bigl(\sqrt{P(A_1)},\sqrt{P(A_2)},\sqrt{P(A_3)}\bigr).">F(P)=2\bigl(\sqrt{P(A_1)},\sqrt{P(A_2)},\sqrt{P(A_3)}\bigr).</div>
-<p>どの関数を使うかを決めた式を、一成分について書くと <span class="inline-math" data-tex="[f&#x27;(q)u]^2=u^2/q">[f&#x27;(q)u]^2=u^2/q</span> です。両辺で <span class="inline-math" data-tex="u^2">u^2</span> が共通なので <span class="inline-math" data-tex="f&#x27;(q)^2=1/q">f&#x27;(q)^2=1/q</span>。確率とともに増える写像を選んで <span class="inline-math" data-tex="f&#x27;(q)=q^{-1/2}">f&#x27;(q)=q^{-1/2}</span> とすると、これを積分した値は <span class="inline-math" data-tex="2q^{1/2}">2q^{1/2}</span> に定数を足したものです。定数は0にします。</p>
 <p>3成分を二乗して足すと、確率の和が1であることから半径2が出ます。</p>
 <div class="equation" data-tex="\|F(P)\|^2=4\sum_i P(A_i)=4.">\|F(P)\|^2=4\sum_i P(A_i)=4.</div>
 <p><span class="inline-math" data-tex="F">F</span> の像は球面のうち3成分がすべて正の部分です。実際、この部分の点 <span class="inline-math" data-tex="y=(y_1,y_2,y_3)">y=(y_1,y_2,y_3)</span> に対して <span class="inline-math" data-tex="P(A_i)=y_i^2/4">P(A_i)=y_i^2/4</span> と置けば、確率の和は1で <span class="inline-math" data-tex="F(P)=y">F(P)=y</span> となります。</p>
@@ -1385,9 +1391,10 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{3}u_a g_{ab}u_b\\
 <p>例えば最初の二つの基底では、全4項を書けば <span class="inline-math" data-tex="g_{12}=1\cdot0/p_1+0\cdot1/p_2+0\cdot0/p_3+(-1)(-1)/p_4">g_{12}=1\cdot0/p_1+0\cdot1/p_2+0\cdot0/p_3+(-1)(-1)/p_4</span>。図の初期値なら <span class="inline-math" data-tex="1/0.35\approx2.857">1/0.35\approx2.857</span> です。第1基底を二度入れた場合は <span class="inline-math" data-tex="1/0.20+1/0.35\approx7.857">1/0.20+1/0.35\approx7.857</span> になります。</p>
 
 </details>
-<p>次章では、四つの確率を平方根で変換し、この計量での長さを球面の弧から求めます。</p>
+<p>次章では、この計量で測った長さを使い、四面体の中で二つの分布を結ぶ最短の道を探します。</p>
 </section>
-<section id="four-sphere"><h2>4. 四面体から3次元球面へ</h2>
+<section id="four-sphere"><h2>4. 四面体の中の最短経路を探す</h2>
+<p>第3章の計量で速さを測り、積分すると曲線の長さになります。四面体の中で最短の道を探すために、<a href="#fisher-geodesic">3カテゴリで導いた平方根写像</a>を四つの確率に適用します。</p>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_4">P\in M_4</span><small>平方根を取る前の分布。</small></dd></div>
   <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F(P)\in \mathbb R^4">F(P)\in \mathbb R^4</span><small>平方根写像で出る座標の組。</small></dd></div>
@@ -1692,7 +1699,12 @@ L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
 </details>
 <p>次章では、平均回数によって速さの目盛りが変わることを使い、二つの平均の間の距離を求めます。</p>
 </section>
-<section id="poisson-sphere"><h2>4. 平方根写像とモデル内の距離</h2>
+<section id="poisson-sphere"><h2>4. 平均回数を変えて距離を測る</h2>
+<p>第3章の計量を使い、平均回数を変えながら二つのポアソン分布を結ぶ最短の道を求めます。</p>
+<p>モデルを出発点 <span class="inline-math" data-tex="\lambda_0">\lambda_0</span> から終点 <span class="inline-math" data-tex="\lambda_1">\lambda_1</span> へ動く曲線を <span class="inline-math" data-tex="\lambda(t)">\lambda(t)</span> とすると、第3章の計量で測る速さは <span class="inline-math" data-tex="|\dot\lambda|/\sqrt{\lambda}">|\dot\lambda|/\sqrt{\lambda}</span> です。<span class="inline-math" data-tex="u=2\sqrt\lambda">u=2\sqrt\lambda</span> の微分が <span class="inline-math" data-tex="1/\sqrt\lambda">1/\sqrt\lambda</span> なので、これは <span class="inline-math" data-tex="|\dot u|">|\dot u|</span> に等しくなります。途中で戻らない曲線なら、その積分が <span class="inline-math" data-tex="|u(\lambda_1)-u(\lambda_0)|">|u(\lambda_1)-u(\lambda_0)|</span> です。</p>
+<p>例えば <span class="inline-math" data-tex="\lambda_0=1,\lambda_1=4">\lambda_0=1,\lambda_1=4</span> なら、モデル内の距離は <span class="inline-math" data-tex="|4-2|=2">|4-2|=2</span> です。</p>
+<details id="poisson-sqrt-map">
+<summary>補足　球面全体で測るとどれだけ短くなるか</summary>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_{\rm Poi}">P\in M_{\rm Poi}</span><small>平方根を取る前の分布。</small></dd></div>
   <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F(P)\in \ell^2">F(P)\in \ell^2</span><small>成分を二乗して足した値が有限な数列。</small></dd></div>
@@ -1701,11 +1713,9 @@ L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
 <p>座標ごとの平方根 <span class="inline-math" data-tex="F(P_\lambda)_j=2\sqrt{p_\lambda(j)}">F(P_\lambda)_j=2\sqrt{p_\lambda(j)}</span> を無限に並べます。全成分の二乗和は4です。異なる平均 <span class="inline-math" data-tex="\lambda,\kappa">\lambda,\kappa</span> に対して指数関数の級数を使うと、</p>
 
 <div class="equation" data-tex="\begin{aligned}&amp;\sum_{j=0}^\infty\sqrt{p_\lambda(j)p_\kappa(j)}\\&amp;=e^{-(\lambda+\kappa)/2}\,\textcolor{#8bc5ff}{\underbrace{\sum_{j=0}^\infty\frac{(\sqrt{\lambda\kappa})^j}{j!}}_{\text{指数の級数}}}\\&amp;=e^{-(\lambda+\kappa)/2}\,e^{\sqrt{\lambda\kappa}}\\&amp;=e^{\textcolor{#d9b8ff}{\underbrace{-(\sqrt\lambda-\sqrt\kappa)^2/2}_{\text{指数を平方にまとめる}}}}.\end{aligned}">\sum_{j=0}^\infty\sqrt{p_\lambda(j)p_\kappa(j)}=e^{-(\lambda+\kappa)/2}\sum_{j=0}^\infty\frac{(\sqrt{\lambda\kappa})^j}{j!}=e^{-(\sqrt\lambda-\sqrt\kappa)^2/2}.</div>
-<p>この値は移した2点の角の余弦です。モデル内では計量が <span class="inline-math" data-tex="1/\lambda">1/\lambda</span> なので <span class="inline-math" data-tex="u(\lambda)=2\sqrt\lambda">u(\lambda)=2\sqrt\lambda</span> を使うと速さは <span class="inline-math" data-tex="|\dot u|">|\dot u|</span>。したがってモデル内の距離は <span class="inline-math" data-tex="|u(\kappa)-u(\lambda)|">|u(\kappa)-u(\lambda)|</span> です。</p>
-
 <p>余弦を作るとき、<span class="inline-math" data-tex="F">F</span> の各成分に付く2を二つ掛けた内積は <span class="inline-math" data-tex="4\sum_j\sqrt{p_\lambda(j)p_\kappa(j)}">4\sum_j\sqrt{p_\lambda(j)p_\kappa(j)}</span>。長さの積は <span class="inline-math" data-tex="2\cdot2=4">2\cdot2=4</span> なので、この4が消えます。級数を足した後の指数は <span class="inline-math" data-tex="-(\lambda+\kappa)/2+\sqrt{\lambda\kappa}">-(\lambda+\kappa)/2+\sqrt{\lambda\kappa}</span> で、平方を完成させると <span class="inline-math" data-tex="-(\sqrt\lambda-\sqrt\kappa)^2/2">-(\sqrt\lambda-\sqrt\kappa)^2/2</span> です。</p>
-<p>モデルを出発点 <span class="inline-math" data-tex="\lambda_0">\lambda_0</span> から終点 <span class="inline-math" data-tex="\lambda_1">\lambda_1</span> へ動く曲線を <span class="inline-math" data-tex="\lambda(t)">\lambda(t)</span> とすると、第3章の計量で測る速さは <span class="inline-math" data-tex="|\dot\lambda|/\sqrt{\lambda}">|\dot\lambda|/\sqrt{\lambda}</span> です。<span class="inline-math" data-tex="u=2\sqrt\lambda">u=2\sqrt\lambda</span> の微分が <span class="inline-math" data-tex="1/\sqrt\lambda">1/\sqrt\lambda</span> なので、これは <span class="inline-math" data-tex="|\dot u|">|\dot u|</span> に等しくなります。途中で戻らない曲線なら、その積分が <span class="inline-math" data-tex="|u(\lambda_1)-u(\lambda_0)|">|u(\lambda_1)-u(\lambda_0)|</span> です。</p>
-<p>例えば <span class="inline-math" data-tex="\lambda_0=1,\lambda_1=4">\lambda_0=1,\lambda_1=4</span> なら、モデル内の距離は <span class="inline-math" data-tex="|4-2|=2">|4-2|=2</span> です。球面全体での距離は、上で求めた余弦 <span class="inline-math" data-tex="e^{-(1-2)^2/2}">e^{-(1-2)^2/2}</span> の逆余弦に半径 <span class="inline-math" data-tex="2">2</span> を掛けた <span class="inline-math" data-tex="2\arccos(e^{-1/2})\approx1.84">2\arccos(e^{-1/2})\approx1.84</span> です。同じ端点でも、球面全体ではポアソン分布の像から外れる道を選べます。</p>
+<p>球面全体での距離は、上で求めた余弦 <span class="inline-math" data-tex="e^{-(1-2)^2/2}">e^{-(1-2)^2/2}</span> の逆余弦に半径 <span class="inline-math" data-tex="2">2</span> を掛けた <span class="inline-math" data-tex="2\arccos(e^{-1/2})\approx1.84">2\arccos(e^{-1/2})\approx1.84</span> です。同じ端点でも、球面全体ではポアソン分布の像から外れる道を選べます。</p>
+</details>
 <p><a href="#poisson-dual">モデル内で長さを測ると、平均の平方根が新しい目盛りになりました。次章では、平均回数を表す他の二つの目盛りも導きます。</a></p>
 </section>
 <section id="poisson-dual"><h2>5. 自然座標と期待値座標</h2>
@@ -1713,7 +1723,7 @@ L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_{\rm Poi}">P\in M_{\rm Poi}</span><small>二つの座標で読み直す分布。</small></dd></div>
   <div><dt>座標値</dt><dd><span class="inline-math" data-tex="\theta,\eta\in\mathbb R">\theta,\eta\in\mathbb R</span><small>自然パラメータと期待値座標。どちらも分布を指定する実数または実数の組。</small></dd></div>
 </dl>
-<p>前章の平方根と同じように、平均回数 <span class="inline-math" data-tex="\lambda">\lambda</span> に別の目盛りを付けます。ポアソン分布の確率 <span class="inline-math" data-tex="e^{-\lambda}\lambda^j/j!">e^{-\lambda}\lambda^j/j!</span> に <span class="inline-math" data-tex="\lambda=e^\theta">\lambda=e^\theta</span> を入れます。<span class="inline-math" data-tex="\lambda^j">\lambda^j</span> は <span class="inline-math" data-tex="e^{j\theta}">e^{j\theta}</span>、<span class="inline-math" data-tex="e^{-\lambda}">e^{-\lambda}</span> は <span class="inline-math" data-tex="e^{-e^\theta}">e^{-e^\theta}</span> です。これらを掛けて指数を一つにまとめます。</p>
+<p>前章で使った距離の目盛りに加えて、平均回数 <span class="inline-math" data-tex="\lambda">\lambda</span> に別の目盛りを付けます。ポアソン分布の確率 <span class="inline-math" data-tex="e^{-\lambda}\lambda^j/j!">e^{-\lambda}\lambda^j/j!</span> に <span class="inline-math" data-tex="\lambda=e^\theta">\lambda=e^\theta</span> を入れます。<span class="inline-math" data-tex="\lambda^j">\lambda^j</span> は <span class="inline-math" data-tex="e^{j\theta}">e^{j\theta}</span>、<span class="inline-math" data-tex="e^{-\lambda}">e^{-\lambda}</span> は <span class="inline-math" data-tex="e^{-e^\theta}">e^{-e^\theta}</span> です。これらを掛けて指数を一つにまとめます。</p>
 <div class="equation" data-tex="p_\lambda(j)=\frac1{j!}\exp[j\theta-e^\theta].">p_\lambda(j)=\frac1{j!}\exp[j\theta-e^\theta].</div>
 <p>観測値 <span class="inline-math" data-tex="j">j</span> に掛かる係数が自然座標 <span class="inline-math" data-tex="\theta">\theta</span>、観測値に依存しない引き算の項が正規化関数 <span class="inline-math" data-tex="\psi(\theta)=e^\theta">\psi(\theta)=e^\theta</span> です。統計量 <span class="inline-math" data-tex="j">j</span> の期待値は、第3章で求めた平均回数 <span class="inline-math" data-tex="\lambda">\lambda</span> でした。<span class="inline-math" data-tex="\psi">\psi</span> を一度微分しても同じ値になります。</p>
 <div class="equation" data-tex="\eta=\mathbb E_\lambda[X]=\lambda=\psi^\prime(\theta),\qquad \psi^{\prime\prime}(\theta)=e^\theta=\lambda.">\eta=\mathbb E_\lambda[X]=\lambda=\psi^\prime(\theta),\qquad \psi^{\prime\prime}(\theta)=e^\theta=\lambda.</div>
@@ -2163,12 +2173,8 @@ g_P(U,V)&amp;=\begin{pmatrix}a&amp;b\end{pmatrix}
 </details>
 <p>ここで手に入れたのは、各分布で速度を測るための内積です。次章では、曲線の各点で測った速さを積分して、二つの分布の間の長さを求めます。</p>
 </section>
-<section id="normal-sphere"><h2>4. 平方根写像とモデル内の距離</h2>
-<dl class="symbol-key" aria-label="この節の記号と所属">
-  <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_{\rm N}">P\in M_{\rm N}</span><small>平方根を取る前の分布。</small></dd></div>
-  <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F(P)\in L^2(\mathbb R)">F(P)\in L^2(\mathbb R)</span><small>二乗の積分が有限な関数。</small></dd></div>
-</dl>
-<p>第3章では、一点での速さを求めました。次は同じ平均を持つ二つの分布を結び、曲線全体の長さを測ります。そのあと、密度を平方根で写した球面でも、同じ端点の間を測ります。</p>
+<section id="normal-sphere"><h2>4. 同じ平均を持つ正規分布の間の距離</h2>
+<p>第3章の計量を使い、同じ平均を持つ二つの正規分布を結ぶ最短の道を求めます。途中では平均も標準偏差も変えてよいとして、曲線全体の長さを比べます。</p>
 <h3>正規分布だけを通って結ぶ</h3>
 <p>曲線を <span class="inline-math" data-tex="c(t)=P_{\mu(t),\sigma(t)}">c(t)=P_{\mu(t),\sigma(t)}</span>（<span class="inline-math" data-tex="0\le t\le1">0\le t\le1</span>）とします。時刻 <span class="inline-math" data-tex="t">t</span> の速度の座標成分は <span class="inline-math" data-tex="\dot\mu(t),\dot\sigma(t)">\dot\mu(t),\dot\sigma(t)</span> です。第3章の内積にこの成分を両方の引数として入れ、その平方根を取ると速さです。</p>
 <div class="equation" data-tex="\sqrt{g_{c(t)}(\dot c,\dot c)}
@@ -2212,6 +2218,12 @@ f(t)=\frac{\dot\sigma(t)}{\sigma(t)}
 &amp;=-\log\sigma(0)+\log\sigma(1).
 \end{aligned}">log σ(t) を直線補間すると、変化率 f(t) は端点の対数の差で一定</div>
 <p>上の一行目を指数関数に入れて得る <span class="inline-math" data-tex="\sigma(t)">σ(t)</span> は正で、<span class="inline-math" data-tex="t=0,1">t = 0, 1</span> で元の標準偏差に戻ります。二行目の <span class="inline-math" data-tex="f(t)">f(t)</span> は一定なので、絶対値を取ってから積分しても、積分してから絶対値を取っても同じです。この曲線は二つの等号を満たすので、先ほどの下限がそのまま正規分布の中での最短距離になります。</p>
+<details id="normal-sqrt-map">
+<summary>補足　正規分布の外を通ってよければ、もっと短い道はあるか</summary>
+<dl class="symbol-key" aria-label="この節の記号と所属">
+  <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_{\rm N}">P\in M_{\rm N}</span><small>平方根を取る前の分布。</small></dd></div>
+  <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F(P)\in L^2(\mathbb R)">F(P)\in L^2(\mathbb R)</span><small>二乗の積分が有限な関数。</small></dd></div>
+</dl>
 <h3>球面に写して速さを照合する</h3>
 <p>分布 <span class="inline-math" data-tex="P">P</span> を、観測値 <span class="inline-math" data-tex="x">x</span> ごとに <span class="inline-math" data-tex="F(P)(x)=2\sqrt{p_P(x)}">F(P)(x)=2\sqrt{p_P(x)}</span> を返す関数に写します。関数の長さの二乗を、その二乗の積分で測ると <span class="inline-math" data-tex="\int_{\mathbb R}F(P)(x)^2\,\mathrm dx=4\int_{\mathbb R}p_P(x)\,\mathrm dx=4">\int_{\mathbb R}F(P)(x)^2\,\mathrm dx=4\int_{\mathbb R}p_P(x)\,\mathrm dx=4</span> です。したがって像は半径 <span class="inline-math" data-tex="2">2</span> の球面上にあります。</p>
 <p>第2章の曲線の密度を <span class="inline-math" data-tex="q_t(x)=p_{\gamma(t)}(x)">q_t(x)=p_{\gamma(t)}(x)</span>、その <span class="inline-math" data-tex="t">t</span> 微分を <span class="inline-math" data-tex="\dot q_t(x)">\dot q_t(x)</span> と書きます。平方根を微分すると、写した速度は <span class="inline-math" data-tex="\dot q_t/\sqrt{q_t}">\dot q_t/\sqrt{q_t}</span> です。<span class="inline-math" data-tex="t=0">t=0</span> で、その二乗を積分すれば像の速さの二乗です。</p>
@@ -2228,6 +2240,8 @@ f(t)=\frac{\dot\sigma(t)}{\sigma(t)}
 <figure class="explain-figure"><figcaption>同じ2つの正規分布を結んで測った距離</figcaption><div class="explain-row"><div class="explain-box blue"><span>球面全体で測る</span><strong><span class="inline-math" data-tex="2\arccos(2/\sqrt5)\approx0.9273">2\arccos(2/\sqrt5)\approx0.9273</span></strong></div><div class="explain-box gold"><span>正規分布の族の中だけで測る</span><strong><span class="inline-math" data-tex="\sqrt2\log 2\approx0.9803">\sqrt2\log 2\approx0.9803</span></strong></div></div></figure>
 <p>上の積分が余弦になる理由を確認します。平方根写像の二点の内積は <span class="inline-math" data-tex="\int_{\mathbb R}(2\sqrt{p_P})(2\sqrt{p_Q})\,\mathrm dx=4\int_{\mathbb R}\sqrt{p_Pp_Q}\,\mathrm dx">\int_{\mathbb R}(2\sqrt{p_P})(2\sqrt{p_Q})\,\mathrm dx=4\int_{\mathbb R}\sqrt{p_Pp_Q}\,\mathrm dx</span> です。長さの積も <span class="inline-math" data-tex="2\cdot2=4">2\cdot2=4</span> なので割ると積分だけが残ります。中心角はその逆余弦で、弧の長さは中心角に半径 <span class="inline-math" data-tex="2">2</span> を掛けた値です。</p>
 <p>球面の短い大円弧を正規分布だけでたどれたなら、正規分布の族でもその長さで両端を結べるはずです。この例では距離に差があるので、短い大円弧は途中で <span class="inline-math" data-tex="F(\mathcal M)">F(\mathcal M)</span> から外れます。</p>
+</details>
+<p><a href="#normal-dual">次章では、平均と標準偏差に別の座標を付け、同じ端点を異なる道で結ぶ準備をします。</a></p>
 </section>
 <section id="normal-dual"><h2>5. 自然座標と期待値座標</h2>
 <dl class="symbol-key" aria-label="この節の記号と所属">
@@ -2623,9 +2637,17 @@ D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
 <p>数値で区別すると、たとえば <span class="inline-math" data-tex="k=2,\theta=1">k=2,\theta=1</span> では <span class="inline-math" data-tex="g_{k\theta}=1">g_{k\theta}=1</span>、<span class="inline-math" data-tex="g_{\theta\theta}=2">g_{\theta\theta}=2</span>、<span class="inline-math" data-tex="g_{kk}\approx0.645">g_{kk}\approx0.645</span> です。二つの長さを掛けた値は <span class="inline-math" data-tex="\sqrt{0.645}\sqrt2\approx1.136">\sqrt{0.645}\sqrt2\approx1.136</span>。従って <span class="inline-math" data-tex="\cos\alpha\approx1/1.136=0.880">\cos\alpha\approx1/1.136=0.880</span> で、角度は約 <span class="inline-math" data-tex="28">28</span> 度です。内積 <span class="inline-math" data-tex="1">1</span> と、角度の余弦 <span class="inline-math" data-tex="0.880">0.880</span> は、長さで割る前後の値です。</p>
 
 </details>
-<p>次章では、密度を平方根で球面に移し、形状が同じ二点がなす角を計算します。</p>
+<p>次章では、形状を固定して尺度だけを変えるとき、計量から速さと道の長さを求めます。</p>
 </section>
-<section id="gamma-sphere"><h2>4. 密度の平方根と球面上の角度</h2>
+<section id="gamma-sphere"><h2>4. 形状を固定したときの道の長さ</h2>
+<p>形状が同じ二つのガンマ分布を結びます。まず途中でも形状を一定の k に固定し、変化させるのを尺度だけに絞ります。尺度を θ(t) とし、ドットで t による微分を表します。</p>
+<p>第3章の計量に、形状の変化率がゼロという条件を入れます。尺度の方向の係数は <span class="inline-math" data-tex="k/\theta^2">k/θ²</span> なので、速度を二回入れて平方根を取ります。尺度は正です。</p>
+<div class="equation" data-tex="\sqrt{\frac{k}{\theta(t)^2}\dot\theta(t)^2}=\sqrt{k}\frac{|\dot\theta(t)|}{\theta(t)}=\sqrt{k}\left|\frac{\mathrm d}{\mathrm dt}\log\theta(t)\right|.">速さ = √k × |尺度の対数の変化率|。</div>
+<p>速さを積分すると曲線の長さになります。途中で尺度が増減を繰り返すと、対数の変化は打ち消し合いますが、長さには増加分も減少分も足されます。したがって、端点での対数の差の絶対値に √k を掛けた値が下限です。尺度を一方向に変えれば打ち消しが起きず、その下限に届きます。</p>
+<div class="equation" data-tex="\sqrt{k}\int_0^1\left|\frac{\mathrm d}{\mathrm dt}\log\theta(t)\right|\mathrm dt\ge \sqrt{k}\left|\log\theta(1)-\log\theta(0)\right|.">形状を固定した最短距離は √k × |log θ(1) − log θ(0)|。</div>
+<p>例えば形状が 2、尺度が 1 から 2 なら、形状を固定した道の長さの最小値は <span class="inline-math" data-tex="\sqrt2\log2\approx0.9803">√2 log 2 ≈ 0.9803</span> です。途中で形状を変えてよい場合の経路は、<a href="#gamma-geodesics">第6章で形状と尺度を両方動かして</a>求めます。</p>
+<details id="gamma-sqrt-map">
+<summary>補足　球面上の弧から距離の下限を求める</summary>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_{\Gamma}">P\in M_{\Gamma}</span><small>平方根を取る前の分布。</small></dd></div>
   <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F(P)\in L^2((0,\infty))">F(P)\in L^2((0,\infty))</span><small>二乗の積分が有限な関数。</small></dd></div>
@@ -2643,7 +2665,8 @@ D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
 
 <p>積分で使った尺度を式にしておきます。<span class="inline-math" data-tex="b=2\theta\tau/(\theta+\tau)">b=2\theta\tau/(\theta+\tau)</span> とすると、幾何平均は <span class="inline-math" data-tex="x^{k-1}e^{-x/b}/[\Gamma(k)(\theta\tau)^{k/2}]">x^{k-1}e^{-x/b}/[\Gamma(k)(\theta\tau)^{k/2}]</span> です。<span class="inline-math" data-tex="x=bt">x=bt</span> と置けば積分は <span class="inline-math" data-tex="b^k\Gamma(k)/[\Gamma(k)(\theta\tau)^{k/2}]">b^k\Gamma(k)/[\Gamma(k)(\theta\tau)^{k/2}]</span>。<span class="inline-math" data-tex="b">b</span> の式を入れて約分すると上式になります。</p>
 <p>例えば <span class="inline-math" data-tex="k=2,\theta=1,\tau=2">k=2,\theta=1,\tau=2</span> なら、括弧の中は <span class="inline-math" data-tex="2\sqrt{2}/3">2\sqrt{2}/3</span> です。二乗して <span class="inline-math" data-tex="8/9">8/9</span> が角度の余弦になります。半径は2なので、大円弧の長さは <span class="inline-math" data-tex="2\arccos(8/9)">2\arccos(8/9)</span> です。モデル内部での曲線長との関係は、<a href="#general-sphere">一般論の平方根写像</a>で確認できます。</p>
-<p><a href="#gamma-dual">球面で得た角度は距離の下限を与えます。次章からは、ガンマ分布の中にとどまる道を別の座標で作る準備をします。</a></p>
+</details>
+<p><a href="#gamma-dual">次章では、形状と尺度を表す別の座標を求め、二つの分布を結ぶ道を比較する準備をします。</a></p>
 </section>
 <section id="gamma-dual"><h2>5. 自然座標と期待値座標</h2>
 <dl class="symbol-key" aria-label="この節の記号と所属">
@@ -2767,7 +2790,7 @@ D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
 </object>
 <figcaption>ボックスを押すと対応する節に移動します。<a href="statistical-manifold-roadmap.svg">SVGを別画面で開いて拡大</a></figcaption>
 </figure>
-<table class="explain-table"><caption>具体例のどの章が、一般論のどこに当たるか</caption><thead><tr><th>分布タブ</th><th>一般論</th><th>行う計算</th></tr></thead><tbody><tr><th scope="row">1 · モデル</th><td><a href="#general-model">第1節</a></td><td>何を観測し、何を一つの分布と呼ぶか</td></tr><tr><th scope="row">2 · 接ベクトル</th><td><a href="#general-tangent">第2節</a></td><td>分布を動かす曲線の速度を取る</td></tr><tr><th scope="row">3 · 計量</th><td><a href="#general-fisher">第3節</a></td><td>実際の分布を固定し、予測側でKLを二度微分する</td></tr><tr><th scope="row">4 · 平方根写像</th><td><a href="#general-sphere">第4節</a></td><td>分布を球面に移し、長さがどう測れるかを調べる</td></tr><tr><th scope="row">5 · 双対座標</th><td><a href="#general-exponential">第7・8節</a></td><td>確率・密度を指数型で書き、自然座標と期待値座標を作る</td></tr><tr><th scope="row">6 · 測地線</th><td><a href="#general-connections">第6・9節</a></td><td>同じ端点を結ぶ三つの接続の経路を比べる</td></tr><tr><th scope="row">7 · 有限のKL</th><td><a href="#general-kl-projection">第10節</a></td><td>離れた二分布のKLを計算する。一般論では射影にも用いる</td></tr></tbody></table>
+<table class="explain-table"><caption>具体例のどの章が、一般論のどこに当たるか</caption><thead><tr><th>分布タブ</th><th>一般論</th><th>行う計算</th></tr></thead><tbody><tr><th scope="row">1 · モデル</th><td><a href="#general-model">第1節</a></td><td>何を観測し、何を一つの分布と呼ぶか</td></tr><tr><th scope="row">2 · 接ベクトル</th><td><a href="#general-tangent">第2節</a></td><td>分布を動かす曲線の速度を取る</td></tr><tr><th scope="row">3 · 計量</th><td><a href="#general-fisher">第3節</a></td><td>実際の分布を固定し、予測側でKLを二度微分する</td></tr><tr><th scope="row">4 · 曲線の長さと距離</th><td><a href="#general-sphere">第4節</a></td><td>速さを積分し、モデル内で二点を結ぶ最短の長さを求める</td></tr><tr><th scope="row">5 · 双対座標</th><td><a href="#general-exponential">第7・8節</a></td><td>確率・密度を指数型で書き、自然座標と期待値座標を作る</td></tr><tr><th scope="row">6 · 測地線</th><td><a href="#general-connections">第6・9節</a></td><td>同じ端点を結ぶ三つの接続の経路を比べる</td></tr><tr><th scope="row">7 · 有限のKL</th><td><a href="#general-kl-projection">第10節</a></td><td>離れた二分布のKLを計算する。一般論では射影にも用いる</td></tr></tbody></table>
 <p>一般論の第5節は正規分布による確認です。第7節以降では、確率や密度を指数関数の形で書けるモデルに仮定を絞ります。</p>
 </section>
 
@@ -3163,9 +3186,15 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^d u^a F_{ab}(z_0)u^b.
 \end{aligned}</div>
 <p><span class="inline-math" data-tex="F_{ab}(z_0)">F_{ab}(z_0)</span> を行 <span class="inline-math" data-tex="a">a</span>、列 <span class="inline-math" data-tex="b">b</span> に並べたものが、一致点でのヘッセ行列です。第 <span class="inline-math" data-tex="a">a</span> 座標だけを速度 <span class="inline-math" data-tex="1">1</span> で動かせば、和では <span class="inline-math" data-tex="a">a</span> 行 <span class="inline-math" data-tex="a">a</span> 列だけが残ります。異なる第 <span class="inline-math" data-tex="a,b">a,b</span> 座標を両方速度 <span class="inline-math" data-tex="1">1</span> で動かすと、二つの対角成分と二つの混合成分が出ます。偏微分の順番を交換できるため、対角成分を引いて <span class="inline-math" data-tex="2">2</span> で割れば <span class="inline-math" data-tex="F_{ab}(z_0)">F_{ab}(z_0)</span> が取り出せます。</p>
 <p>先ほど確率・密度から求めた <span class="inline-math" data-tex="g_P(U,U)">g_P(U,U)</span> も、この同じ <span class="inline-math" data-tex="L&#x27;&#x27;(0)">L&#x27;&#x27;(0)</span> です。したがって同じ手順で各成分を取り出せば、<span class="inline-math" data-tex="g_{ab}(P)=F_{ab}(z_0)">g_{ab}(P)=F_{ab}(z_0)</span> です。</p>
-<p>次節では、ここで得た内積を平方根写像で書き換え、一点での速さから曲線全体の長さを測ります。</p>
+<p>次節では、ここで得た内積から各時刻の速さを求め、その速さを積分して曲線全体の長さを測ります。</p>
 </section>
-<section id="general-sphere"><h2>4. 平方根写像と球面</h2>
+<section id="general-sphere"><h2>4. 曲線の長さとモデル内の距離</h2>
+<p>前節のフィッシャー計量は、一点でベクトルの長さを測る規則です。分布を曲線に沿って動かすときは、各時刻で計量を使って速さを測り、その速さを積分して曲線全体の長さを求めます。</p>
+<p>出発点 P と到着点 Q を結ぶ曲線を c(t) とし、0 から 1 まで動かします。その時刻の速度を <span class="inline-math" data-tex="\dot c(t)">ċ(t)</span> と書きます。速さはこの速度を、その点での計量に二回入れて平方根を取った値です。</p>
+<div class="equation" data-tex="\ell_g(c)=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt.">曲線の長さ = 時刻ごとの速さの積分。</div>
+<p>同じ二点を結ぶ道は何本もあります。モデルの中にとどまる曲線を候補にして、それらの長さの下限をフィッシャー・ラオ距離と呼びます。次節では、平均が同じ正規分布を例に下限を求め、その長さで結ぶ道を作ります。</p>
+<details id="general-sqrt-map">
+<summary>補足　平方根写像で球面上に移すと、距離の下限が分かる</summary>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>出発点</dt><dd><span class="inline-math" data-tex="P,Q\in\mathcal M;\quad U,V\in T_P\mathcal M">P,Q\in\mathcal M;\quad U,V\in T_P\mathcal M</span><small>分布と、そのうち点 <span class="inline-math" data-tex="P">P</span> における接ベクトル。</small></dd></div>
   <div><dt>写した点</dt><dd><span class="inline-math" data-tex="F:\mathcal M\to L^2,\quad F(P)\in L^2">F:\mathcal M\to L^2,\quad F(P)\in L^2</span><small>分布を二乗の和や積分が有限な関数の空間に写す。</small></dd></div>
@@ -3230,7 +3259,8 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^d u^a F_{ab}(z_0)u^b.
    =2\arccos\!\left(\mathcal I[\sqrt{p_Pp_Q}]\right).">d_{\mathcal M}(P,Q)\ge 2\omega
    =2\arccos\!\left(\mathcal I[\sqrt{p_Pp_Q}]\right).</div>
 <p>最短の弧が全てモデルの像に入り、その弧をモデル内の曲線に戻せるなら等号が成り立ちます。3結果の全分布では、球面の正の座標を持つ部分がまるごと像です。二つの点を結ぶ短い大円弧もその部分を通るので、等号が成り立ちます。</p>
-<p>次節では、正規分布の二点でこの下限を計算し、分布族の中で実際に測る距離と比べます。</p>
+</details>
+
 </section>
 <section id="general-normal-example"><h2>5. 正規分布で計量と距離を確かめる</h2>
 <dl class="symbol-key" aria-label="この節の記号と所属">
@@ -3271,7 +3301,9 @@ g_{P(t)}(\dot P,\dot P)
  &amp;=\sqrt2\,|\log 2-\log 1|.
 \end{aligned}</div>
 <p><span class="inline-math" data-tex="\mu(t)=0">\mu(t)=0</span>、<span class="inline-math" data-tex="\sigma(t)=1+t">\sigma(t)=1+t</span> とすれば、<span class="inline-math" data-tex="\dot\mu=0">\dot\mu=0</span> で <span class="inline-math" data-tex="\dot\sigma&gt;0">\dot\sigma&gt;0</span> なので二つの不等号はともに等号です。正規分布の族の中での距離は <span class="inline-math" data-tex="\sqrt2\log 2">\sqrt2\log 2</span> です。</p>
-<p>球面上の距離も同じ二点で求めます。前節の余弦に必要なのは二つの密度の積の平方根です。指数では、標準偏差が <span class="inline-math" data-tex="1">1</span> の密度から <span class="inline-math" data-tex="-x^2/2">-x^2/2</span>、標準偏差が <span class="inline-math" data-tex="2">2</span> の密度から <span class="inline-math" data-tex="-x^2/8">-x^2/8</span> が出ます。足してから平方根を取るので、指数をさらに <span class="inline-math" data-tex="2">2</span> で割ります。</p>
+<details id="general-normal-sphere-comparison">
+<summary>補足　同じ端点を球面上で結ぶ</summary>
+<p>球面上の距離も同じ二点で求めます。<a href="#general-sqrt-map">平方根写像の補足で求めた余弦</a>に必要なのは二つの密度の積の平方根です。指数では、標準偏差が <span class="inline-math" data-tex="1">1</span> の密度から <span class="inline-math" data-tex="-x^2/2">-x^2/2</span>、標準偏差が <span class="inline-math" data-tex="2">2</span> の密度から <span class="inline-math" data-tex="-x^2/8">-x^2/8</span> が出ます。足してから平方根を取るので、指数をさらに <span class="inline-math" data-tex="2">2</span> で割ります。</p>
 <div class="equation" data-tex="\begin{aligned}
 \sqrt{p_P(x)p_Q(x)}
  &amp;=\sqrt{\frac{1}{\sqrt{2\pi}}\frac1{2\sqrt{2\pi}}}
@@ -3289,7 +3321,8 @@ g_{P(t)}(\dot P,\dot P)
  =\frac2{\sqrt5}.">\int_{\mathbb R}\sqrt{p_P(x)p_Q(x)}\,\mathrm dx
  =\frac1{2\sqrt\pi}\frac4{\sqrt5}\sqrt\pi
  =\frac2{\sqrt5}.</div>
-<p>前節の式に入れると、球面上の距離は <span class="inline-math" data-tex="2\arccos(2/\sqrt5)\approx0.927">2\arccos(2/\sqrt5)\approx0.927</span> です。正規分布の族の中での距離 <span class="inline-math" data-tex="\sqrt2\log2\approx0.980">\sqrt2\log2\approx0.980</span> より短くなります。ほかの端点や図は<a href="#normal-sphere">正規分布の平方根写像の章</a>で確認できます。</p>
+<p>その式に入れると、球面上の距離は <span class="inline-math" data-tex="2\arccos(2/\sqrt5)\approx0.927">2\arccos(2/\sqrt5)\approx0.927</span> です。正規分布の族の中での距離 <span class="inline-math" data-tex="\sqrt2\log2\approx0.980">\sqrt2\log2\approx0.980</span> より短くなります。ほかの端点や図は<a href="#normal-sphere">正規分布の平方根写像の章</a>で確認できます。</p>
+</details>
 <p>ここまでで、何を長さと呼び、どの経路で最短にできるかを見ました。次節では、曲線の途中で速度を平行に運ぶ規則を変えると、同じ端点を結ぶ道がどう変わるか考えます。</p>
 </section>
 <section id="general-connections"><h2>6. 接続を選ぶと測地線が決まる</h2>
@@ -3628,7 +3661,7 @@ z^a(t)&amp;=(1-t)z^a(0)+tz^a(1).
   =\nabla_{e_a}(\nabla_{e_b}e_j)-\nabla_{e_b}(\nabla_{e_a}e_j).">R(e_a,e_b)e_j
   =\nabla_{e_a}(\nabla_{e_b}e_j)-\nabla_{e_b}(\nabla_{e_a}e_j).</div>
 <p>内側の共変微分はいずれも零ベクトル場なので、外側で微分してもゼロです。指数接続では自然座標、混合接続では期待値座標がこの条件を満たします。全ての基底の組でゼロなので、どちらの接続も曲率はゼロです。</p>
-<p>一方、三角形のモデルのフィッシャー計量は、第4節の平方根写像で半径 <span class="inline-math" data-tex="2">2</span> の球面の計量に移ります。半径が <span class="inline-math" data-tex="r">r</span> の球面のガウス曲率は <span class="inline-math" data-tex="1/r^2">1/r^2</span> なので、この計量のレヴィ＝チヴィタ接続で測る曲率は <span class="inline-math" data-tex="1/2^2=1/4">1/2^2=1/4</span> です。同じ三角形でも、どの接続で測るかで二つの共変微分の計算が変わります。</p>
+<p>一方、三角形のモデルのフィッシャー計量は、第4節の<a href="#general-sqrt-map">平方根写像の補足</a>で見たように、半径 <span class="inline-math" data-tex="2">2</span> の球面の計量に移ります。半径が <span class="inline-math" data-tex="r">r</span> の球面のガウス曲率は <span class="inline-math" data-tex="1/r^2">1/r^2</span> なので、この計量のレヴィ＝チヴィタ接続で測る曲率は <span class="inline-math" data-tex="1/2^2=1/4">1/2^2=1/4</span> です。同じ三角形でも、どの接続で測るかで二つの共変微分の計算が変わります。</p>
 <p>最後の節では、端点を二つ指定する代わりに、予測の候補だけを制約で指定します。その中でKLが最小になる点を探します。</p>
 </section>
 <section id="general-kl-projection"><h2>10. KLによる射影とピタゴラスの等式</h2>

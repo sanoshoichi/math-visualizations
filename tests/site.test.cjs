@@ -253,6 +253,14 @@ function checkNormal(window) {
   assert.match(get(window, '[data-normal-sigma-formula]').textContent, /√2 \/ 2\.00 ≈/);
   changeHash(window, 'normal-kl-chain-rule');
   assert.equal(get(window, '#chapter-select').value, 'normal-metric');
+  assert.equal(get(window, '#normal-sqrt-map').open, false);
+  changeHash(window, 'normal-sqrt-map');
+  assert.equal(get(window, '#chapter-select').value, 'normal-sphere');
+  assert.equal(get(window, '#normal-sqrt-map').open, true);
+  changeHash(window, 'general-sqrt-map');
+  assert.equal(get(window, '#general-course').hidden, false);
+  assert.equal(get(window, '#chapter-select').value, 'general-sphere');
+  assert.equal(get(window, '#general-sqrt-map').open, true);
 }
 
 test('relativity figure uses the boost and switches the event order', () =>

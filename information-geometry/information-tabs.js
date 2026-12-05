@@ -30,7 +30,7 @@
       activePanel = panel;
     }
 
-    for (let parent = target?.parentElement; parent && parent !== panel; parent = parent.parentElement) {
+    for (let parent = target; parent && parent !== panel; parent = parent.parentElement) {
       if (parent.tagName === 'DETAILS') parent.open = true;
     }
     const chapter = target?.closest('.information-course > section[id]');
