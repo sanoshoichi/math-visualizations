@@ -310,3 +310,105 @@ test('category geodesic figures show the second probability at the midpoint', ()
     assert.deepEqual(values, [exponential, mixture, metric].map(value => value.toFixed(3)), id);
   }
 });
+
+test('every current lesson is one link from the three routes or the comparison', () => {
+  const doc = pages.get('index.html').window.document;
+  const links = [...doc.querySelectorAll('.routes a, .reading a')].map(a =>
+    relative(root, localPath(new URL(a.href))));
+  for (const [name, dom] of pages) {
+    if (name === archive || name === 'index.html' || dom.window.document.querySelector('[http-equiv=refresh]')) continue;
+    assert.ok(links.includes(name), name);
+  }
+  for (const {window} of pages.values()) {
+    for (const item of window.document.querySelectorAll('figure.snapshot')) {
+      assert.ok(item.querySelector('svg[role=img][aria-label]'));
+      assert.ok(item.querySelector('figcaption')?.textContent.trim());
+    }
+  }
+});
+
+test('all distribution tabs render on demand and explain the plotted KL values', () =>
+  runPage('information-geometry/index.html', window => {
+    // Values for Gamma use log Γ from Python math.lgamma and ψ(2) = 1 − Euler's constant.
+    const gamma = new Map([[-1, .11181460173974334], [0, 0], [.5, .021492500805538384], [1, .08016469138431165]]);
+    function category(p, t) {
+      const predicted = [...p];
+      predicted[0] += .1*t;
+      predicted[p.length-1] -= .1*t;
+      return p.reduce((sum, weight, i) => sum + weight*Math.log(weight/predicted[i]), 0);
+    }
+    const examples = [
+      ['binomial', 'kl-direction', t => 4*category([.4,.6], t), 1/6],
+      ['simplex', 'fisher-geodesic', t => category([.2,.3,.5], t), .07],
+      ['four', 'four-sphere', t => category([.2,.3,.1,.4], t), .075],
+      ['poisson', 'poisson-sphere', t => 2*Math.log(2/(2+.4*t))+.4*t, .08],
+      ['normal', 'normal-sphere', t => Math.log(1+.2*t)+(1+(.3*t)**2)/(2*(1+.2*t)**2)-.5, .17],
+      ['gamma', 'gamma-sphere', t => gamma.get(t), .04*(Math.PI**2/6+3)]
+    ];
+    for (const [tab, hash, loss, metric] of examples) {
+      changeHash(window, hash);
+      const panel = get(window, '#' + tab + '-course');
+      assert.equal(panel.hidden, false);
+      assert.ok(panel.querySelector('.katex'));
+      const input = panel.querySelector('#shift-' + tab);
+      const work = input.closest('figure').querySelector('.substitution');
+      for (const t of [.5, -1, 0, 1]) {
+        setRange(window, input, t);
+        const lines = work.textContent.split('\n');
+        assert.ok(lines[0].includes(t.toFixed(2)), tab);
+        assert.equal(lines.at(-2), '≈ ' + loss(t).toFixed(6) + ' nat', tab + ' at ' + t);
+        assert.ok(lines.at(-1).endsWith((metric*t*t/2).toFixed(6) + ' nat'), tab);
+      }
+    }
+    changeHash(window, 'distance-symmetry');
+    assert.equal(get(window, '#chapter-select').value, 'general-sphere');
+    assert.ok(get(window, '#general-sphere .katex'));
+    assert.equal(window.document.querySelectorAll('.math-error').length, 0);
+  }));
+
+test('the robot position, velocity and substitution change together, including straight motion', () =>
+  runPage('differential-geometry/lie-groups/index.html', window => {
+    const work = get(window, '[data-twist-work]');
+    const x = Math.sin(1.2)/.8, y = (1-Math.cos(1.2))/.8;
+    assert.equal(get(window,'[data-world-pos]').textContent, '(' + x.toFixed(2) + ', ' + y.toFixed(2) + ')');
+    assert.ok(work.textContent.includes(x.toFixed(2)));
+    setRange(window, get(window, '#twist-heading'), 90);
+    setRange(window, get(window, '#twist-omega'), 0);
+    assert.equal(get(window,'[data-world-pos]').textContent, '(0.00, 1.50)');
+    assert.match(work.textContent, /vt sin θ₀.*1\.50/);
+    assert.doesNotMatch(work.textContent, /v\/ω/);
+    assert.equal(get(window,'[data-world-speed]').textContent, '(0.00, 1.00)');
+  }));
+
+test('the circle and sphere decompose the derivative into the displayed components', () =>
+  runPage('differential-geometry/covariant-derivative/index.html', window => {
+    assert.match(get(window, '#circle-work').textContent, /f′T = 0 cos/);
+    setRange(window, get(window, '#theta'), 0);
+    setRange(window, get(window, '#a'), .4);
+    assert.match(get(window, '#circle-work').textContent, /通常の微分.*\(-1\.000, 0\.400\)/);
+    changeHash(window, 'sphere');
+    const work = get(window, '[data-sphere-work]');
+    assert.match(work.textContent, /0\.707\) B/);
+    setRange(window, get(window, '[data-input="latitude"]'), 30);
+    assert.match(work.textContent, /0\.500\) B/);
+    assert.match(work.textContent, /−f cos φ N ≈ \(-0\.866\)/);
+  }));
+
+test('the ten geometry figures show the calculation beside each reading', () =>
+  runPage('differential-geometry/general-relativity/index.html', window => {
+    const figures = window.document.querySelectorAll('[data-gr-lab]');
+    assert.equal(figures.length, 10);
+    for (const figure of figures) {
+      const input = figure.querySelector('input');
+      for (const value of [input.value, input.min, input.max]) {
+        setRange(window, input, value);
+        const steps = [...figure.querySelectorAll('dt small')];
+        assert.equal(steps.length, figure.querySelectorAll('dd').length);
+        assert.ok(steps.some(item => item.textContent.includes(input.value)), figure.dataset.grLab);
+        assert.ok(steps.every(item => !item.textContent.includes('undefined')));
+      }
+    }
+    setRange(window, get(window, '#slider-ricci'), 2);
+    const scalar = get(window, '[data-gr-lab=ricci] dd:last-child');
+    assert.equal(scalar.textContent, (2 / (2**2)).toFixed(3));
+  }));

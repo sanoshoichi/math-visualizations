@@ -2,6 +2,8 @@
 function render(root = document) {
   if (!window.katex) return;
   for (const element of root.querySelectorAll("[data-tex]")) {
+    // Distribution tabs render on first selection to keep the initial page light.
+    if (root === document && element.closest('.information-course')) continue;
     if (element.querySelector(".katex")) continue;
     try {
       window.katex.render(element.dataset.tex, element, {

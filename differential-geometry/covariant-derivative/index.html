@@ -57,7 +57,7 @@
 .tab-list{display:flex;gap:.5rem;margin:1rem 0}
 .tab-list button{min-height:44px;padding:.35rem .7rem;font:inherit}
 .tab-list button[aria-selected=true]{font-weight:bold;border-bottom:3px solid currentColor}
-</style><link rel="stylesheet" href="../../assets/figure-theme.css">
+</style><link rel="stylesheet" href="../../assets/figure-theme.css?v=steps">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="../../assets/lesson.js"></script>
@@ -65,6 +65,28 @@
 </head><body><main>
 <nav><a href="../../">数学の可視化一覧</a></nav>
 <h1>共変微分</h1>
+<figure class="snapshot">
+<strong>同じ長さの矢印を円に沿って動かす</strong>
+<svg viewBox="0 0 320 141" role="img" aria-label="同じ長さの矢印を円に沿って動かす">
+<path d="M34 28A83 83 0 0 1 117 111" fill="none" stroke="var(--muted)" stroke-width="1.7"/>
+<path d="M117 111L117 55" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M120.7 62.1L117 55L113.3 62.1" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M92.69 52.31L53.09 12.71" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M60.7 15.1L53.09 12.71L55.5 20.3" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<circle cx="117" cy="111" r="4" fill="var(--blue)"/><circle cx="92.69" cy="52.31" r="4" fill="var(--blue)"/><text x="68" y="129" text-anchor="middle" style="fill:var(--ink)">円に沿った移動</text>
+<path d="M245 94L245 38" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M248.7 45.1L245 38L241.3 45.1" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M245 94L205.4 54.4" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M213.0 56.8L205.4 54.4L207.8 62.0" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M245 38L205.4 54.4" fill="none" stroke="var(--gold)" stroke-width="2.4"/>
+<path d="M210.5 48.3L205.4 54.4L213.4 55.1" fill="none" stroke="var(--gold)" stroke-width="2.4"/>
+<text x="240" y="129" text-anchor="middle" style="fill:var(--ink)">始点を重ねた図</text>
+<text x="200" y="32" text-anchor="middle" style="fill:var(--gold)">差</text>
+
+</svg>
+<figcaption>円の右端から反時計回りに進みます。右図の金色の矢印は、初めの矢印の先端から移動後の先端へ向かう差です。下の図で変動幅をゼロにすると、長さが一定でも向きが変わる様子を追えます。</figcaption>
+</figure>
+
 <div class="tab-list" role="tablist" aria-label="共変微分の例">
 <button type="button" id="circle-tab" role="tab" aria-controls="circle-panel" aria-selected="true">単位円 <span class="inline-math" data-tex="S^{1}">S¹</span></button>
 <button type="button" id="sphere-tab" role="tab" aria-controls="sphere-panel" aria-selected="false" tabindex="-1">単位球面 <span class="inline-math" data-tex="S^{2}">S²</span></button>
@@ -88,6 +110,7 @@
 <circle id="point" r="3" fill="currentColor"/>
 </svg>
 <div class="figure-legend" role="group" aria-label="図の凡例"><strong>凡例</strong><ul><li><span class="figure-key arrow" style="--key:var(--vector)" aria-hidden="true"></span><span>接ベクトル <span class="inline-math" data-tex="Y">Y</span></span></li><li><span class="figure-key arrow" style="--key:var(--tangent)" aria-hidden="true"></span><span>共変微分（接線成分）</span></li><li><span class="figure-key dash arrow" style="--key:var(--normal)" aria-hidden="true"></span><span>法線成分</span></li><li><span class="figure-key arrow" style="--key:var(--ink)" aria-hidden="true"></span><span>通常の微分</span></li><li><span class="figure-key point" style="--key:var(--ink)" aria-hidden="true"></span><span>点 <span class="inline-math" data-tex="P">P</span></span></li><li><span class="figure-key dash" style="--key:var(--muted)" aria-hidden="true"></span><span>接線と分解の補助線</span></li></ul></div>
+<output class="substitution" id="circle-work"></output>
 <p id="observation" aria-live="polite"></p>
 <table>
 <thead><tr><th scope="col">平面上の成分</th><th scope="col"><span class="inline-math" data-tex="x"><i>x</i></span></th><th scope="col"><span class="inline-math" data-tex="y"><i>y</i></span></th></tr></thead>
@@ -148,6 +171,16 @@
       </tbody>
     </table>
   </div>
+<output data-sphere-work class="substitution"></output>
+<details><summary>東を向く矢印に、なぜ北向きの変化が出る？</summary>
+<p>経度 θ の点で、東と北を向く単位ベクトルを E と B、外向きの単位法線を N とします。水平面で経度 θ の方向を向く単位ベクトルを H、真上を Z と書きます。</p>
+<div class="equation" data-tex="\begin{aligned}H&amp;=(\cos\theta,\sin\theta,0),\\Z&amp;=(0,0,1),\\E&amp;=(-\sin\theta,\cos\theta,0),\\N&amp;=\cos\phi\,H+\sin\phi\,Z,\\B&amp;=-\sin\phi\,H+\cos\phi\,Z.\end{aligned}">\begin{aligned}H&amp;=(\cos\theta,\sin\theta,0),\\Z&amp;=(0,0,1),\\E&amp;=(-\sin\theta,\cos\theta,0),\\N&amp;=\cos\phi\,H+\sin\phi\,Z,\\B&amp;=-\sin\phi\,H+\cos\phi\,Z.\end{aligned}</div>
+<p>緯度 φ を固定し、経度で微分します。<span class="inline-math" data-tex="E'=-H">E'=-H</span> を北と法線に分けると、Z の係数は相殺されます。</p>
+<div class="equation" data-tex="\begin{aligned}\sin\phi\,B-\cos\phi\,N&amp;=-(\sin^2\phi+\cos^2\phi)H\\&amp;\quad+(\sin\phi\cos\phi-\cos\phi\sin\phi)Z\\&amp;=-H=E'.\end{aligned}">\begin{aligned}\sin\phi\,B-\cos\phi\,N&amp;=-(\sin^2\phi+\cos^2\phi)H\\&amp;\quad+(\sin\phi\cos\phi-\cos\phi\sin\phi)Z\\&amp;=-H=E'.\end{aligned}</div>
+<p>長さを <span class="inline-math" data-tex="f=1+a\sin\theta">f=1+a\sin\theta</span> とすれば <span class="inline-math" data-tex="Y=fE">Y=fE</span> です。積の微分で</p>
+<div class="equation" data-tex="\begin{aligned}Y'&amp;=f'E+fE'\\&amp;=\underbrace{f'E+f\sin\phi\,B}_{\text{接平面}}-\underbrace{f\cos\phi\,N}_{\text{法線方向の分}}.\end{aligned}">\begin{aligned}Y'&amp;=f'E+fE'\\&amp;=\underbrace{f'E+f\sin\phi\,B}_{\text{接平面}}-\underbrace{f\cos\phi\,N}_{\text{法線方向の分}}.\end{aligned}</div>
+<p>変動幅をゼロにしても、赤道を離れると北向きの成分が残ります。南半球では負、つまり南向きです。</p>
+</details>
   <details class="sphere-values sphere-coordinate text-small tabular-nums">
     <summary>球面座標の計算 <span class="sphere-gamma"><span class="inline-math" data-tex="\Gamma ^{\phi}_{\theta \theta} =">Γ<sup><i>φ</i></sup><sub><i>θθ</i></sub> =</span> <output data-gamma="phi-theta-theta"></output></span></summary>
     <table aria-label="球面座標基底での成分。経度をラジアンで微分">
@@ -169,8 +202,12 @@
 <p>二本は直交する。点 <span class="inline-math" data-tex="P">P</span> で各二本の内積を取れば計量の成分を得る。経度方向の矢印の長さは <span class="inline-math" data-tex="\cos\phi">cos φ</span>、緯度方向は 1。<a href="../general-relativity/#sphere-basis">本編の座標基底の図</a>と比べると、本編の余緯度はこの図の <span class="inline-math" data-tex="\pi/2-\phi">π/2 − φ</span>、本編の経度はこの図の <span class="inline-math" data-tex="\theta">θ</span> に当たる。</p>
       <p>単位球面の計量成分は次のとおり。</p><div class="display-equation" data-tex="g_{\theta \theta} = \cos ^{2}\phi ,\quad g_{\phi \phi} = 1,\quad g_{\theta \phi} = 0"><span><i>g</i><sub><i>θθ</i></sub> = cos²<i>φ</i></span>、<span><i>g</i><sub><i>φφ</i></sub> = 1</span>、<span><i>g</i><sub><i>θφ</i></sub> = 0</span></div>
       <div class="display-equation" data-tex="\begin{aligned}\Gamma^\phi_{\theta\theta}&amp;=-\tfrac12\,\textcolor{#8bc5ff}{\underbrace{\partial_\phi g_{\theta\theta}}_{\text{経度方向の計量を微分}}}\\&amp;=-\tfrac12\bigl(\textcolor{#ff9aaf}{\underbrace{-2\sin\phi\cos\phi}_{\text{余弦の二乗の微分}}}\bigr)\\&amp;=\sin\phi\cos\phi\end{aligned}">Γ<sup><i>φ</i></sup><sub><i>θθ</i></sub> = −½ ∂<sub><i>φ</i></sub><i>g</i><sub><i>θθ</i></sub> = sin<i>φ</i> cos<i>φ</i></div>
-      <div class="display-equation" data-tex="\Gamma ^{\theta}_{\theta \phi} = \tfrac12  g^{\theta \theta} \partial _{\phi}g_{\theta \theta} = -\tan \phi">Γ<sup><i>θ</i></sup><sub><i>θφ</i></sub> = ½ <i>g</i><sup><i>θθ</i></sup> ∂<sub><i>φ</i></sub><i>g</i><sub><i>θθ</i></sub> = −tan<i>φ</i></div>
-      <p>緯度を固定して経度だけを変える。接ベクトルの座標成分を次のように表す。</p><div class="display-equation" data-tex="Y^{\theta} = f / \cos \phi ,\quad Y^{\phi} = 0,\quad f = 1 + a \sin \theta"><span><i>Y</i><sup><i>θ</i></sup> = <i>f</i> / cos<i>φ</i></span>、<span><i>Y</i><sup><i>φ</i></sup> = 0</span>、<span><i>f</i> = 1 + <i>a</i> sin<i>θ</i></span></div>
+      <p>計量行列は対角なので、<span class="inline-math" data-tex="g^{\theta\theta}=1/\cos^2\phi">g^{\theta\theta}=1/\cos^2\phi</span>。同じ偏微分を使うと</p>
+<div class="equation" data-tex="\begin{aligned}\Gamma^\theta_{\theta\phi}&amp;=\tfrac12 g^{\theta\theta}\partial_\phi g_{\theta\theta}\\&amp;=\frac{-2\sin\phi\cos\phi}{2\cos^2\phi}\\&amp;=-\frac{\sin\phi}{\cos\phi}=-\tan\phi.\end{aligned}">\begin{aligned}\Gamma^\theta_{\theta\phi}&amp;=\tfrac12 g^{\theta\theta}\partial_\phi g_{\theta\theta}\\&amp;=\frac{-2\sin\phi\cos\phi}{2\cos^2\phi}\\&amp;=-\frac{\sin\phi}{\cos\phi}=-\tan\phi.\end{aligned}</div>
+<p>経度方向の基底の長さが <span class="inline-math" data-tex="\cos\phi">\cos\phi</span> なので、東向きの単位ベクトルは <span class="inline-math" data-tex="E=e_\theta/\cos\phi">E=e_\theta/\cos\phi</span>。したがって <span class="inline-math" data-tex="Y=fE">Y=fE</span> の経度成分は長さ f をその基底の長さで割った値です。</p>
+<p>緯度を固定して経度だけを変える。接ベクトルの座標成分を次のように表す。</p><div class="display-equation" data-tex="Y^{\theta} = f / \cos \phi ,\quad Y^{\phi} = 0,\quad f = 1 + a \sin \theta"><span><i>Y</i><sup><i>θ</i></sup> = <i>f</i> / cos<i>φ</i></span>、<span><i>Y</i><sup><i>φ</i></sup> = 0</span>、<span><i>f</i> = 1 + <i>a</i> sin<i>θ</i></span></div>
+<p>経度が変わる速さは1、緯度は0です。経度成分の補正は <span class="inline-math" data-tex="\Gamma^\theta_{\theta\theta}=0">\Gamma^\theta_{\theta\theta}=0</span> と <span class="inline-math" data-tex="Y^\phi=0">Y^\phi=0</span> のため、どちらの項も消えます。</p>
+<div class="equation" data-tex="\Gamma^\theta_{\theta\theta}Y^\theta+\Gamma^\theta_{\theta\phi}Y^\phi=0\cdot Y^\theta+(-\tan\phi)\cdot0.">\Gamma^\theta_{\theta\theta}Y^\theta+\Gamma^\theta_{\theta\phi}Y^\phi=0\cdot Y^\theta+(-\tan\phi)\cdot0.</div>
       <div class="display-equation" data-tex="(\mathrm D Y/d\theta )^{\theta} = \mathrm d Y^{\theta}/d\theta  + 0 = f&#x27; / \cos \phi">(D<i>Y</i>/d<i>θ</i>)<sup><i>θ</i></sup> = d<i>Y</i><sup><i>θ</i></sup>/d<i>θ</i> + 0 = <i>f</i>′ / cos<i>φ</i></div>
       <div class="display-equation" data-tex="\begin{aligned}\left(\frac{\mathrm DY}{\mathrm d\theta}\right)^\phi&amp;=\textcolor{#ffd479}{\underbrace{0}_{\text{成分の微分}}}+\textcolor{#d9b8ff}{\underbrace{\Gamma^\phi_{\theta\theta}Y^\theta}_{\text{基底の変化}}}\\&amp;=(\sin\phi\cos\phi)\frac{f}{\cos\phi}\\&amp;=f\sin\phi\end{aligned}">(D<i>Y</i>/d<i>θ</i>)<sup><i>φ</i></sup> = 0 + Γ<sup><i>φ</i></sup><sub><i>θθ</i></sub> <i>Y</i><sup><i>θ</i></sup> = <i>f</i> sin<i>φ</i></div>
       <p>現在の設定を <span class="inline-math" data-tex="\phi"><i>φ</i></span> 成分の式に代入する。</p><div class="display-equation"><output data-phi-equation></output></div>
@@ -182,6 +219,7 @@
     </div>
   </details>
 </section></section>
+<p><a href="../surface-curvature/">次は、面の外に向く成分から曲がり方を読む →</a></p>
 </main>
 <script>
 const examples = ["circle", "sphere"];
@@ -253,6 +291,17 @@ function draw(){
   }
   get("angle").textContent=angle.value+"°";
   get("amplitude").textContent=a.toFixed(1);
+  const pair = v => '(' + v.map(x => (Math.abs(x)<.0005 ? 0 : x).toFixed(3)).join(', ') + ')';
+  get("circle-work").textContent = [
+    'θ = ' + angle.value + '°、a = ' + a.toFixed(1) + '（微分はラジアン）',
+    '外向き N = (cos θ, sin θ) ≈ ' + pair(normal),
+    '接線 T = (−sin θ, cos θ) ≈ ' + pair(tangent),
+    'f = 1 + ' + a + ' × sin(' + angle.value + '°) ≈ ' + f.toFixed(3),
+    'Y = f T ≈ ' + pair(vectors.vector),
+    '接線成分 f′T = ' + a + ' cos(' + angle.value + '°) T ≈ ' + pair(t),
+    '法線成分 −f N ≈ ' + pair(n),
+    '通常の微分 f′T − f N ≈ ' + pair(vectors.derivative)
+  ].join('\n');
   get("observation").textContent=zero ? "この点では共変微分はゼロ。通常の微分と法線成分は重なる。" : "通常の微分を破線の接線へ正射影すると、共変微分が得られる。";
 }
 for (const input of [angle,amplitude]) input.addEventListener("input",draw);
@@ -346,6 +395,20 @@ draw();
     find('[data-out="amplitude"]').textContent = a.toFixed(1);
     find("[data-length]").textContent = format(length);
     find("[data-length-range]").textContent = (1 - a).toFixed(1) + "〜" + (1 + a).toFixed(1);
+    const triple = v => '(' + v.map(format).join(', ') + ')';
+    find('[data-sphere-work]').textContent = [
+      'θ = ' + longitude.value + '°、φ = ' + latitude.value + '°（微分はラジアン）',
+      '長さ f = 1 + ' + a + ' sin(' + longitude.value + '°) ≈ ' + format(length),
+      '東 E = (−sin θ, cos θ, 0) ≈ ' + triple(east),
+      '北 B = (−sin φ cos θ, −sin φ sin θ, cos φ) ≈ ' + triple(north),
+      '外向き N = 位置 γ ≈ ' + triple(p),
+      'Y = f E ≈ ' + triple(y),
+      'f′ = ' + a + ' cos(' + longitude.value + '°) ≈ ' + format(lengthRate),
+      '接平面 f′E + f sin φ B',
+      '≈ (' + format(lengthRate) + ') E + (' + format(length*s) + ') B ≈ ' + triple(tangent),
+      '法線 −f cos φ N ≈ (' + format(-length*c) + ') N ≈ ' + triple(normal),
+      '通常の微分 ≈ ' + triple(tangent) + ' + ' + triple(normal) + ' ≈ ' + triple(derivative)
+    ].join('\n');
     const gammaPhiThetaTheta = s * c;
     const yTheta = length / c;
     const coordinateRate = lengthRate / c;

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>測地線 — 一般相対性理論</title>
   <meta name="description" content="二次元時空の測地線方程式から慣性運動とローレンツ・ブーストを導く。">
-  <link rel="stylesheet" href="../../assets/lesson.css">
-  <link rel="stylesheet" href="../../assets/figure-theme.css">
+  <link rel="stylesheet" href="../../assets/lesson.css?v=walk1">
+  <link rel="stylesheet" href="../../assets/figure-theme.css?v=steps">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
   <link rel="stylesheet" href="../../assets/math-layout.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -19,8 +19,26 @@
 <p><a href="../mechanics/">解析力学とのアナロジー</a>で、ラグランジュ方程式から測地線方程式が出るところを確認できます。</p>
 <article id="geodesic">
 <h2>測地線</h2>
-<p>一般の測地線方程式から始め、時間1次元・空間1次元では、時刻と位置の二本の式がどう出てくるかをたどる。</p>
+<figure class="snapshot">
+<strong>自由に進むとき、何をゼロと置く？</strong>
+<svg viewBox="0 0 320 148" role="img" aria-label="自由に進むとき、何をゼロと置く？">
+<path d="M25 120H302 M46 134V12" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M46 120L266 20" fill="none" stroke="var(--green)" stroke-width="2.2"/>
+<path d="M46 120L123 85" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M118.1 91.3L123 85L115.0 84.6" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M156 70L233 35" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M228.1 41.3L233 35L225.0 34.6" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<circle cx="46" cy="120" r="4" fill="var(--blue)"/><circle cx="156" cy="70" r="4" fill="var(--blue)"/><text x="88" y="129" text-anchor="middle" style="fill:var(--ink)">出発</text>
+<text x="143" y="55" text-anchor="middle" style="fill:var(--ink)">途中</text>
+<text x="282" y="137" text-anchor="middle" style="fill:var(--ink)">位置</text>
+<text x="23" y="17" text-anchor="middle" style="fill:var(--ink)">時刻</text>
+<text x="229" y="85" text-anchor="middle" style="fill:var(--blue)">同じ速度</text>
 
+</svg>
+<figcaption>平坦な時空を慣性座標で見た例です。等しい時間に同じだけ進むので、二本の青い矢印は始点を重ねると一致します。</figcaption>
+</figure>
+<p>基底が場所によって変わると、矢印の成分の差だけでは変化を判定できません。そこで基底の変化も足した加速度をゼロと置きます。その式が測地線方程式です。</p>
+<nav class="short-route"><a href="#general-equation">成分と基底の微分を追う</a><a href="#minkowski-metric">まず二人の世界線を比べる</a><a href="#inertial-motion">直線に戻る計算を見る</a></nav>
 <section aria-labelledby="general-equation">
 <h3 id="general-equation">1. 一般の測地線方程式</h3>
 <p>時空を <span class="inline-math" data-tex="M">M</span>、時間のパラメータが動く区間を <span class="inline-math" data-tex="I\subset\mathbb R">I ⊂ ℝ</span> とする。世界線 <span class="inline-math" data-tex="\gamma:I\to M">γ : I → M</span> は、一つの値 <span class="inline-math" data-tex="\lambda\in I">λ ∈ I</span> に一つの事象 <span class="inline-math" data-tex="p=\gamma(\lambda)\in M">p = γ(λ) ∈ M</span> を対応させる。局所座標関数 <span class="inline-math" data-tex="x^\mu">x^μ</span> は事象に数を付ける。第 <span class="inline-math" data-tex="\mu">μ</span> 座標の速度は次の二つの写像を順にたどった値の微分である。</p>
@@ -167,6 +185,8 @@ g_p(V,V)
 \frac{d\tau}{dt}&amp;=\frac{\sqrt{-g_p(V,V)}}{c}
  =\sqrt{1-\frac{v^2}{c^2}}.
 \end{aligned}</div>
+<p>ここでは <span class="inline-math" data-tex="dt/d\tau&gt;0">dt/d\tau&gt;0</span> です。一行目の両辺を <span class="inline-math" data-tex="(dt/d\tau)^2">(dt/d\tau)^2</span> で割って、さらに <span class="inline-math" data-tex="{-c^2}">{-c^2}</span> で割ると</p>
+<div class="equation" data-tex="\begin{aligned}\left(\frac{d\tau}{dt}\right)^2&amp;=-\frac{g_p(V,V)}{c^2}\\&amp;=-\frac{-c^2+v^2}{c^2}=1-\frac{v^2}{c^2}.\end{aligned}">\begin{aligned}\left(\frac{d\tau}{dt}\right)^2&amp;=-\frac{g_p(V,V)}{c^2}\\&amp;=-\frac{-c^2+v^2}{c^2}=1-\frac{v^2}{c^2}.\end{aligned}</div>
 <p>未来向きに進む時計なので正の平方根を取った。地上に立つ人では <span class="inline-math" data-tex="v=0">v=0</span> で <span class="inline-math" data-tex="d\tau/dt=1">d\tau/dt=1</span>。ここまでのすれ違いの例では地上時刻を使い、測地線方程式では物体の固有時で微分する。</p>
 <p>座標変換を計算するときは、基底に計量を入れた値を行列に並べる。時間を <span class="inline-math" data-tex="T=ct">T = ct</span> で表すと、時間成分も長さの単位になる。<var>(T,x)</var> の順での計量行列を <span class="inline-math" data-tex="\eta=\operatorname{diag}(-1,1)">η = diag(−1,1)</span> と書く。</p>
 </section>
@@ -187,8 +207,16 @@ g_p(V,V)
 <p>慣性系 <var>S′</var> が <var>S</var> に対して <var>x</var> 方向に符号付き速度 <var>v</var> で動く。原点がすれ違う時刻を両系でゼロにし、未来と空間軸の正の向きをそろえる。<span class="inline-math" data-tex="\beta=v/c">β = v/c</span> とおく。慣性座標間の変換は、原点をそろえれば線形になる。これを行列 <span class="inline-math" data-tex="\Lambda">Λ</span> で表す。</p>
 <div class="equation" data-tex="\begin{pmatrix}T'\\x'\end{pmatrix}=\Lambda\begin{pmatrix}T\\x\end{pmatrix},\qquad \Lambda^{\mathsf T}\eta\Lambda=\eta.">(T′, x′) は Λ による成分変換。Λ は η を保存する。</div>
 <p><span class="inline-math" data-tex="\Lambda^{\mathsf T}\eta\Lambda=\eta">ΛᵀηΛ = η</span> は、変換した成分で計算しても、もとの成分で計算しても、二次形式が同じ値になるという条件。<var>S′</var> の原点は <var>S</var> では <span class="inline-math" data-tex="x=\beta T">x = βT</span> を進む。そこで <span class="inline-math" data-tex="x'=0">x′ = 0</span> となるように、行列の二行目を <span class="inline-math" data-tex="(-k\beta,k)">(−kβ,k)</span> と置く。<var>k</var> は正の係数とする。</p>
+<h4>列の条件を行の条件に読み替える</h4>
+<p>時間を先に並べた計量行列は <span class="inline-math" data-tex="\eta=\operatorname{diag}(-1,1)">\eta=\operatorname{diag}(-1,1)</span> で、<span class="inline-math" data-tex="\eta^2=I">\eta^2=I</span> です。条件式の左から η を掛けると</p>
+<div class="equation" data-tex="\begin{aligned}\eta\Lambda^{\mathsf T}\eta\Lambda&amp;=I,\\\eta\Lambda^{\mathsf T}\eta&amp;=\Lambda^{-1}.\end{aligned}">\begin{aligned}\eta\Lambda^{\mathsf T}\eta\Lambda&amp;=I,\\\eta\Lambda^{\mathsf T}\eta&amp;=\Lambda^{-1}.\end{aligned}</div>
+<p>最初の式で左の三因子は正方行列 Λ の逆行列と分かります。今度は左から Λ を掛け、右から η を掛けます。</p>
+<div class="equation" data-tex="\begin{aligned}\Lambda\eta\Lambda^{\mathsf T}\eta&amp;=\Lambda\Lambda^{-1}=I,\\\Lambda\eta\Lambda^{\mathsf T}&amp;=\eta.\end{aligned}">\begin{aligned}\Lambda\eta\Lambda^{\mathsf T}\eta&amp;=\Lambda\Lambda^{-1}=I,\\\Lambda\eta\Lambda^{\mathsf T}&amp;=\eta.\end{aligned}</div>
+<p>逆向きも Λ と転置を入れ替えれば同じ手順です。</p>
 <p>一行目を <var>(p,q)</var> と置く。計量を保つ条件は、同値な <span class="inline-math" data-tex="\Lambda\eta\Lambda^{\mathsf T}=\eta">ΛηΛᵀ = η</span> を使うと、行ごとに読める。</p>
 <div class="equation" data-tex="\begin{aligned}\text{二行目の自己内積}&amp;:\quad \textcolor{#d9b8ff}{\underbrace{k^2(1-\beta^2)}_{\text{二行目を規格化}}}=1,\\\text{二行の内積}&amp;:\quad \textcolor{#ffd479}{\underbrace{k(p\beta+q)}_{\text{二行を直交させる}}}=0,\\\text{一行目の自己内積}&amp;:\quad -p^2+q^2=-1.\end{aligned}">二行目の自己内積は1、二行の内積は0、一行目の自己内積は−1。</div>
+<p>二行目の積では時間成分に負号が付きます。<span class="inline-math" data-tex="{-(-k\beta)^2+k^2=k^2(1-\beta^2)}">{-(-k\beta)^2+k^2=k^2(1-\beta^2)}</span> です。二行の積では <span class="inline-math" data-tex="{-p(-k\beta)+qk=k(p\beta+q)}">{-p(-k\beta)+qk=k(p\beta+q)}</span>。k は正なので <span class="inline-math" data-tex="q=-p\beta">q=-p\beta</span> です。これを一行目の条件に入れます。</p>
+<div class="equation" data-tex="\begin{aligned}-1&amp;=-p^2+(-p\beta)^2\\&amp;=-p^2(1-\beta^2),\\p^2&amp;=\frac1{1-\beta^2}=k^2.\end{aligned}">\begin{aligned}-1&amp;=-p^2+(-p\beta)^2\\&amp;=-p^2(1-\beta^2),\\p^2&amp;=\frac1{1-\beta^2}=k^2.\end{aligned}</div>
 <p>最初の式から <span class="inline-math" data-tex="k=\gamma=(1-\beta^2)^{-1/2}">k = γ</span>。次の式から <span class="inline-math" data-tex="q=-\beta p">q = −βp</span>。最後の式に入れ、未来向きを保つよう <span class="inline-math" data-tex="p>0">p &gt; 0</span> を選べば <span class="inline-math" data-tex="p=\gamma">p = γ</span> になる。したがって <var>S</var> から <var>S′</var> へのローレンツ・ブーストは</p>
 <div class="equation" data-tex="\boxed{\Lambda=\gamma\begin{pmatrix}1&-\beta\\-\beta&1\end{pmatrix}}.">Λ = γ × 行列 (1, −β; −β, 1)</div>
 <p><a href="../special/#boost">特殊相対性理論の時空図で、ブーストによる軸の傾きを確かめる</a></p>

@@ -6,12 +6,12 @@
   <meta name="description" content="三角形と球面の例から、一般の統計モデルの接ベクトル、フィッシャー計量、平方根写像と接続へ進む情報幾何学の教材。">
   <title>情報幾何学 · 確率分布から計量・接続まで</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  <link rel="stylesheet" href="../assets/lesson.css">
-  <link rel="stylesheet" href="../assets/figure-theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css?v=walk1">
+  <link rel="stylesheet" href="../assets/figure-theme.css?v=steps">
   <link rel="stylesheet" href="../assets/math-layout.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <link rel="stylesheet" href="./simplex.css">
-  <script defer src="../assets/lesson.js"></script>
+  <script defer src="../assets/lesson.js?v=steps"></script>
   <script defer src="./simplex.js?v=coordinate-notation"></script>
   <style>
     #coin-tangent-coordinates .coin-figure { display:block; width:100%; max-width:42rem; height:179px; margin:.35rem auto; }
@@ -27,13 +27,13 @@
   </style>
 <link rel="stylesheet" href="geometry-labs.css?v=visual-legends">
 <link rel="stylesheet" href="information-tabs.css?v=why-second">
-<script defer src="information-tabs.js?v=distance-chapters"></script>
+<script defer src="information-tabs.js?v=steps"></script>
 <script defer src="distribution-labs.js?v=figure-formulas"></script>
 <script defer src="information-examples.js"></script>
 <script defer src="basis.js?v=coordinate-notation"></script>
 <script defer src="geometry-labs.js?v=coordinate-notation"></script>
 <link rel="stylesheet" href="kl-comparison.css">
-<script defer src="kl-comparison.js?v=figure-formulas"></script>
+<script defer src="kl-comparison.js?v=steps"></script>
 <link rel="stylesheet" href="coin-chart-mapping.css?v=figure-formulas"><script defer src="coin-chart-mapping.js?v=figure-formulas"></script>
 </head>
 <body>
@@ -43,7 +43,9 @@
     <a href="../differential-geometry/general-relativity/#sphere-basis">微分幾何学の座標基底</a>
   </nav>
   <h1>情報幾何学</h1>
-  <p class="lead">分布を一つ選び、まず座標を動かして予測をずらします。その損失から分布の動く速さを測り、二点を結ぶ道を比べます。最後に、予測のずれが大きくなると二次近似がどう変わるか確かめます。「項目を選ぶ」には、開いているタブの章が並びます。</p>
+  <p class="lead">表が出る確率を、実際より少し高く予測したら、どれだけ損をするでしょう。予測を外したときの損失から、分布どうしの距離を作ります。</p>
+  <nav class="short-route"><a href="#distributions">コインから始める</a><a href="#kl-direction">KLと距離の違いを見る</a><a href="#poisson-sphere">距離を手計算する</a></nav>
+  <p class="scope">一つの分布を選び、第1〜4章で距離まで進めます。第5・6章は道の選び方、第7章は近似がどこまで使えるかを調べます。</p>
   <div class="chapter-bar information-navigation">
     <div class="tabs" role="tablist" aria-label="分布と一般論">
 <button type="button" id="binomial-tab" role="tab" aria-selected="true" aria-controls="binomial-course">ベルヌーイ・二項</button>
@@ -62,6 +64,9 @@
 <div id="binomial-course" class="information-course" role="tabpanel" aria-labelledby="binomial-tab" tabindex="0">
 <section id="distributions">
     <h2>1. ベルヌーイ分布と二項分布</h2>
+<div class="reading"><strong>成功確率を同じだけ変えても、もとの確率によって損失の増え方が違うのはなぜ？</strong>
+<nav class="short-route"><a href="#binomial-metric">3　損失から計量へ</a><a href="#binomial-sphere">4　道の長さを測る</a><a href="#binomial-kl">7　近似を試す</a></nav></div>
+
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布の集まり</dt><dd><span class="inline-math" data-tex="M_n=\{P_p:0&lt;p&lt;1\}">M_n=\{P_p:0&lt;p&lt;1\}</span><small>二項分布族。ベルヌーイ分布は試行回数1で、本文のベルヌーイ分布族を表す記号は <span class="inline-math" data-tex="M">M</span>。</small></dd></div>
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P_p\in M_n">P_p\in M_n</span><small>確率や密度の割り当て全体を指定する。</small></dd></div>
@@ -248,6 +253,38 @@
 <div class="equation" data-tex="\log\frac{P_p(X=j)}{P_q(X=j)}=j\log\frac pq+(n-j)\log\frac{1-p}{1-q}.">\log\frac{P_p(X=j)}{P_q(X=j)}=j\log\frac pq+(n-j)\log\frac{1-p}{1-q}.</div>
 <p>各試行の成功を1、失敗を0と数えると、1試行の平均は <span class="inline-math" data-tex="1\cdot p+0\cdot(1-p)=p">1\cdot p+0\cdot(1-p)=p</span>。<span class="inline-math" data-tex="X">X</span> はその和なので、<span class="inline-math" data-tex="\mathbb E_p[X]=np">\mathbb E_p[X]=np</span>、残りの失敗回数の平均は <span class="inline-math" data-tex="n-np">n-np</span> です。</p>
 <div class="equation" data-tex="D(p,q)=np\log\frac pq+n(1-p)\log\frac{1-p}{1-q}.">D(p,q)=np\log\frac pq+n(1-p)\log\frac{1-p}{1-q}.</div>
+<h3 id="kl-direction">KLの向きを入れ替えると、何が変わる？</h3>
+<p>試行は1回。表の確率が 0.5 のコインを P、0.9 のコインを Q とします。D(P,Q) は、実際が P のとき、Q と予測した分だけ余計にかかる平均損失です。対数は自然対数を使います。</p>
+<figure class="snapshot">
+<strong>どちらを実際のコインにするかで平均が変わる</strong>
+<svg viewBox="0 0 320 121" role="img" aria-label="どちらを実際のコインにするかで平均が変わる">
+<path d="M105 19V101" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="53" y="37" text-anchor="middle" style="fill:var(--ink)">実際 P → Q</text>
+<text x="53" y="83" text-anchor="middle" style="fill:var(--ink)">実際 Q → P</text>
+<path d="M105 32h148.14" fill="none" stroke="var(--blue)" stroke-width="13"/>
+<path d="M105 78h106.74" fill="none" stroke="var(--gold)" stroke-width="13"/>
+<text x="280" y="37" text-anchor="middle" style="fill:var(--blue)">0.511</text>
+<text x="243" y="83" text-anchor="middle" style="fill:var(--gold)">0.368</text>
+<text x="105" y="117" text-anchor="middle" style="fill:var(--ink)">0</text>
+<text x="220" y="117" text-anchor="middle" style="fill:var(--ink)">余分な平均損失（nat）</text>
+
+</svg>
+<figcaption>棒の長さが KL です。上は表と裏の損失を半々に、下は 9 対 1 で平均しています。</figcaption>
+</figure>
+<p>上の棒では、表が出たら <span class="inline-math" data-tex="{-\log 0.9}-(-\log 0.5)=\log(0.5/0.9)">{-\log 0.9}-(-\log 0.5)=\log(0.5/0.9)</span>。裏では <span class="inline-math" data-tex="\log(0.5/0.1)">\log(0.5/0.1)</span> です。それぞれ実際に出る確率を掛けます。</p>
+<div class="equation" data-tex="\begin{aligned}D(P,Q)&amp;=0.5\log\frac{0.5}{0.9}+0.5\log\frac{0.5}{0.1}\\&amp;=0.5\log\frac{25}{9}\approx0.511.\end{aligned}">\begin{aligned}D(P,Q)&amp;=0.5\log\frac{0.5}{0.9}+0.5\log\frac{0.5}{0.1}\\&amp;=0.5\log\frac{25}{9}\approx0.511.\end{aligned}</div>
+<p>逆向きでは、対数の中の分数を逆にし、外側の重みも取り替えます。</p>
+<div class="equation" data-tex="\begin{aligned}D(Q,P)&amp;=0.9\log\frac{0.9}{0.5}+0.1\log\frac{0.1}{0.5}\\&amp;\approx0.529-0.161=0.368.\end{aligned}">\begin{aligned}D(Q,P)&amp;=0.9\log\frac{0.9}{0.5}+0.1\log\frac{0.1}{0.5}\\&amp;\approx0.529-0.161=0.368.\end{aligned}</div>
+<p>予測の評価にはこの向きが必要です。では、二つの分布の間を行っても戻っても同じ距離になるようにするには？</p>
+<details><summary>両向きの平均を取れば十分？</summary>
+<p>平均を <span class="inline-math" data-tex="J(P,Q)=[D(P,Q)+D(Q,P)]/2">J(P,Q)=[D(P,Q)+D(Q,P)]/2</span> とおきます。確かに順序を入れ替えても同じです。距離にはもう一つ、途中で別の点に寄った道の長さが直行より短くならないという三角不等式が必要です。</p>
+<p>平均がそれぞれ 0、1、2 で、分散はすべて1の正規分布を A、B、C とします。<a href="#normal-kl-derivation">正規分布のKLの式</a>に両方の標準偏差を1、平均を a と b として入れると</p>
+<div class="equation" data-tex="\begin{aligned}D&amp;=\log 1+\frac{1+(a-b)^2}{2}-\frac12\\&amp;=\frac{(a-b)^2}{2}.\end{aligned}">\begin{aligned}D&amp;=\log 1+\frac{1+(a-b)^2}{2}-\frac12\\&amp;=\frac{(a-b)^2}{2}.\end{aligned}</div>
+<p>逆順でも同じなので平均 J もこの値です。</p>
+<div class="equation" data-tex="\begin{aligned}J(A,C)&amp;=(0-2)^2/2=2,\\J(A,B)+J(B,C)&amp;=1/2+1/2=1.\end{aligned}">\begin{aligned}J(A,C)&amp;=(0-2)^2/2=2,\\J(A,B)+J(B,C)&amp;=1/2+1/2=1.\end{aligned}</div>
+<p>直接比べた値の方が大きくなりました。二乗した量をそのまま足すと、細かく分けるほど小さくなる例です。</p>
+</details>
+<p>そこで、近くへ少し動くときに注目します。ずれの向きを反転しても二乗は同じです。損失の増加がずれの二乗から始まれば、その係数から速さを測れます。ここから値、傾き、二次の項を順に確かめ、<a href="#binomial-sphere">第4章</a>で速さを積分します。</p>
 <h3 id="bernoulli-kl-start">一致した予測を少しずらす</h3>
 <p>ここまでのKLは、実際と予測がどれほど離れていても計算できます。次に知りたいのは、正しい予測のすぐ近くで、どの方向へずらすと損失が増えやすいかです。最初はコインの表と裏の二項で確かめ、そのあと試行回数を一般の数に戻します。</p>
 
@@ -337,7 +374,7 @@ L&#x27;&#x27;(s)&amp;=a\,\frac{\mathrm d}{\mathrm ds}D_q(q(s))\\
 <p><span class="inline-math" data-tex="b_j(t)=P_t(X=j)">b_j(t)=P_t(X=j)</span> は成功確率が <span class="inline-math" data-tex="t">t</span> のときに成功回数 <span class="inline-math" data-tex="X">X</span> が <span class="inline-math" data-tex="j">j</span> になる確率です。各 <span class="inline-math" data-tex="j=0,\ldots,n">j=0,\ldots,n</span>での実際の分布での値を <span class="inline-math" data-tex="p_P=b_j(p)">p_P=b_j(p)</span>、予測側を <span class="inline-math" data-tex="q_s=b_j(p+as)">q_s=b_j(p+as)</span> と書きます。<span class="inline-math" data-tex="\mathbb E_P">\mathbb E_P</span> は、それぞれの観測値に <span class="inline-math" data-tex="p_P">p_P</span> を重みとして掛けて平均する記号です。</p>
 <div class="equation" data-tex="\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}">\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}</div>
 <div class="equation" data-tex="L(s)=\sum_{j=0}^n b_j(p)\log\frac{b_j(p)}{b_j(p+as)}.">L(s)=\sum_{j=0}^n b_j(p)\log\frac{b_j(p)}{b_j(p+as)}.</div>
-<h3>なぜ二階微分を取るか</h3>
+<h3>値と傾きがゼロのとき、損失の増え方を比べる</h3>
 <p><strong>まず、何を動かすか。</strong> 実際の分布 <span class="inline-math" data-tex="P">P</span> は固定し、予測の分布 <span class="inline-math" data-tex="Q_s">Q_s</span> だけを少し動かします。<span class="inline-math" data-tex="s">s</span> はずらすためのつまみ、<span class="inline-math" data-tex="L(s)">L(s)</span> は平均でどれだけ損失が増えたかです。出発点では予測が実際と一致するので <span class="inline-math" data-tex="L(0)=0">L(0)=0</span> です。</p>
 <p><strong>一階微分は、グラフの傾き。</strong> <span class="inline-math" data-tex="L^\prime(0)">L^\prime(0)</span> は、つまみを動かした直後に、ずらした量に比例する損失が出るかを調べます。出発点では各結果の計算で分母と重みが約分され、残るのは確率の増減を全部足した値のマイナスです。ある結果に確率を足した分は、別の結果から引かれます。足し引きが打ち消し合うので <span class="inline-math" data-tex="L^\prime(0)=0">L^\prime(0)=0</span> です。連続分布でも、同じ理由は「密度の積分がいつも1」と書けます。</p>
 <p><strong>二階微分は、その傾きが変わる速さ。</strong> 底で傾きが0でも、少し動いた先で傾きが急に立ち上がることはあります。たとえば、同じ点から始まる <span class="inline-math" data-tex="s^2">s^2</span> と <span class="inline-math" data-tex="4s^2">4s^2</span> は、どちらも出発点で傾き0です。傾きは順に <span class="inline-math" data-tex="2s">2s</span> と <span class="inline-math" data-tex="8s">8s</span> なので、後者のほうが4倍の速さで立ち上がります。</p>
@@ -410,13 +447,15 @@ L&#x27;&#x27;(s)&amp;=a\,\frac{\mathrm d}{\mathrm ds}D_q(q(s))\\
 </section>
 <section id="binomial-sphere"><h2>4. 成功確率を変えて距離を測る</h2>
 <p>第3章では、成功確率を少し変えるときの速さを計量から測れるようになりました。ここでは試行回数を固定し、成功確率を p から q まで変える道のうち、最も短い道の長さを求めます。</p>
-<p>成功確率に沿った長さを測るには、計量の係数の平方根を成功確率で積分します。この積分を求めるには、成功確率をある角度の正弦の二乗と置くと、分母の二つの平方根が約分できます。</p>
-<p>曲線の速さは計量から <span class="inline-math" data-tex="\sqrt{n/[p(1-p)]}\,|\dot p|">\sqrt{n/[p(1-p)]}\,|\dot p|</span> です。<span class="inline-math" data-tex="u(p)=2\sqrt n\arcsin\sqrt p">u(p)=2\sqrt n\arcsin\sqrt p</span> と置けば <span class="inline-math" data-tex="u&#x27;(p)=\sqrt{n/[p(1-p)]}">u&#x27;(p)=\sqrt{n/[p(1-p)]}</span> なので、速さは <span class="inline-math" data-tex="|\dot u|">|\dot u|</span>。よってモデル内の距離は <span class="inline-math" data-tex="|u(q)-u(p)|">|u(q)-u(p)|</span> です。</p>
-
-<p><span class="inline-math" data-tex="u&#x27;(p)">u&#x27;(p)</span> の計算は、外側の逆正弦と内側の平方根を順に微分します。</p>
-<div class="equation" data-tex="u&#x27;(p)=2\sqrt n\cdot\frac{1}{\sqrt{1-p}}\cdot\frac{1}{2\sqrt p}=\sqrt{\frac{n}{p(1-p)}}.">u&#x27;(p)=2\sqrt n\cdot\frac{1}{\sqrt{1-p}}\cdot\frac{1}{2\sqrt p}=\sqrt{\frac{n}{p(1-p)}}.</div>
-<p><span class="inline-math" data-tex="\dot p">\dot p</span> は曲線に沿った成功確率の変化率、<span class="inline-math" data-tex="\dot u">\dot u</span> は同じ曲線を <span class="inline-math" data-tex="u">u</span> 座標で見た変化率です。任意の曲線で、その長さ <span class="inline-math" data-tex="\int|\dot u|\,\mathrm dt">\int|\dot u|\,\mathrm dt</span> は <span class="inline-math" data-tex="\left|\int\dot u\,\mathrm dt\right|=|u(q)-u(p)|">\left|\int\dot u\,\mathrm dt\right|=|u(q)-u(p)|</span> 以上です。途中で向きを変えない曲線なら、この下限に届きます。</p>
-<p>たとえば <span class="inline-math" data-tex="p">p</span> から <span class="inline-math" data-tex="q">q</span> まで途中で逆戻りせずに動けば、<span class="inline-math" data-tex="u">u</span> でも同じ向きに進むため、速さ <span class="inline-math" data-tex="|\dot u|">|\dot u|</span> を積分した値は端点の差の絶対値になります。</p>
+<p>途中の成功確率を <span class="inline-math" data-tex="p(t)">p(t)</span> と書き、<span class="inline-math" data-tex="p(0)=p">p(0)=p</span>、<span class="inline-math" data-tex="p(1)=q">p(1)=q</span> とします。ドットは t による微分です。第3章の計量に速度を二回入れて平方根を取ると</p>
+<div class="equation" data-tex="\sqrt{\frac{n\dot p^2}{p(t)(1-p(t))}}=\sqrt{\frac{n}{p(t)(1-p(t))}}\,|\dot p|.">\sqrt{\frac{n\dot p^2}{p(t)(1-p(t))}}=\sqrt{\frac{n}{p(t)(1-p(t))}}\,|\dot p|.</div>
+<p>確率の目盛りを取り替えて、この速さが新しい座標の変化率の絶対値になるようにします。<span class="inline-math" data-tex="p=\sin^2\alpha">p=\sin^2\alpha</span>、<span class="inline-math" data-tex="0&lt;\alpha&lt;\pi/2">0&lt;\alpha&lt;\pi/2</span> と置きます。正弦も余弦も正なので</p>
+<div class="equation" data-tex="\begin{aligned}\sqrt{p(1-p)}&amp;=\sin\alpha\cos\alpha,\\\frac{\mathrm dp}{\mathrm d\alpha}&amp;=2\sin\alpha\cos\alpha,\\\sqrt{\frac n{p(1-p)}}\frac{\mathrm dp}{\mathrm d\alpha}&amp;=2\sqrt n.\end{aligned}">\begin{aligned}\sqrt{p(1-p)}&amp;=\sin\alpha\cos\alpha,\\\frac{\mathrm dp}{\mathrm d\alpha}&amp;=2\sin\alpha\cos\alpha,\\\sqrt{\frac n{p(1-p)}}\frac{\mathrm dp}{\mathrm d\alpha}&amp;=2\sqrt n.\end{aligned}</div>
+<p>角度に <span class="inline-math" data-tex="2\sqrt n">2\sqrt n</span> を掛けた座標を <span class="inline-math" data-tex="u(p)=2\sqrt n\arcsin\sqrt p">u(p)=2\sqrt n\arcsin\sqrt p</span> とします。実際に微分すると</p>
+<div class="equation" data-tex="\begin{aligned}u'(p)&amp;=2\sqrt n\cdot\frac1{\sqrt{1-p}}\cdot\frac1{2\sqrt p}\\&amp;=\sqrt{\frac n{p(1-p)}},\\\dot u&amp;=u'(p(t))\dot p.\end{aligned}">\begin{aligned}u'(p)&amp;=2\sqrt n\cdot\frac1{\sqrt{1-p}}\cdot\frac1{2\sqrt p}\\&amp;=\sqrt{\frac n{p(1-p)}},\\\dot u&amp;=u'(p(t))\dot p.\end{aligned}</div>
+<p>速さは <span class="inline-math" data-tex="\lvert\dot u\rvert">\lvert\dot u\rvert</span> です。戻った分も正に数えるので</p>
+<div class="equation" data-tex="\begin{aligned}\ell_g&amp;=\int_0^1|\dot u|\,\mathrm dt\\&amp;\ge\left|\int_0^1\dot u\,\mathrm dt\right|=|u(q)-u(p)|.\end{aligned}">\begin{aligned}\ell_g&amp;=\int_0^1|\dot u|\,\mathrm dt\\&amp;\ge\left|\int_0^1\dot u\,\mathrm dt\right|=|u(q)-u(p)|.\end{aligned}</div>
+<p>実際に <span class="inline-math" data-tex="p(t)=p+t(q-p)">p(t)=p+t(q-p)</span> とすれば、<span class="inline-math" data-tex="\dot p=q-p">\dot p=q-p</span> は一定、<span class="inline-math" data-tex="u'&gt;0">u'&gt;0</span> なので途中で向きが変わりません。積分で打ち消しが起きず、等号が成り立ちます。従ってこの下限が距離です。</p>
 <details id="binomial-sqrt-map">
 <summary>補足　成功回数ごとの確率を平方根で写すと</summary>
 <dl class="symbol-key" aria-label="この節の記号と所属">
@@ -536,6 +575,9 @@ p&#x27;(\theta)
 <div id="simplex-course" class="information-course" role="tabpanel" aria-labelledby="simplex-tab" tabindex="0">
 <section id="three-outcome-distributions">
     <h2>1. 3カテゴリ分布と三角形</h2>
+<div class="reading"><strong>三つの確率の合計を1に保ったまま、どの方向に動ける？</strong>
+<nav class="short-route"><a href="#fisher-metric">3　損失から計量へ</a><a href="#fisher-geodesic">4　道の長さを測る</a><a href="#relative-entropy">7　近似を試す</a></nav></div>
+
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布の集まり</dt><dd><span class="inline-math" data-tex="M_3">M_3</span><small>この分布族の各分布が多様体の一点。</small></dd></div>
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_3">P\in M_3</span><small>確率や密度の割り当て全体を指定する。</small></dd></div>
@@ -689,7 +731,10 @@ p&#x27;(\theta)
 <p>同じ結果を <span class="inline-math" data-tex="P">P</span> 自身で予測したときとの差を取り、観測を出した <span class="inline-math" data-tex="P">P</span> で平均します。この平均を <span class="inline-math" data-tex="D(P,Q)=D_{\rm KL}(P\Vert Q)">D(P,Q)=D_{\rm KL}(P\Vert Q)</span> と書きます。以下、引数を分布の座標値でも表します。</p>
 <div class="equation" data-tex="D(P,Q)=\mathbb E_P\!\left[\underbrace{-\log p_Q(X)+\log p_P(X)}_{\text{同じ観測に対する損失の差}}\right].">D(P,Q)=\mathbb E_P\!\left[\underbrace{-\log p_Q(X)+\log p_P(X)}_{\text{同じ観測に対する損失の差}}\right].</div>
 <p>結果 <span class="inline-math" data-tex="A_i">A_i</span> の対数比は <span class="inline-math" data-tex="\log(p_i/q_i)">\log(p_i/q_i)</span>。これに実際にその結果が出る確率 <span class="inline-math" data-tex="p_i">p_i</span> を掛け、最後の結果も含めて足します。</p>
-<div class="equation" data-tex="D(p,q)=\sum_{i=1}^2p_i\log\frac{p_i}{q_i}+p_3\log\frac{p_3}{q_3}.">D(p,q)=\sum_{i=1}^2p_i\log\frac{p_i}{q_i}+p_3\log\frac{p_3}{q_3}.</div><h3>一致した予測を少しずらす</h3>
+<div class="equation" data-tex="D(p,q)=\sum_{i=1}^2p_i\log\frac{p_i}{q_i}+p_3\log\frac{p_3}{q_3}.">D(p,q)=\sum_{i=1}^2p_i\log\frac{p_i}{q_i}+p_3\log\frac{p_3}{q_3}.</div><h3>予測には向きがある。距離はどう作る？</h3>
+<p>KLは実際の分布で平均します。実際と予測を入れ替えると、一般には値も変わります。<a href="#kl-direction">コインで両向きのKLを比べる</a>と、重みの違いが見えます。</p>
+<p>ここでは、第1の確率を少し増やし、第3を同じだけ減らすことを考えます。同じ点で動く向きを逆にしても、速さは同じであってほしい。ずれの二乗は符号を変えても同じです。そこで、まず損失の差の値と傾きがゼロになることを確かめ、二次の項を取り出します。<a href="#fisher-geodesic">第4章</a>でその結果から道の長さを測ります。</p>
+<h3>一致した予測を少しずらす</h3>
 <p>ここまでのKLは、実際と予測がどれほど離れていても計算できます。次に知りたいのは、正しい予測のすぐ近くで、どの方向へずらすと損失が増えやすいかです。実際の三つの確率を固定します。予測の確率は、合計を1に保ちながら動かします。</p>
 
 <p>動かす量を <span class="inline-math" data-tex="t">t</span>、そのときの予測分布を <span class="inline-math" data-tex="Q_t">Q_t</span> とします。その予測で増える平均損失を <span class="inline-math" data-tex="L(t)=D(P,Q_t)">L(t)=D(P,Q_t)</span> と書きます。<span class="inline-math" data-tex="t=0">t=0</span> が予測と実際の一致点です。</p>
@@ -819,7 +864,7 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{2}u_a g_{ab}u_b\\
 <div class="equation" data-tex="\begin{aligned}L(s)&amp;=0.20\log\frac{0.20}{0.20+s}\\&amp;\quad+0.30\log\frac{0.30}{0.30}\\&amp;\quad+0.50\log\frac{0.50}{0.50-s}.\end{aligned}">\begin{aligned}L(s)&amp;=0.20\log\frac{0.20}{0.20+s}\\&amp;\quad+0.30\log\frac{0.30}{0.30}\\&amp;\quad+0.50\log\frac{0.50}{0.50-s}.\end{aligned}</div>
 <p>第2項は常に0です。第1・第3項の外側の重みも固定して、分母だけを動かします。</p>
 <p>この損失の差を KL ダイバージェンスと呼びます。いま求めたのは <span class="inline-math" data-tex="L(s)=D_{\rm KL}(P\Vert Q_s)">L(s)=D_{\rm KL}(P\Vert Q_s)</span> です。</p>
-<h3>なぜ二階微分を取るか</h3>
+<h3>値と傾きがゼロのとき、損失の増え方を比べる</h3>
 <p><strong>まず、何を動かすか。</strong> 実際の分布 <span class="inline-math" data-tex="P">P</span> は固定し、予測の分布 <span class="inline-math" data-tex="Q_s">Q_s</span> だけを少し動かします。<span class="inline-math" data-tex="s">s</span> はずらすためのつまみ、<span class="inline-math" data-tex="L(s)">L(s)</span> は平均でどれだけ損失が増えたかです。出発点では予測が実際と一致するので <span class="inline-math" data-tex="L(0)=0">L(0)=0</span> です。</p>
 <p><strong>一階微分は、グラフの傾き。</strong> <span class="inline-math" data-tex="L^\prime(0)">L^\prime(0)</span> は、つまみを動かした直後に、ずらした量に比例する損失が出るかを調べます。出発点では各結果の計算で分母と重みが約分され、残るのは確率の増減を全部足した値のマイナスです。ある結果に確率を足した分は、別の結果から引かれます。足し引きが打ち消し合うので <span class="inline-math" data-tex="L^\prime(0)=0">L^\prime(0)=0</span> です。連続分布でも、同じ理由は「密度の積分がいつも1」と書けます。</p>
 <p><strong>二階微分は、その傾きが変わる速さ。</strong> 底で傾きが0でも、少し動いた先で傾きが急に立ち上がることはあります。たとえば、同じ点から始まる <span class="inline-math" data-tex="s^2">s^2</span> と <span class="inline-math" data-tex="4s^2">4s^2</span> は、どちらも出発点で傾き0です。傾きは順に <span class="inline-math" data-tex="2s">2s</span> と <span class="inline-math" data-tex="8s">8s</span> なので、後者のほうが4倍の速さで立ち上がります。</p>
@@ -885,11 +930,30 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{2}u_a g_{ab}u_b\\
 </details>
 <p>次章では、この計量で各時刻の速さを測り、三角形の中で二つの分布を結ぶ最短の道を探します。</p>
 </section>
-<section id="fisher-geodesic"><h2>4. 三角形の中の最短経路を探す</h2>
+<section id="fisher-geodesic"><h2>4. 三角形の中の最短経路を探す</h2><figure class="snapshot">
+<strong>一つを増やすと、どこが減る？</strong>
+<svg viewBox="0 0 320 105" role="img" aria-label="一つを増やすと、どこが減る？">
+<text x="21" y="46" text-anchor="middle" style="fill:var(--ink)">実際</text>
+<path d="M42.00 42 h50.50" fill="none" stroke="var(--blue)" stroke-width="26"/>
+<text x="67.00" y="46" text-anchor="middle" style="fill:#061521">0.2</text><path d="M94.00 42 h76.50" fill="none" stroke="var(--muted)" stroke-width="26"/>
+<text x="132.00" y="46" text-anchor="middle" style="fill:#061521">0.3</text><path d="M172.00 42 h128.50" fill="none" stroke="var(--gold)" stroke-width="26"/>
+<text x="236.00" y="46" text-anchor="middle" style="fill:#061521">0.5</text><text x="21" y="86" text-anchor="middle" style="fill:var(--ink)">予測</text>
+<path d="M42.00 82 h76.50" fill="none" stroke="var(--blue)" stroke-width="26"/>
+<text x="80.00" y="86" text-anchor="middle" style="fill:#061521">0.3</text><path d="M120.00 82 h76.50" fill="none" stroke="var(--muted)" stroke-width="26"/>
+<text x="158.00" y="86" text-anchor="middle" style="fill:#061521">0.3</text><path d="M198.00 82 h102.50" fill="none" stroke="var(--gold)" stroke-width="26"/>
+<text x="249.00" y="86" text-anchor="middle" style="fill:#061521">0.4</text><text x="170" y="14" text-anchor="middle" style="fill:var(--ink)">左から第1〜第3カテゴリ</text>
+
+</svg>
+<figcaption>各帯の全幅が確率 1。第1を 0.2 + 0.1 = 0.3 に変え、中央を固定すると、第3は 0.5 − 0.1 = 0.4 になります。最後の成分の変化も道の長さに入ります。</figcaption>
+</figure>
+
 <p>三角形にある二つの分布を、フィッシャー計量で測って最短になる道で結びます。まず曲線一本の長さを書き、次に、同じ長さを保ったまま最短経路が分かる場所へ移せるか考えます。</p>
 <p>第3章で測ったのは、一点での速度の長さです。ここでは区間 <span class="inline-math" data-tex="[0,1]">[0,1]</span> 上の滑らかな曲線 <span class="inline-math" data-tex="c">c</span> を取り、その上を動きます。各時刻の確率を <span class="inline-math" data-tex="q_i(t)=\rho_i(c(t))">q_i(t)=\rho_i(c(t))</span> とすれば、第2章の連鎖律を各点 <span class="inline-math" data-tex="c(t)">c(t)</span> で使えます。</p>
 <div class="equation" data-tex="\dot c(t)=q_1&#x27;(t)\left.\frac{\partial}{\partial\rho_1}\right|_{c(t)}+q_2&#x27;(t)\left.\frac{\partial}{\partial\rho_2}\right|_{c(t)}.">\dot c(t)=q_1&#x27;(t)\left.\frac{\partial}{\partial\rho_1}\right|_{c(t)}+q_2&#x27;(t)\left.\frac{\partial}{\partial\rho_2}\right|_{c(t)}.</div>
 <div class="equation" data-tex="\begin{aligned}\ell_g(c)&amp;=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt\\&amp;=\int_0^1\sqrt{\sum_{i=1}^3\frac{q_i&#x27;(t)^2}{q_i(t)}}\,\mathrm dt.\end{aligned}">\begin{aligned}\ell_g(c)&amp;=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt\\&amp;=\int_0^1\sqrt{\sum_{i=1}^3\frac{q_i&#x27;(t)^2}{q_i(t)}}\,\mathrm dt.\end{aligned}</div>
+<p>上の和に第3成分も入るのは、<span class="inline-math" data-tex="q_3=1-q_1-q_2">q_3=1-q_1-q_2</span> も動くからです。<span class="inline-math" data-tex="q_3'=-q_1'-q_2'">q_3'=-q_1'-q_2'</span> なので、その分は</p>
+<div class="equation" data-tex="\frac{(q_3')^2}{q_3}=\frac{(q_1')^2+2q_1'q_2'+(q_2')^2}{1-q_1-q_2}.">\frac{(q_3')^2}{q_3}=\frac{(q_1')^2+2q_1'q_2'+(q_2')^2}{1-q_1-q_2}.</div>
+<p>この交差項を含む式が、別の空間では単に三成分の二乗和になります。</p>
 <h3>長さを保つために確率の平方根を取る</h3>
 <p>曲線の長さを求めるには、各点でフィッシャー計量を使って速度の長さを測り、それを積分します。同じ計算をユークリッド空間の内積でできるように、各確率 <span class="inline-math" data-tex="q">q</span> を実数 <span class="inline-math" data-tex="f(q)">f(q)</span> に移すと考えます。</p>
 <p>確率が <span class="inline-math" data-tex="u_i">u_i</span> の速さで変化するなら、新しい成分の速さは連鎖律から <span class="inline-math" data-tex="f&#x27;(P(A_i))u_i">f&#x27;(P(A_i))u_i</span> です。この速さを二乗して足したものを、第3章の <span class="inline-math" data-tex="\sum_i u_i^2/P(A_i)">\sum_i u_i^2/P(A_i)</span> と一致させたいので、<span class="inline-math" data-tex="f&#x27;(q)=1/\sqrt q">f&#x27;(q)=1/\sqrt q</span> と取ります。積分して定数を0に選ぶと <span class="inline-math" data-tex="f(q)=2\sqrt q">f(q)=2\sqrt q</span> です。</p>
@@ -1182,6 +1246,9 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{2}u_a g_{ab}u_b\\
 </div>
 <div id="four-course" class="information-course" role="tabpanel" aria-labelledby="four-tab" tabindex="0">
 <section id="four-categories"><h2>1. 4カテゴリ分布と四面体</h2>
+<div class="reading"><strong>三つの確率を別々に動かしたとき、残る一つはどう変わる？</strong>
+<nav class="short-route"><a href="#four-metric">3　損失から計量へ</a><a href="#four-sphere">4　道の長さを測る</a><a href="#four-kl">7　近似を試す</a></nav></div>
+
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布の集まり</dt><dd><span class="inline-math" data-tex="M_4">M_4</span><small>この分布族の各分布が多様体の一点。</small></dd></div>
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_4">P\in M_4</span><small>確率や密度の割り当て全体を指定する。</small></dd></div>
@@ -1245,7 +1312,10 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{2}u_a g_{ab}u_b\\
 <p>同じ結果を <span class="inline-math" data-tex="P">P</span> 自身で予測したときとの差を取り、観測を出した <span class="inline-math" data-tex="P">P</span> で平均します。この平均を <span class="inline-math" data-tex="D(P,Q)=D_{\rm KL}(P\Vert Q)">D(P,Q)=D_{\rm KL}(P\Vert Q)</span> と書きます。以下、引数を分布の座標値でも表します。</p>
 <div class="equation" data-tex="D(P,Q)=\mathbb E_P\!\left[\underbrace{-\log p_Q(X)+\log p_P(X)}_{\text{同じ観測に対する損失の差}}\right].">D(P,Q)=\mathbb E_P\!\left[\underbrace{-\log p_Q(X)+\log p_P(X)}_{\text{同じ観測に対する損失の差}}\right].</div>
 <p>結果 <span class="inline-math" data-tex="A_i">A_i</span> の対数比は <span class="inline-math" data-tex="\log(p_i/q_i)">\log(p_i/q_i)</span>。これに実際にその結果が出る確率 <span class="inline-math" data-tex="p_i">p_i</span> を掛け、最後の結果も含めて足します。</p>
-<div class="equation" data-tex="D(p,q)=\sum_{i=1}^3p_i\log\frac{p_i}{q_i}+p_4\log\frac{p_4}{q_4}.">D(p,q)=\sum_{i=1}^3p_i\log\frac{p_i}{q_i}+p_4\log\frac{p_4}{q_4}.</div><h3>一致した予測を少しずらす</h3>
+<div class="equation" data-tex="D(p,q)=\sum_{i=1}^3p_i\log\frac{p_i}{q_i}+p_4\log\frac{p_4}{q_4}.">D(p,q)=\sum_{i=1}^3p_i\log\frac{p_i}{q_i}+p_4\log\frac{p_4}{q_4}.</div><h3>予測には向きがある。距離はどう作る？</h3>
+<p>KLは実際の分布で平均します。実際と予測を入れ替えると、一般には値も変わります。<a href="#kl-direction">コインで両向きのKLを比べる</a>と、重みの違いが見えます。</p>
+<p>ここでは、第1の確率を少し増やし、第4を同じだけ減らすことを考えます。同じ点で動く向きを逆にしても、速さは同じであってほしい。ずれの二乗は符号を変えても同じです。そこで、まず損失の差の値と傾きがゼロになることを確かめ、二次の項を取り出します。<a href="#four-sphere">第4章</a>でその結果から道の長さを測ります。</p>
+<h3>一致した予測を少しずらす</h3>
 <p>ここまでのKLは、実際と予測がどれほど離れていても計算できます。次に知りたいのは、正しい予測のすぐ近くで、どの方向へずらすと損失が増えやすいかです。実際の四つの確率を固定し、その点から予測の四つの確率を動かします。第4カテゴリの増減も損失に含めます。</p>
 
 <p>動かす量を <span class="inline-math" data-tex="t">t</span>、そのときの予測分布を <span class="inline-math" data-tex="Q_t">Q_t</span> とします。その予測で増える平均損失を <span class="inline-math" data-tex="L(t)=D(P,Q_t)">L(t)=D(P,Q_t)</span> と書きます。<span class="inline-math" data-tex="t=0">t=0</span> が予測と実際の一致点です。</p>
@@ -1351,7 +1421,7 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{3}u_a g_{ab}u_b\\
 <p>事象 <span class="inline-math" data-tex="A_i">A_i</span>での実際の分布での値を <span class="inline-math" data-tex="p_P=p_i">p_P=p_i</span>、予測側を <span class="inline-math" data-tex="q_s=p_i+sa_i">q_s=p_i+sa_i</span> と書きます。<span class="inline-math" data-tex="\mathbb E_P">\mathbb E_P</span> は、それぞれの観測値に <span class="inline-math" data-tex="p_P">p_P</span> を重みとして掛けて平均する記号です。</p>
 <div class="equation" data-tex="\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}">\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}</div>
 <div class="equation" data-tex="L(s)=\sum_{i=1}^4 p_i\log\frac{p_i}{p_i+sa_i}.">L(s)=\sum_{i=1}^4 p_i\log\frac{p_i}{p_i+sa_i}.</div>
-<h3>なぜ二階微分を取るか</h3>
+<h3>値と傾きがゼロのとき、損失の増え方を比べる</h3>
 <p><strong>まず、何を動かすか。</strong> 実際の分布 <span class="inline-math" data-tex="P">P</span> は固定し、予測の分布 <span class="inline-math" data-tex="Q_s">Q_s</span> だけを少し動かします。<span class="inline-math" data-tex="s">s</span> はずらすためのつまみ、<span class="inline-math" data-tex="L(s)">L(s)</span> は平均でどれだけ損失が増えたかです。出発点では予測が実際と一致するので <span class="inline-math" data-tex="L(0)=0">L(0)=0</span> です。</p>
 <p><strong>一階微分は、グラフの傾き。</strong> <span class="inline-math" data-tex="L^\prime(0)">L^\prime(0)</span> は、つまみを動かした直後に、ずらした量に比例する損失が出るかを調べます。出発点では各結果の計算で分母と重みが約分され、残るのは確率の増減を全部足した値のマイナスです。ある結果に確率を足した分は、別の結果から引かれます。足し引きが打ち消し合うので <span class="inline-math" data-tex="L^\prime(0)=0">L^\prime(0)=0</span> です。連続分布でも、同じ理由は「密度の積分がいつも1」と書けます。</p>
 <p><strong>二階微分は、その傾きが変わる速さ。</strong> 底で傾きが0でも、少し動いた先で傾きが急に立ち上がることはあります。たとえば、同じ点から始まる <span class="inline-math" data-tex="s^2">s^2</span> と <span class="inline-math" data-tex="4s^2">4s^2</span> は、どちらも出発点で傾き0です。傾きは順に <span class="inline-math" data-tex="2s">2s</span> と <span class="inline-math" data-tex="8s">8s</span> なので、後者のほうが4倍の速さで立ち上がります。</p>
@@ -1393,7 +1463,25 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^{3}u_a g_{ab}u_b\\
 </details>
 <p>次章では、この計量で測った長さを使い、四面体の中で二つの分布を結ぶ最短の道を探します。</p>
 </section>
-<section id="four-sphere"><h2>4. 四面体の中の最短経路を探す</h2>
+<section id="four-sphere"><h2>4. 四面体の中の最短経路を探す</h2><figure class="snapshot">
+<strong>一つを増やすと、どこが減る？</strong>
+<svg viewBox="0 0 320 105" role="img" aria-label="一つを増やすと、どこが減る？">
+<text x="21" y="46" text-anchor="middle" style="fill:var(--ink)">実際</text>
+<path d="M42.00 42 h50.50" fill="none" stroke="var(--blue)" stroke-width="26"/>
+<text x="67.00" y="46" text-anchor="middle" style="fill:#061521">0.2</text><path d="M94.00 42 h76.50" fill="none" stroke="var(--muted)" stroke-width="26"/>
+<text x="132.00" y="46" text-anchor="middle" style="fill:#061521">0.3</text><path d="M172.00 42 h24.50" fill="none" stroke="var(--muted)" stroke-width="26"/>
+<text x="184.00" y="46" text-anchor="middle" style="fill:#061521">0.1</text><path d="M198.00 42 h102.50" fill="none" stroke="var(--gold)" stroke-width="26"/>
+<text x="249.00" y="46" text-anchor="middle" style="fill:#061521">0.4</text><text x="21" y="86" text-anchor="middle" style="fill:var(--ink)">予測</text>
+<path d="M42.00 82 h76.50" fill="none" stroke="var(--blue)" stroke-width="26"/>
+<text x="80.00" y="86" text-anchor="middle" style="fill:#061521">0.3</text><path d="M120.00 82 h76.50" fill="none" stroke="var(--muted)" stroke-width="26"/>
+<text x="158.00" y="86" text-anchor="middle" style="fill:#061521">0.3</text><path d="M198.00 82 h24.50" fill="none" stroke="var(--muted)" stroke-width="26"/>
+<text x="210.00" y="86" text-anchor="middle" style="fill:#061521">0.1</text><path d="M224.00 82 h76.50" fill="none" stroke="var(--gold)" stroke-width="26"/>
+<text x="262.00" y="86" text-anchor="middle" style="fill:#061521">0.3</text><text x="170" y="14" text-anchor="middle" style="fill:var(--ink)">左から第1〜第4カテゴリ</text>
+
+</svg>
+<figcaption>各帯の全幅が確率 1。第1を 0.2 + 0.1 = 0.3 に変え、中央を固定すると、第4は 0.4 − 0.1 = 0.3 になります。最後の成分の変化も道の長さに入ります。</figcaption>
+</figure>
+
 <p>第3章の計量で速さを測り、積分すると曲線の長さになります。四面体の中で最短の道を探すために、<a href="#fisher-geodesic">3カテゴリで導いた平方根写像</a>を四つの確率に適用します。</p>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P\in M_4">P\in M_4</span><small>平方根を取る前の分布。</small></dd></div>
@@ -1514,6 +1602,9 @@ z(t)&amp;=\cos(t\omega)u+\sin(t\omega)w\\
 </div>
 <div id="poisson-course" class="information-course" role="tabpanel" aria-labelledby="poisson-tab" tabindex="0">
 <section id="poisson"><h2>1. ポアソン分布のモデル</h2>
+<div class="reading"><strong>平均回数が1から4に増えるのと、4から9に増えるのは、どちらが遠い？</strong>
+<nav class="short-route"><a href="#poisson-metric">3　損失から計量へ</a><a href="#poisson-sphere">4　道の長さを測る</a><a href="#poisson-kl">7　近似を試す</a></nav></div>
+
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布の集まり</dt><dd><span class="inline-math" data-tex="M_{\rm Poi}=\{P_\lambda:\lambda&gt;0\}">M_{\rm Poi}=\{P_\lambda:\lambda&gt;0\}</span><small>この分布族の各分布が多様体の一点。</small></dd></div>
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P_\lambda\in M_{\rm Poi}">P_\lambda\in M_{\rm Poi}</span><small>確率や密度の割り当て全体を指定する。</small></dd></div>
@@ -1583,7 +1674,10 @@ z(t)&amp;=\cos(t\omega)u+\sin(t\omega)w\\
 <div class="equation" data-tex="\log\frac{P_\lambda(X=j)}{P_\kappa(X=j)}=\kappa-\lambda+j\log(\lambda/\kappa).">\log\frac{P_\lambda(X=j)}{P_\kappa(X=j)}=\kappa-\lambda+j\log(\lambda/\kappa).</div>
 <p>結果に依存するのは <span class="inline-math" data-tex="j">j</span> だけです。その平均は、和の始点を一つずらして計算できます。</p>
 <div class="equation" data-tex="\mathbb E_\lambda[X]=\sum_{j=1}^\infty e^{-\lambda}\frac{j\lambda^j}{j!}=\lambda\sum_{i=0}^\infty e^{-\lambda}\frac{\lambda^i}{i!}=\lambda.">\mathbb E_\lambda[X]=\sum_{j=1}^\infty e^{-\lambda}\frac{j\lambda^j}{j!}=\lambda\sum_{i=0}^\infty e^{-\lambda}\frac{\lambda^i}{i!}=\lambda.</div>
-<div class="equation" data-tex="D(\lambda,\kappa)=\kappa-\lambda+\lambda\log(\lambda/\kappa).">D(\lambda,\kappa)=\kappa-\lambda+\lambda\log(\lambda/\kappa).</div><h3>一致した予測を少しずらす</h3>
+<div class="equation" data-tex="D(\lambda,\kappa)=\kappa-\lambda+\lambda\log(\lambda/\kappa).">D(\lambda,\kappa)=\kappa-\lambda+\lambda\log(\lambda/\kappa).</div><h3>予測には向きがある。距離はどう作る？</h3>
+<p>KLは実際の分布で平均します。実際と予測を入れ替えると、一般には値も変わります。<a href="#kl-direction">コインで両向きのKLを比べる</a>と、重みの違いが見えます。</p>
+<p>ここでは、平均回数を少し増やすことを考えます。同じ点で動く向きを逆にしても、速さは同じであってほしい。ずれの二乗は符号を変えても同じです。そこで、まず損失の差の値と傾きがゼロになることを確かめ、二次の項を取り出します。<a href="#poisson-sphere">第4章</a>でその結果から道の長さを測ります。</p>
+<h3>一致した予測を少しずらす</h3>
 <p>ここまでのKLは、実際と予測がどれほど離れていても計算できます。次に知りたいのは、正しい予測のすぐ近くで、どの方向へずらすと損失が増えやすいかです。実際の平均回数は固定します。予測の平均回数だけを、実際と同じ値から上下に動かします。</p>
 
 <p>動かす量を <span class="inline-math" data-tex="t">t</span>、そのときの予測分布を <span class="inline-math" data-tex="Q_t">Q_t</span> とします。その予測で増える平均損失を <span class="inline-math" data-tex="L(t)=D(P,Q_t)">L(t)=D(P,Q_t)</span> と書きます。<span class="inline-math" data-tex="t=0">t=0</span> が予測と実際の一致点です。</p>
@@ -1656,7 +1750,7 @@ L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
 <p>観測回数 <span class="inline-math" data-tex="j=0,1,\ldots">j=0,1,\ldots</span>での実際の分布での値を <span class="inline-math" data-tex="p_P=p_\lambda(j)">p_P=p_\lambda(j)</span>、予測側を <span class="inline-math" data-tex="q_s=p_{\lambda+as}(j)">q_s=p_{\lambda+as}(j)</span> と書きます。<span class="inline-math" data-tex="\mathbb E_P">\mathbb E_P</span> は、それぞれの観測値に <span class="inline-math" data-tex="p_P">p_P</span> を重みとして掛けて平均する記号です。</p>
 <div class="equation" data-tex="\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}">\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}</div>
 <div class="equation" data-tex="L(s)=\sum_{j=0}^\infty p_\lambda(j)\log\frac{p_\lambda(j)}{p_{\lambda+as}(j)}.">L(s)=\sum_{j=0}^\infty p_\lambda(j)\log\frac{p_\lambda(j)}{p_{\lambda+as}(j)}.</div>
-<h3>なぜ二階微分を取るか</h3>
+<h3>値と傾きがゼロのとき、損失の増え方を比べる</h3>
 <p><strong>まず、何を動かすか。</strong> 実際の分布 <span class="inline-math" data-tex="P">P</span> は固定し、予測の分布 <span class="inline-math" data-tex="Q_s">Q_s</span> だけを少し動かします。<span class="inline-math" data-tex="s">s</span> はずらすためのつまみ、<span class="inline-math" data-tex="L(s)">L(s)</span> は平均でどれだけ損失が増えたかです。出発点では予測が実際と一致するので <span class="inline-math" data-tex="L(0)=0">L(0)=0</span> です。</p>
 <p><strong>一階微分は、グラフの傾き。</strong> <span class="inline-math" data-tex="L^\prime(0)">L^\prime(0)</span> は、つまみを動かした直後に、ずらした量に比例する損失が出るかを調べます。出発点では各結果の計算で分母と重みが約分され、残るのは確率の増減を全部足した値のマイナスです。ある結果に確率を足した分は、別の結果から引かれます。足し引きが打ち消し合うので <span class="inline-math" data-tex="L^\prime(0)=0">L^\prime(0)=0</span> です。連続分布でも、同じ理由は「密度の積分がいつも1」と書けます。</p>
 <p><strong>二階微分は、その傾きが変わる速さ。</strong> 底で傾きが0でも、少し動いた先で傾きが急に立ち上がることはあります。たとえば、同じ点から始まる <span class="inline-math" data-tex="s^2">s^2</span> と <span class="inline-math" data-tex="4s^2">4s^2</span> は、どちらも出発点で傾き0です。傾きは順に <span class="inline-math" data-tex="2s">2s</span> と <span class="inline-math" data-tex="8s">8s</span> なので、後者のほうが4倍の速さで立ち上がります。</p>
@@ -1701,8 +1795,30 @@ L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
 </section>
 <section id="poisson-sphere"><h2>4. 平均回数を変えて距離を測る</h2>
 <p>第3章の計量を使い、平均回数を変えながら二つのポアソン分布を結ぶ最短の道を求めます。</p>
-<p>モデルを出発点 <span class="inline-math" data-tex="\lambda_0">\lambda_0</span> から終点 <span class="inline-math" data-tex="\lambda_1">\lambda_1</span> へ動く曲線を <span class="inline-math" data-tex="\lambda(t)">\lambda(t)</span> とすると、第3章の計量で測る速さは <span class="inline-math" data-tex="|\dot\lambda|/\sqrt{\lambda}">|\dot\lambda|/\sqrt{\lambda}</span> です。<span class="inline-math" data-tex="u=2\sqrt\lambda">u=2\sqrt\lambda</span> の微分が <span class="inline-math" data-tex="1/\sqrt\lambda">1/\sqrt\lambda</span> なので、これは <span class="inline-math" data-tex="|\dot u|">|\dot u|</span> に等しくなります。途中で戻らない曲線なら、その積分が <span class="inline-math" data-tex="|u(\lambda_1)-u(\lambda_0)|">|u(\lambda_1)-u(\lambda_0)|</span> です。</p>
-<p>例えば <span class="inline-math" data-tex="\lambda_0=1,\lambda_1=4">\lambda_0=1,\lambda_1=4</span> なら、モデル内の距離は <span class="inline-math" data-tex="|4-2|=2">|4-2|=2</span> です。</p>
+<figure class="snapshot">
+<strong>平均回数の目盛りを取り替える</strong>
+<svg viewBox="0 0 320 143" role="img" aria-label="平均回数の目盛りを取り替える">
+<path d="M55 38H295" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="24" y="42" text-anchor="middle" style="fill:var(--ink)">λ</text>
+<circle cx="55" cy="38" r="4" fill="var(--blue)"/><text x="55" y="25" text-anchor="middle" style="fill:var(--blue)">1</text>
+<circle cx="145" cy="38" r="4" fill="var(--blue)"/><text x="145" y="25" text-anchor="middle" style="fill:var(--blue)">4</text>
+<circle cx="295" cy="38" r="4" fill="var(--blue)"/><text x="295" y="25" text-anchor="middle" style="fill:var(--blue)">9</text>
+<path d="M55 116H295" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<text x="24" y="120" text-anchor="middle" style="fill:var(--ink)">u</text>
+<circle cx="55" cy="116" r="4" fill="var(--green)"/><text x="55" y="103" text-anchor="middle" style="fill:var(--green)">2</text>
+<circle cx="175" cy="116" r="4" fill="var(--green)"/><text x="175" y="103" text-anchor="middle" style="fill:var(--green)">4</text>
+<circle cx="295" cy="116" r="4" fill="var(--green)"/><text x="295" y="103" text-anchor="middle" style="fill:var(--green)">6</text>
+<path d="M55 45V94 M145 45L175 94 M295 45V94" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+</svg>
+<figcaption>上では 1 から 4 までが 3、4 から 9 までが 5。下では u = 2√λ に代入して 2、4、6 になり、両区間の長さが 2 ずつにそろいます。</figcaption>
+</figure>
+<p>平均回数を <span class="inline-math" data-tex="\lambda(t)&gt;0">\lambda(t)&gt;0</span>、出発時と到着時の値を <span class="inline-math" data-tex="\lambda_0,\lambda_1">\lambda_0,\lambda_1</span> とします。ドットは t 微分です。計量の係数は <span class="inline-math" data-tex="1/\lambda">1/\lambda</span> なので、速さは <span class="inline-math" data-tex="\sqrt{\dot\lambda^2/\lambda}=\lvert\dot\lambda\rvert/\sqrt\lambda">\sqrt{\dot\lambda^2/\lambda}=\lvert\dot\lambda\rvert/\sqrt\lambda</span> です。</p>
+<p>この係数を積分すると <span class="inline-math" data-tex="\int\lambda^{-1/2}\mathrm d\lambda=2\sqrt\lambda+\text{定数}">\int\lambda^{-1/2}\mathrm d\lambda=2\sqrt\lambda+\text{定数}</span>。定数をゼロに取り、図の下の目盛りを作ります。</p>
+<div class="equation" data-tex="\begin{aligned}u(t)&amp;=2\sqrt{\lambda(t)},\\\dot u&amp;=2\cdot\frac1{2\sqrt\lambda}\dot\lambda=\frac{\dot\lambda}{\sqrt\lambda},\\\ell_g&amp;=\int_0^1|\dot u|\,\mathrm dt\\&amp;\ge\left|\int_0^1\dot u\,\mathrm dt\right|=|u(1)-u(0)|.\end{aligned}">\begin{aligned}u(t)&amp;=2\sqrt{\lambda(t)},\\\dot u&amp;=2\cdot\frac1{2\sqrt\lambda}\dot\lambda=\frac{\dot\lambda}{\sqrt\lambda},\\\ell_g&amp;=\int_0^1|\dot u|\,\mathrm dt\\&amp;\ge\left|\int_0^1\dot u\,\mathrm dt\right|=|u(1)-u(0)|.\end{aligned}</div>
+<p>途中で戻ると、右辺では行きと帰りが打ち消し合います。そこで <span class="inline-math" data-tex="u(t)=(1-t)u(0)+tu(1)">u(t)=(1-t)u(0)+tu(1)</span> と取ります。両端が正なので途中も正です。<span class="inline-math" data-tex="\dot u=u(1)-u(0)">\dot u=u(1)-u(0)</span> は一定で打ち消しがなく、<span class="inline-math" data-tex="\lambda(t)=u(t)^2/4">\lambda(t)=u(t)^2/4</span> に戻せば下限を達成する道ができます。</p>
+<div class="equation" data-tex="\begin{aligned}d(1,4)&amp;=|2\sqrt4-2\sqrt1|=|4-2|=2,\\d(4,9)&amp;=|2\sqrt9-2\sqrt4|=|6-4|=2.\end{aligned}">\begin{aligned}d(1,4)&amp;=|2\sqrt4-2\sqrt1|=|4-2|=2,\\d(4,9)&amp;=|2\sqrt9-2\sqrt4|=|6-4|=2.\end{aligned}</div>
+<p>ここで d の二つの引数は分布の平均回数を表します。</p>
 <details id="poisson-sqrt-map">
 <summary>補足　球面全体で測るとどれだけ短くなるか</summary>
 <dl class="symbol-key" aria-label="この節の記号と所属">
@@ -1740,7 +1856,15 @@ L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
 
 <p>例えば指数接続では、まず <span class="inline-math" data-tex="\theta(t)=(1-t)\log\lambda_0+t\log\lambda_1">\theta(t)=(1-t)\log\lambda_0+t\log\lambda_1</span> を求め、それから指数を取って <span class="inline-math" data-tex="\lambda(t)=\lambda_0^{1-t}\lambda_1^t">\lambda(t)=\lambda_0^{1-t}\lambda_1^t</span> に戻します。計量の接続でも同じ二段階です。<span class="inline-math" data-tex="u(t)=2[(1-t)\sqrt{\lambda_0}+t\sqrt{\lambda_1}]">u(t)=2[(1-t)\sqrt{\lambda_0}+t\sqrt{\lambda_1}]</span> を作り、<span class="inline-math" data-tex="\lambda(t)=(u(t)/2)^2">\lambda(t)=(u(t)/2)^2</span> に戻します。</p>
 <p><span class="inline-math" data-tex="\lambda_0=1,\lambda_1=9">\lambda_0=1,\lambda_1=9</span> なら、自然座標の端点は <span class="inline-math" data-tex="0,\log9">0,\log9</span>、期待値座標は <span class="inline-math" data-tex="1,9">1,9</span>、計量座標は <span class="inline-math" data-tex="2,6">2,6</span> です。中点を取って元に戻すと、それぞれ <span class="inline-math" data-tex="e^{(\log9)/2}=3">e^{(\log9)/2}=3</span>、<span class="inline-math" data-tex="(1+9)/2=5">(1+9)/2=5</span>、<span class="inline-math" data-tex="(4/2)^2=4">(4/2)^2=4</span> になります。</p>
-<figure class="geometry-lab"><h4>同じ時刻で、分布の座標を一つ読む</h4><svg viewBox="0 0 320 180" role="img" aria-label="横軸は経路の時刻 t、縦軸はλ（平均回数）。三つの接続を同じ時刻で比較"><g fill="var(--muted)" font-size="11"><text x="10" y="17">λ（平均回数）</text><text x="286" y="174" text-anchor="end">t（経路上の時刻）</text><text x="37" y="145.0" text-anchor="end">1</text><path d="M43 141.0H299" stroke="var(--muted)" opacity=".25"/><text x="37" y="94.5" text-anchor="end">5</text><path d="M43 90.5H299" stroke="var(--muted)" opacity=".25"/><text x="37" y="44.0" text-anchor="end">9</text><path d="M43 40.0H299" stroke="var(--muted)" opacity=".25"/><text x="46" y="158" text-anchor="middle">0</text><text x="172.5" y="158" text-anchor="middle">0.5</text><text x="299" y="158" text-anchor="middle">1</text></g><path d="M46 34V141H299" fill="none" stroke="var(--muted)"/><path d="M172.5 34v107" stroke="var(--muted)" stroke-dasharray="2 5" opacity=".45"/><polyline points="46.0,141.0 50.2,140.5 54.4,140.0 58.6,139.5 62.9,139.0 67.1,138.5 71.3,137.9 75.5,137.3 79.7,136.7 83.9,136.1 88.2,135.4 92.4,134.7 96.6,134.0 100.8,133.3 105.0,132.5 109.2,131.8 113.5,130.9 117.7,130.1 121.9,129.2 126.1,128.3 130.3,127.4 134.6,126.4 138.8,125.4 143.0,124.3 147.2,123.2 151.4,122.1 155.6,120.9 159.9,119.7 164.1,118.4 168.3,117.1 172.5,115.8 176.7,114.3 180.9,112.9 185.2,111.4 189.4,109.8 193.6,108.1 197.8,106.4 202.0,104.7 206.2,102.9 210.5,101.0 214.7,99.0 218.9,97.0 223.1,94.8 227.3,92.7 231.5,90.4 235.8,88.0 240.0,85.6 244.2,83.0 248.4,80.4 252.6,77.7 256.8,74.8 261.0,71.9 265.3,68.9 269.5,65.7 273.7,62.4 277.9,59.0 282.1,55.5 286.4,51.8 290.6,48.0 294.8,44.1 299.0,40.0" fill="none" stroke="#82c7ff" stroke-width="2.4" stroke-dasharray=""/><circle cx="172.5" cy="115.75" r="3" fill="#82c7ff"/><polyline points="46.0,141.0 50.2,139.3 54.4,137.6 58.6,135.9 62.9,134.3 67.1,132.6 71.3,130.9 75.5,129.2 79.7,127.5 83.9,125.8 88.2,124.2 92.4,122.5 96.6,120.8 100.8,119.1 105.0,117.4 109.2,115.8 113.5,114.1 117.7,112.4 121.9,110.7 126.1,109.0 130.3,107.3 134.6,105.7 138.8,104.0 143.0,102.3 147.2,100.6 151.4,98.9 155.6,97.2 159.9,95.6 164.1,93.9 168.3,92.2 172.5,90.5 176.7,88.8 180.9,87.1 185.2,85.4 189.4,83.8 193.6,82.1 197.8,80.4 202.0,78.7 206.2,77.0 210.5,75.3 214.7,73.7 218.9,72.0 223.1,70.3 227.3,68.6 231.5,66.9 235.8,65.2 240.0,63.6 244.2,61.9 248.4,60.2 252.6,58.5 256.8,56.8 261.0,55.2 265.3,53.5 269.5,51.8 273.7,50.1 277.9,48.4 282.1,46.7 286.4,45.1 290.6,43.4 294.8,41.7 299.0,40.0" fill="none" stroke="#ffc480" stroke-width="2.4" stroke-dasharray="7 3"/><circle cx="172.5" cy="90.50" r="3" fill="#ffc480"/><polyline points="46.0,141.0 50.2,140.1 54.4,139.3 58.6,138.3 62.9,137.4 67.1,136.4 71.3,135.4 75.5,134.4 79.7,133.4 83.9,132.3 88.2,131.2 92.4,130.0 96.6,128.9 100.8,127.7 105.0,126.5 109.2,125.2 113.5,123.9 117.7,122.6 121.9,121.3 126.1,119.9 130.3,118.6 134.6,117.1 138.8,115.7 143.0,114.2 147.2,112.7 151.4,111.2 155.6,109.6 159.9,108.0 164.1,106.4 168.3,104.8 172.5,103.1 176.7,101.4 180.9,99.7 185.2,97.9 189.4,96.2 193.6,94.4 197.8,92.5 202.0,90.7 206.2,88.8 210.5,86.8 214.7,84.9 218.9,82.9 223.1,80.9 227.3,78.9 231.5,76.8 235.8,74.7 240.0,72.6 244.2,70.5 248.4,68.3 252.6,66.1 256.8,63.8 261.0,61.6 265.3,59.3 269.5,57.0 273.7,54.6 277.9,52.3 282.1,49.9 286.4,47.4 290.6,45.0 294.8,42.5 299.0,40.0" fill="none" stroke="#c8a8ff" stroke-width="2.4" stroke-dasharray="2 3"/><circle cx="172.5" cy="103.12" r="3" fill="#c8a8ff"/></svg><figcaption>中央の点は各経路を半分まで進んだときの値。左右の端では三つの曲線が重なります。</figcaption><ul class="ig-legend" aria-label="各曲線と時刻0.5での座標値"><li><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27" stroke="#82c7ff" stroke-dasharray="" stroke-width="2.4"/></svg>指数接続 3.000</li><li><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27" stroke="#ffc480" stroke-dasharray="7 3" stroke-width="2.4"/></svg>混合接続 5.000</li><li><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27" stroke="#c8a8ff" stroke-dasharray="2 3" stroke-width="2.4"/></svg>計量の接続 4.000</li></ul></figure>
+<figure class="geometry-lab"><h4>同じ時刻で、分布の座標を一つ読む</h4><svg viewBox="0 0 320 180" role="img" aria-label="横軸は経路の時刻 t、縦軸はλ（平均回数）。三つの接続を同じ時刻で比較"><g fill="var(--muted)" font-size="11"><text x="10" y="17">λ（平均回数）</text><text x="286" y="174" text-anchor="end">t（経路上の時刻）</text><text x="37" y="145.0" text-anchor="end">1</text><path d="M43 141.0H299" stroke="var(--muted)" opacity=".25"/><text x="37" y="94.5" text-anchor="end">5</text><path d="M43 90.5H299" stroke="var(--muted)" opacity=".25"/><text x="37" y="44.0" text-anchor="end">9</text><path d="M43 40.0H299" stroke="var(--muted)" opacity=".25"/><text x="46" y="158" text-anchor="middle">0</text><text x="172.5" y="158" text-anchor="middle">0.5</text><text x="299" y="158" text-anchor="middle">1</text></g><path d="M46 34V141H299" fill="none" stroke="var(--muted)"/><path d="M172.5 34v107" stroke="var(--muted)" stroke-dasharray="2 5" opacity=".45"/><polyline points="46.0,141.0 50.2,140.5 54.4,140.0 58.6,139.5 62.9,139.0 67.1,138.5 71.3,137.9 75.5,137.3 79.7,136.7 83.9,136.1 88.2,135.4 92.4,134.7 96.6,134.0 100.8,133.3 105.0,132.5 109.2,131.8 113.5,130.9 117.7,130.1 121.9,129.2 126.1,128.3 130.3,127.4 134.6,126.4 138.8,125.4 143.0,124.3 147.2,123.2 151.4,122.1 155.6,120.9 159.9,119.7 164.1,118.4 168.3,117.1 172.5,115.8 176.7,114.3 180.9,112.9 185.2,111.4 189.4,109.8 193.6,108.1 197.8,106.4 202.0,104.7 206.2,102.9 210.5,101.0 214.7,99.0 218.9,97.0 223.1,94.8 227.3,92.7 231.5,90.4 235.8,88.0 240.0,85.6 244.2,83.0 248.4,80.4 252.6,77.7 256.8,74.8 261.0,71.9 265.3,68.9 269.5,65.7 273.7,62.4 277.9,59.0 282.1,55.5 286.4,51.8 290.6,48.0 294.8,44.1 299.0,40.0" fill="none" stroke="#82c7ff" stroke-width="2.4" stroke-dasharray=""/><circle cx="172.5" cy="115.75" r="3" fill="#82c7ff"/><polyline points="46.0,141.0 50.2,139.3 54.4,137.6 58.6,135.9 62.9,134.3 67.1,132.6 71.3,130.9 75.5,129.2 79.7,127.5 83.9,125.8 88.2,124.2 92.4,122.5 96.6,120.8 100.8,119.1 105.0,117.4 109.2,115.8 113.5,114.1 117.7,112.4 121.9,110.7 126.1,109.0 130.3,107.3 134.6,105.7 138.8,104.0 143.0,102.3 147.2,100.6 151.4,98.9 155.6,97.2 159.9,95.6 164.1,93.9 168.3,92.2 172.5,90.5 176.7,88.8 180.9,87.1 185.2,85.4 189.4,83.8 193.6,82.1 197.8,80.4 202.0,78.7 206.2,77.0 210.5,75.3 214.7,73.7 218.9,72.0 223.1,70.3 227.3,68.6 231.5,66.9 235.8,65.2 240.0,63.6 244.2,61.9 248.4,60.2 252.6,58.5 256.8,56.8 261.0,55.2 265.3,53.5 269.5,51.8 273.7,50.1 277.9,48.4 282.1,46.7 286.4,45.1 290.6,43.4 294.8,41.7 299.0,40.0" fill="none" stroke="#ffc480" stroke-width="2.4" stroke-dasharray="7 3"/><circle cx="172.5" cy="90.50" r="3" fill="#ffc480"/><polyline points="46.0,141.0 50.2,140.1 54.4,139.3 58.6,138.3 62.9,137.4 67.1,136.4 71.3,135.4 75.5,134.4 79.7,133.4 83.9,132.3 88.2,131.2 92.4,130.0 96.6,128.9 100.8,127.7 105.0,126.5 109.2,125.2 113.5,123.9 117.7,122.6 121.9,121.3 126.1,119.9 130.3,118.6 134.6,117.1 138.8,115.7 143.0,114.2 147.2,112.7 151.4,111.2 155.6,109.6 159.9,108.0 164.1,106.4 168.3,104.8 172.5,103.1 176.7,101.4 180.9,99.7 185.2,97.9 189.4,96.2 193.6,94.4 197.8,92.5 202.0,90.7 206.2,88.8 210.5,86.8 214.7,84.9 218.9,82.9 223.1,80.9 227.3,78.9 231.5,76.8 235.8,74.7 240.0,72.6 244.2,70.5 248.4,68.3 252.6,66.1 256.8,63.8 261.0,61.6 265.3,59.3 269.5,57.0 273.7,54.6 277.9,52.3 282.1,49.9 286.4,47.4 290.6,45.0 294.8,42.5 299.0,40.0" fill="none" stroke="#c8a8ff" stroke-width="2.4" stroke-dasharray="2 3"/><circle cx="172.5" cy="103.12" r="3" fill="#c8a8ff"/></svg><figcaption>中央の点は各経路を半分まで進んだときの値。左右の端では三つの曲線が重なります。</figcaption><ul class="ig-legend" aria-label="各曲線と時刻0.5での座標値"><li><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27" stroke="#82c7ff" stroke-dasharray="" stroke-width="2.4"/></svg>指数接続 3.000</li><li><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27" stroke="#ffc480" stroke-dasharray="7 3" stroke-width="2.4"/></svg>混合接続 5.000</li><li><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27" stroke="#c8a8ff" stroke-dasharray="2 3" stroke-width="2.4"/></svg>計量の接続 4.000</li></ul><details><summary>図の中央で、平均回数が 3、5、4 に分かれる計算</summary>
+<p>両端の平均は 1 と 9 です。時刻 <span class="inline-math" data-tex="t=1/2">t=1/2</span> では、それぞれの目盛りで両端を足して2で割り、平均回数に戻します。</p>
+<p>指数接続は対数を平均してから指数を取ります。</p>
+<div class="equation" data-tex="\exp\frac{\log1+\log9}{2}=\exp(\log3)=3.">\exp\frac{\log1+\log9}{2}=\exp(\log3)=3.</div>
+<p>混合接続は平均回数そのものを平均します。</p>
+<div class="equation" data-tex="(1+9)/2=5.">(1+9)/2=5.</div>
+<p>計量の目盛りは <span class="inline-math" data-tex="u=2\sqrt\lambda">u=2\sqrt\lambda</span>。両端が2と6なので</p>
+<div class="equation" data-tex="u=(2+6)/2=4,\qquad\lambda=(4/2)^2=4.">u=(2+6)/2=4,\qquad\lambda=(4/2)^2=4.</div>
+</details></figure>
 <p><a href="#poisson-kl">次章では第3章の予測に戻り、実際の平均を固定したまま予測の平均だけをずらします。</a></p>
 </section>
 <section id="poisson-kl">
@@ -1788,6 +1912,9 @@ L&#x27;&#x27;(t)&amp;=a\,\frac{\mathrm d}{\mathrm dt}D_\kappa(\kappa(t))\\
 </div>
 <div id="normal-course" class="information-course" role="tabpanel" aria-labelledby="normal-tab" tabindex="0">
 <section id="general-normal"><h2>1. 正規分布のモデル</h2>
+<div class="reading"><strong>平均を変えるのと、標準偏差を変えるのとで、分布の動く速さはどう違う？</strong>
+<nav class="short-route"><a href="#normal-metric">3　損失から計量へ</a><a href="#normal-sphere">4　道の長さを測る</a><a href="#normal-kl">7　近似を試す</a></nav></div>
+
 <p>まず <span class="inline-math" data-tex="\mathcal N(0,1)">\mathcal N(0,1)</span> を基準に、平均と標準偏差を変えると密度の形がどう変わるか見ます。次に、この二つの座標を動かして、基準の分布からどれくらい予測がずれたかを測ります。その測り方を使うと、分布の間を結ぶ曲線の長さも決められます。</p>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布の集まり</dt><dd><span class="inline-math" data-tex="M_{\rm N}=\{P_{\mu,\sigma}:\mu\in\mathbb R,\,\sigma&gt;0\}">M_{\rm N}=\{P_{\mu,\sigma}:\mu\in\mathbb R,\,\sigma&gt;0\}</span><small>この分布族の各分布が多様体の一点。</small></dd></div>
@@ -1971,6 +2098,9 @@ D((\mu,\sigma),(m,r))
   &amp;=\log\frac r\sigma+\frac{A}{2r^2}-\frac12\\
   &amp;=\log\frac r\sigma+\frac{\sigma^2+(\mu-m)^2}{2r^2}-\frac12.
 \end{aligned}</div>
+<h3>予測には向きがある。距離はどう作る？</h3>
+<p>KLは実際の分布で平均します。実際と予測を入れ替えると、一般には値も変わります。<a href="#kl-direction">コインで両向きのKLを比べる</a>と、重みの違いが見えます。</p>
+<p>ここでは、平均と標準偏差を少しずつ動かすことを考えます。同じ点で動く向きを逆にしても、速さは同じであってほしい。ずれの二乗は符号を変えても同じです。そこで、まず損失の差の値と傾きがゼロになることを確かめ、二次の項を取り出します。<a href="#normal-sphere">第4章</a>でその結果から道の長さを測ります。</p>
 <h3>一致した予測を少しずらす</h3>
 <p>ここまでのKLの式には、任意の予測 <span class="inline-math" data-tex="(m,r)">(m,r)</span> を入れられます。次に知りたいのは、正しい予測からほんの少し動かしたとき、動かし方によって損失の増え方がどう違うかです。第2章の曲線を予測 <span class="inline-math" data-tex="Q_t=\gamma(t)">Q_t=\gamma(t)</span> として使います。実際の分布 <span class="inline-math" data-tex="P">P</span> は固定し、予測の座標だけを動かします。</p>
 <div class="equation" data-tex="\begin{aligned}
@@ -2175,6 +2305,25 @@ g_P(U,V)&amp;=\begin{pmatrix}a&amp;b\end{pmatrix}
 </section>
 <section id="normal-sphere"><h2>4. 同じ平均を持つ正規分布の間の距離</h2>
 <p>第3章の計量を使い、同じ平均を持つ二つの正規分布を結ぶ最短の道を求めます。途中では平均も標準偏差も変えてよいとして、曲線全体の長さを比べます。</p>
+<figure class="snapshot">
+<strong>平均を途中だけ変えると、短くなる？</strong>
+<svg viewBox="0 0 320 165" role="img" aria-label="平均を途中だけ変えると、短くなる？">
+<path d="M25 140H295M68 150V10" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M68 120Q282 75 68 30" fill="none" stroke="var(--gold)" stroke-width="2.3" stroke-dasharray="6 3"/>
+<path d="M68 120V30" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<circle cx="68" cy="120" r="4" fill="var(--blue)"/><circle cx="68" cy="30" r="4" fill="var(--blue)"/><text x="35" y="33" text-anchor="middle" style="fill:var(--ink)">2</text>
+<text x="35" y="124" text-anchor="middle" style="fill:var(--ink)">1</text>
+<text x="24" y="14" text-anchor="middle" style="fill:var(--ink)">σ</text>
+<text x="68" y="157" text-anchor="middle" style="fill:var(--ink)">0</text>
+<text x="276" y="155" text-anchor="middle" style="fill:var(--ink)">平均 μ</text>
+<text x="183" y="30" text-anchor="middle" style="fill:var(--blue)">実線　平均を固定</text>
+<text x="222" y="122" text-anchor="middle" style="fill:var(--gold)">破線　途中で変える</text>
+
+</svg>
+<figcaption>縦軸は標準偏差。どちらも (0, 1) から (0, 2) へ進みます。横に動くと速さの分子に平均の変化率の二乗が加わります。図の紙面上の長さでは判定できないので、各道で速さを積分します。</figcaption>
+</figure>
+
+
 <h3>正規分布だけを通って結ぶ</h3>
 <p>曲線を <span class="inline-math" data-tex="c(t)=P_{\mu(t),\sigma(t)}">c(t)=P_{\mu(t),\sigma(t)}</span>（<span class="inline-math" data-tex="0\le t\le1">0\le t\le1</span>）とします。時刻 <span class="inline-math" data-tex="t">t</span> の速度の座標成分は <span class="inline-math" data-tex="\dot\mu(t),\dot\sigma(t)">\dot\mu(t),\dot\sigma(t)</span> です。第3章の内積にこの成分を両方の引数として入れ、その平方根を取ると速さです。</p>
 <div class="equation" data-tex="\sqrt{g_{c(t)}(\dot c,\dot c)}
@@ -2387,6 +2536,9 @@ D_{rr}&amp;=-\frac1{r^2}+\frac{3\sigma^2}{r^4}.
 </div>
 <div id="gamma-course" class="information-course" role="tabpanel" aria-labelledby="gamma-tab" tabindex="0">
 <section id="gamma"><h2>1. ガンマ分布のモデル</h2>
+<div class="reading"><strong>形状を固定した道の長さは、形状も変えられるときの距離と同じだろうか。</strong>
+<nav class="short-route"><a href="#gamma-metric">3　損失から計量へ</a><a href="#gamma-sphere">4　道の長さを測る</a><a href="#gamma-kl">7　近似を試す</a></nav></div>
+
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布の集まり</dt><dd><span class="inline-math" data-tex="M_{\Gamma}=\{P_{k,\theta}:k&gt;0,\,\theta&gt;0\}">M_{\Gamma}=\{P_{k,\theta}:k&gt;0,\,\theta&gt;0\}</span><small>この分布族の各分布が多様体の一点。</small></dd></div>
   <div><dt>分布</dt><dd><span class="inline-math" data-tex="P_{k,\theta}\in M_{\Gamma}">P_{k,\theta}\in M_{\Gamma}</span><small>確率や密度の割り当て全体を指定する。</small></dd></div>
@@ -2457,7 +2609,10 @@ D_{rr}&amp;=-\frac1{r^2}+\frac{3\sigma^2}{r^4}.
 <p><span class="inline-math" data-tex="\Gamma(k+1)=k\Gamma(k)">\Gamma(k+1)=k\Gamma(k)</span> は部分積分から得られます。また、<span class="inline-math" data-tex="y^{k-1}">y^{k-1}</span> を <span class="inline-math" data-tex="k">k</span> で微分すると <span class="inline-math" data-tex="\log y">\log y</span> が掛かります。この積分は <span class="inline-math" data-tex="k&gt;0">k&gt;0</span> で微分できます。</p>
 <div class="equation" data-tex="\mathbb E[\log Y]=\frac{\Gamma&#x27;(k)}{\Gamma(k)}=:\psi(k),\qquad \mathbb E[\log X]=\log\theta+\psi(k).">\mathbb E[\log Y]=\frac{\Gamma&#x27;(k)}{\Gamma(k)}=:\psi(k),\qquad \mathbb E[\log X]=\log\theta+\psi(k).</div>
 <p>対数比の <span class="inline-math" data-tex="x,\log x">x,\log x</span> にこの二つの平均を入れ、尺度の対数をまとめます。</p>
-<div class="equation" data-tex="\begin{aligned}D((k,\theta),(h,r))&amp;=(k-h)\psi(k)+\log\Gamma(h)-\log\Gamma(k)\\&amp;\quad+h\log(r/\theta)+k(\theta/r-1).\end{aligned}">\begin{aligned}D((k,\theta),(h,r))&amp;=(k-h)\psi(k)+\log\Gamma(h)-\log\Gamma(k)\\&amp;\quad+h\log(r/\theta)+k(\theta/r-1).\end{aligned}</div><h3>一致した予測を少しずらす</h3>
+<div class="equation" data-tex="\begin{aligned}D((k,\theta),(h,r))&amp;=(k-h)\psi(k)+\log\Gamma(h)-\log\Gamma(k)\\&amp;\quad+h\log(r/\theta)+k(\theta/r-1).\end{aligned}">\begin{aligned}D((k,\theta),(h,r))&amp;=(k-h)\psi(k)+\log\Gamma(h)-\log\Gamma(k)\\&amp;\quad+h\log(r/\theta)+k(\theta/r-1).\end{aligned}</div><h3>予測には向きがある。距離はどう作る？</h3>
+<p>KLは実際の分布で平均します。実際と予測を入れ替えると、一般には値も変わります。<a href="#kl-direction">コインで両向きのKLを比べる</a>と、重みの違いが見えます。</p>
+<p>ここでは、形状と尺度を少しずつ動かすことを考えます。同じ点で動く向きを逆にしても、速さは同じであってほしい。ずれの二乗は符号を変えても同じです。そこで、まず損失の差の値と傾きがゼロになることを確かめ、二次の項を取り出します。<a href="#gamma-sphere">第4章</a>でその結果から道の長さを測ります。</p>
+<h3>一致した予測を少しずらす</h3>
 <p>ここまでのKLは、実際と予測がどれほど離れていても計算できます。次に知りたいのは、正しい予測のすぐ近くで、どの方向へずらすと損失が増えやすいかです。実際の形状と尺度は固定し、予測側の形状と尺度だけを一致点から動かします。</p>
 
 <p>動かす量を <span class="inline-math" data-tex="t">t</span>、そのときの予測分布を <span class="inline-math" data-tex="Q_t">Q_t</span> とします。その予測で増える平均損失を <span class="inline-math" data-tex="L(t)=D(P,Q_t)">L(t)=D(P,Q_t)</span> と書きます。<span class="inline-math" data-tex="t=0">t=0</span> が予測と実際の一致点です。</p>
@@ -2593,7 +2748,7 @@ D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
 <p>観測値 <span class="inline-math" data-tex="x&gt;0">x&gt;0</span>での実際の分布での値を <span class="inline-math" data-tex="p_P=p_{k,\theta}(x)">p_P=p_{k,\theta}(x)</span>、予測側を <span class="inline-math" data-tex="q_s=p_{k+as,\theta+bs}(x)">q_s=p_{k+as,\theta+bs}(x)</span> と書きます。<span class="inline-math" data-tex="\mathbb E_P">\mathbb E_P</span> は、それぞれの観測値に <span class="inline-math" data-tex="p_P">p_P</span> を重みとして掛けて平均する記号です。</p>
 <div class="equation" data-tex="\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}">\begin{aligned}L(s)&amp;=\mathbb E_P[-\log q_s]-\mathbb E_P[-\log p_P]\\&amp;=\mathbb E_P[\log(p_P/q_s)]\\&amp;=D_{\rm KL}(P\Vert Q_s).\end{aligned}</div>
 <div class="equation" data-tex="L(s)=\int_0^\infty p_{k,\theta}(x)\log\frac{p_{k,\theta}(x)}{p_{k+as,\theta+bs}(x)}\,\mathrm dx.">L(s)=\int_0^\infty p_{k,\theta}(x)\log\frac{p_{k,\theta}(x)}{p_{k+as,\theta+bs}(x)}\,\mathrm dx.</div>
-<h3>なぜ二階微分を取るか</h3>
+<h3>値と傾きがゼロのとき、損失の増え方を比べる</h3>
 <p><strong>まず、何を動かすか。</strong> 実際の分布 <span class="inline-math" data-tex="P">P</span> は固定し、予測の分布 <span class="inline-math" data-tex="Q_s">Q_s</span> だけを少し動かします。<span class="inline-math" data-tex="s">s</span> はずらすためのつまみ、<span class="inline-math" data-tex="L(s)">L(s)</span> は平均でどれだけ損失が増えたかです。出発点では予測が実際と一致するので <span class="inline-math" data-tex="L(0)=0">L(0)=0</span> です。</p>
 <p><strong>一階微分は、グラフの傾き。</strong> <span class="inline-math" data-tex="L^\prime(0)">L^\prime(0)</span> は、つまみを動かした直後に、ずらした量に比例する損失が出るかを調べます。出発点では各結果の計算で分母と重みが約分され、残るのは確率の増減を全部足した値のマイナスです。ある結果に確率を足した分は、別の結果から引かれます。足し引きが打ち消し合うので <span class="inline-math" data-tex="L^\prime(0)=0">L^\prime(0)=0</span> です。連続分布でも、同じ理由は「密度の積分がいつも1」と書けます。</p>
 <p><strong>二階微分は、その傾きが変わる速さ。</strong> 底で傾きが0でも、少し動いた先で傾きが急に立ち上がることはあります。たとえば、同じ点から始まる <span class="inline-math" data-tex="s^2">s^2</span> と <span class="inline-math" data-tex="4s^2">4s^2</span> は、どちらも出発点で傾き0です。傾きは順に <span class="inline-math" data-tex="2s">2s</span> と <span class="inline-math" data-tex="8s">8s</span> なので、後者のほうが4倍の速さで立ち上がります。</p>
@@ -2645,6 +2800,23 @@ D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
 <div class="equation" data-tex="\sqrt{\frac{k}{\theta(t)^2}\dot\theta(t)^2}=\sqrt{k}\frac{|\dot\theta(t)|}{\theta(t)}=\sqrt{k}\left|\frac{\mathrm d}{\mathrm dt}\log\theta(t)\right|.">速さ = √k × |尺度の対数の変化率|。</div>
 <p>速さを積分すると曲線の長さになります。途中で尺度が増減を繰り返すと、対数の変化は打ち消し合いますが、長さには増加分も減少分も足されます。したがって、端点での対数の差の絶対値に √k を掛けた値が下限です。尺度を一方向に変えれば打ち消しが起きず、その下限に届きます。</p>
 <div class="equation" data-tex="\sqrt{k}\int_0^1\left|\frac{\mathrm d}{\mathrm dt}\log\theta(t)\right|\mathrm dt\ge \sqrt{k}\left|\log\theta(1)-\log\theta(0)\right|.">形状を固定した最短距離は √k × |log θ(1) − log θ(0)|。</div>
+<p>実際に、出発と到着の尺度を <span class="inline-math" data-tex="\theta_0,\theta_1&gt;0">\theta_0,\theta_1&gt;0</span> として、対数の値を一定の速さで動かします。</p>
+<div class="equation" data-tex="\begin{aligned}\theta(t)&amp;=\theta_0(\theta_1/\theta_0)^t,\\\log\theta(t)&amp;=\log\theta_0+t\log(\theta_1/\theta_0),\\\frac{\mathrm d}{\mathrm dt}\log\theta(t)&amp;=\log(\theta_1/\theta_0).\end{aligned}">\begin{aligned}\theta(t)&amp;=\theta_0(\theta_1/\theta_0)^t,\\\log\theta(t)&amp;=\log\theta_0+t\log(\theta_1/\theta_0),\\\frac{\mathrm d}{\mathrm dt}\log\theta(t)&amp;=\log(\theta_1/\theta_0).\end{aligned}</div>
+<p>最後の行は一定なので絶対値を付けても一定です。区間の幅は1ですから、積分は <span class="inline-math" data-tex="\lvert\log\theta_1-\log\theta_0\rvert">\lvert\log\theta_1-\log\theta_0\rvert</span>。これに <span class="inline-math" data-tex="\sqrt k">\sqrt k</span> を掛けると下限に一致します。</p><figure class="snapshot">
+<strong>形状を固定したまま、道の半分まで進む</strong>
+<svg viewBox="0 0 320 109" role="img" aria-label="形状を固定したまま、道の半分まで進む">
+<path d="M40 57H280" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+<circle cx="40" cy="57" r="4" fill="var(--blue)"/><text x="40" y="39" text-anchor="middle" style="fill:var(--ink)">尺度 1</text>
+<text x="40" y="82" text-anchor="middle" style="fill:var(--ink)">出発</text>
+<circle cx="160" cy="57" r="4" fill="var(--blue)"/><text x="160" y="39" text-anchor="middle" style="fill:var(--ink)">尺度 √2</text>
+<text x="160" y="82" text-anchor="middle" style="fill:var(--ink)">中点</text>
+<circle cx="280" cy="57" r="4" fill="var(--blue)"/><text x="280" y="39" text-anchor="middle" style="fill:var(--ink)">尺度 2</text>
+<text x="280" y="82" text-anchor="middle" style="fill:var(--ink)">到着</text>
+
+</svg>
+<figcaption>横軸は尺度の対数です。時刻 1/2 では 1 × √(2/1) = √2。尺度の比が前半も後半も √2 なので、形状を固定した道の長さが等しくなります。</figcaption>
+</figure>
+
 <p>例えば形状が 2、尺度が 1 から 2 なら、形状を固定した道の長さの最小値は <span class="inline-math" data-tex="\sqrt2\log2\approx0.9803">√2 log 2 ≈ 0.9803</span> です。途中で形状を変えてよい場合の経路は、<a href="#gamma-geodesics">第6章で形状と尺度を両方動かして</a>求めます。</p>
 <details id="gamma-sqrt-map">
 <summary>補足　球面上の弧から距離の下限を求める</summary>
@@ -2795,6 +2967,9 @@ D_{rr}&amp;=\partial_r(hr^{-1}-k\theta r^{-2})\\
 </section>
 
 <section id="general-model"><h2>1. 統計モデルを多様体として見る</h2>
+<div class="reading"><strong>各分布で計算した距離には、どんな共通の仕組みがある？</strong>
+<nav class="short-route"><a href="#general-fisher">3　損失から計量へ</a><a href="#general-sphere">4　道の長さを測る</a><a href="#general-three-geodesics">9　三つの道を比べる</a></nav></div>
+
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>分布と観測</dt><dd><span class="inline-math" data-tex="P\in\mathcal M,\quad x\in\Omega">P\in\mathcal M,\quad x\in\Omega</span><small>分布の族の一点と、観測値の集合の一要素。</small></dd></div>
   <div><dt>座標写像</dt><dd><span class="inline-math" data-tex="\theta:\mathcal M\to\Theta\subseteq\mathbb R^d,\quad \vartheta=\theta(P)\in\Theta">\theta:\mathcal M\to\Theta\subseteq\mathbb R^d,\quad \vartheta=\theta(P)\in\Theta</span><small>分布を実数の組に送る。逆写像に座標値を入れると分布に戻る。</small></dd></div>
@@ -2898,6 +3073,9 @@ p_P(x)\log\frac{p_P(x)}{q_s(x)}
 L(s)&amp;\ge\mathcal I[p_P]-\mathcal I[q_s]=1-1=0.
 \end{aligned}</div>
 <p>従って、予測と実際が一致して <span class="inline-math" data-tex="L(0)=0">L(0)=0</span> になる点は最小点です。次は、そこで傾きが消える計算と、傾きが消えたあとに残る量を見ます。</p>
+<h3>予測には向きがある。距離はどう作る？</h3>
+<p>KLは実際の分布で平均します。実際と予測を入れ替えると、一般には値も変わります。<a href="#kl-direction">コインで両向きのKLを比べる</a>と、重みの違いが見えます。</p>
+<p>ここでは、一つの分布から曲線に沿って少し進むことを考えます。同じ点で動く向きを逆にしても、速さは同じであってほしい。ずれの二乗は符号を変えても同じです。そこで、まず損失の差の値と傾きがゼロになることを確かめ、二次の項を取り出します。<a href="#general-sphere">第4章</a>でその結果から道の長さを測ります。</p>
 <h3 id="why-second-general">予測が一致する点の近くを調べる</h3>
 <p>任意の予測で平均損失の差を計算できるようになりました。次は、予測を正しい分布 <span class="inline-math" data-tex="P">P</span> から少しだけ動かしたとき、方向によって損失が増えやすいかを比べます。出発点では <span class="inline-math" data-tex="q_0(x)=p_P(x)">q_0(x)=p_P(x)</span> なので、対数の中が各観測値で <span class="inline-math" data-tex="1">1</span> です。</p>
 <div class="equation" data-tex="L(0)=\mathcal I[p_P\log 1]=0.">L(0)=\mathcal I[p_P\log 1]=0.</div>
@@ -3192,7 +3370,44 @@ L&#x27;&#x27;(0)&amp;=\sum_{a,b=1}^d u^a F_{ab}(z_0)u^b.
 <p>前節のフィッシャー計量は、一点でベクトルの長さを測る規則です。分布を曲線に沿って動かすときは、各時刻で計量を使って速さを測り、その速さを積分して曲線全体の長さを求めます。</p>
 <p>出発点 P と到着点 Q を結ぶ曲線を c(t) とし、0 から 1 まで動かします。その時刻の速度を <span class="inline-math" data-tex="\dot c(t)">ċ(t)</span> と書きます。速さはこの速度を、その点での計量に二回入れて平方根を取った値です。</p>
 <div class="equation" data-tex="\ell_g(c)=\int_0^1\sqrt{g_{c(t)}(\dot c(t),\dot c(t))}\,\mathrm dt.">曲線の長さ = 時刻ごとの速さの積分。</div>
-<p>同じ二点を結ぶ道は何本もあります。モデルの中にとどまる曲線を候補にして、それらの長さの下限をフィッシャー・ラオ距離と呼びます。次節では、平均が同じ正規分布を例に下限を求め、その長さで結ぶ道を作ります。</p>
+<p>同じ二点を結ぶ道は何本もあります。モデルの中にとどまる曲線を候補にして、それらの長さの下限をフィッシャー・ラオ距離と呼び、<span class="inline-math" data-tex="d_g(P,Q)">d_g(P,Q)</span> と書きます。次節では、平均が同じ正規分布を例に下限を求め、その長さで結ぶ道を作ります。</p>
+<figure class="snapshot">
+<strong>行きと帰りで同じ道をたどる</strong>
+<svg viewBox="0 0 320 119" role="img" aria-label="行きと帰りで同じ道をたどる">
+<path d="M39 87Q158 -44 279 87" fill="none" stroke="var(--green)" stroke-width="2.4"/>
+<circle cx="39" cy="87" r="4" fill="var(--blue)"/><circle cx="279" cy="87" r="4" fill="var(--blue)"/><text x="39" y="109" text-anchor="middle" style="fill:var(--ink)">P</text>
+<text x="279" y="109" text-anchor="middle" style="fill:var(--ink)">Q</text>
+<path d="M126 13L191 13" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M183.9 16.7L191 13L183.9 9.3" fill="none" stroke="var(--blue)" stroke-width="2.4"/>
+<path d="M191 35L126 35" fill="none" stroke="var(--gold)" stroke-width="2.4"/>
+<path d="M133.1 31.3L126 35L133.1 38.7" fill="none" stroke="var(--gold)" stroke-width="2.4"/>
+<text x="158" y="62" text-anchor="middle" style="fill:var(--ink)">速さは同じ</text>
+
+</svg>
+<figcaption>上の矢印は P から Q へ、下は同じ道を逆向きにたどるときの速度を示す模式図です。</figcaption>
+</figure>
+<details><summary>速さを足す前に、なぜ平方根を取る？</summary>
+<p>分散が1で平均が a の正規分布を <span class="inline-math" data-tex="P_a">P_a</span> とします。<a href="#kl-direction">両向きの平均の例</a>で使ったように、平均を h だけ動かすと <span class="inline-math" data-tex="D(P_a,P_{a+h})=h^2/2">D(P_a,P_{a+h})=h^2/2</span> です。平均を0から1まで動かし、道を n 等分します。各区間の幅は <span class="inline-math" data-tex="h=1/n">h=1/n</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}\text{KL の合計}&amp;=n\cdot\frac{(1/n)^2}{2}=\frac1{2n},\\\text{各区間の }\sqrt{2D}&amp;=\sqrt{2\cdot\frac{(1/n)^2}{2}}=\frac1n,\\\text{その合計}&amp;=n\cdot\frac1n=1.\end{aligned}">\begin{aligned}\text{KL の合計}&amp;=n\cdot\frac{(1/n)^2}{2}=\frac1{2n},\\\text{各区間の }\sqrt{2D}&amp;=\sqrt{2\cdot\frac{(1/n)^2}{2}}=\frac1n,\\\text{その合計}&amp;=n\cdot\frac1n=1.\end{aligned}</div>
+<p>KL の合計は分割を細かくするほどゼロに近づきます。平方根を取ると、一歩分の値が歩幅に比例し、足しても道の長さが残ります。一般のモデルではこの関係を小さなずれの二次近似に使います。離れた二点の KL に直接平方根を付ければ距離になる、という主張はしていません。</p>
+</details>
+<h3 id="distance-symmetry">向きを逆にしても長さが変わらない理由</h3>
+<p>同じ連結成分にある点を考え、途中に有限個の継ぎ目があっても各区間で滑らかな道を使います。P から Q への道 c を逆にたどる道を <span class="inline-math" data-tex="b(t)=c(1-t)">b(t)=c(1-t)</span> とします。</p>
+<div class="equation" data-tex="\begin{aligned}b(0)&amp;=c(1)=Q,\quad b(1)=c(0)=P,\\\dot b(t)&amp;=\dot c(1-t)\cdot(-1).\end{aligned}">\begin{aligned}b(0)&amp;=c(1)=Q,\quad b(1)=c(0)=P,\\\dot b(t)&amp;=\dot c(1-t)\cdot(-1).\end{aligned}</div>
+<p>同じ点で速度 v の符号を替えると、内積の両方の引数から負号が出ます。</p>
+<div class="equation" data-tex="g(-v,-v)=(-1)(-1)g(v,v)=g(v,v).">g(-v,-v)=(-1)(-1)g(v,v)=g(v,v).</div>
+<p>元の速さを <span class="inline-math" data-tex="s(u)=\sqrt{g_{c(u)}(\dot c(u),\dot c(u))}">s(u)=\sqrt{g_{c(u)}(\dot c(u),\dot c(u))}</span> とします。<span class="inline-math" data-tex="u=1-t">u=1-t</span> と置けば <span class="inline-math" data-tex="\mathrm du=-\mathrm dt">\mathrm du=-\mathrm dt</span> で積分の両端も入れ替わります。</p>
+<div class="equation" data-tex="\begin{aligned}\ell_g(b)&amp;=\int_0^1 s(1-t)\,\mathrm dt\\&amp;=-\int_1^0s(u)\,\mathrm du=\ell_g(c).\end{aligned}">\begin{aligned}\ell_g(b)&amp;=\int_0^1 s(1-t)\,\mathrm dt\\&amp;=-\int_1^0s(u)\,\mathrm du=\ell_g(c).\end{aligned}</div>
+<p>逆にたどる操作を二回すると元の道に戻ります。両向きで候補の長さがすべて同じなので、下限も同じです。</p>
+<div class="equation" data-tex="d_g(P,Q)=d_g(Q,P).">d_g(P,Q)=d_g(Q,P).</div>
+<details><summary>途中で R に寄るときの三角不等式</summary>
+<p>正の数 ε をどれだけ小さく取っても、下限の定義から、P と R、R と Q をそれぞれ距離より ε/2 未満だけ長い道で結べます。下限を達成できる場合はその道でも構いません。二本を順に <span class="inline-math" data-tex="c_1,c_2">c_1,c_2</span> とします。</p>
+<p>各道を半分の時間でたどると速さは2倍で、積分する時間は半分です。例えば前半の元の速さが <span class="inline-math" data-tex="s_1">s_1</span> なら、<span class="inline-math" data-tex="u=2t">u=2t</span> として</p>
+<div class="equation" data-tex="\int_0^{1/2}2s_1(2t)\,\mathrm dt=\int_0^1s_1(u)\,\mathrm du.">\int_0^{1/2}2s_1(2t)\,\mathrm dt=\int_0^1s_1(u)\,\mathrm du.</div>
+<p>後半は <span class="inline-math" data-tex="u=2t-1">u=2t-1</span> とすると同じです。つないだ道も P から Q への候補ですから</p>
+<div class="equation" data-tex="\begin{aligned}d_g(P,Q)&amp;\le\ell_g(c_1)+\ell_g(c_2)\\&amp;&lt;d_g(P,R)+\varepsilon/2\\&amp;\quad+d_g(R,Q)+\varepsilon/2.\end{aligned}">\begin{aligned}d_g(P,Q)&amp;\le\ell_g(c_1)+\ell_g(c_2)\\&amp;&lt;d_g(P,R)+\varepsilon/2\\&amp;\quad+d_g(R,Q)+\varepsilon/2.\end{aligned}</div>
+<p>任意の ε で成り立つため、ε をゼロに近づけると <span class="inline-math" data-tex="d_g(P,Q)\le d_g(P,R)+d_g(R,Q)">d_g(P,Q)\le d_g(P,R)+d_g(R,Q)</span> です。</p>
+</details>
 <details id="general-sqrt-map">
 <summary>補足　平方根写像で球面上に移すと、距離の下限が分かる</summary>
 <dl class="symbol-key" aria-label="この節の記号と所属">
@@ -3326,6 +3541,7 @@ g_{P(t)}(\dot P,\dot P)
 <p>ここまでで、何を長さと呼び、どの経路で最短にできるかを見ました。次節では、曲線の途中で速度を平行に運ぶ規則を変えると、同じ端点を結ぶ道がどう変わるか考えます。</p>
 </section>
 <section id="general-connections"><h2>6. 接続を選ぶと測地線が決まる</h2>
+<p>道の長さは測れるようになりました。次は、出発時に決めた速度を途中で変えずに進むとはどういうことかを考えます。別々の点の矢印を比べる規則を選ぶと、「同じ速度を保つ道」の意味が決まります。</p>
 <dl class="symbol-key" aria-label="この節の記号と所属">
   <div><dt>ベクトル場</dt><dd><span class="inline-math" data-tex="e_a\in\mathfrak X(\mathcal M),\quad e_a|_P\in T_P\mathcal M">e_a\in\mathfrak X(\mathcal M),\quad e_a|_P\in T_P\mathcal M</span><small>各点で基底ベクトルを指定する場と、その一点での値。</small></dd></div>
   <div><dt>共変微分</dt><dd><span class="inline-math" data-tex="(\nabla_{e_a}e_b)|_P\in T_P\mathcal M">(\nabla_{e_a}e_b)|_P\in T_P\mathcal M</span><small>場の変化率を点 <span class="inline-math" data-tex="P">P</span> で読む。</small></dd></div>

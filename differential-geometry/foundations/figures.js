@@ -392,67 +392,67 @@ const workedSteps = [
   [
     "割線から接ベクトルへ",
     "差商はこの平面の直交座標で、P から Q への変位を、パラメータの差で割ったもの。接空間はこの曲線の接線一本ではなく、点 <span class=\"inline-math\" data-tex=\"P\">P</span> を通るすべての曲線の速度を集めた空間である。",
-    "\\begin{aligned}\\gamma(h)-\\gamma(0)&=(h,h^2/2),\\\\ \\frac{\\gamma(h)-\\gamma(0)}h&=(1,h/2)\\xrightarrow{h\\to0}(1,0).\\end{aligned}"
+    "\\begin{aligned}\\gamma(h)-\\gamma(0)&=(h,h^2/2),\\\\ \\frac{\\gamma(h)-\\gamma(0)}h&=\\left(\\frac hh,\\frac{h^2}{2h}\\right)\\\\&=(1,h/2)\\xrightarrow{h\\to0}(1,0).\\end{aligned}"
   ],
   [
     "基底を回したときの成分",
     "新しい基底の二本を列に並べた行列を <span class=\"inline-math\" data-tex=\"Q\">Q</span> とする。矢印そのものを固定して、その成分だけを求め直す。座標基底 <span class=\"inline-math\" data-tex=\"\\partial _{i}\">∂ᵢ</span> は座標関数 <span class=\"inline-math\" data-tex=\"x^{j}\">xʲ</span> に作用すると、添字が一致する場合だけ 1 を返す。",
-    "\\begin{aligned}\\partial_i x^j&=\\delta_i{}^j,\\\\ v&=Qv',\\quad Q^{-1}=Q^{\\mathsf T},\\\\ v'&=\\binom{\\cos\\theta+\\tfrac12\\sin\\theta}{-\\sin\\theta+\\tfrac12\\cos\\theta}.\\end{aligned}"
+    "\\begin{aligned}\\partial_i x^j&=\\delta_i{}^j,\\\\ v&=Qv',\\quad Q^{-1}=Q^{\\mathsf T},\\\\ v'&=Q^{\\mathsf T}v\\\\&=\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\-\\sin\\theta&\\cos\\theta\\end{pmatrix}\\binom1{1/2}\\\\&=\\binom{\\cos\\theta+\\tfrac12\\sin\\theta}{-\\sin\\theta+\\tfrac12\\cos\\theta}.\\end{aligned}"
   ],
   [
     "二つの流れの順序を入れ替える",
-    "<span class=\"inline-math\" data-tex=\"\\Phi\">Φ</span> は指定したベクトル場に沿って時間 <span class=\"inline-math\" data-tex=\"h\">h</span> だけ進める写像。合成は右から適用する。<span class=\"inline-math\" data-tex=\"Y\">Y</span> の上下方向の速さは、その時点の <span class=\"inline-math\" data-tex=\"x\">x</span> 座標で決まる。",
-    "\\begin{aligned}\\Phi_X^h(x,y)&=(x+h,y),\\\\ \\Phi_Y^h(x,y)&=(x,y+hx),\\\\ \\Phi_Y^h\\Phi_X^h(0,0)&=(h,h^2),\\\\ \\Phi_X^h\\Phi_Y^h(0,0)&=(h,0),\\\\ [\\partial_x,x\\partial_y]f&=(\\partial_x x)\\partial_y f=\\partial_y f.\\end{aligned}"
+    "<span class=\"inline-math\" data-tex=\"\\Phi\">Φ</span> は指定したベクトル場に沿って時間 <span class=\"inline-math\" data-tex=\"h\">h</span> だけ進める写像。合成は右から適用する。<span class=\"inline-math\" data-tex=\"Y\">Y</span> の上下方向の速さは、その時点の <span class=\"inline-math\" data-tex=\"x\">x</span> 座標で決まる。関数 f は二回連続微分できるとします。最後の引き算では、混合偏微分が等しいので x の掛かった項が消えます。",
+    "\\begin{aligned}\\Phi_X^h(x,y)&=(x+h,y),\\\\\\Phi_Y^h(x,y)&=(x,y+hx),\\\\\\Phi_Y^h(h,0)&=(h,0+h\\cdot h),\\\\\\Phi_X^h(0,0)&=(h,0).\\\\X(Yf)&=\\partial_x(x\\partial_y f)\\\\&=\\partial_y f+x\\partial_x\\partial_y f,\\\\Y(Xf)&=x\\partial_y\\partial_x f,\\\\[X,Y]f&=X(Yf)-Y(Xf)\\\\&=\\partial_y f.\\end{aligned}"
   ],
   [
     "余ベクトルは矢印に数を返す",
     "<span class=\"inline-math\" data-tex=\"\\mathrm d x\">dx</span> と dy はそれぞれ矢印の横成分と縦成分を取り出す。図の等高線は <span class=\"inline-math\" data-tex=\"x\">x</span> が一定の線なので、縦方向に進んでも <span class=\"inline-math\" data-tex=\"f\">f</span> は変わらない。",
-    "\\begin{aligned}v&=\\cos\\theta\\,\\partial_x+\\sin\\theta\\,\\partial_y,\\\\ \\mathrm df&=\\partial_x f\\,\\mathrm dx+\\partial_y f\\,\\mathrm dy=\\mathrm dx,\\\\ \\mathrm df(v)&=\\cos\\theta.\\end{aligned}"
+    "\\begin{aligned}v&=\\cos\\theta\\,\\partial_x+\\sin\\theta\\,\\partial_y,\\\\ \\mathrm df&=\\partial_x f\\,\\mathrm dx+\\partial_y f\\,\\mathrm dy=\\mathrm dx,\\\\ \\mathrm df(v)&=1\\cdot\\cos\\theta+0\\cdot\\sin\\theta\\\\&=\\cos\\theta.\\end{aligned}"
   ],
   [
     "基底変換と縮約",
-    "<span class=\"inline-math\" data-tex=\"Q\">Q</span> の列は新しい基底ベクトル。双線形形式にその二本を入力した値が <span class=\"inline-math\" data-tex=\"A&#x27;\">A′</span> の各成分になる。対角成分を足すときは、正規直交基底なので逆計量が単位行列になる。",
-    "\\begin{aligned}A'_{ij}&=\\sum_{a,b}Q_{ai}A_{ab}Q_{bj},\\\\ A'_{11}&=2\\cos^2\\theta+\\sin^2\\theta,\\\\ A'_{22}&=2\\sin^2\\theta+\\cos^2\\theta,\\\\ \\operatorname{tr}A'&=A'_{11}+A'_{22}=3.\\end{aligned}"
+    "<span class=\"inline-math\" data-tex=\"Q\">Q</span> の列は新しい基底ベクトル。双線形形式にその二本を入力した値が <span class=\"inline-math\" data-tex=\"A&#x27;\">A′</span> の各成分になる。対角成分を足すときは、正規直交基底なので逆計量が単位行列になる。把握しやすいよう、回転角の余弦を c、正弦を s と略します。各列を同じ双線形形式に二度入れてください。",
+    "\\begin{aligned}Q&=\\begin{pmatrix}c&-s\\\\s&c\\end{pmatrix},\\\\A'_{11}&=B((c,s),(c,s))\\\\&=2c^2+s^2,\\\\A'_{22}&=B((-s,c),(-s,c))\\\\&=2s^2+c^2,\\\\A'_{12}&=2c(-s)+sc=-cs,\\\\\\operatorname{tr} A'&=2(c^2+s^2)+(s^2+c^2)\\\\&=2\\cdot1+1=3.\\end{aligned}"
   ],
   [
     "光円錐を分ける境界",
     "図では時間成分が 1。空間成分を動かして、矢印が光の方向と一致する境界を探す。",
-    "\\begin{aligned}v&=v^t e_t+v^x e_x,\\quad v^t=1,\\\\ g(v,v)&=(v^x-1)(v^x+1),\\\\ g(v,v)=0&\\iff |v^x|=1.\\end{aligned}"
+    "\\begin{aligned}v&=v^t e_t+v^x e_x,\\quad v^t=1,\\\\ g(v,v)&=-(v^t)^2+(v^x)^2\\\\&=(v^x)^2-1\\\\&=(v^x-1)(v^x+1),\\\\ g(v,v)=0&\\iff |v^x|=1.\\end{aligned}"
   ],
   [
     "単位円で法線成分を取り除く",
     "<span class=\"inline-math\" data-tex=\"N\">N</span> は外向き単位法線、<span class=\"inline-math\" data-tex=\"T\">T</span> は進行方向の単位接ベクトル。点 <span class=\"inline-math\" data-tex=\"P\">P</span> は角度 0 に固定し、角度はラジアンで微分する。",
-    "\\begin{aligned}N&=(\\cos\\theta,\\sin\\theta),\\\\ T&=(-\\sin\\theta,\\cos\\theta),\\quad T'=-N,\\\\ Y&=(1+a\\sin\\theta)T=fT,\\\\ Y'&=f'T-fN,\\\\ \\frac{\\mathrm DY}{\\mathrm d\\theta}&=f'T.\\end{aligned}"
+    "\\begin{aligned}N&=(\\cos\\theta,\\sin\\theta),\\\\ T&=(-\\sin\\theta,\\cos\\theta),\\quad T'=-N,\\\\ Y&=(1+a\\sin\\theta)T=fT,\\\\ Y'&=f'T+fT'\\\\&=a\\cos\\theta\\,T-fN,\\\\ \\frac{\\mathrm DY}{\\mathrm d\\theta}&=f'T.\\end{aligned}"
   ],
   [
     "平面を極座標で測る",
     "角度方向の座標基底は半径に比例して長くなる。逆計量は計量行列の逆行列。座標基底では交換子がゼロなので、捩率は接続係数の反対称部分になる。",
-    "\\begin{aligned}\\mathrm ds^2&=\\mathrm dr^2+r^2\\mathrm d\\theta^2,\\\\ \\Gamma^r_{\\theta\\theta}&=-\\tfrac12\\partial_r(r^2)=-r,\\\\ \\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}&=\\tfrac1{2r^2}\\partial_r(r^2)=1/r,\\\\ T^i{}_{jk}&=\\Gamma^i{}_{jk}-\\Gamma^i{}_{kj}=0.\\end{aligned}"
+    "\\begin{aligned}\\mathrm ds^2&=\\mathrm dr^2+r^2\\mathrm d\\theta^2,\\\\ \\Gamma^r_{\\theta\\theta}&=-\\tfrac12\\partial_r(r^2)=-r,\\\\ \\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}&=\\tfrac1{2r^2}\\partial_r(r^2)\\\\&=\\frac{2r}{2r^2}=1/r,\\\\ T^i{}_{jk}&=\\Gamma^i{}_{jk}-\\Gamma^i{}_{kj}=0.\\end{aligned}"
   ],
   [
     "経路の接線と運ぶ矢印を区別する",
     "この図は平面の直交座標なので、基底ベクトルの向きは場所で変わらない。緑は円弧の速度、青は平行移動する別のベクトル。",
-    "\\begin{aligned}\\gamma(t)&=(\\cos t,\\sin t),\\\\ \\dot\\gamma(t)&=(-\\sin t,\\cos t),\\\\ V(t)&=(0.7,0.3),\\\\ \\frac{\\mathrm DV}{\\mathrm dt}&=\\frac{\\mathrm dV}{\\mathrm dt}=(0,0).\\end{aligned}"
+    "\\begin{aligned}\\gamma(t)&=(\\cos t,\\sin t),\\\\ \\dot\\gamma(t)&=(-\\sin t,\\cos t),\\\\ V(t)&=(0.7,0.3),\\\\ \\frac{\\mathrm DV}{\\mathrm dt}&=\\frac{\\mathrm dV}{\\mathrm dt}=\\left(\\tfrac{d}{dt}0.7,\\tfrac{d}{dt}0.3\\right)\\\\&=(0,0).\\end{aligned}"
   ],
   [
     "緯線の加速度を接平面へ射影する",
-    "単位球の緯線で、<span class=\"inline-math\" data-tex=\"\\phi\">φ</span> は緯度、<span class=\"inline-math\" data-tex=\"s\">s</span> は弧長。経度の変化率を使って空間内の加速度を求め、外向き法線 <span class=\"inline-math\" data-tex=\"N\">N</span> に沿う成分を引く。",
-    "\\begin{aligned}\\frac{\\mathrm d\\theta}{\\mathrm ds}&=\\frac1{\\cos\\phi},\\\\ \\gamma''(s)&=-\\frac{(\\cos\\theta,\\sin\\theta,0)}{\\cos\\phi},\\\\ \\gamma''\\cdot N&=-1,\\\\ \\nabla_{\\gamma'}\\gamma'&=\\gamma''+N,\\quad \\|\\nabla_{\\gamma'}\\gamma'\\|=|\\tan\\phi|.\\end{aligned}"
+    "単位球の緯線で、<span class=\"inline-math\" data-tex=\"\\phi\">φ</span> は緯度、<span class=\"inline-math\" data-tex=\"s\">s</span> は弧長。経度の変化率を使って空間内の加速度を求め、外向き法線 <span class=\"inline-math\" data-tex=\"N\">N</span> に沿う成分を引く。東へ進む緯線の半径は cos φ。外向き法線 N は単位球の位置ベクトルです。経度 θ はラジアンで測ります。",
+    "\\begin{aligned}\\mathrm ds&=\\cos\\phi\\,\\mathrm d\\theta,\\\\\\gamma&=N=(\\cos\\phi\\cos\\theta,\\\\&\\quad\\cos\\phi\\sin\\theta,\\sin\\phi),\\\\\\gamma'&=\\partial_\\theta N/\\cos\\phi\\\\&=(-\\sin\\theta,\\cos\\theta,0),\\\\\\gamma''&=-\\frac{(\\cos\\theta,\\sin\\theta,0)}{\\cos\\phi},\\\\\\gamma''\\cdot N&=-\\cos^2\\theta-\\sin^2\\theta=-1,\\\\\\nabla_{\\gamma'}\\gamma'&=\\gamma''-(\\gamma''\\cdot N)N\\\\&=\\gamma''+N,\\\\\\|\\gamma''+N\\|^2&=\\frac1{\\cos^2\\phi}-2+1\\\\&=\\tan^2\\phi.\\end{aligned}"
   ],
   [
     "三角形の面積と平行移動の回転",
     "経度差を <span class=\"inline-math\" data-tex=\"\\Delta \\theta\">Δθ</span> とし、二本の経線と赤道で囲む。赤道の二つの内角は直角。北極の内角は <span class=\"inline-math\" data-tex=\"\\Delta \\theta\">Δθ</span>。単位球では曲率は 1 なので、角度超過・面積・回転角の大きさが一致する。",
-    "\\begin{aligned}A&=\\tfrac\\pi2+\\tfrac\\pi2+\\Delta\\theta-\\pi=\\Delta\\theta,\\\\ |\\Delta\\psi|&=\\int_A K\\,\\mathrm dA=A\\quad(K=1).\\end{aligned}"
+    "\\begin{aligned}A&=\\tfrac\\pi2+\\tfrac\\pi2+\\Delta\\theta-\\pi=\\pi+\\Delta\\theta-\\pi\\\\&=\\Delta\\theta,\\\\ |\\Delta\\psi|&=\\int_A K\\,\\mathrm dA=A\\quad(K=1).\\end{aligned}"
   ],
   [
     "測地線の間隔がどう変わるか",
-    "弧長 <span class=\"inline-math\" data-tex=\"s\">s</span> を赤道から測る。<span class=\"inline-math\" data-tex=\"j\">j</span> は近接する経線の隔たりを初期値で割った、平行な横方向基底での成分。北極に近づくと <span class=\"inline-math\" data-tex=\"j\">j</span> がゼロに向かう。",
-    "\\begin{aligned}j''+j&=0,\\qquad j(0)=1,\\quad j'(0)=0,\\\\ j(s)&=\\cos s,\\quad j''(s)=-\\cos s.\\end{aligned}"
+    "弧長 <span class=\"inline-math\" data-tex=\"s\">s</span> を赤道から測る。<span class=\"inline-math\" data-tex=\"j\">j</span> は近接する経線の隔たりを初期値で割った、平行な横方向基底での成分。北極に近づくと <span class=\"inline-math\" data-tex=\"j\">j</span> がゼロに向かう。方程式の一般解で余弦と正弦に掛かる定数を A、B とし、赤道での二つの条件から決めます。",
+    "\\begin{aligned}j''+j&=0,\\qquad j(0)=1,\\quad j'(0)=0,\\\\ j(s)&=A\\cos s+B\\sin s,\\\\j(0)&=A=1,\\\\j\\prime(s)&=-A\\sin s+B\\cos s,\\\\j\\prime(0)&=B=0,\\\\j(s)&=\\cos s,\\quad j''(s)=-\\cos s.\\end{aligned}"
   ],
   [
     "測地円の周長に現れる曲率",
-    "<span class=\"inline-math\" data-tex=\"r\">r</span> は曲面に沿って中心から測る半径。球面では、その測地円を空間内で見た半径は <span class=\"inline-math\" data-tex=\"\\sin  r\">sin r</span>。小さな <span class=\"inline-math\" data-tex=\"r\">r</span> では、平面との差の最初の項が曲率に対応する。",
-    "\\begin{aligned}L_{\\rm sphere}(r)&=2\\pi\\sin r=2\\pi r-\\tfrac\\pi3r^3+O(r^5),\\\\ L_{\\rm plane}(r)&=2\\pi r,\\\\ L_{\\rm plane}(r)-L_{\\rm sphere}(r)&=\\tfrac\\pi3r^3+O(r^5).\\end{aligned}"
+    "<span class=\"inline-math\" data-tex=\"r\">r</span> は曲面に沿って中心から測る半径。球面では、その測地円を空間内で見た半径は <span class=\"inline-math\" data-tex=\"\\sin  r\">sin r</span>。小さな <span class=\"inline-math\" data-tex=\"r\">r</span> では、平面との差の最初の項が曲率に対応する。正弦を原点でテイラー展開します。O(r⁵) は r が小さいとき絶対値が定数倍の |r|⁵ 以下になる残りです。",
+    "\\begin{aligned}L_{\\rm sphere}(r)&=2\\pi\\sin r\\\\&=2\\pi(r-r^3/6+O(r^5))\\\\&=2\\pi r-\\tfrac\\pi3r^3+O(r^5),\\\\ L_{\\rm plane}(r)&=2\\pi r,\\\\ L_{\\rm plane}(r)-L_{\\rm sphere}(r)&=\\tfrac\\pi3r^3+O(r^5).\\end{aligned}"
   ],
   [
     "三方向の潮汐加速度を足す",
@@ -462,12 +462,12 @@ const workedSteps = [
   [
     "符号付きのトレースから <span class=\"inline-math\" data-tex=\"G\">G</span> へ",
     "時間と三つの空間方向を並べた正規直交基底で計算する。時間成分は逆計量で縮約すると負号が付き、<span class=\"inline-math\" data-tex=\"G_{00}\">G₀₀</span> を作るときは計量の時間成分が −1 になる。",
-    "\\begin{aligned}g^{00}&=-1,\\qquad g^{11}=g^{22}=g^{33}=1,\\\\ R&=-\\operatorname{Ric}_{00}+\\sum_{i=1}^3\\operatorname{Ric}_{ii},\\\\ G_{00}&=\\operatorname{Ric}_{00}+\\tfrac12R.\\end{aligned}"
+    "\\begin{aligned}g^{00}&=-1,\\qquad g^{11}=g^{22}=g^{33}=1,\\\\ R&=-\\operatorname{Ric}_{00}+\\sum_{i=1}^3\\operatorname{Ric}_{ii},\\\\ G_{00}&=\\operatorname{Ric}_{00}-\\tfrac12R(-1)\\\\&=\\operatorname{Ric}_{00}+\\tfrac12 R.\\end{aligned}"
   ],
   [
     "トレースゼロでも形は変わる",
     "<span class=\"inline-math\" data-tex=\"\\tau\">τ</span> は基準観測者の固有時間。図の三方向の係数は 1、−1、0。時間の二次までなら、横の伸びと縦の縮みが体積では相殺される。",
-    "\\begin{aligned}r_i(\\tau)&=1+\\tfrac12\\lambda_i\\tau^2+o(\\tau^2),\\\\ \\lambda_1+\\lambda_2+\\lambda_3&=1-1+0=0,\\\\ V(\\tau)/V(0)&=1+o(\\tau^2).\\end{aligned}"
+    "\\begin{aligned}r_i(\\tau)&=1+\\tfrac12\\lambda_i\\tau^2+o(\\tau^2),\\\\ \\lambda_1+\\lambda_2+\\lambda_3&=1-1+0=0,\\\\ V(\\tau)/V(0)&=r_1r_2r_3\\\\&=1+\\tfrac12(1-1+0)\\tau^2+o(\\tau^2)\\\\&=1+o(\\tau^2).\\end{aligned}"
   ]
 ];
 function showWorkedSteps(i) {

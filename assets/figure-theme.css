@@ -82,3 +82,14 @@ select, button { background: #14191e; color: var(--ink); border-color: #697782; 
 #train-coordinates text { font-size: 13px; }
 .train-time-control { min-height: 44px; }
 .train-time-control input { accent-color: var(--gold); }
+
+.snapshot{margin:1.15rem 0;border-block:1px solid var(--line);padding:.85rem 0;scroll-margin-top:9rem}
+.snapshot strong{display:block;line-height:1.6}
+.snapshot svg:not(.katex svg),.routes svg:not(.katex svg){display:block;margin:.55rem auto;max-width:26rem;max-height:none;height:auto;width:100%}
+.snapshot svg:not(.katex svg) text,.routes svg:not(.katex svg) text{font:13px system-ui,sans-serif}
+.snapshot figcaption{margin:.45rem 0 0;color:var(--ink);font-size:.95rem}
+.substitution{display:block;white-space:pre-line;font-variant-numeric:tabular-nums;font-size:.91rem;line-height:1.75;padding:.65rem .75rem;margin:.65rem 0;background:var(--wash);border-left:2px solid var(--green);overflow-wrap:anywhere}
+
+.snapshot{margin-inline:0}
+.snapshot figcaption{font-weight:400;line-height:1.7}
+.substitution{box-sizing:border-box;max-width:100%}

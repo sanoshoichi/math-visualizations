@@ -3,6 +3,13 @@
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const picker = document.getElementById('chapter-select');
 
+  const bar = document.querySelector('.information-navigation');
+  const resize = () => document.documentElement.style.setProperty(
+    '--chapter-bar-height', bar.offsetHeight + 'px'
+  );
+  new ResizeObserver(resize).observe(bar);
+  resize();
+  const rendered = new WeakSet();
   let activePanel;
 
   function showChapters(panel) {
@@ -26,6 +33,10 @@
         tab.setAttribute('aria-selected', String(active));
         panels[i].hidden = !active;
       });
+      if (!rendered.has(panel) && window.renderLessonMath && window.katex) {
+        window.renderLessonMath(panel);
+        rendered.add(panel);
+      }
       showChapters(panel);
       activePanel = panel;
     }

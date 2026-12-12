@@ -136,6 +136,20 @@
 
   };
 
+  // Keep the formulas in the same order as the readings.
+  const substitutions = {
+    covariant: x => ['sin θ = sin(' + x + '°)', '|sin θ cos θ| = |sin(' + x + '°) cos(' + x + '°)|', 'sin²(' + x + '°)', '−sin(' + x + '°) cos(' + x + '°)', '−sin²(' + x + '°)'],
+    parallel: x => ['cos(' + x + '°)', '−sin(' + x + '°)', '√(cos²(' + x + '°) + sin²(' + x + '°))'],
+    geodesics: x => ['−cos(90°) / sin(90°)', '−cos(' + x + '°) / sin(' + x + '°)'],
+    normal: x => ['x + x²/2 = ' + x + ' + (' + x + ')²/2', '1 / (1 + (' + x + '))', '½ × ∂X(1)'],
+    tensor: x => ['2 × ' + x, '−(1/' + x + ') × ' + x + '²', '−(1/' + x + ') × ' + x + '²', '2 × ' + x + ' − ' + x + ' − ' + x],
+    holonomy: x => ['α', x + ' × π/180', '(' + x + ' × π/180) × 180/π'],
+    ricci: x => ['1/' + x + '² + 0', '1/' + x + '² + 0', '0 + 0', '2 × (1/' + x + '² + 0 + 0)'],
+    bianchi: x => ['(' + x + ')/2', '−(' + x + ')/2', '(' + x + ')/2 − (' + x + ')/2'],
+    newton: x => ['−1/' + x, '1/' + x + '²', '−1/' + x + '²'],
+    coupling: x => ['2π × ' + x + '/3', '6 × (2π × ' + x + '/3)', '4π × ' + x]
+  };
+
   for (const figure of document.querySelectorAll("[data-gr-lab]")) {
     const demo = demos[figure.dataset.grLab];
     const input = figure.querySelector('input[type="range"]');
@@ -146,10 +160,15 @@
       const result = demo(Number(input.value));
       output.value = input.value;
       svg.innerHTML = result.svg;
-      readings.replaceChildren(...result.readings.flatMap(([name,value]) => {
+      const steps = substitutions[figure.dataset.grLab](input.value);
+      readings.replaceChildren(...result.readings.flatMap(([name,value], i) => {
         const term = document.createElement("dt");
         const quantity = document.createElement("dd");
         term.textContent = name;
+        const work = document.createElement('small');
+        work.style.display = 'block';
+        work.textContent = steps[i] + ' ≈';
+        term.append(work);
         quantity.textContent = fmt(value);
         return [term,quantity];
       }));

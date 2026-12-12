@@ -1,8 +1,8 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>微分幾何学</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><style>:root{color-scheme:light dark;--blue:light-dark(#12579c,#8ac6ff);--red:light-dark(#a42f52,#ff9ab6);--green:light-dark(#126947,#7de0ab)}body{max-width:43rem;margin:auto;padding:1rem;font:1rem/1.65 system-ui,sans-serif}h1{font-size:1.65rem}h2{font-size:1.25rem}h1,h2,p{margin:.6rem 0}section{margin:1.4rem 0}nav{display:flex;gap:.7rem;flex-wrap:wrap}.controls{position:sticky;top:0;background:Canvas;z-index:1;border-bottom:1px solid GrayText}label{display:flex;align-items:center;gap:.55rem;min-height:44px;flex-wrap:wrap}input{flex:1;min-width:8rem;min-height:44px}svg:not(.katex svg){display:block;width:100%;max-height:255px}svg:not(.katex svg) text{fill:CanvasText;font:12px system-ui}.equation{text-align:center;font:1.1rem/1.5 serif}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0}.reading{padding:.4rem .65rem;border-inline-start:3px solid var(--blue)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid GrayText;text-align:right;padding:.3rem}th:first-child{text-align:left}.derivation-figure{margin:1rem 0}.derivation-figure figcaption{font-size:.92rem}.derivation-figure svg:not(.katex svg){height:auto}
-</style><link rel="stylesheet" href="../../assets/lesson.css?v=radicals"><script defer src="../../assets/lesson.js"></script><link rel="stylesheet" href="../../assets/figure-theme.css">
+</style><link rel="stylesheet" href="../../assets/lesson.css?v=walk1"><script defer src="../../assets/lesson.js"></script><link rel="stylesheet" href="../../assets/figure-theme.css?v=steps">
 <link rel="stylesheet" href="../../assets/math-layout.css">
 <link rel="stylesheet" href="../../assets/geometry-course.css">
-<script defer src="../../assets/geometry-course.js"></script>
+<script defer src="../../assets/geometry-course.js?v=steps"></script>
 <style>[data-gr-lab] .controls { position: sticky; top: 3.15rem; z-index: 5; }</style>
 <style>
     #sphere-coordinate-basis .sphere-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -46,6 +46,7 @@
 </head><body data-legacy="geometry"><main>
 <nav aria-label="学習ページ"><a href="../../">数学の可視化一覧</a><a href="../../relativity/special/">特殊相対性理論</a><a href="../../relativity/general/">一般相対性理論 · 測地線</a><a href="backup/">旧版のバックアップ</a></nav>
 <h1>微分幾何学</h1>
+<nav class="short-route"><a href="#parallel">矢印を運ぶ</a><a href="#riemann">一周したずれを測る</a><a href="#ricci">曲率を足す</a><a href="#newton">重力と結び付ける</a></nav>
 <p class="lead">ベクトルを比べる規則から始め、曲率を計算し、重力の式につなぐ。</p>
 <p>ロボットの姿勢と車体速度を接空間から考える例は <a href="../lie-groups/">リー群・リー代数と平面移動ロボット</a> へ。</p>
 <p>ベクトル・基底・計量から復習する場合は <a href="../foundations/">微分幾何学の基礎16項目</a> から始められる。</p>
@@ -136,6 +137,8 @@
 <p>平行移動とは、経路に沿って <span class="inline-math" data-tex="DY/Dt=0">DY/Dt=0</span> を満たすようにベクトルを運ぶこと。成分の微分と基底の変化が打ち消し合う。計量を保つ接続では <span class="inline-math" data-tex="\mathrm d[g(Y,Y)]/\mathrm dt=2g(DY/Dt,Y)=0">\mathrm d[g(Y,Y)]/\mathrm dt=2g(DY/Dt,Y)=0</span> なので長さも保たれる。</p>
 <p>平面の円に沿って、デカルト座標でずっと右向きの単位ベクトル <span class="inline-math" data-tex="Y=(1,0)">Y=(1,0)</span> を運ぶ。半径方向と円周方向の単位ベクトルを <span class="inline-math" data-tex="\hat e_r,\hat e_\phi">\hat e_r,\hat e_\phi</span> とすると、</p>
 <div class="equation" data-tex="Y=\cos\phi\,\hat e_r-\sin\phi\,\hat e_\phi.">Y=\cos\phi\,\hat e_r-\sin\phi\,\hat e_\phi.</div>
+<p>二つの成分を実際に足します。<span class="inline-math" data-tex="C=\cos\phi">C=\cos\phi</span>、<span class="inline-math" data-tex="S=\sin\phi">S=\sin\phi</span> と書けば、外向きは <span class="inline-math" data-tex="(C,S)">(C,S)</span>、反時計回りの接線は <span class="inline-math" data-tex="(-S,C)">(-S,C)</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}C(C,S)-S(-S,C)&amp;=(C^2+S^2,CS-SC)\\&amp;=(1,0).\end{aligned}">\begin{aligned}C(C,S)-S(-S,C)&amp;=(C^2+S^2,CS-SC)\\&amp;=(1,0).\end{aligned}</div>
 <p>動く基底での二成分は変わるが、足し合わせた矢印はどの点でも右を向く。</p>
 <figure class="sr-lab" data-gr-lab="parallel">
   <figcaption>右向きの矢印を動く基底で表す</figcaption>
@@ -157,6 +160,11 @@
 <p>曲線 <span class="inline-math" data-tex="x(s)">x(s)</span> の接ベクトルを <span class="inline-math" data-tex="U=\mathrm dx/\mathrm ds">U=\mathrm dx/\mathrm ds</span> とする。一定の速さで進みながら、接平面の中で方向を変えない条件が測地線の式になる。</p>
 <div class="equation" data-tex="\nabla_U U=0\quad\Longleftrightarrow\quad\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0.">\nabla_U U=0\quad\Longleftrightarrow\quad\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0.</div>
 <p>単位球の大円を <span class="inline-math" data-tex="x(s)=(\cos s,\sin s,0)">x(s)=(\cos s,\sin s,0)</span> と書くと、<span class="inline-math" data-tex="\ddot x=-x">\ddot x=-x</span> は法線方向だけ。従って接平面への射影はゼロ。比較として余緯度 <span class="inline-math" data-tex="\theta">\theta</span> の緯線を弧長で進むと、接成分は <span class="inline-math" data-tex="-\cot\theta\,e_\theta">-\cot\theta\,e_\theta</span> になる。赤道 <span class="inline-math" data-tex="\theta=90^\circ">\theta=90^\circ</span> でのみゼロになる（極では緯線が点に退化する）。</p>
+<details><summary>緯線に沿う加速度の符号を確かめる</summary>
+<p>緯線の半径は <span class="inline-math" data-tex="\sin\theta">\sin\theta</span> です。東へ進むと <span class="inline-math" data-tex="\mathrm ds=\sin\theta\,\mathrm d\phi">\mathrm ds=\sin\theta\,\mathrm d\phi</span>。余緯度 θ は一定なので <span class="inline-math" data-tex="\dot\theta=\ddot\theta=0">\dot\theta=\ddot\theta=0</span>、<span class="inline-math" data-tex="\dot\phi=1/\sin\theta">\dot\phi=1/\sin\theta</span> です。5.1 の接続係数を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}\left(\frac{DU}{\mathrm ds}\right)^\theta&amp;=0+\Gamma^\theta_{\phi\phi}\dot\phi^2\\&amp;=-\sin\theta\cos\theta\frac1{\sin^2\theta}\\&amp;=-\frac{\cos\theta}{\sin\theta}.\end{aligned}">\begin{aligned}\left(\frac{DU}{\mathrm ds}\right)^\theta&amp;=0+\Gamma^\theta_{\phi\phi}\dot\phi^2\\&amp;=-\sin\theta\cos\theta\frac1{\sin^2\theta}\\&amp;=-\frac{\cos\theta}{\sin\theta}.\end{aligned}</div>
+<p>北半球では負です。余緯度が減る向き、つまり北極側に曲がります。</p>
+</details>
 <figure class="sr-lab" data-gr-lab="geodesics">
   <figcaption>赤道と緯線を球の断面で比べる</figcaption>
   <div class="controls sr-controls">
@@ -180,6 +188,8 @@
 <div class="equation" data-tex="\left.\ddot x&#x27;^k\right|_p=\left.\ddot x^k\right|_p+\left.\sum_{i,j}\Gamma^k_{ij}(p)\dot x^i\dot x^j\right|_p=0.">点 p で新座標の加速度は、元の座標の測地線方程式の左辺なのでゼロ。</div>
 <p>最後の等号には元の座標での測地線方程式を使った。この点では初期速度をどの方向にも取れるので、新しい座標の測地線方程式で速度の積に掛かる対称な係数はすべてゼロになる。</p>
 <p>例として直線上の距離座標 <span class="inline-math" data-tex="X">X</span> を <span class="inline-math" data-tex="X=x+x^2/2">X=x+x^2/2</span> と書き換える。<span class="inline-math" data-tex="x&gt;-1">x&gt;-1</span> で <span class="inline-math" data-tex="g_{xx}=(1+x)^2">g_{xx}=(1+x)^2</span>、<span class="inline-math" data-tex="\Gamma^x_{xx}=1/(1+x)">\Gamma^x_{xx}=1/(1+x)</span>。同じ平坦な直線でも <span class="inline-math" data-tex="x=0">x=0</span> で接続係数は 1、距離座標 <span class="inline-math" data-tex="X">X</span> では 0 になる。曲率のある空間でも一点で接続を消せるが、その近くの曲率は残る。</p>
+<p>距離座標 X では計量の成分は1です。<span class="inline-math" data-tex="\mathrm dX=(1+x)\mathrm dx">\mathrm dX=(1+x)\mathrm dx</span> だから、<span class="inline-math" data-tex="\mathrm dX^2=(1+x)^2\mathrm dx^2">\mathrm dX^2=(1+x)^2\mathrm dx^2</span>。この係数と逆数を一次元の公式に入れます。</p>
+<div class="equation" data-tex="\begin{aligned}\Gamma^x_{xx}&amp;=\tfrac12g^{xx}(\partial_xg_{xx}+\partial_xg_{xx}-\partial_xg_{xx})\\&amp;=\frac{2(1+x)}{2(1+x)^2}=\frac1{1+x},\\\Gamma^X_{XX}&amp;=\tfrac12\partial_X 1=0.\end{aligned}">\begin{aligned}\Gamma^x_{xx}&amp;=\tfrac12g^{xx}(\partial_xg_{xx}+\partial_xg_{xx}-\partial_xg_{xx})\\&amp;=\frac{2(1+x)}{2(1+x)^2}=\frac1{1+x},\\\Gamma^X_{XX}&amp;=\tfrac12\partial_X 1=0.\end{aligned}</div>
 <figure class="sr-lab" data-gr-lab="normal">
   <figcaption>同じ直線に二通りの座標目盛りを置く</figcaption>
   <div class="controls sr-controls">
@@ -199,7 +209,18 @@
 <h2>5.5 テンソルでは添字ごとに補正する</h2>
 <p>ベクトルと共変ベクトルの縮約 <span class="inline-math" data-tex="\omega_iV^i">\omega_iV^i</span> はスカラー。その微分に接続の項が残らないよう、下付き添字には上付き添字と逆の符号で接続を入れる。混合テンソル <span class="inline-math" data-tex="A^i{}_j">A^i{}_j</span> なら、</p>
 <div class="equation" data-tex="\begin{aligned}\nabla_k A^i{}_j&amp;=\textcolor{#8bc5ff}{\underbrace{\partial_k A^i{}_j}_{\text{成分を微分}}}\\&amp;\quad+\textcolor{#d9b8ff}{\underbrace{\Gamma^i_{k\ell} A^\ell{}_j}_{\text{上付き添字}}}-\textcolor{#ff9aaf}{\underbrace{\Gamma^\ell_{kj} A^i{}_\ell}_{\text{下付き添字}}}.\end{aligned}">\nabla_k A^i{}_j=\partial_k A^i{}_j+\Gamma^i_{k\ell} A^\ell{}_j-\Gamma^\ell_{kj} A^i{}_\ell.</div>
+<h3>下の添字だけ符号が逆になる理由</h3>
+<p>方向 k で共変微分する操作を <span class="inline-math" data-tex="\nabla_k">\nabla_k</span> とします。<span class="inline-math" data-tex="\omega_i V^i">\omega_i V^i</span> は数なので普通の積の微分が使えます。一方、各因子を共変微分してから足しても同じ結果になるはずです。</p>
+<div class="equation" data-tex="\begin{aligned}\partial_k(\omega_i V^i)&amp;=(\partial_k\omega_i)V^i+\omega_i\partial_k V^i,\\&amp;=(\nabla_k\omega_i)V^i+\omega_i\nabla_k V^i.\end{aligned}">\begin{aligned}\partial_k(\omega_i V^i)&amp;=(\partial_k\omega_i)V^i+\omega_i\partial_k V^i,\\&amp;=(\nabla_k\omega_i)V^i+\omega_i\nabla_k V^i.\end{aligned}</div>
+<p>二行目の最後の項に、5.1 のベクトルの式を入れます。補正項の和で i と ℓ を入れ替えます。</p>
+<div class="equation" data-tex="\begin{aligned}\omega_i\nabla_k V^i&amp;=\omega_i\partial_k V^i+\omega_i\Gamma^i_{k\ell}V^\ell\\&amp;=\omega_i\partial_k V^i+\omega_\ell\Gamma^\ell_{ki}V^i.\end{aligned}">\begin{aligned}\omega_i\nabla_k V^i&amp;=\omega_i\partial_k V^i+\omega_i\Gamma^i_{k\ell}V^\ell\\&amp;=\omega_i\partial_k V^i+\omega_\ell\Gamma^\ell_{ki}V^i.\end{aligned}</div>
+<p>共通項を引き、任意の <span class="inline-math" data-tex="V^i">V^i</span> の係数を比べます。</p>
+<div class="equation" data-tex="\partial_k\omega_i=\nabla_k\omega_i+\omega_\ell\Gamma^\ell_{ki}.">\partial_k\omega_i=\nabla_k\omega_i+\omega_\ell\Gamma^\ell_{ki}.</div>
+<p>右端を左に移せば、下付き添字の補正に負号が付くと分かります。</p>
 <p>計量に適合する接続では <span class="inline-math" data-tex="\nabla g=0">\nabla g=0</span>。極座標で <span class="inline-math" data-tex="g_{\phi\phi}=r^2">g_{\phi\phi}=r^2</span> を <span class="inline-math" data-tex="r">r</span> 方向に微分して確かめる。下付きの <span class="inline-math" data-tex="\phi">\phi</span> が二つあり、それぞれから <span class="inline-math" data-tex="-(1/r)r^2">-(1/r)r^2</span> が出る。</p>
+<p>極座標では <span class="inline-math" data-tex="g^{\phi\phi}=1/r^2">g^{\phi\phi}=1/r^2</span> なので</p>
+<div class="equation" data-tex="\begin{aligned}\Gamma^\phi_{r\phi}&amp;=\tfrac12g^{\phi\phi}\partial_r g_{\phi\phi}\\&amp;=\frac{2r}{2r^2}=\frac1r,\\\Gamma^\phi_{r\phi}g_{\phi\phi}&amp;=\frac1r\cdot r^2=r.\end{aligned}">\begin{aligned}\Gamma^\phi_{r\phi}&amp;=\tfrac12g^{\phi\phi}\partial_r g_{\phi\phi}\\&amp;=\frac{2r}{2r^2}=\frac1r,\\\Gamma^\phi_{r\phi}g_{\phi\phi}&amp;=\frac1r\cdot r^2=r.\end{aligned}</div>
+<p>同じ補正を下の添字ごとに一回ずつ引きます。</p>
 <div class="equation" data-tex="\begin{aligned}\nabla_r g_{\phi\phi}&amp;=\textcolor{#8bc5ff}{\underbrace{2r}_{\text{計量成分の微分}}}-\textcolor{#d9b8ff}{\underbrace{(r+r)}_{\text{二つの基底の変化}}}\\&amp;=0.\end{aligned}">\nabla_r g_{\phi\phi}=2r-r-r=0.</div>
 <figure class="sr-lab" data-gr-lab="tensor">
   <figcaption>偏微分に下付き添字二つの補正を足す</figcaption>
@@ -220,6 +241,8 @@
 <h2>5.6 閉じた経路で平行移動を比べる</h2>
 <p>北極 N から経度 0 の子午線で赤道 A へ下り、赤道を東へ角 <span class="inline-math" data-tex="\alpha">\alpha</span> だけ進んで B に着き、子午線で N に戻る。各辺は大円の一部。緑の矢印は出発時に N から A へ向き、金の矢印は同じベクトルが一周した後の向き。比較するのはどちらも北極の接平面。</p>
 <div class="equation" data-tex="\text{回転角の大きさ}=\int_{\triangle NAB} K\,\mathrm dA=\alpha\quad(\text{ラジアン}).">\text{回転角の大きさ}=\int_{\triangle NAB} K\,\mathrm dA=\alpha\quad(\text{ラジアン}).</div>
+<p>単位球の面積要素は二本の直交基底の長さの積から <span class="inline-math" data-tex="\sin\theta\,\mathrm d\theta\,\mathrm d\phi">\sin\theta\,\mathrm d\theta\,\mathrm d\phi</span> です。北極から赤道まで積分すると</p>
+<div class="equation" data-tex="\begin{aligned}\int_0^{\pi/2}\sin\theta\,\mathrm d\theta&amp;=[-\cos\theta]_0^{\pi/2}=1,\\\int_0^\alpha 1\,\mathrm d\phi&amp;=\alpha.\end{aligned}">\begin{aligned}\int_0^{\pi/2}\sin\theta\,\mathrm d\theta&amp;=[-\cos\theta]_0^{\pi/2}=1,\\\int_0^\alpha 1\,\mathrm d\phi&amp;=\alpha.\end{aligned}</div>
 <p>単位球では <span class="inline-math" data-tex="K=1">K=1</span>。赤道と二つの子午線で囲む部分の面積は <span class="inline-math" data-tex="\alpha">\alpha</span> なので、経度差がそのまま回転角の大きさになる。一般の微小ループでは曲率作用素が面積あたりの変化を与える。ここで <span class="inline-math" data-tex="[X,Y]">[X,Y]</span> はベクトル場の Lie 括弧。</p>
 <div class="equation" data-tex="R(X,Y)Z=\nabla_X\nabla_Y Z-\nabla_Y\nabla_X Z-\nabla_{[X,Y]}Z.">R(X,Y)Z=\nabla_X\nabla_Y Z-\nabla_Y\nabla_X Z-\nabla_{[X,Y]}Z.</div>
 <figure class="sr-lab" data-gr-lab="holonomy">
@@ -242,6 +265,24 @@
 <h2>5.7 Ricci は同じ方向を含む断面曲率の和</h2>
 <p>リーマン曲率の添字を縮約すると <span class="inline-math" data-tex="R_{ij}=R^k{}_{ikj}">R_{ij}=R^k{}_{ikj}</span>。リーマン計量の正規直交基底 <span class="inline-math" data-tex="(v,e_2,\ldots,e_n)">(v,e_2,\ldots,e_n)</span> で <span class="inline-math" data-tex="v">v</span> が単位ベクトルなら、<span class="inline-math" data-tex="\operatorname{Ric}(v,v)">\operatorname{Ric}(v,v)</span> は <span class="inline-math" data-tex="v">v</span> を含む直交断面の曲率の和になる。</p>
 <div class="equation" data-tex="\operatorname{Ric}(v,v)=\sum_{a=2}^n K(v,e_a),\qquad R=\sum_{a=1}^n\operatorname{Ric}(e_a,e_a).">\operatorname{Ric}(v,v)=\sum_{a=2}^n K(v,e_a),\qquad R=\sum_{a=1}^n\operatorname{Ric}(e_a,e_a).</div>
+<figure class="snapshot">
+<strong>三つの方向から、同じ断面を何回数える？</strong>
+<svg viewBox="0 0 320 154" role="img" aria-label="三つの方向から、同じ断面を何回数える？">
+<path d="M160 27L49 121" fill="none" stroke="var(--blue)" stroke-width="3"/>
+<path d="M49 121H271" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 3"/>
+<path d="M271 121L160 27" fill="none" stroke="var(--gold)" stroke-width="3"/>
+<circle cx="160" cy="27" r="4" fill="var(--ink)"/><circle cx="49" cy="121" r="4" fill="var(--ink)"/><circle cx="271" cy="121" r="4" fill="var(--ink)"/><text x="160" y="16" text-anchor="middle" style="fill:var(--ink)">方向 1</text>
+<text x="48" y="145" text-anchor="middle" style="fill:var(--ink)">方向 2</text>
+<text x="272" y="145" text-anchor="middle" style="fill:var(--ink)">方向 3</text>
+<text x="78" y="66" text-anchor="middle" style="fill:var(--blue)">K₁₂</text>
+<text x="240" y="66" text-anchor="middle" style="fill:var(--gold)">K₁₃</text>
+<text x="160" y="111" text-anchor="middle" style="fill:var(--green)">K₂₃</text>
+
+</svg>
+<figcaption>頂点に集まる二辺の値を足すと、その方向の Ricci 成分です。辺は二方向の組を表します。例えば青い辺は方向 1 と方向 2 の両方で数えます。</figcaption>
+</figure>
+<p>正規直交基底を <span class="inline-math" data-tex="e_1,e_2,e_3">e_1,e_2,e_3</span> とし、<span class="inline-math" data-tex="K_{ij}">K_{ij}</span> は <span class="inline-math" data-tex="e_i,e_j">e_i,e_j</span> が張る平面の断面曲率とします。同じ平面なので <span class="inline-math" data-tex="K_{ij}=K_{ji}">K_{ij}=K_{ji}</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}R_{11}&amp;=K_{12}+K_{13},\\R_{22}&amp;=K_{12}+K_{23},\\R_{33}&amp;=K_{13}+K_{23},\\R&amp;=R_{11}+R_{22}+R_{33}\\&amp;=2(K_{12}+K_{13}+K_{23}).\end{aligned}">\begin{aligned}R_{11}&amp;=K_{12}+K_{13},\\R_{22}&amp;=K_{12}+K_{23},\\R_{33}&amp;=K_{13}+K_{23},\\R&amp;=R_{11}+R_{22}+R_{33}\\&amp;=2(K_{12}+K_{13}+K_{23}).\end{aligned}</div>
 <p>具体例は球面と直線を掛け合わせた三次元空間 <span class="inline-math" data-tex="S^2(a)\times\mathbb R">S^2(a)\times\mathbb R</span>。球面内の断面曲率は <span class="inline-math" data-tex="1/a^2">1/a^2</span>。直線方向を含む二つの座標断面は 0。球面に沿う二方向では Ricci がそれぞれ <span class="inline-math" data-tex="1/a^2">1/a^2</span>、直線方向では 0、スカラー曲率は <span class="inline-math" data-tex="2/a^2">2/a^2</span> になる。</p>
 <figure class="sr-lab" data-gr-lab="ricci">
   <figcaption>球面方向と直線方向の Ricci 成分を比べる</figcaption>
@@ -345,6 +386,8 @@
 <h2>5.9 低速・弱い重力で Newton の運動に戻る</h2>
 <p>静的な弱い重力場で、時間成分を <span class="inline-math" data-tex="g_{00}\simeq-(1+2\Phi/c^2)">g_{00}\simeq-(1+2\Phi/c^2)</span> と置く。<span class="inline-math" data-tex="g_{0i}">g_{0i}</span> を無視し、空間の逆計量を <span class="inline-math" data-tex="\delta^{ij}">\delta^{ij}</span> で近似する。計量に時間依存がないため、<span class="inline-math" data-tex="\Gamma^i_{00}">\Gamma^i_{00}</span> には空間微分だけが残る。</p>
 <div class="equation" data-tex="\Gamma^i_{00}\simeq-\tfrac12\delta^{ij}\textcolor{#d9b8ff}{\underbrace{\partial_j g_{00}}_{\text{重力ポテンシャルを代入}}}=\frac{\partial_i\Phi}{c^2}.">\Gamma^i_{00}\simeq-\tfrac12\delta^{ij}\partial_j g_{00}=\frac{\partial_i\Phi}{c^2}.</div>
+<p>ここで Φ は単位質量あたりの重力ポテンシャルです。静的なので時刻による偏微分はゼロです。残る空間微分は</p>
+<div class="equation" data-tex="\begin{aligned}\partial_jg_{00}&amp;\simeq-\partial_j 1-\tfrac{2}{c^2}\partial_j\Phi\\&amp;=-\tfrac{2}{c^2}\partial_j\Phi,\\-\tfrac12\delta^{ij}\partial_jg_{00}&amp;\simeq\tfrac1{c^2}\delta^{ij}\partial_j\Phi=\tfrac1{c^2}\partial_i\Phi.\end{aligned}">\begin{aligned}\partial_jg_{00}&amp;\simeq-\partial_j 1-\tfrac{2}{c^2}\partial_j\Phi\\&amp;=-\tfrac{2}{c^2}\partial_j\Phi,\\-\tfrac12\delta^{ij}\partial_jg_{00}&amp;\simeq\tfrac1{c^2}\delta^{ij}\partial_j\Phi=\tfrac1{c^2}\partial_i\Phi.\end{aligned}</div>
 <p>低速なら四元速度の時間成分は <span class="inline-math" data-tex="U^0\simeq c">U^0\simeq c</span> で、空間成分を含む項は小さい。測地線の式に残る <span class="inline-math" data-tex="-c^2\Gamma^i_{00}">-c^2\Gamma^i_{00}</span> が <span class="inline-math" data-tex="\mathrm d^2 x^i/\mathrm dt^2\simeq-\partial_i\Phi">\mathrm d^2 x^i/\mathrm dt^2\simeq-\partial_i\Phi</span> になる。球対称な天体の外なら <span class="inline-math" data-tex="\Phi=-GM/r">\Phi=-GM/r</span> なので加速度は内向き。</p>
 <figure class="sr-lab" data-gr-lab="newton">
   <figcaption>ポテンシャルの傾きから落下の向きを読む</figcaption>
@@ -363,10 +406,21 @@
 
 <section id="field-equation" class="sr-topic">
 <h2>5.10 Newton の極限で結合定数を決める</h2>
-<p>場の方程式の候補を <span class="inline-math" data-tex="G_{\mu\nu}=\kappa T_{\mu\nu}">G_{\mu\nu}=\kappa T_{\mu\nu}</span> とする。まず宇宙定数をゼロとし、4次元でトレースを取ると <span class="inline-math" data-tex="-R=\kappa T">-R=\kappa T</span>。元の式に戻して、</p>
-<div class="equation" data-tex="R_{\mu\nu}=\kappa\bigl(T_{\mu\nu}-\tfrac12g_{\mu\nu}T\bigr).">R_{\mu\nu}=\kappa\bigl(T_{\mu\nu}-\tfrac12g_{\mu\nu}T\bigr).</div>
-<p>弱場・低速・低圧では <span class="inline-math" data-tex="T_{00}\simeq\rho c^2">T_{00}\simeq\rho c^2</span>、<span class="inline-math" data-tex="T\simeq-\rho c^2">T\simeq-\rho c^2</span>、<span class="inline-math" data-tex="g_{00}\simeq-1">g_{00}\simeq-1</span> なので右辺の 00 成分は <span class="inline-math" data-tex="\kappa\rho c^2/2">\kappa\rho c^2/2</span>。左辺では <span class="inline-math" data-tex="R_{00}\simeq\partial_i\Gamma^i_{00}=\nabla^2\Phi/c^2">R_{00}\simeq\partial_i\Gamma^i_{00}=\nabla^2\Phi/c^2</span>。Newton の Poisson 方程式 <span class="inline-math" data-tex="\nabla^2\Phi=4\pi G\rho">\nabla^2\Phi=4\pi G\rho</span> と一致させると <span class="inline-math" data-tex="\kappa=8\pi G/c^4">\kappa=8\pi G/c^4</span> が得られる。</p>
+<p>重力が弱いときに、既知の Newton の式と同じ加速度を返すように係数を決めます。物質のエネルギーや運動量を表すテンソルを <span class="inline-math" data-tex="T_{\mu\nu}">T_{\mu\nu}</span>、そのトレースを <span class="inline-math" data-tex="T=g^{\mu\nu}T_{\mu\nu}">T=g^{\mu\nu}T_{\mu\nu}</span>、求める係数を κ とします。まず宇宙定数をゼロとします。</p>
+<div class="equation" data-tex="R_{\mu\nu}-\tfrac12 Rg_{\mu\nu}=\kappa T_{\mu\nu}.">R_{\mu\nu}-\tfrac12 Rg_{\mu\nu}=\kappa T_{\mu\nu}.</div>
+<p>両辺に逆計量を掛けて足します。<span class="inline-math" data-tex="g^{\mu\nu}g_{\mu\nu}=\delta^\mu_\mu=4">g^{\mu\nu}g_{\mu\nu}=\delta^\mu_\mu=4</span> は単位行列の対角成分の和です。</p>
+<div class="equation" data-tex="\begin{aligned}\kappa T&amp;=R-\tfrac12R\cdot4=-R,\\R_{\mu\nu}&amp;=\kappa T_{\mu\nu}+\tfrac12Rg_{\mu\nu}\\&amp;=\kappa(T_{\mu\nu}-\tfrac12Tg_{\mu\nu}).\end{aligned}">\begin{aligned}\kappa T&amp;=R-\tfrac12R\cdot4=-R,\\R_{\mu\nu}&amp;=\kappa T_{\mu\nu}+\tfrac12Rg_{\mu\nu}\\&amp;=\kappa(T_{\mu\nu}-\tfrac12Tg_{\mu\nu}).\end{aligned}</div>
+<p>質量密度を ρ とします。弱場・低速・低圧ではエネルギー密度 <span class="inline-math" data-tex="T_{00}\simeq\rho c^2">T_{00}\simeq\rho c^2</span> が主で、<span class="inline-math" data-tex="g^{00}\simeq g_{00}\simeq-1">g^{00}\simeq g_{00}\simeq-1</span>。よって <span class="inline-math" data-tex="T\simeq g^{00}T_{00}\simeq-\rho c^2">T\simeq g^{00}T_{00}\simeq-\rho c^2</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}R_{00}&amp;\simeq\kappa[\rho c^2-\tfrac12(-\rho c^2)(-1)]\\&amp;=\tfrac12\kappa\rho c^2.\end{aligned}">\begin{aligned}R_{00}&amp;\simeq\kappa[\rho c^2-\tfrac12(-\rho c^2)(-1)]\\&amp;=\tfrac12\kappa\rho c^2.\end{aligned}</div>
+<p>一方、曲率の式で接続係数どうしの積は弱い場の二次なので落とします。静的なので時間微分も消えます。5.9 の結果を使うと</p>
+<div class="equation" data-tex="\begin{aligned}R_{00}&amp;\simeq\partial_\mu\Gamma^\mu_{00}-\underbrace{\partial_0\Gamma^\mu_{\mu0}}_0\\&amp;=\sum_{i=1}^3\partial_i\Gamma^i_{00}\\&amp;\simeq\frac1{c^2}\sum_{i=1}^3\partial_i^2\Phi=\frac{\nabla^2\Phi}{c^2}.\end{aligned}">\begin{aligned}R_{00}&amp;\simeq\partial_\mu\Gamma^\mu_{00}-\underbrace{\partial_0\Gamma^\mu_{\mu0}}_0\\&amp;=\sum_{i=1}^3\partial_i\Gamma^i_{00}\\&amp;\simeq\frac1{c^2}\sum_{i=1}^3\partial_i^2\Phi=\frac{\nabla^2\Phi}{c^2}.\end{aligned}</div>
+<p>Newton のポアソン方程式 <span class="inline-math" data-tex="\nabla^2\Phi=4\pi G\rho">\nabla^2\Phi=4\pi G\rho</span> を入れ、任意の密度で一致するよう ρ の係数を比較します。ここで G は万有引力定数です。</p>
+<div class="equation" data-tex="\frac{\kappa c^2}{2}=\frac{4\pi G}{c^2}\quad\Rightarrow\quad\kappa=\frac{8\pi G}{c^4}.">\frac{\kappa c^2}{2}=\frac{4\pi G}{c^2}\quad\Rightarrow\quad\kappa=\frac{8\pi G}{c^4}.</div>
 <p><span class="inline-math" data-tex="\Lambda g_{\mu\nu}">\Lambda g_{\mu\nu}</span> も共変発散がゼロなので、宇宙定数を含めた式も組み立てられる。この比較で決めたのは物質項に掛かる係数。</p>
+<h3>一様な密度の球の内側で確かめる</h3>
+<p>図では球の半径と G を1とします。中心からの距離を r とし、ポテンシャルの差を <span class="inline-math" data-tex="A r^2">A r^2</span> と置いて、ポアソン方程式を満たす A を探します。<span class="inline-math" data-tex="r^2=x^2+y^2+z^2">r^2=x^2+y^2+z^2</span> なので</p>
+<div class="equation" data-tex="\begin{aligned}\partial_x(Ar^2)&amp;=2Ax,\quad\partial_x^2(Ar^2)=2A,\\\nabla^2(Ar^2)&amp;=2A+2A+2A=6A.\end{aligned}">\begin{aligned}\partial_x(Ar^2)&amp;=2Ax,\quad\partial_x^2(Ar^2)=2A,\\\nabla^2(Ar^2)&amp;=2A+2A+2A=6A.\end{aligned}</div>
+<p>一定の <span class="inline-math" data-tex="\Phi(0)">\Phi(0)</span> は微分で消えます。<span class="inline-math" data-tex="6A=4\pi\rho">6A=4\pi\rho</span> を解くと <span class="inline-math" data-tex="A=2\pi\rho/3">A=2\pi\rho/3</span>。表面では <span class="inline-math" data-tex="r=1">r=1</span> なので、この A がそのまま中心との差です。</p>
 <figure class="sr-lab" data-gr-lab="coupling">
   <figcaption>一様密度球の内部で Poisson 方程式を確かめる</figcaption>
   <div class="controls sr-controls">
