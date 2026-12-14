@@ -1,0 +1,39 @@
+body {
+  max-width: 40rem;
+  padding-top: clamp(2rem, 12vh, 8rem);
+}
+main h1 {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  margin: 1rem 0 2rem;
+}
+.contents {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.contents li {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.contents a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem .75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.contents a::after {
+  content: "";
+  flex: none;
+  width: .45em;
+  height: .45em;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.contents a:is(:hover, :focus-visible) {
+  background: var(--wash);
+}

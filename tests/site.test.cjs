@@ -311,14 +311,25 @@ test('category geodesic figures show the second probability at the midpoint', ()
   }
 });
 
-test('every current lesson is one link from the three routes or the comparison', () => {
-  const doc = pages.get('index.html').window.document;
-  const links = [...doc.querySelectorAll('.routes a, .reading a')].map(a =>
-    relative(root, localPath(new URL(a.href))));
+test('home lists only fields and each lesson is at most two clicks away', () => {
+  const anchors = path => nodes(pages.get(path).window.document, 'a[href]');
+  const target = a => relative(root, localPath(new URL(a.href)));
+  const home = anchors('index.html');
+  assert.deepEqual(home.map(a => [a.textContent.trim(), target(a)]), [
+    ['微分幾何学', 'differential-geometry/index.html'],
+    ['相対性理論', 'relativity/index.html'],
+    ['情報幾何学', 'information-geometry/index.html'],
+  ]);
+  const fields = home.map(target);
   for (const [name, dom] of pages) {
-    if (name === archive || name === 'index.html' || dom.window.document.querySelector('[http-equiv=refresh]')) continue;
-    assert.ok(links.includes(name), name);
+    if (name === archive || name === 'index.html' || fields.includes(name) ||
+        dom.window.document.querySelector('[http-equiv=refresh]')) continue;
+    const field = name.split('/')[0] + '/index.html';
+    assert.ok(fields.includes(field) && anchors(field).some(a => target(a) === name), name);
   }
+});
+
+test('lesson snapshots have accessible labels and captions', () => {
   for (const {window} of pages.values()) {
     for (const item of window.document.querySelectorAll('figure.snapshot')) {
       assert.ok(item.querySelector('svg[role=img][aria-label]'));
