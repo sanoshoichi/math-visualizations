@@ -212,7 +212,7 @@
     <h3>母比率の信頼区間</h3>
     <p>独立なベルヌーイ試行で、標本比率を <span class="inline-math" data-tex="\hat p=K/n">\hat p=K/n</span> とします。成功・失敗が十分に多ければ、正規近似で <span class="inline-math" data-tex="\hat p\pm z\sqrt{\hat p(1-\hat p)/n}">\hat p\pm z\sqrt{\hat p(1-\hat p)/n}</span> が得られます。ただし成功0回では幅まで0になる欠点があります。</p>
     <details>
-      <summary>10回中7回のような小標本で、分母に未知の <span class="inline-math" data-tex="p">p</span> を残すとどうなる？</summary>
+      <summary>母比率のウィルソン信頼区間の導出</summary>
       <p>母比率を標準誤差に残し、標準化した比率の絶対値が <span class="inline-math" data-tex="z">z</span> 以下になる範囲を解くと<strong>ウィルソン区間</strong>になります。<span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> で分母は正。両辺を二乗し、分母を払います。</p>
       <div class="equation" data-tex="\begin{aligned}\frac{|\hat p-p|}{\sqrt{p(1-p)/n}}&amp;\le z,\\ n(\hat p-p)^2&amp;\le z^2p(1-p).\end{aligned}">\begin{aligned}\frac{|\hat p-p|}{\sqrt{p(1-p)/n}}&amp;\le z,\\ n(\hat p-p)^2&amp;\le z^2p(1-p).\end{aligned}</div>
       <p>左辺を展開し、右辺の <span class="inline-math" data-tex="z^2p-z^2p^2">z^2p-z^2p^2</span> を左に移すと、</p>

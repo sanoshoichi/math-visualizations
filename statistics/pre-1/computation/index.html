@@ -330,7 +330,7 @@
     <p>①により教材から合否への効果はすべて演習を経るので、この二つを組み合わせられます。以下では <span class="inline-math" data-tex="P(1\mid m,t)">P(1\mid m,t)</span> は <span class="inline-math" data-tex="P(Y=1\mid m,t)">P(Y=1\mid m,t)</span> の略です。内側の和では教材 <span class="inline-math" data-tex="t">t</span> を両方使い、外側の重みだけを指定した教材 <span class="inline-math" data-tex="x">x</span> に合わせます。</p>
     <div class="equation" data-tex="\begin{aligned} &amp;P(Y=1\mid\operatorname{do}(X=x))\\ &amp;=\sum_m P(m\mid x)\,r(m)\\ &amp;=\sum_m P(m\mid x)\underbrace{\sum_t P(1\mid m,t)P(t)}_{r(m)}. \end{aligned}">\begin{aligned} &amp;P(Y=1\mid\operatorname{do}(X=x))\\ &amp;=\sum_m P(m\mid x)\,r(m)\\ &amp;=\sum_m P(m\mid x)\underbrace{\sum_t P(1\mid m,t)P(t)}_{r(m)}. \end{aligned}</div>
     <details>
-      <summary>フロントドアの式で、割り当てる教材と平均に使う教材を区別する理由</summary>
+      <summary>フロントドア調整式の導出</summary>
       <p>上の図の通り、未観測の意欲 <span class="inline-math" data-tex="U">U</span> が教材には影響するものの、教材を決めた後の演習完了には直接影響しないとします。意欲の値を <span class="inline-math" data-tex="u">u</span> と書きます。</p>
       <p>教材を <span class="inline-math" data-tex="x">x</span> に指定すると <span class="inline-math" data-tex="U\to X">U\to X</span> が切れ、残る同時確率は <span class="inline-math" data-tex="P(u)P(m\mid x)P(y\mid m,u)">P(u)P(m\mid x)P(y\mid m,u)</span>。<span class="inline-math" data-tex="u,m">u,m</span> を足すと、</p>
       <div class="equation" data-tex="\begin{aligned}&amp;P(y\mid\operatorname{do}(X=x))\\&amp;=\sum_m P(m\mid x)\sum_u P(y\mid m,u)P(u).\end{aligned}">\begin{aligned}&amp;P(y\mid\operatorname{do}(X=x))\\&amp;=\sum_m P(m\mid x)\sum_u P(y\mid m,u)P(u).\end{aligned}</div>

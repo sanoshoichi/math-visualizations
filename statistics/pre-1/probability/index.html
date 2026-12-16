@@ -46,7 +46,7 @@
       再生できない場合は「MP4を開く」から動画をご覧ください。
     </video>
     <figcaption>
-      <strong id="video-title">二項分布、どっちに近づく？</strong>
+      <strong id="video-title">二項分布の正規近似とポアソン近似</strong>
       <p id="video-guide">コインを投げる回数を増やします。表が出る確率を固定したときと、表の平均回数を固定したときで、棒の集まる場所はどう変わるでしょう。</p>
       <span>解説動画（日本語の音声・字幕付き） · <a href="media/binomial-two-limits.mp4">MP4を開く</a></span>
     </figcaption>
@@ -54,7 +54,7 @@
   <details id="video-text">
     <summary>動画の内容と途中計算を読む</summary>
     <p>コインを独立に <var>n</var> 回投げ、毎回同じ確率 <var>p</var> で表が出るとします。表の回数 <var>X</var> は二項分布に従います。横軸は表の回数 <var>k</var>、棒の高さは表がちょうど <var>k</var> 回出る確率です。</p>
-    <p><strong>8回投げて、ちょうど3回？　3回以下？</strong></p>
+    <p><strong>二項分布の確率関数と累積分布関数</strong></p>
     <p><var>p</var> = 1/2 なら表裏の並びは 2<sup>8</sup> = 256 通りで、どれも同じ確率です。表の位置を3つ選ぶには、順に 8 × 7 × 6 通り。同じ3か所を選ぶ順序が 3 × 2 × 1 通りあるので、割ると 336 ÷ 6 = 56 通りです。</p>
     <ul>
       <li>ちょうど3回なら棒は1本。P(X = 3) = 56/256 ≈ 0.219。</li>
@@ -261,7 +261,7 @@
       <p><span class="inline-math" data-tex="2^k">2^k</span> 等分の段で、各記録が1になる確率は <span class="inline-math" data-tex="2^{-k}">2^{-k}</span>。これは0に近づくので記録の列は0に確率収束します。ところが固定した点は各段のちょうど1区間に入り、何段進んでも1が現れます。0への概収束はしません。</p>
       <p>次に <span class="inline-math" data-tex="Y">Y</span> が等確率で0か1をとり、すべての <span class="inline-math" data-tex="n">n</span> で <span class="inline-math" data-tex="Y_n=1-Y">Y_n=1-Y</span> とします。分布はいつも同じなので <span class="inline-math" data-tex="Y">Y</span> に分布収束しますが、<span class="inline-math" data-tex="|Y_n-Y|=1">|Y_n-Y|=1</span> なので <span class="inline-math" data-tex="Y">Y</span> に確率収束しません。</p>
     </details>
-    <h3>スルツキーの定理と標準偏差の推定</h3>
+    <h3>スルツキーの補題と標準偏差の推定</h3>
     <p>独立で同じ分布の正の待ち時間 <span class="inline-math" data-tex="X_1,\ldots,X_n">X_1,\ldots,X_n</span> の母平均を <span class="inline-math" data-tex="\mu">\mu</span>、有限な母分散を <span class="inline-math" data-tex="\sigma^2&gt;0">\sigma^2&gt;0</span>、標本平均を <span class="inline-math" data-tex="\bar X_n">\bar X_n</span> とします。<a href="../../probability/#approximation">分散が <span class="inline-math" data-tex="1/n">1/n</span> 倍になる計算</a>をここで確かめます。独立なので和の分散は足し算になり、平均を作る係数は二乗して外に出ます。</p>
     <div class="equation" data-tex="\begin{aligned}E[\bar X_n]&amp;=n\mu/n=\mu,\\V[\bar X_n]&amp;=\frac{1}{n^2}\sum_{i=1}^n V[X_i]\\&amp;=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.\end{aligned}">\begin{aligned}E[\bar X_n]&amp;=n\mu/n=\mu,\\V[\bar X_n]&amp;=\frac{1}{n^2}\sum_{i=1}^n V[X_i]\\&amp;=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.\end{aligned}</div>
     <p>任意の <span class="inline-math" data-tex="\varepsilon&gt;0">\varepsilon&gt;0</span> について、平均のずれが <span class="inline-math" data-tex="\varepsilon">\varepsilon</span> 以上なら、ずれの二乗は少なくとも <span class="inline-math" data-tex="\varepsilon^2">\varepsilon^2</span> です。この範囲だけを残して期待値を下から押さえます。</p>
@@ -320,7 +320,7 @@
     <div class="equation" data-tex="\begin{aligned}&amp;P(M_n-\log n\le z)\\&amp;=P(M_n\le\log n+z)\\&amp;=(1-e^{-(\log n+z)})^n\\&amp;=\left(1-\frac{e^{-z}}{n}\right)^n\\&amp;\longrightarrow \exp(-e^{-z}).\end{aligned}">\begin{aligned}&amp;P(M_n-\log n\le z)\\&amp;=P(M_n\le\log n+z)\\&amp;=(1-e^{-(\log n+z)})^n\\&amp;=\left(1-\frac{e^{-z}}{n}\right)^n\\&amp;\longrightarrow \exp(-e^{-z}).\end{aligned}</div>
     <p>最後は <span class="inline-math" data-tex="(1+a/n)^n\to e^a">(1+a/n)^n\to e^a</span> に <span class="inline-math" data-tex="a=-e^{-z}">a=-e^{-z}</span> を代入しました。これが<strong>ガンベル分布</strong>です。和を標準化したときに正規分布へ近づく例と違い、最大値の極限には元の分布の右裾が効きます。</p>
     <details>
-      <summary>グンベル分布・フレシェ分布・逆ワイブル分布</summary>
+      <summary>ガンベル分布・フレシェ分布・逆ワイブル分布</summary>
       <p>独立同分布の最大値を中心化し、正の尺度で割って退化しない極限があるとき、位置と尺度の違いを除けば3型です。指数分布のようなガンベル型のほかに、次の例があります。</p>
       <ul>
         <li>フレシェ型：<span class="inline-math" data-tex="x\ge1">x\ge1</span> で <span class="inline-math" data-tex="P(X&gt;x)=x^{-\alpha}">P(X&gt;x)=x^{-\alpha}</span>、<span class="inline-math" data-tex="\alpha&gt;0">\alpha&gt;0</span> という重い裾。<span class="inline-math" data-tex="z&gt;0">z&gt;0</span> に対し <span class="inline-math" data-tex="x=n^{1/\alpha}z">x=n^{1/\alpha}z</span> と置くと、最大値の累積確率は <span class="inline-math" data-tex="(1-z^{-\alpha}/n)^n\to e^{-z^{-\alpha}}">(1-z^{-\alpha}/n)^n\to e^{-z^{-\alpha}}</span> です。</li>
