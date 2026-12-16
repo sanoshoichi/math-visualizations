@@ -14,7 +14,8 @@
 <script defer src="../../assets/lesson.js"></script>
 <link rel="stylesheet" href="../../assets/math-layout.css">
 <main>
-<a href="../../">数学の可視化一覧</a>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">微分幾何学</a></nav>
+
 <h1>曲面と曲率</h1>
 <figure class="snapshot">
 <strong>鞍型の同じ点を三方向で切る</strong>
@@ -33,15 +34,15 @@
 <circle cx="264" cy="62" r="4" fill="var(--gold)"/><text x="264" y="116" text-anchor="middle" style="fill:var(--gold)">下に開く</text>
 
 </svg>
-<figcaption>どれも中央の点で、横が接線、上が法線です。切る向きを変えるだけで、曲がり方が逆になります。下で「鞍型」を選び、45°の前後を比べてください。</figcaption>
+<figcaption>どれも中央の点で、横が接線、上が法線です。切る向きを変えるだけで、曲がり方が逆になります。下の図は中央の切り方から始めます。角度を45°の前後に動かした後、円柱でも試してください。</figcaption>
 </figure>
 
 <div aria-label="曲面を選ぶ">
-<button type="button" data-shape="sphere" aria-pressed="true">球面</button>
+<button type="button" data-shape="sphere" aria-pressed="false">球面</button>
 <button type="button" data-shape="cylinder" aria-pressed="false">円柱</button>
-<button type="button" data-shape="saddle" aria-pressed="false">鞍型</button>
+<button type="button" data-shape="saddle" aria-pressed="true">鞍型</button>
 </div>
-<label class="sticky-direction">切る方向 <span class="inline-math" data-tex="\theta"><i>θ</i></span> <output id="angle"></output><input id="direction" type="range" min="0" max="180" value="0"></label>
+<label class="sticky-direction">切る方向 <span class="inline-math" data-tex="\theta"><i>θ</i></span> <output id="angle"></output><input id="direction" type="range" min="0" max="180" value="45"></label>
 <h2>法線断面</h2>
 <p>曲面上の点を <span class="inline-math" data-tex="P">P</span> とする。点 <span class="inline-math" data-tex="P">P</span> に接する単位ベクトルを一本選び、<span class="inline-math" data-tex="u\in T_PM">u ∈ TₚM</span> と書く（<span class="inline-math" data-tex="M">M</span> は選んだ曲面）。点 <span class="inline-math" data-tex="P">P</span> で曲面に垂直な単位ベクトルを <span class="inline-math" data-tex="n">n</span> とする。この二本を含む平面で曲面を切ると、点 <span class="inline-math" data-tex="P">P</span> を通る交線ができる。これが法線断面である。</p>
 <svg viewBox="0 0 320 180" role="img" aria-label="曲面の格子、点Pでの切断平面、曲面との交線を重ねた立体図">
@@ -81,6 +82,18 @@
 <tr><th scope="row">ガウス曲率 <span class="inline-math" data-tex="K = k_{1} \times  k_{2}"><i>K</i> = <i>k</i><sub>1</sub> × <i>k</i><sub>2</sub></span></th><td id="gauss"></td></tr>
 </tbody>
 </table>
+<figure class="snapshot">
+  <strong>一本の断面が直線なら、面も平ら？</strong>
+  <svg viewBox="0 0 320 164" role="img" aria-label="横は切る角度、縦は法曲率。動かす点だけが角度で変わり、最大と最小は固定。">
+    <path d="M34 19V131H295 M34 75H295 M99 19V131 M164 19V131 M229 19V131 M294 19V131" stroke="var(--line)" fill="none"/>
+    <g text-anchor="end" fill="currentColor"><text x="26" y="24">+1</text><text x="26" y="80">0</text><text x="26" y="135">−1</text></g>
+    <g text-anchor="middle" fill="currentColor"><text x="34" y="154">0°</text><text x="99" y="154">45°</text><text x="164" y="154">90°</text><text x="229" y="154">135°</text><text x="294" y="154">180°</text></g>
+    <path id="angle-curve" stroke-width="2.2" stroke="var(--blue)" fill="none"/>
+    <line id="kn-guide" y1="19" y2="131" stroke="var(--gold)" stroke-dasharray="4 3"/>
+    <circle id="kn-dot" r="4.5" fill="var(--gold)"/>
+  </svg>
+  <figcaption>横軸は切る方向、縦軸はその方向の法曲率です。点がゼロを通るかだけでなく、曲線の最高点と最低点の積を見てください。<output id="kn-contrast"></output></figcaption>
+</figure>
 <p><output id="kn-work" aria-label="現在の角度を使った法曲率の計算"></output></p><details><summary>式と曲面の設定</summary>
 <p>法曲率が最大になる接方向（第1主方向）から測った角度を <span class="inline-math" data-tex="\theta"><i>θ</i></span> とする。その方向の法曲率は、二つの主曲率から求められる。</p><div class="display-equation" data-tex="k_n(\theta)=\textcolor{#8bc5ff}{\underbrace{k_1\cos^2\theta}_{\text{第1主方向}}}+\textcolor{#d9b8ff}{\underbrace{k_2\sin^2\theta}_{\text{第2主方向}}}"><i>k</i><sub><i>n</i></sub>(<i>θ</i>) = <i>k</i><sub>1</sub> cos²<i>θ</i> + <i>k</i><sub>2</sub> sin²<i>θ</i></div><p>点 <span class="inline-math" data-tex="P"><i>P</i></span> におけるガウス曲率は、二つの主曲率の積である。</p><div class="display-equation" data-tex="K = k_{1} k_{2}"><i>K</i> = <i>k</i><sub>1</sub> <i>k</i><sub>2</sub></div>
 <h3>横に進んだ距離と、曲線に沿った長さを分ける</h3>
@@ -91,16 +104,24 @@
 <h3>二方向の曲がり方がどの割合で入るか</h3>
 <p><span class="inline-math" data-tex="C=\cos\theta">C=\cos\theta</span>、<span class="inline-math" data-tex="S=\sin\theta">S=\sin\theta</span> と略します。添字 x,y は偏微分で、<span class="inline-math" data-tex="h_{xy}=\partial_y(h_x)">h_{xy}=\partial_y(h_x)</span>。以下の偏微分は <span class="inline-math" data-tex="(wC,wS)">(wC,wS)</span> で評価します。</p>
 <div class="equation" data-tex="\begin{aligned}H'(w)&amp;=h_xC+h_yS,\\\tfrac{\mathrm d}{\mathrm dw}h_x&amp;=h_{xx}C+h_{xy}S,\\\tfrac{\mathrm d}{\mathrm dw}h_y&amp;=h_{yx}C+h_{yy}S,\\H''(w)&amp;=(h_{xx}C+h_{xy}S)C\\&amp;\quad+(h_{yx}C+h_{yy}S)S\\&amp;=h_{xx}C^2+h_{xy}SC\\&amp;\quad+h_{yx}CS+h_{yy}S^2.\end{aligned}">\begin{aligned}H'(w)&amp;=h_xC+h_yS,\\\tfrac{\mathrm d}{\mathrm dw}h_x&amp;=h_{xx}C+h_{xy}S,\\\tfrac{\mathrm d}{\mathrm dw}h_y&amp;=h_{yx}C+h_{yy}S,\\H''(w)&amp;=(h_{xx}C+h_{xy}S)C\\&amp;\quad+(h_{yx}C+h_{yy}S)S\\&amp;=h_{xx}C^2+h_{xy}SC\\&amp;\quad+h_{yx}CS+h_{yy}S^2.\end{aligned}</div>
-<p>三つの曲面は x の符号を変えても高さが同じです。どの y でも <span class="inline-math" data-tex="h_x(0,y)=0">h_x(0,y)=0</span> なので、これを y で微分した <span class="inline-math" data-tex="h_{xy}(0,0)">h_{xy}(0,0)</span> もゼロです。滑らかなので逆順の偏微分も同じです。</p>
+<p>図の三つの曲面は、選んだ主方向を軸に取ると x の符号を変えても高さが同じです。どの y でも <span class="inline-math" data-tex="h_x(0,y)=0">h_x(0,y)=0</span> なので、これを y で微分した <span class="inline-math" data-tex="h_{xy}(0,0)">h_{xy}(0,0)</span> もゼロです。滑らかなので逆順の偏微分も同じです。</p>
 <p>0° と 90° を代入すると残る係数がそれぞれ <span class="inline-math" data-tex="k_1=h_{xx}(0,0)">k_1=h_{xx}(0,0)</span> と <span class="inline-math" data-tex="k_2=h_{yy}(0,0)">k_2=h_{yy}(0,0)</span>。鞍型では <span class="inline-math" data-tex="h=(x^2-y^2)/2">h=(x^2-y^2)/2</span> ですから</p>
 <div class="equation" data-tex="\begin{aligned}H(w)&amp;=\tfrac12w^2(C^2-S^2),\\H'(w)&amp;=w(C^2-S^2),\\H''(w)&amp;=C^2-S^2.\end{aligned}">\begin{aligned}H(w)&amp;=\tfrac12w^2(C^2-S^2),\\H'(w)&amp;=w(C^2-S^2),\\H''(w)&amp;=C^2-S^2.\end{aligned}</div>
 <p>45° なら <span class="inline-math" data-tex="C^2=S^2=1/2">C^2=S^2=1/2</span> で高さ自体がどこでもゼロです。冒頭の中央の直線に当たります。</p>
+<h3>球面と円柱の断面は、なぜ違う？</h3>
+<p>半径はともに 1。中心または中心軸に向かって z を測るので、断面の円の中心は高さ 1 です。球面は x²＋y²＋(z−1)²＝1。円柱は y 方向にまっすぐ伸びるので、y² の項がありません。</p>
+<p>x＝w cos θ、y＝w sin θ を入れると、球面の x²＋y² は w²、円柱の x² は w² cos²θ です。それぞれ b＝1、b＝cos²θ とまとめます。</p>
+<div class="equation" data-tex="\begin{aligned}bw^2+(H-1)^2&amp;=1,\\H(w)&amp;=1-\sqrt{1-bw^2}.\end{aligned}">\begin{aligned}bw^2+(H-1)^2&amp;=1,\\H(w)&amp;=1-\sqrt{1-bw^2}.\end{aligned}</div>
+<p>P で高さが 0 になる枝を選びました。平方根を二回微分する代わりに一行目の両辺を w で微分します。</p>
+<div class="equation" data-tex="\begin{aligned}2bw+2(H-1)H'&amp;=0,\\b+(H')^2+(H-1)H''&amp;=0.\end{aligned}">\begin{aligned}2bw+2(H-1)H'&amp;=0,\\b+(H')^2+(H-1)H''&amp;=0.\end{aligned}</div>
+<p>w＝0 では H＝0、H′＝0。よって b＋0−H″(0)＝0 から、法曲率は球面で 1、円柱で cos²θ です。</p>
 <div id="shape-sphere"><p>球面では点 <span class="inline-math" data-tex="P"><i>P</i></span> から中心に向く単位法線を選ぶ。すべての方向の法曲率が等しいので、図では接平面内に 0° の基準方向を一つ決める。この直線を含む平面は、切る向きを変えても球の中心を通る。したがって、断面はどの向きでも同じ半径 1 の大円になる。</p><div class="display-equation" data-tex="k_{1} = k_{2} = 1,\quad K = 1"><i>k</i><sub>1</sub> = <i>k</i><sub>2</sub> = 1,　<i>K</i> = 1</div><p>スライダーを動かすと上の切断平面は回るが、下の断面の形と法曲率は変わらない。</p></div>
 <div id="shape-cylinder" hidden><p>円柱を周方向（<span class="inline-math" data-tex="0^{\circ}">0°</span>）に切ると、断面は半径 1 の円になる。軸方向（<span class="inline-math" data-tex="90^{\circ}">90°</span>）に切ると、点 <span class="inline-math" data-tex="P"><i>P</i></span> を通る断面の枝は直線になる。法線は円柱の軸に向ける。</p><div class="display-equation" data-tex="k_1=1,\quad k_2=0,\qquad K=1\times\textcolor{#ffd479}{\underbrace{0}_{\text{軸に沿う曲率}}}=0"><i>k</i><sub>1</sub> = 1,　<i>k</i><sub>2</sub> = 0,　<i>K</i> = 1 × 0 = 0</div><p><span class="inline-math" data-tex="0^{\circ}">0°</span> から <span class="inline-math" data-tex="90^{\circ}">90°</span> に動かすと、点 <span class="inline-math" data-tex="P"><i>P</i></span> での法曲率が 1 から 0 に下がる。円柱の側面には周方向の曲がりがあり、ガウス曲率は軸方向の主曲率が 0 なので 0 になる。</p></div>
 <div id="shape-saddle" hidden><p>次式で定める曲面の原点を点 <span class="inline-math" data-tex="P"><i>P</i></span> とし、法線は上向きにとる。</p><div class="display-equation" data-tex="z = (x^{2} - y^{2})/2"><i>z</i> = (<i>x</i>² − <i>y</i>²)/2</div><p><span class="inline-math" data-tex="0^{\circ}">0°</span> では断面が上向きに、<span class="inline-math" data-tex="90^{\circ}">90°</span> では下向きに曲がる。<span class="inline-math" data-tex="45^{\circ}">45°</span> では二つの二乗項が等しくなり、断面は直線になる。</p><div class="display-equation" data-tex="k_1=1,\quad k_2=-1,\qquad K=1\times\textcolor{#ff9aaf}{\underbrace{(-1)}_{\text{逆向きに曲がる}}}=-1"><i>k</i><sub>1</sub> = 1,　<i>k</i><sub>2</sub> = −1,　<i>K</i> = −1</div><p><span class="inline-math" data-tex="45^{\circ}">45°</span> の方向の法曲率は 0 だが、ガウス曲率は二つの主曲率の積なので −1 のままである。</p></div>
 <p>表の曲率はいずれも点 <span class="inline-math" data-tex="P"><i>P</i></span> における値である。</p>
 </details>
 <p><a href="../foundations/#13">面に沿って円を描くと、曲率は円周にどう現れる？ →</a></p>
+<nav class="course-next" aria-label="次に読む"><a href="../../differential-geometry/general-relativity/">次へ：曲率から重力へ</a></nav>
 </main>
 <script>
 const get = id => document.getElementById(id);
@@ -112,7 +133,7 @@ const surfaces = {
   cylinder: {k1:1,k2:0,height:(x,c)=>cap(x*c)},
   saddle: {k1:1,k2:-1,height:(x,c,s)=>x*x*(c*c-s*s)/2}
 };
-let selected = "sphere";
+let selected = "saddle";
 // Orthographic view of a surface patch in the tangent and normal coordinates at P.
 function project(x,y,z){
   return [160 + 104*(.8*x-.6*y), 105 - 104*(.24*x+.32*y+.9165*z)];
@@ -159,6 +180,22 @@ function draw(){
   for (const name of Object.keys(surfaces)) get("shape-" + name).hidden = name !== selected;
   drawCut(surface,c,s);
   const k = surface.k1*c*c + surface.k2*s*s;
+  const projectAngle = angle => 34+260*angle/180;
+  const heightK = value => 75-56*value;
+  get("angle-curve").setAttribute("d",path(Array.from({length:181},(_,angle)=>{
+    const a = angle*Math.PI/180;
+    const value = surface.k1*Math.cos(a)**2 + surface.k2*Math.sin(a)**2;
+    return [projectAngle(angle),heightK(value)];
+  })));
+  get("kn-guide").setAttribute("x1",projectAngle(degrees));
+  get("kn-guide").setAttribute("x2",projectAngle(degrees));
+  get("kn-dot").setAttribute("cx",projectAngle(degrees));
+  get("kn-dot").setAttribute("cy",heightK(k));
+  get("kn-contrast").textContent = {
+    sphere:"球面はどこで切っても 1。最大も最小も 1 なので K＝1。",
+    cylinder:"円柱は 90°で 0 に触れますが、負にはなりません。K＝1×0＝0。",
+    saddle:"鞍型は 45°と 135°で 0 を通り、符号が変わります。K＝1×(−1)＝−1。"
+  }[selected];
   get("angle").textContent = degrees + "°";
   get("k1").textContent = surface.k1;
   get("k2").textContent = surface.k2;

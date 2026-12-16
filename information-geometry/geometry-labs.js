@@ -47,7 +47,14 @@
     label(svg,[first[0],first[1]+20],'e₁');
     label(svg,[second[0],second[1]-9],'e₂');
     label(svg,[origin[0]-14,origin[1]+8],'0');
-    return 'P = '+tuple([p,.30,r])+'　基底の長さ '+fmt(length)+'、'+fmt(Math.sqrt(g22))+'　内積 '+fmt(g12)+'　角度 '+fmt(angle*180/Math.PI,1)+'°';
+    return [
+      'p₃ = 0.70 − ' + fmt(p) + ' = ' + fmt(r),
+      'g₁₁ = 1/' + fmt(p) + ' + 1/' + fmt(r) + ' ≈ ' + fmt(g11,3),
+      'g₂₂ = 1/0.30 + 1/' + fmt(r) + ' ≈ ' + fmt(g22,3),
+      'g₁₂ = 1/' + fmt(r) + ' ≈ ' + fmt(g12,3),
+      '長さ √g₁₁ ≈ ' + fmt(length,3) + '、√g₂₂ ≈ ' + fmt(Math.sqrt(g22),3),
+      'cos α = g₁₂ / √(g₁₁ g₂₂) ≈ ' + fmt(Math.cos(angle),3) + '　α ≈ ' + fmt(angle*180/Math.PI,1) + '°'
+    ].join('\n');
   }
 
   const north = P.map(Math.sqrt), south = Q.map(Math.sqrt);
@@ -91,12 +98,20 @@
     label(svg,[first[0]-10,first[1]-7],'F(P)','end');
     label(svg,[last[0]+7,last[1]+16],'F(Q)','start');
     dot(svg,map(point),gold);
-    return '弧上の分布 '+tuple(point.map(x=>x*x))+'　進んだ弧長 '+fmt(2*t*omega,3)+' ／ 全長 '+fmt(2*omega,3);
+    const a = Math.sin((1-t)*omega)/Math.sin(omega), b = Math.sin(t*omega)/Math.sin(omega);
+    return [
+      '中心角 ω = arccos(√0.156 + √0.006 + √0.10) ≈ ' + fmt(omega,4) + ' rad',
+      '弧の重み　sin(' + fmt(1-t) + 'ω)/sin ω ≈ ' + fmt(a,4) + '、sin(' + fmt(t) + 'ω)/sin ω ≈ ' + fmt(b,4),
+      '第2確率 ≈ (' + fmt(a,4) + '√0.30 + ' + fmt(b,4) + '√0.02)² ≈ ' + fmt(point[1]**2,4),
+      '分布 ' + tuple(point.map(x=>x*x),4),
+      '進んだ弧長 2 × ' + fmt(t) + ' × ω ≈ ' + fmt(2*t*omega,3) + ' ／ 全長 ' + fmt(2*omega,3)
+    ].join('\n');
   }
 
   function mixture(t) { return P.map((x,i)=>(1-t)*x+t*Q[i]); }
+  const geometricWeights = t => P.map((x,i)=>x**(1-t)*Q[i]**t);
   function exponential(t) {
-    const weights=P.map((x,i)=>x**(1-t)*Q[i]**t);
+    const weights=geometricWeights(t);
     const sum=weights.reduce((a,b)=>a+b,0);
     return weights.map(x=>x/sum);
   }
@@ -112,7 +127,14 @@
     dot(svg,start,ink);dot(svg,end,ink);
     label(svg,[start[0]-7,start[1]-7],'P');label(svg,[end[0]+9,end[1]-5],'Q');
     dot(svg,map(mixture(t)),blue);dot(svg,map(exponential(t)),gold,true);
-    return 'm 接続 '+tuple(mixture(t))+'　e 接続 '+tuple(exponential(t));
+    const w = geometricWeights(t);
+    return [
+      'm 接続 ' + tuple(mixture(t),4),
+      '第2確率 = ' + fmt(1-t) + ' × 0.30 + ' + fmt(t) + ' × 0.02 = ' + fmt(mixture(t)[1],4),
+      'e 接続 ' + tuple(exponential(t),4),
+      '第2の重み 0.30^' + fmt(1-t) + ' × 0.02^' + fmt(t) + ' ≈ ' + fmt(w[1],5),
+      '第2確率 ≈ ' + fmt(w[1],5) + ' / (' + w.map(x=>fmt(x,5)).join(' + ') + ') ≈ ' + fmt(exponential(t)[1],4)
+    ].join('\n');
   }
 
   function kl(svg,s) {
@@ -133,7 +155,11 @@
       path(svg,sample(u=>{const h=-.18+.53*u;return map(h,fn(h));}),color,2.2,dash);
     }
     dot(svg,map(s,exact(s)),blue);dot(svg,map(s,quadratic(s)),gold,true);
-    return 'KL '+fmt(exact(s),5)+' nat　　二次近似 '+fmt(quadratic(s),5)+' nat';
+    return [
+      'Q = (0.20 + s, 0.30, 0.50 − s) = ' + tuple([.2+s,.3,.5-s]),
+      'KL = 0.20 log(0.20/' + fmt(.2+s) + ') + 0.50 log(0.50/' + fmt(.5-s) + ') ≈ ' + fmt(exact(s),5) + ' nat',
+      '二次近似 3.5 × (' + fmt(s) + ')² ≈ ' + fmt(quadratic(s),5) + ' nat'
+    ].join('\n');
   }
 
   for(const draw of [fisher,sphere,dual,kl]) {

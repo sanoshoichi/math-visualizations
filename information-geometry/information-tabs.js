@@ -49,6 +49,20 @@
     if (scroll && panel.contains(target)) target.scrollIntoView({block: 'start'});
   }
 
+  // Reading by scrolling should preserve the same chapter just like choosing it in the picker.
+  let pending = false;
+  window.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const edge = bar.getBoundingClientRect().bottom + 48;
+      const chapter = [...activePanel.querySelectorAll(':scope > section[id]')]
+        .find(section => section.getBoundingClientRect().bottom > edge);
+      if (chapter && picker.value !== chapter.id) picker.value = chapter.id;
+    });
+  }, {passive:true});
+
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
       if (tab.getAttribute('aria-selected') === 'true') return;
@@ -155,6 +169,12 @@
     }
     line(profile, densityPath(0, 1), muted, 1.5, '5 4');
     line(profile, densityPath(mu, sigma), blue, 2.5);
+    const peak = 1 / (Math.sqrt(2*Math.PI) * sigma);
+    line(profile, [[x(mu), y(0)], [x(mu), y(peak)]], gold, 1.6, '3 3');
+    mark(profile, 'circle', {cx:x(mu), cy:y(peak), r:4, fill:gold});
+    const peakLabel = lab.querySelector('[data-normal-peak]');
+    if (peakLabel) peakLabel.textContent =
+      '山の位置 x = μ = ' + mu.toFixed(2) + '\n高さ 1 / (√(2π) × ' + sigma.toFixed(2) + ') ≈ ' + peak.toFixed(4);
   }
 
   function updateNormal() {

@@ -4,22 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>微分幾何学</title>
-  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/lesson.css?v=626463f85f">
   <link rel="stylesheet" href="../assets/figure-theme.css">
-  <link rel="stylesheet" href="../assets/contents.css">
+  <link rel="stylesheet" href="../assets/contents.css?v=0824e8fbc4">
 </head>
 <body>
 <main>
-  <a href="../">← 数学の可視化</a>
+  <nav class="course-crumb" aria-label="上位の目次"><a href="../">トップ</a></nav>
   <h1>微分幾何学</h1>
-  <ul class="contents">
-    <li><a href="foundations/">微分幾何学の基礎と接ベクトル</a></li>
-    <li><a href="covariant-derivative/">共変微分を円と球面で考える</a></li>
-    <li><a href="surface-curvature/">曲面を切る向きと曲率</a></li>
-    <li><a href="general-relativity/">リーマン幾何学と重力</a></li>
-    <li><a href="lie-groups/">リー群とロボットの回転</a></li>
-    <li><a href="three-fields/">微分幾何学・相対論・情報幾何学のつながり</a></li>
-  </ul>
+  <p>まず曲線の速度から始め、面に沿う変化、曲がり方、重力へと進みます。基礎は必要な項目だけ引き直せます。</p>
+  <section aria-labelledby="geometry-route">
+    <h2 id="geometry-route">順番に学ぶ</h2>
+    <ol class="contents">
+      <li><a href="foundations/"><span class="contents-num">01</span><span><strong>基礎16項目</strong><span class="contents-note">点・速度・座標を区別し、曲率までに使う道具をそろえます。</span></span></a></li>
+      <li><a href="covariant-derivative/"><span class="contents-num">02</span><span><strong>円と球面の共変微分</strong><span class="contents-note">接ベクトルの変化から、面に沿う分だけを取り出します。</span></span></a></li>
+      <li><a href="surface-curvature/"><span class="contents-num">03</span><span><strong>曲面の曲率</strong><span class="contents-note">鞍型を異なる向きで切り、曲がり方の符号がどう変わるかを見ます。</span></span></a></li>
+      <li><a href="general-relativity/"><span class="contents-num">04</span><span><strong>曲率から重力へ</strong><span class="contents-note">平行移動のずれから曲率を測り、重力との関係を読みます。</span></span></a></li>
+    </ol>
+  </section>
+  <section aria-labelledby="geometry-extra">
+    <h2 id="geometry-extra">応用から読む</h2>
+    <ul class="contents">
+      <li><a href="lie-groups/"><span class="contents-num" aria-hidden="true">＋</span><span><strong>リー群と平面ロボット</strong><span class="contents-note">並進と回転は、なぜ順序を入れ替えられないのか。</span></span></a></li>
+      <li><a href="three-fields/"><span class="contents-num" aria-hidden="true">＋</span><span><strong>三分野の比較</strong><span class="contents-note">微分幾何学・相対性理論・情報幾何学で、何を長さとして測るかを比べます。</span></span></a></li>
+    </ul></ul>
+  </section>
 </main>
 </body>
 </html>

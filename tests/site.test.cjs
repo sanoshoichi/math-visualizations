@@ -452,7 +452,7 @@ test('statistics: binomial bar, CDF jump and worked substitution move together',
       assert.equal(bars[k].getAttribute('class'), 'current');
       const mark = get(window, '#step .point');
       const jump = get(window, '#step line.current');
-      assert.ok(Math.abs(Number(bars[k].getAttribute('height'))/236 - equal) < 1e-12);
+      assert.ok(Math.abs(Number(bars[k].getAttribute('height'))/118 - equal) < 1e-12);
       assert.ok(Math.abs((130 - Number(mark.getAttribute('cy')))/118 - below) < 1e-12);
       assert.ok(Math.abs((jump.getAttribute('y1')-jump.getAttribute('y2'))/118 - equal) < 1e-12);
       const terms = get(window, '#coin-work');
@@ -552,5 +552,24 @@ test('old statistics section URLs keep their anchor but course links stay on the
     const location = new URL('statistics/'+suffix,base);
     location.replace = () => { throw new Error('hub redirected: '+suffix); };
     vm.runInNewContext(script,{ URL, location, window:{addEventListener(){}} });
+  }
+});
+
+test('each chapter has one return path to its field and no competing cross-topic header links', () => {
+  for (const [path, dom] of pages) {
+    if (path === 'index.html' || path === archive ||
+        dom.window.document.querySelector('meta[http-equiv="refresh"]')) continue;
+    const document = dom.window.document;
+    const crumb = document.querySelector('main > .course-crumb');
+    const field = path.split('/')[0] + '/index.html';
+    assert.ok(crumb, path);
+    const up = [...crumb.querySelectorAll('a')].map(a => new URL(a.href));
+    assert.deepEqual(up.map(url => relative(root, localPath(url))),
+      path === field ? ['index.html'] : ['index.html', field], path);
+    if (path.startsWith('statistics/pre-1/')) {
+      assert.equal(up[1].hash, '#pre-1', path);
+      assert.equal(document.querySelectorAll('.course-intro .short-route').length, 0, path);
+      assert.equal(document.querySelectorAll('#chapter-select').length, 1, path);
+    }
   }
 });

@@ -63,7 +63,8 @@
 <script defer src="../../assets/lesson.js"></script>
 <link rel="stylesheet" href="../../assets/math-layout.css">
 </head><body><main>
-<nav><a href="../../">数学の可視化一覧</a></nav>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">微分幾何学</a></nav>
+
 <h1>共変微分</h1>
 <figure class="snapshot">
 <strong>同じ長さの矢印を円に沿って動かす</strong>
@@ -132,7 +133,8 @@
 </details>
 </section>
 <section id="sphere-panel" role="tabpanel" aria-labelledby="sphere-tab" hidden><h2>単位球面の共変微分</h2><section id="sphere-covariant-mobile">
-  <div class="sphere-controls text-small sphere-sticky">
+  <p>円で見たように、矢印の長さを一定にすると、接平面内の変化も消えるでしょうか。まず a＝0 のまま、緯度を北から赤道、南へ動かしてみてください。</p>
+<div class="sphere-controls text-small sphere-sticky">
     <label class="sphere-control"><span>経度 <span class="inline-math" data-tex="\theta"><i>θ</i></span> <output data-out="longitude"></output></span><input class="form-range" type="range" min="0" max="360" value="0" data-input="longitude"></label>
     <label class="sphere-control"><span>緯度 <span class="inline-math" data-tex="\phi"><i>φ</i></span> <output data-out="latitude"></output></span><input class="form-range" type="range" min="-65" max="65" value="45" data-input="latitude"></label>
     <label class="sphere-control"><span><span class="inline-math" data-tex="Y"><i>Y</i></span> の長さの最大変化 <span class="inline-math" data-tex="a"><i>a</i></span> <output data-out="amplitude"></output></span><input class="form-range" type="range" min="0" max="0.9" step="0.1" value="0" data-input="amplitude"></label>
@@ -157,7 +159,26 @@
     <circle data-point r="2.5" fill="var(--foreground)"/>
   </svg>
 <div class="figure-legend" role="group" aria-label="図の凡例"><strong>凡例</strong><ul><li><span class="figure-key arrow" style="--key:var(--viz-series-1)" aria-hidden="true"></span><span>接ベクトル <span class="inline-math" data-tex="Y">Y</span></span></li><li><span class="figure-key arrow" style="--key:var(--viz-series-2)" aria-hidden="true"></span><span>共変微分（接平面成分）</span></li><li><span class="figure-key dash arrow" style="--key:var(--viz-series-3)" aria-hidden="true"></span><span>法線成分</span></li><li><span class="figure-key arrow" style="--key:var(--ink)" aria-hidden="true"></span><span>通常の微分</span></li><li><span class="figure-key plane" style="--key:var(--viz-series-2)" aria-hidden="true"></span><span>接平面</span></li><li><span class="figure-key dash" style="--key:var(--muted)" aria-hidden="true"></span><span>緯線の奥側・分解の補助線</span></li></ul></div>
-  <div class="sphere-values text-small tabular-nums" aria-live="polite">
+  <figure class="snapshot" id="local-axes">
+  <strong>その場で東と北を向いて、変化を測る</strong>
+  <svg viewBox="0 0 320 130" role="img" aria-label="東・北・外向きの各単位ベクトルに沿った通常の微分の成分。右は正、左は負。">
+    <g stroke="var(--line)"><path d="M68 28H248M68 62H248M68 96H248M158 12V106"/></g>
+    <g fill="currentColor" font-size="12">
+      <text x="8" y="32">東 E</text><text x="8" y="66">北 B</text><text x="8" y="100">外 N</text>
+      <g text-anchor="middle"><text x="68" y="122">−2</text><text x="158" y="122">0</text><text x="248" y="122">+2</text></g>
+    </g>
+    <g stroke-width="6" stroke="var(--viz-series-2)">
+      <line data-part="east" x1="158" y1="28" y2="28"/>
+      <line data-part="north" x1="158" y1="62" y2="62"/>
+      <line data-part="normal" x1="158" y1="96" y2="96" stroke="var(--viz-series-3)"/>
+    </g>
+    <g fill="currentColor" text-anchor="end" font-size="12">
+      <text x="314" y="32" data-number="east"/><text x="314" y="66" data-number="north"/><text x="314" y="100" data-number="normal"/>
+    </g>
+  </svg>
+  <figcaption>経度 1 ラジアンあたりの変化率です。上の二本だけが接平面に残り、下の一本は除きます。<output data-local-conclusion></output></figcaption>
+</figure>
+<div class="sphere-values text-small tabular-nums" aria-live="polite">
     <div>接ベクトル <span class="inline-math" data-tex="Y"><i>Y</i></span> の実際の長さ <output data-length></output></div>
     <p>通常の微分を、接平面に沿う成分と法線成分に分解する。</p><div class="display-equation" data-tex="\mathrm d Y/d\theta  = \mathrm D Y/d\theta  + \text{法線成分}">d<i>Y</i>/d<i>θ</i> = D<i>Y</i>/d<i>θ</i> + 法線成分</div>
     <table aria-label="ベクトルの座標成分">
@@ -192,6 +213,7 @@
         <tr class="sphere-total" data-coord="covariant"><th scope="row">= 共変微分 <span class="inline-math" data-tex="\mathrm D Y/d\theta">D<i>Y</i>/d<i>θ</i></span></th><td></td><td></td></tr>
       </tbody>
     </table>
+<output class="substitution" data-coordinate-work></output>
     <details class="sphere-derivation"><summary>計量とクリストッフェル記号の導出</summary>
     <div class="sphere-formulas">
     <p>経度と緯度から、単位球面上の点の位置を次の写像で表す。緯度 <span class="inline-math" data-tex="\phi">φ</span> での緯線の半径が <span class="inline-math" data-tex="\cos\phi">cos φ</span> になる。</p>
@@ -201,6 +223,10 @@
     <p>二本の基底の内積を一成分ずつ掛けて足します。経度と緯度を組み合わせた内積では、横二成分の積が反対符号になります。</p><div class="equation" data-tex="\begin{aligned}g_{\theta\phi}&amp;=\cos\phi\sin\phi\sin\theta\cos\theta\\&amp;\quad-\cos\phi\sin\phi\cos\theta\sin\theta+0=0,\\g_{\theta\theta}&amp;=\cos^2\phi(\sin^2\theta+\cos^2\theta)=\cos^2\phi,\\g_{\phi\phi}&amp;=\sin^2\phi(\cos^2\theta+\sin^2\theta)+\cos^2\phi=1.\end{aligned}">\begin{aligned}g_{\theta\phi}&amp;=\cos\phi\sin\phi\sin\theta\cos\theta\\&amp;\quad-\cos\phi\sin\phi\cos\theta\sin\theta+0=0,\\g_{\theta\theta}&amp;=\cos^2\phi(\sin^2\theta+\cos^2\theta)=\cos^2\phi,\\g_{\phi\phi}&amp;=\sin^2\phi(\cos^2\theta+\sin^2\theta)+\cos^2\phi=1.\end{aligned}</div>
 <p>二本は直交する。点 <span class="inline-math" data-tex="P">P</span> で各二本の内積を取れば計量の成分を得る。経度方向の矢印の長さは <span class="inline-math" data-tex="\cos\phi">cos φ</span>、緯度方向は 1。<a href="../general-relativity/#sphere-basis">本編の座標基底の図</a>と比べると、本編の余緯度はこの図の <span class="inline-math" data-tex="\pi/2-\phi">π/2 − φ</span>、本編の経度はこの図の <span class="inline-math" data-tex="\theta">θ</span> に当たる。</p>
       <p>単位球面の計量成分は次のとおり。</p><div class="display-equation" data-tex="g_{\theta \theta} = \cos ^{2}\phi ,\quad g_{\phi \phi} = 1,\quad g_{\theta \phi} = 0"><span><i>g</i><sub><i>θθ</i></sub> = cos²<i>φ</i></span>、<span><i>g</i><sub><i>φφ</i></sub> = 1</span>、<span><i>g</i><sub><i>θφ</i></sub> = 0</span></div>
+<p>基底の変化を、計量からも確かめます。i, j, k, ℓ は経度 θ または緯度 φ。g の上付きは逆行列の成分です。長さと角度を保ち、ねじれがない接続には次の式を使えます。</p>
+<div class="equation" data-tex="\begin{aligned}2\Gamma^k_{ij}&amp;=\sum_\ell g^{k\ell}\big(\partial_i g_{j\ell}\\&amp;\qquad +\partial_j g_{i\ell}-\partial_\ell g_{ij}\big).\end{aligned}">\begin{aligned}2\Gamma^k_{ij}&amp;=\sum_\ell g^{k\ell}\big(\partial_i g_{j\ell}\\&amp;\qquad +\partial_j g_{i\ell}-\partial_\ell g_{ij}\big).\end{aligned}</div>
+<p>k＝φ の行では <span class="inline-math" data-tex="g^{\phi\phi}">g^{φφ}</span>＝1、もう一方は 0。さらに i＝j＝θ とすれば、最初の二項はどちらも g の非対角成分を微分するので消えます。</p>
+<div class="equation" data-tex="\begin{aligned}2\Gamma^\phi_{\theta\theta}&amp;=1\cdot(0+0-\partial_\phi g_{\theta\theta}).\end{aligned}">\begin{aligned}2\Gamma^\phi_{\theta\theta}&amp;=1\cdot(0+0-\partial_\phi g_{\theta\theta}).\end{aligned}</div>
       <div class="display-equation" data-tex="\begin{aligned}\Gamma^\phi_{\theta\theta}&amp;=-\tfrac12\,\textcolor{#8bc5ff}{\underbrace{\partial_\phi g_{\theta\theta}}_{\text{経度方向の計量を微分}}}\\&amp;=-\tfrac12\bigl(\textcolor{#ff9aaf}{\underbrace{-2\sin\phi\cos\phi}_{\text{余弦の二乗の微分}}}\bigr)\\&amp;=\sin\phi\cos\phi\end{aligned}">Γ<sup><i>φ</i></sup><sub><i>θθ</i></sub> = −½ ∂<sub><i>φ</i></sub><i>g</i><sub><i>θθ</i></sub> = sin<i>φ</i> cos<i>φ</i></div>
       <p>計量行列は対角なので、<span class="inline-math" data-tex="g^{\theta\theta}=1/\cos^2\phi">g^{\theta\theta}=1/\cos^2\phi</span>。同じ偏微分を使うと</p>
 <div class="equation" data-tex="\begin{aligned}\Gamma^\theta_{\theta\phi}&amp;=\tfrac12 g^{\theta\theta}\partial_\phi g_{\theta\theta}\\&amp;=\frac{-2\sin\phi\cos\phi}{2\cos^2\phi}\\&amp;=-\frac{\sin\phi}{\cos\phi}=-\tan\phi.\end{aligned}">\begin{aligned}\Gamma^\theta_{\theta\phi}&amp;=\tfrac12 g^{\theta\theta}\partial_\phi g_{\theta\theta}\\&amp;=\frac{-2\sin\phi\cos\phi}{2\cos^2\phi}\\&amp;=-\frac{\sin\phi}{\cos\phi}=-\tan\phi.\end{aligned}</div>
@@ -220,6 +246,7 @@
   </details>
 </section></section>
 <p><a href="../surface-curvature/">次は、面の外に向く成分から曲がり方を読む →</a></p>
+<nav class="course-next" aria-label="次に読む"><a href="../../differential-geometry/surface-curvature/">次へ：曲面の曲率</a></nav>
 </main>
 <script>
 const examples = ["circle", "sphere"];
@@ -396,12 +423,21 @@ draw();
     find("[data-length]").textContent = format(length);
     find("[data-length-range]").textContent = (1 - a).toFixed(1) + "〜" + (1 + a).toFixed(1);
     const triple = v => '(' + v.map(format).join(', ') + ')';
+    const components = { east: lengthRate, north: length*s, normal: -length*c };
+    for (const [axis,value] of Object.entries(components)) {
+      find('[data-part="' + axis + '"]').setAttribute("x2",158+45*value);
+      find('[data-number="' + axis + '"]').textContent = format(value);
+    }
+    find("[data-local-conclusion]").textContent = !hasTangent
+      ? "いまは東・北ともにゼロ。通常の微分と法線成分が重なります。"
+      : s===0 ? "赤道では北成分が消え、長さの変化だけが残ります。"
+      : (a===0?"長さは一定でも、":"")+"緯線の曲がりが"+(s>0?"北":"南")+"向きの変化として残ります。";
     find('[data-sphere-work]').textContent = [
       'θ = ' + longitude.value + '°、φ = ' + latitude.value + '°（微分はラジアン）',
       '長さ f = 1 + ' + a + ' sin(' + longitude.value + '°) ≈ ' + format(length),
       '東 E = (−sin θ, cos θ, 0) ≈ ' + triple(east),
       '北 B = (−sin φ cos θ, −sin φ sin θ, cos φ) ≈ ' + triple(north),
-      '外向き N = 位置 γ ≈ ' + triple(p),
+      '外向き N = (cos φ cos θ, cos φ sin θ, sin φ) ≈ ' + triple(p),
       'Y = f E ≈ ' + triple(y),
       'f′ = ' + a + ' cos(' + longitude.value + '°) ≈ ' + format(lengthRate),
       '接平面 f′E + f sin φ B',
@@ -424,6 +460,13 @@ draw();
     }
     find('[data-gamma="phi-theta-theta"]').textContent = format(gammaPhiThetaTheta);
     find('[data-gamma="theta-theta-phi"]').textContent = format(-s / c);
+    find("[data-coordinate-work]").textContent = [
+      "cos φ = cos(" + latitude.value + "°) ≈ " + format(c),
+      "Y の経度成分 = f / cos φ ≈ " + format(length) + " / " + format(c) + " ≈ " + format(yTheta),
+      "その微分 = f′ / cos φ ≈ " + format(lengthRate) + " / " + format(c) + " ≈ " + format(coordinateRate),
+      "緯度成分の補正係数 = sin φ cos φ ≈ " + format(s) + " × " + format(c) + " ≈ " + format(gammaPhiThetaTheta),
+      "もう一つの係数 = −tan φ ≈ −(" + format(s) + ") / " + format(c) + " ≈ " + format(-s/c)
+    ].join("\n");
     find("[data-phi-equation]").textContent =
       "0 + (" + format(gammaPhiThetaTheta) + " × " + format(yTheta) + ") ≈ " + format(connectionTerm);
   }

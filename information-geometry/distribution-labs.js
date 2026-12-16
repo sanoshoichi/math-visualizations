@@ -98,7 +98,13 @@
     const here = at(probs);
     arrow(simplex, here, at([a - .20*(1-p), b + .20*(1-2*p)]), gold);
     point(simplex, here);
-    return '確率 (0回, 1回, 2回) ' + tuple(probs) + '　接ベクトルの2成分 ' + tuple([-2*(1-p), 2*(1-2*p)]);
+    const q = number(1-p,2), x = number(p,2);
+    return [
+      '確率 (0回, 1回, 2回) = (' + q + '², 2 × ' + x + ' × ' + q + ', ' + x + '²)',
+      '= ' + tuple(probs),
+      '接ベクトルの2成分 = (−2 × ' + q + ', 2 × (1 − 2 × ' + x + '))',
+      '= ' + tuple([-2*(1-p), 2*(1-2*p)])
+    ].join('\n');
   });
 
   const tetrahedron = [[62, 166], [294, 175], [171, 27], [174, 125]];
@@ -119,18 +125,35 @@
     });
     point(svg, at);
     document.querySelector('#four-lab [data-metric-values]').textContent =
-      'g₁₂ = 1 / P(A₄) = ' + number(1/probs[3]);
-    return '(P(A₁), P(A₂), P(A₃), P(A₄)) = ' + tuple(probs);
+      'g₁₂ = 1 / P(A₄) = 1 / ' + number(probs[3],2) + ' ≈ ' + number(1/probs[3]);
+    const rows = document.querySelectorAll('#four-lab [data-share]');
+    rows.forEach((row, i) => {
+      row.querySelector('span').style.width = number(probs[i]*100,0) + '%';
+      row.querySelector('strong').textContent = number(probs[i],2);
+    });
+    return 'P(A₄) = 1 − ' + independent.map(p=>number(p,2)).join(' − ') + ' = ' + number(probs[3],2);
   });
 
   figures('poisson', ([svg], [lambda]) => {
     const probabilities = [Math.exp(-lambda)];
     for (let j=1; j<=18; j++) probabilities.push(probabilities[j-1]*lambda/j);
     bars(svg, probabilities, 195, 'j（観測した回数）', 'λ = ' + number(lambda, 2));
-    const tail=1-probabilities.reduce((sum, p) => sum+p, 0);
+    // Sum the positive terms directly. Near λ = 0.25 the tail is far below machine epsilon.
+    let tail = 0, term = probabilities[18];
+    for (let j = 19; j < 170; j++) {
+      term *= lambda / j;
+      tail += term;
+      if (term <= tail * Number.EPSILON) break;
+    }
+    const x = number(lambda,2);
     document.querySelector('#poisson-lab [data-metric-values]').textContent =
-      '基底の長さ ' + number(1/Math.sqrt(lambda)) + '　長さの二乗 ' + number(1/lambda);
-    return '19回以上の確率 ' + Math.max(0,tail).toExponential(3);
+      '長さの二乗 1 / ' + x + ' ≈ ' + number(1/lambda) + '　長さ 1 / √' + x + ' ≈ ' + number(1/Math.sqrt(lambda));
+    return [
+      'P₀ = exp(−' + x + ') ≈ ' + number(probabilities[0],6),
+      'P₁ = P₀ × ' + x + ' ≈ ' + number(probabilities[1],6),
+      'P₂ = P₁ × ' + x + ' / 2 ≈ ' + number(probabilities[2],6),
+      '19回以上の確率 P₁₈ × ' + x + ' / 19 + P₂₀ + ⋯ ≈ ' + tail.toExponential(3)
+    ].join('\n');
   });
 
   // Recurrence to a large argument, then the Stirling expansion for log Γ.
@@ -159,11 +182,17 @@
     text(density, 43, 16, 'pₖ,θ(x)（密度）', 'start');
     for (const x of [0,5,10,15,20]) text(density, at(x,0)[0], 193, x);
     for (const y of [1,2]) text(density, 30, at(0,y)[1]+4, y, 'end');
-    line(density, Array.from({length: 251}, (_, i) => {
-      const x=i*.08;
+    const mode=(k-1)*theta;
+    const xs=Array.from({length: 251}, (_, i) => i*.08);
+    if (mode > 0) xs.push(mode);
+    line(density, xs.sort((a,b)=>a-b).map((x,i) => {
       const y=i===0 ? (k===1 ? 1/theta : 0) : Math.exp((k-1)*Math.log(x)-x/theta-normalizer);
       return at(x,y);
     }), blue, 2.4);
+
+    const peak=k===1 ? 1/theta : Math.exp((k-1)*Math.log(mode)-mode/theta-normalizer);
+    line(density, [at(mode,0), at(mode,peak)], gold, 1.7, '3 3');
+    mark(density, 'circle', {cx:at(mode,0)[0], cy:at(mode,peak)[1], r:4, fill:k===1?'var(--paper)':gold, stroke:gold,'stroke-width':2});
 
     const gkk=trigamma(k), gkt=1/theta, gtt=k/(theta*theta);
     const kLength=Math.sqrt(gkk), thetaLength=Math.sqrt(gtt);
@@ -179,7 +208,13 @@
     const degrees=angle*180/Math.PI;
     text(tangent, 180, 171, 'フィッシャー計量で測った角度 α = ' + number(degrees,1) + '°');
     document.querySelector('#gamma-lab [data-metric-values]').textContent =
-      '形状基底の長さ ' + number(kLength) + '　尺度基底の長さ ' + number(thetaLength) + '　内積 ' + number(gkt);
-    return '形状 k = ' + number(k,2) + '　尺度 θ = ' + number(theta,2);
+      [
+        '形状基底の長さ √ψ₁(' + number(k,2) + ') ≈ √' + number(gkk,5) + ' ≈ ' + number(kLength),
+        '尺度基底の長さ √' + number(k,2) + ' / ' + number(theta,2) + ' ≈ ' + number(thetaLength),
+        '内積 1 / ' + number(theta,2) + ' ≈ ' + number(gkt),
+        'cos α = 1 / √(k ψ₁(k)) ≈ ' + number(Math.cos(angle)) + '。θ を変えても角度は一定です。'
+      ].join('\n');
+    return k===1 ? 'k = 1 では右下がり。x → 0+ で密度は 1 / ' + number(theta,2) + ' ≈ ' + number(peak) + ' に近づきます。' :
+      '山の位置 x = (' + number(k,2) + ' − 1) × ' + number(theta,2) + ' = ' + number(mode,4);
   });
 })();

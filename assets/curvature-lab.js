@@ -60,6 +60,11 @@
     panel.querySelector("[data-coordinate-value]").textContent=spherical?slider.value+"°":u.toFixed(2);
     panel.querySelector("[data-phi-value]").textContent=phi+"°";
     panel.querySelector(".answer").textContent="φ 方向の共変微分 ＝ "+round(-c)+" "+(spherical?"eθ":"eᵣ");
+    const work=panel.querySelector("[data-lab-work]");
+    if (work) work.textContent=spherical
+      ? "南向きの成分 ＝ −cos θ ＝ −cos("+slider.value+"°) ≈ "+round(-c)+
+        (Math.abs(c)<1e-9 ? "。赤道では金の矢印が消えます。" : c>0 ? "。負なので北向きです。" : "。正なので南向きです。")
+      : "半径 "+u.toFixed(2)+" でも Y＝(−sin φ, cos φ) のまま。微分は −(cos φ, sin φ) なので、外向きの成分は −1。";
     const s=surface(spherical,w/2,h/2+5,spherical?Math.min(96,w*.29):Math.min(66,w*.205));
     const v=phi*rad;
     const p=s.position(u,v);
@@ -108,6 +113,20 @@
     const area=dv*(spherical?Math.cos(u0)-Math.cos(u1):(u1*u1-u0*u0)/2);
     panel.querySelector("[data-span-value]").textContent=width+"°";
     panel.querySelector(".answer").textContent="角度差（A−B） "+(delta/rad).toFixed(2)+"° ／ 囲んだ面積 "+round(area)+" ／ 角度差（rad）÷ 面積 "+(area===0?"—（面積が 0）":round(delta/area));
+    const deg = value => (Math.abs(value)<.005?0:value).toFixed(2)+"°";
+    const factor = angle => spherical ? "cos("+angle+"°)" : "1";
+    const parts = [
+      "経度・偏角の幅 Δφ ＝ "+width+" × π/180 ≈ "+round(dv)+" rad",
+      "経路 A：−"+factor(startTheta+thetaSpan)+" × "+width+"° ≈ "+deg(angA/rad),
+      "経路 B：−"+factor(startTheta)+" × "+width+"° ≈ "+deg(angB/rad),
+      "A−B ≈ ("+deg(angA/rad)+") − ("+deg(angB/rad)+") ≈ "+deg(delta/rad),
+      "ラジアンでは "+(delta/rad).toFixed(2)+" × π/180 ≈ "+round(delta)+" rad",
+      spherical ? "面積 ＝ Δφ × [cos("+startTheta+"°) − cos("+(startTheta+thetaSpan)+"°)]"
+                : "面積 ＝ Δφ × (1.22² − 0.62²) / 2",
+      " ≈ "+round(area)+"。"+(area===0 ? "道が重なるので面積で割れません。" : spherical ? "角度差と面積は同じ値です。" : "面積があっても、平面ではずれは 0 です。")
+    ];
+    const work=panel.querySelector("[data-lab-work]");
+    if (work) work.textContent=parts.join("\n");
     const s=surface(spherical,w*.34,h*.48,spherical?Math.min(89,w*.255):Math.min(60,w*.169));
     const a=s.project(u0,va), b=s.project(u1,vb);
     const legA=[...s.meridian(va,u0,u1),...s.latitude(u1,va,vb)];
@@ -141,7 +160,7 @@
     curvatures.forEach((k,i)=>{
       panel.querySelector('[data-k="'+i+'"]').textContent=round(k);
     });
-    panel.querySelector(".answer:not([data-circle])").textContent="スカラー曲率 ＝ 2 × ("+curvatures.map(round).join(" + ")+") ＝ "+round(2*curvatures[0]);
+    panel.querySelector(".answer:not([data-circle])").textContent="スカラー曲率 ＝ 2 × ("+curvatures.map(round).join(" + ")+") ≈ "+round(2*curvatures[0]);
 
     // Keep the geodesic distance from the center fixed in each section.
     const geodesicRadius=.55;
@@ -150,7 +169,17 @@
     const circumference=2*Math.PI*circleRadius(geodesicRadius);
     panel.querySelector("[data-circle]").textContent=
       "選んだ断面の曲率 "+round(curvatures[selected])+" ／ 円周の長さ "+round(circumference);
-    const scale=Math.min(w*.67,h*.67);
+    const flatLength=2*Math.PI*geodesicRadius;
+    const explanation=curved
+      ? "円周 ＝ 2π × "+a.toFixed(2)+" × sin(0.55 / "+a.toFixed(2)+")"
+      : "円周 ＝ 2π × 0.55";
+    const work=panel.querySelector("[data-lab-work]");
+    if (work) work.textContent=[
+      spherical ? "K₁₂ ＝ 1 / "+a.toFixed(2)+"² ≈ "+round(curvatures[0]) : "平坦な空間では三つとも 0。",
+      explanation+" ≈ "+round(circumference),
+      "平面との差 ＝ 2π × 0.55 − 円周 ≈ "+round(flatLength-circumference)
+    ].join("\n");
+    const scale=Math.min(w*.67,h*.62);
     const center=[w/2,h*.47];
     const project=(distance,angle)=>[
       center[0]+scale*circleRadius(distance)*Math.sin(angle),

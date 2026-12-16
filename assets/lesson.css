@@ -23,3 +23,10 @@ body:has(.routes){max-width:69rem}
 }
 
 @media(min-width:861px){.routes.fields{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}}
+
+/* Up to the parent index, across only when the lesson calls for it. */
+.course-crumb { display:flex; align-items:center; gap:.18rem .5rem; min-height:2.3rem; margin:0 0 .25rem; color:var(--muted); }
+.course-crumb a, .course-next a, .lesson-next a { display:inline-flex; align-items:center; min-height:2.5rem; line-height:1.45; }
+.course-next { border-top:1px solid var(--line); margin:2rem 0 .5rem; padding-top:.5rem; }
+.course-seealso { max-width:38rem; font-size:.92rem; }
+.course-seealso ul { padding-inline-start:1.3rem; }

@@ -6,26 +6,30 @@
   <title>統計学｜確率・分布 · 数学の可視化</title>
   <meta name="description" content="統計検定1級・統計数理の確率と分布を、コインの表の回数と待ち時間から学ぶ。二項分布と指数分布の操作図、期待値・分散の導出、分布の選び方と演習。">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  <link rel="stylesheet" href="../../assets/lesson.css">
+  <link rel="stylesheet" href="../../assets/lesson.css?v=626463f85f">
   <link rel="stylesheet" href="../../assets/figure-theme.css">
   <link rel="stylesheet" href="../../assets/math-layout.css">
   <link rel="stylesheet" href="../statistics.css">
+  <style>
+    .survivor label { display: block; font-size: .94rem }
+    .survivor strong { color: var(--gold); font-variant-numeric: tabular-nums }
+    .survivor input { display: block; width: 100%; margin: 0; min-height: 42px; accent-color: var(--gold) }
+    .survivor svg { margin-inline: auto }
+    .lab.survivor svg text { font-size: 15px }
+    .lab.spread svg text { font-size: 14px }
+    .lab.survivor svg text.inside { fill: var(--paper); font-weight: 650 }
+  </style>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../assets/lesson.js"></script>
-  <script defer src="../probability.js"></script>
+  <script defer src="../probability.js?v=d843d9b6f0"></script>
 </head>
 <body>
 <main>
-  <nav aria-label="学習ページ"><a href="../../">数学の可視化一覧</a><a href="../">統計学の入口</a></nav>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">統計学</a></nav>
+
   <p class="eyebrow">統計検定1級　統計数理</p>
   <h1>統計学｜確率・分布</h1>
   <p class="lead">コインを8回投げて、表が「ちょうど3回」と「3回以下」。同じ数字の3でも、どの確率を足すかが変わります。</p>
-  <nav class="short-route" aria-label="よく使う項目">
-    <a href="#moments">期待値と分散を導く</a>
-    <a href="#guide">分布を引く</a>
-    <a href="#problems">演習を解く</a>
-    <a href="../pre-1/probability/">準1級：極限定理と変数変換へ</a>
-  </nav>
   <div class="chapter-bar">
     <label for="chapter-select">目次</label>
     <select id="chapter-select">
@@ -63,46 +67,53 @@
           <svg id="step" viewBox="0 0 340 162" role="img" aria-label="表の回数の累積確率"></svg>
         </div>
       </div>
-      <figcaption>横軸は表の回数、縦軸は確率。塗った棒をすべて足すと、階段の●の高さになります。金色の棒だけが今回増えた分です。縦軸の目盛りは図ごとに異なります。</figcaption>
+      <figcaption>横軸は表の回数、縦軸はどちらも0から1の確率です。金色の棒と階段の金色の線は同じ長さ。●が「k回以下」、○が「k−1回以下」の高さです。緑の棒に金色の1本を足すと、●の高さになります。</figcaption>
       <div class="substitution" id="coin-work" aria-live="polite"></div>
       <noscript>操作図にはJavaScriptが必要です。初期値の計算は下の例で追えます。</noscript>
     </figure>
     <h3 id="binomial">「ちょうど」の確率を作る</h3>
     <p>一般に試行回数を <span class="inline-math" data-tex="n">n</span> とします。表が <span class="inline-math" data-tex="k">k</span> 回の並びを一つ指定すると、独立性からその確率は <span class="inline-math" data-tex="p^k(1-p)^{n-k}">p^k(1-p)^{n-k}</span>。表が出る位置は <span class="inline-math" data-tex="\binom nk">\binom nk</span> 通りあり、それらは同時には起きません。足し合わせると<strong>二項分布</strong>の確率関数です。</p>
     <div class="equation" data-tex="p_X(k)=P(X=k)=\binom nk p^k(1-p)^{n-k}">p_X(k)=P(X=k)=\binom nk p^k(1-p)^{n-k}</div>
-    <p>ここで <span class="inline-math" data-tex="k=0,1,\ldots,n">k=0,1,\ldots,n</span> で、それ以外の値の確率は0です。図の初期値なら表と裏は同確率。表の位置は</p>
+    <p>ここで <span class="inline-math" data-tex="k=0,1,\ldots,n">k=0,1,\ldots,n</span> で、それ以外の値の確率は0です。図の初期値なら表と裏は同確率です。</p>
+    <p>8か所から3か所を順に選ぶと、最初は8通り、次は7通り、最後は6通り。同じ3か所を選ぶ順序だけで <span class="inline-math" data-tex="3\times2\times1">3\times2\times1</span> 通りあるので、重複を割り引きます。</p>
     <div class="equation" data-tex="\binom83=\frac{8\cdot7\cdot6}{3\cdot2\cdot1}=56">\binom83=\frac{8\cdot7\cdot6}{3\cdot2\cdot1}=56</div>
-    <p>通りで、1通りあたりの確率は <span class="inline-math" data-tex="(1/2)^8=1/256">(1/2)^8=1/256</span>。したがって <span class="inline-math" data-tex="P(X=3)=56/256">P(X=3)=56/256</span> です。</p>
+    <p>1通りあたりの確率は <span class="inline-math" data-tex="(1/2)^8=1/256">(1/2)^8=1/256</span>。したがって <span class="inline-math" data-tex="P(X=3)=56/256">P(X=3)=56/256</span> です。</p>
     <h3>「以下」には0回も含める</h3>
     <p><strong>累積分布関数</strong>（CDF）は実数 <span class="inline-math" data-tex="x">x</span> までの確率 <span class="inline-math" data-tex="F_X(x)=P(X\le x)">F_X(x)=P(X\le x)</span>。図のような離散型では、<span class="inline-math" data-tex="x">x</span> 以下の棒を合計します。</p>
     <div class="equation" data-tex="\begin{aligned}F_X(3)&amp;=\sum_{j=0}^3 p_X(j)\\&amp;=\frac{1+8+28+56}{256}=\frac{93}{256}.\end{aligned}">\begin{aligned}F_X(3)&amp;=\sum_{j=0}^3 p_X(j)\\&amp;=\frac{1+8+28+56}{256}=\frac{93}{256}.\end{aligned}</div>
     <p>整数の間では棒が増えません。<span class="inline-math" data-tex="F_X(3.5)=F_X(3)">F_X(3.5)=F_X(3)</span> で、3回の棒の高さは逆に <span class="inline-math" data-tex="F_X(3)-F_X(2)">F_X(3)-F_X(2)</span> から取り出せます。</p>
+    <div class="equation" data-tex="\begin{aligned}F_X(3)-F_X(2)&amp;=\frac{93}{256}-\frac{37}{256}\\&amp;=\frac{56}{256}=P(X=3).\end{aligned}">\begin{aligned}F_X(3)-F_X(2)&amp;=\frac{93}{256}-\frac{37}{256}\\&amp;=\frac{56}{256}=P(X=3).\end{aligned}</div>
+    <p class="try-first">今度は <span class="inline-math" data-tex="k=0">k=0</span> に戻しましょう。0回より前には棒がないので <span class="inline-math" data-tex="F_X(-1)=0">F_X(-1)=0</span>。最初の段の高さは、8回とも裏になる確率です。</p>
     <p class="scope">ここから先は微積分と、ベクトル・行列の基本を使います。まずコインの種類が分からない場合を考え、次に、棒では表せない連続量へ移ります。</p>
   </section>
   <section id="events">
     <h2>2. 表が出たとき、どちらのコインか</h2>
     <p>箱にコインが2枚あります。公平なコインと、表が確率 <span class="inline-math" data-tex="3/4">3/4</span> で出るコインです。1枚を等確率で選び、投げると表でした。選んだのが後者である確率を求めます。</p>
     <p>後者を選ぶ事象を <span class="inline-math" data-tex="A">A</span>、表が出る事象を <span class="inline-math" data-tex="B">B</span> とします。両方起きる確率は、後者を選ぶ確率に、それを投げて表が出る<strong>条件付き確率</strong>を掛けたものです。</p>
-    <div class="equation" data-tex="P(A\cap B)=P(A)P(B\mid A)=\frac12\cdot\frac34=\frac38.">P(A\cap B)=P(A)P(B\mid A)=\frac12\cdot\frac34=\frac38.</div>
+    <div class="equation" data-tex="\begin{aligned}P(A\cap B)&amp;=P(A)P(B\mid A)\\&amp;=\frac12\cdot\frac34=\frac38.\end{aligned}">\begin{aligned}P(A\cap B)&amp;=P(A)P(B\mid A)\\&amp;=\frac12\cdot\frac34=\frac38.\end{aligned}</div>
     <p>表になる道はもう一つ。公平なコインを選ぶ事象 <span class="inline-math" data-tex="A^c">A^c</span> も含めると、全確率の公式より</p>
     <div class="equation" data-tex="\begin{aligned}P(B)&amp;=P(A)P(B\mid A)\\&amp;\quad +P(A^c)P(B\mid A^c)\\&amp;=\frac38+\frac12\cdot\frac12=\frac58.\end{aligned}">\begin{aligned}P(B)&amp;=P(A)P(B\mid A)\\&amp;\quad +P(A^c)P(B\mid A^c)\\&amp;=\frac38+\frac12\cdot\frac12=\frac58.\end{aligned}</div>
     <p>表が出た場合だけに絞って割合を取り直します。分母 <span class="inline-math" data-tex="P(B)">P(B)</span> は正です。これが<strong>ベイズの定理</strong>です。</p>
-    <div class="equation" data-tex="P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}=\frac{3/8}{5/8}=\frac35.">P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}=\frac{3/8}{5/8}=\frac35.</div>
+    <div class="equation" data-tex="\begin{aligned}P(A\mid B)&amp;=\frac{P(A\cap B)}{P(B)}\\&amp;=\frac{P(B\mid A)P(A)}{P(B)}\\&amp;=\frac{3/8}{5/8}=\frac35.\end{aligned}">\begin{aligned}P(A\mid B)&amp;=\frac{P(A\cap B)}{P(B)}\\&amp;=\frac{P(B\mid A)P(A)}{P(B)}\\&amp;=\frac{3/8}{5/8}=\frac35.\end{aligned}</div>
     <p>事前の <span class="inline-math" data-tex="1/2">1/2</span> が <span class="inline-math" data-tex="3/5">3/5</span> に変わりました。<span class="inline-math" data-tex="A">A</span> と <span class="inline-math" data-tex="B">B</span> が<strong>独立</strong>なら <span class="inline-math" data-tex="P(A\cap B)=P(A)P(B)">P(A\cap B)=P(A)P(B)</span> なので、条件を付けても変わりません。</p>
     <details id="inclusion">
       <summary>「少なくとも一方」と「排反」はどう違う？</summary>
       <p>どちらか一方でも起きる確率は、重複を1回引く<strong>包除原理</strong>で求めます。</p>
-      <div class="equation" data-tex="\begin{aligned}P(A\cup B)&amp;=P(A)+P(B)-P(A\cap B)\\&amp;=\tfrac12+\tfrac58-\tfrac38=\tfrac34.\end{aligned}">\begin{aligned}P(A\cup B)&amp;=P(A)+P(B)-P(A\cap B)\\&amp;=\tfrac12+\tfrac58-\tfrac38=\tfrac34.\end{aligned}</div>
+      <div class="equation" data-tex="\begin{aligned}P(A\cup B)&amp;=P(A)+P(B)\\&amp;\quad -P(A\cap B)\\&amp;=\tfrac12+\tfrac58-\tfrac38=\tfrac34.\end{aligned}">\begin{aligned}P(A\cup B)&amp;=P(A)+P(B)\\&amp;\quad -P(A\cap B)\\&amp;=\tfrac12+\tfrac58-\tfrac38=\tfrac34.\end{aligned}</div>
       <p>2事象が排反なら共通部分が空なので、引く量は0。両方が正の確率を持つとき、排反なら一方が起こると他方は起きず、独立ではありません。</p>
     </details>
   </section>
   <section id="waiting">
     <h2>3. 待ち時間は高さでなく面積を読む</h2>
     <p>次の客が来るまでの時間 <span class="inline-math" data-tex="T">T</span> を分で測ります。到着が毎分 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> 件の一定の率で起こるポアソン過程を考えます。<span class="inline-math" data-tex="t">t</span> 分の到着数は平均 <span class="inline-math" data-tex="\lambda t">\lambda t</span> のポアソン分布。<span class="inline-math" data-tex="T&gt;t">T&gt;t</span> は、この間の到着数 <span class="inline-math" data-tex="N_t">N_t</span> が0件という事象です。</p>
-    <div class="equation" data-tex="P(T&gt;t)=P(N_t=0)=e^{-\lambda t}.">P(T&gt;t)=P(N_t=0)=e^{-\lambda t}.</div>
+    <p>平均件数を <span class="inline-math" data-tex="m=\lambda t">m=\lambda t</span> と置くと、ポアソン分布で <span class="inline-math" data-tex="k">k</span> 件の確率は <span class="inline-math" data-tex="e^{-m}m^k/k!">e^{-m}m^k/k!</span>。<span class="inline-math" data-tex="t&gt;0">t&gt;0</span> で <span class="inline-math" data-tex="k=0">k=0</span> を代入すれば</p>
+    <div class="equation" data-tex="\begin{aligned}P(T&gt;t)&amp;=P(N_t=0)\\&amp;=e^{-\lambda t}\frac{(\lambda t)^0}{0!}=e^{-\lambda t}.\end{aligned}">\begin{aligned}P(T&gt;t)&amp;=P(N_t=0)\\&amp;=e^{-\lambda t}\frac{(\lambda t)^0}{0!}=e^{-\lambda t}.\end{aligned}</div>
+    <p>0分間なら到着数は0で、確率は <span class="inline-math" data-tex="1=e^0">1=e^0</span>。この式は <span class="inline-math" data-tex="t=0">t=0</span> でも使えます。</p>
     <p>時刻 <span class="inline-math" data-tex="t\ge0">t\ge0</span> までに到着する確率は、その余事象の確率です。これが<strong>指数分布</strong>の累積分布関数。<span class="inline-math" data-tex="t&gt;0">t&gt;0</span> で微分すると<strong>確率密度関数</strong>が得られます。</p>
     <div class="equation" data-tex="\begin{aligned}F_T(t)&amp;=1-e^{-\lambda t},\\ f_T(t)&amp;=F_T&#x27;(t)=-(-\lambda)e^{-\lambda t}\\&amp;=\lambda e^{-\lambda t}.\end{aligned}">\begin{aligned}F_T(t)&amp;=1-e^{-\lambda t},\\ f_T(t)&amp;=F_T&#x27;(t)=-(-\lambda)e^{-\lambda t}\\&amp;=\lambda e^{-\lambda t}.\end{aligned}</div>
     <p>負の時刻では両方とも0とします。待ち時間がちょうど <span class="inline-math" data-tex="t">t</span> である確率は0。0分から <span class="inline-math" data-tex="t">t</span> 分までの密度を積分した面積が <span class="inline-math" data-tex="F_T(t)">F_T(t)</span> です。</p>
+    <div class="equation" data-tex="\begin{aligned}\int_0^t \lambda e^{-\lambda v}\,dv&amp;=[-e^{-\lambda v}]_0^t\\&amp;=-e^{-\lambda t}-(-1)=F_T(t).\end{aligned}">\begin{aligned}\int_0^t \lambda e^{-\lambda v}\,dv&amp;=[-e^{-\lambda v}]_0^t\\&amp;=-e^{-\lambda t}-(-1)=F_T(t).\end{aligned}</div>
+    <p>図では率を固定して時間を延ばしてみましょう。密度の高さが下がるのに、累積確率が上がるのは、どの部分が増えるからでしょうか。</p>
     <figure class="lab" id="exponential-lab">
       <div class="parameters">
         <label for="rate">率 λ <span data-reading="rate" aria-hidden="true">1.00件/分</span>
@@ -128,10 +139,23 @@
     <p class="try-first">率を毎分2件、時間を0分にすると、密度の図の<strong>左端</strong>の高さは2。高さは1を超えても、まだ面積がないので到着確率は0です。</p>
     <details id="hazard">
       <summary>もう2分待ちました。次の1分に来る確率は？</summary>
-      <p>時刻 <span class="inline-math" data-tex="t">t</span> でもまだ待っている確率を<strong>生存関数</strong> <span class="inline-math" data-tex="S(t)=1-F_T(t)">S(t)=1-F_T(t)</span> と呼びます。毎分1件なら</p>
+      <p>時刻 <span class="inline-math" data-tex="t">t</span> でもまだ待っている確率を<strong>生存関数</strong> <span class="inline-math" data-tex="S(t)=1-F_T(t)">S(t)=1-F_T(t)</span> と呼びます。毎分1件とします。3分を過ぎても未到着なら、2分の時点でも未到着です。そこで「両方の条件を満たす」確率はそのまま <span class="inline-math" data-tex="S(3)">S(3)</span> です。</p>
       <div class="equation" data-tex="\begin{aligned}P(T&gt;3\mid T&gt;2)&amp;=\frac{S(3)}{S(2)}\\&amp;=\frac{e^{-3}}{e^{-2}}=e^{-1}.\end{aligned}">\begin{aligned}P(T&gt;3\mid T&gt;2)&amp;=\frac{S(3)}{S(2)}\\&amp;=\frac{e^{-3}}{e^{-2}}=e^{-1}.\end{aligned}</div>
-      <p>よってこの1分に来る確率は <span class="inline-math" data-tex="1-e^{-1}">1-e^{-1}</span>。最初の1分と同じです。一般に <span class="inline-math" data-tex="S(t+u)/S(t)=e^{-\lambda u}">S(t+u)/S(t)=e^{-\lambda u}</span> で、すでに待った時間 <span class="inline-math" data-tex="t">t</span> が消えます（無記憶性）。</p>
+      <p>したがって次の1分で来る確率は <span class="inline-math" data-tex="1-e^{-1}\approx0.6321">1-e^{-1}\approx0.6321</span>。最初の1分と同じです。「まだ来ていない場合」だけを分母にして比べましょう。</p>
+      <figure class="lab survivor">
+        <label>率は毎分1件。待った時間 <strong data-reading="elapsed">2.0分</strong>
+          <input type="range" min="0" max="4" value="2" step="0.1" name="elapsed" aria-label="すでに待った時間（分）">
+        </label>
+        <svg viewBox="0 0 340 132" role="img" aria-label="最初の全体と、まだ来ていない場合に絞り直したときの、次の1分で到着する割合"></svg>
+        <figcaption>上段の灰色は到着済み。右端に残った未到着分だけを下段いっぱいに拡大します。下段では左の金色が次の1分に到着、右の青がそれ以降です。待ち時間を伸ばすと、上段の金色は縮んでも下段の境目は動きません。</figcaption>
+        <div class="substitution" aria-live="polite"></div>
+      </figure>
+      <p>一般にも、すでに待った時間を <span class="inline-math" data-tex="t\ge0">t\ge0</span>、追加で待つ時間を <span class="inline-math" data-tex="u\ge0">u\ge0</span> とすると</p>
+      <div class="equation" data-tex="\begin{aligned}P(T&gt;t+u\mid T&gt;t)&amp;=\frac{S(t+u)}{S(t)}\\&amp;=\frac{e^{-\lambda t}e^{-\lambda u}}{e^{-\lambda t}}\\&amp;=e^{-\lambda u}=S(u).\end{aligned}">\begin{aligned}P(T&gt;t+u\mid T&gt;t)&amp;=\frac{S(t+u)}{S(t)}\\&amp;=\frac{e^{-\lambda t}e^{-\lambda u}}{e^{-\lambda t}}\\&amp;=e^{-\lambda u}=S(u).\end{aligned}</div>
+      <p><span class="inline-math" data-tex="t">t</span> の因子が消え、これから待つ時間の分布が最初と同じになります。これが<strong>無記憶性</strong>です。</p>
       <p>未到着という条件のもとで、次の短い時間に到着する確率を時間幅で割った極限が<strong>危険率</strong>です。<span class="inline-math" data-tex="S(t)&gt;0">S(t)&gt;0</span> のとき</p>
+      <div class="equation" data-tex="\begin{aligned}&amp;P(t&lt;T\le t+u\mid T&gt;t)\\&amp;\quad=\frac{P(t&lt;T\le t+u)}{P(T&gt;t)}\\&amp;\quad=\frac{F_T(t+u)-F_T(t)}{S(t)}.\end{aligned}">\begin{aligned}&amp;P(t&lt;T\le t+u\mid T&gt;t)\\&amp;\quad=\frac{P(t&lt;T\le t+u)}{P(T&gt;t)}\\&amp;\quad=\frac{F_T(t+u)-F_T(t)}{S(t)}.\end{aligned}</div>
+      <p>この式を <span class="inline-math" data-tex="u&gt;0">u&gt;0</span> で割ると、分子の差を <span class="inline-math" data-tex="u">u</span> で割った部分が右微分に近づきます。</p>
       <div class="equation" data-tex="\begin{aligned}h(t)&amp;=\lim_{u\downarrow 0}\frac{F_T(t+u)-F_T(t)}{uS(t)}\\&amp;=\frac{f_T(t)}{S(t)}=\frac{\lambda e^{-\lambda t}}{e^{-\lambda t}}=\lambda.\end{aligned}">\begin{aligned}h(t)&amp;=\lim_{u\downarrow 0}\frac{F_T(t+u)-F_T(t)}{uS(t)}\\&amp;=\frac{f_T(t)}{S(t)}=\frac{\lambda e^{-\lambda t}}{e^{-\lambda t}}=\lambda.\end{aligned}</div>
     </details>
   </section>
@@ -140,21 +164,31 @@
     <p>同じ8回の試行を何組も繰り返すと、表の回数はどのあたりに集まるでしょうか。各値を確率で重み付けした平均が<strong>期待値</strong>です。確率変数 <span class="inline-math" data-tex="X">X</span> の関数 <span class="inline-math" data-tex="g(X)">g(X)</span> の平均は、離散型と密度のある連続型で、次のように求めます。</p>
     <div class="equation" data-tex="\begin{aligned}E[g(X)]&amp;=\sum_k g(k)p_X(k),\\ E[g(X)]&amp;=\int_{-\infty}^{\infty}g(x)f_X(x)\,dx.\end{aligned}">\begin{aligned}E[g(X)]&amp;=\sum_k g(k)p_X(k),\\ E[g(X)]&amp;=\int_{-\infty}^{\infty}g(x)f_X(x)\,dx.\end{aligned}</div>
     <p>ここでは使う積率が有限とします。<span class="inline-math" data-tex="g(x)=x^r">g(x)=x^r</span> なら <span class="inline-math" data-tex="r">r</span> 次の積率、<span class="inline-math" data-tex="r=1">r=1</span> なら平均 <span class="inline-math" data-tex="\mu=E[X]">\mu=E[X]</span> です。平均との差は平均すると0なので、その<strong>二乗</strong>を平均して分散を測ります。</p>
-    <div class="equation" data-tex="\begin{aligned}V[X]&amp;=E[(X-\mu)^2]\\&amp;=E[X^2]-2\mu E[X]+\mu^2\\&amp;=E[X^2]-\mu^2.\end{aligned}">\begin{aligned}V[X]&amp;=E[(X-\mu)^2]\\&amp;=E[X^2]-2\mu E[X]+\mu^2\\&amp;=E[X^2]-\mu^2.\end{aligned}</div>
+    <div class="equation" data-tex="\begin{aligned}V[X]&amp;=E[(X-\mu)^2]\\&amp;=E[X^2-2\mu X+\mu^2]\\&amp;=E[X^2]-2\mu E[X]+\mu^2\\&amp;=E[X^2]-2\mu^2+\mu^2\\&amp;=E[X^2]-\mu^2.\end{aligned}">\begin{aligned}V[X]&amp;=E[(X-\mu)^2]\\&amp;=E[X^2-2\mu X+\mu^2]\\&amp;=E[X^2]-2\mu E[X]+\mu^2\\&amp;=E[X^2]-2\mu^2+\mu^2\\&amp;=E[X^2]-\mu^2.\end{aligned}</div>
     <p>平方根 <span class="inline-math" data-tex="\sigma=\sqrt{V[X]}">\sigma=\sqrt{V[X]}</span> が標準偏差。たとえば <span class="inline-math" data-tex="X">X</span> が分単位なら分散の単位は分の二乗ですが、標準偏差なら元の分単位に戻ります。</p>
     <h3 id="indicators">二項分布：0と1の和に戻す</h3>
     <p><span class="inline-math" data-tex="i">i</span> 回目が表なら1、裏なら0の指示変数を <span class="inline-math" data-tex="I_i">I_i</span> とします。この<strong>ベルヌーイ分布</strong>は <span class="inline-math" data-tex="I_i^2=I_i">I_i^2=I_i</span> なので二乗の平均もすぐ分かります。</p>
     <div class="equation" data-tex="\begin{aligned}E[I_i]&amp;=0(1-p)+1p=p,\\V[I_i]&amp;=E[I_i^2]-p^2\\&amp;=p-p^2=p(1-p).\end{aligned}">\begin{aligned}E[I_i]&amp;=0(1-p)+1p=p,\\V[I_i]&amp;=E[I_i^2]-p^2\\&amp;=p-p^2=p(1-p).\end{aligned}</div>
-    <p><span class="inline-math" data-tex="X=I_1+\cdots+I_n">X=I_1+\cdots+I_n</span> の平均は各平均の和。分散では異なる試行の交差項が出ますが、独立なため <span class="inline-math" data-tex="E[(I_i-p)(I_j-p)]=0">E[(I_i-p)(I_j-p)]=0</span>（<span class="inline-math" data-tex="i\ne j">i\ne j</span>）。したがって</p>
-    <div class="equation" data-tex="E[X]=np,\qquad V[X]=np(1-p).">E[X]=np,\qquad V[X]=np(1-p).</div>
+    <p>合計 <span class="inline-math" data-tex="X=I_1+\cdots+I_n">X=I_1+\cdots+I_n</span> の平均は各平均の和。ここまで独立性は要りません。</p>
+    <div class="equation" data-tex="\begin{aligned}E[X]&amp;=\sum_{i=1}^n E[I_i]=\sum_{i=1}^n p=np.\end{aligned}">\begin{aligned}E[X]&amp;=\sum_{i=1}^n E[I_i]=\sum_{i=1}^n p=np.\end{aligned}</div>
+    <p>分散はどうでしょう。各回の平均からのずれを <span class="inline-math" data-tex="D_i=I_i-p">D_i=I_i-p</span> と書けば <span class="inline-math" data-tex="X-np=\sum_i D_i">X-np=\sum_i D_i</span>。二乗を展開すると、異なる2回の積が <span class="inline-math" data-tex="D_iD_j">D_iD_j</span> と <span class="inline-math" data-tex="D_jD_i">D_jD_i</span> の2回ずつ出てきます。</p>
+    <div class="equation" data-tex="\begin{aligned}\left(\sum_i D_i\right)^2&amp;=\sum_i D_i^2+2\sum_{i&lt;j}D_i D_j.\end{aligned}">\begin{aligned}\left(\sum_i D_i\right)^2&amp;=\sum_i D_i^2+2\sum_{i&lt;j}D_i D_j.\end{aligned}</div>
+    <p>ここで独立性が効きます。<span class="inline-math" data-tex="i\ne j">i\ne j</span> なら</p>
+    <div class="equation" data-tex="\begin{aligned}E[D_iD_j]&amp;=E[D_i]E[D_j]\\&amp;=(p-p)(p-p)=0.\end{aligned}">\begin{aligned}E[D_iD_j]&amp;=E[D_i]E[D_j]\\&amp;=(p-p)(p-p)=0.\end{aligned}</div>
+    <p>残る <span class="inline-math" data-tex="E[D_i^2]">E[D_i^2]</span> は先ほどの <span class="inline-math" data-tex="V[I_i]">V[I_i]</span> です。</p>
+    <div class="equation" data-tex="\begin{aligned}V[X]&amp;=\sum_i E[D_i^2]+2\sum_{i&lt;j}E[D_iD_j]\\&amp;=n\cdot p(1-p)+0.\end{aligned}">\begin{aligned}V[X]&amp;=\sum_i E[D_i^2]+2\sum_{i&lt;j}E[D_iD_j]\\&amp;=n\cdot p(1-p)+0.\end{aligned}</div>
     <p><a href="#counts">最初の図</a>の初期値では <span class="inline-math" data-tex="8\times0.5=4">8\times0.5=4</span> 回が平均、<span class="inline-math" data-tex="8\times0.5\times0.5=2">8\times0.5\times0.5=2</span> が分散です。</p>
     <details id="geometric">
       <summary>幾何分布・負の二項分布：いつ数えるのをやめるか</summary>
       <p>今度は回数を固定せず、成功確率 <span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> の独立試行を初成功で止めます。<span class="inline-math" data-tex="q=1-p">q=1-p</span>、初成功までの<strong>試行数</strong>を <span class="inline-math" data-tex="G">G</span> とします。<span class="inline-math" data-tex="k-1">k-1</span> 回失敗してから成功するので</p>
       <div class="equation" data-tex="P(G=k)=q^{k-1}p,\quad k=1,2,\ldots">P(G=k)=q^{k-1}p,\quad k=1,2,\ldots</div>
-      <p>初回は必ず1回。成功なら終了、失敗なら同じ条件でやり直します。<span class="inline-math" data-tex="m=E[G]">m=E[G]</span>、<span class="inline-math" data-tex="s=E[G^2]">s=E[G^2]</span> とおき、初回の結果で分けると</p>
+      <p>初回は必ず1回。成功なら終了、失敗なら同じ条件でやり直します。<span class="inline-math" data-tex="m=E[G]">m=E[G]</span>、<span class="inline-math" data-tex="s=E[G^2]">s=E[G^2]</span> とおき、初回の結果で分けます。</p>
+      <p>失敗した後、成功までに要する追加試行数を <span class="inline-math" data-tex="H">H</span> とすれば、<span class="inline-math" data-tex="H">H</span> の分布は元の <span class="inline-math" data-tex="G">G</span> と同じ。失敗時には <span class="inline-math" data-tex="G=1+H">G=1+H</span> なので二乗の平均は</p>
+      <div class="equation" data-tex="\begin{aligned}E[(1+H)^2]&amp;=1+2E[H]+E[H^2]\\&amp;=1+2m+s.\end{aligned}">\begin{aligned}E[(1+H)^2]&amp;=1+2E[H]+E[H^2]\\&amp;=1+2m+s.\end{aligned}</div>
       <div class="equation" data-tex="\begin{aligned}m&amp;=p\cdot1+q(1+m)=1+qm,\\p m&amp;=1,\quad m=1/p,\\s&amp;=p\cdot1^2+q(1+2m+s)\\&amp;=1+2q/p+qs.\end{aligned}">\begin{aligned}m&amp;=p\cdot1+q(1+m)=1+qm,\\p m&amp;=1,\quad m=1/p,\\s&amp;=p\cdot1^2+q(1+2m+s)\\&amp;=1+2q/p+qs.\end{aligned}</div>
-      <p>両辺から <span class="inline-math" data-tex="qs">qs</span> を引いて <span class="inline-math" data-tex="ps=(p+2q)/p">ps=(p+2q)/p</span>。<span class="inline-math" data-tex="p+2q=1+q">p+2q=1+q</span> より</p>
+      <p>両辺から <span class="inline-math" data-tex="qs">qs</span> を引き、<span class="inline-math" data-tex="1-q=p">1-q=p</span> を使うと</p>
+      <div class="equation" data-tex="\begin{aligned}ps&amp;=1+\frac{2q}p=\frac{p+2q}{p}\\&amp;=\frac{1+q}{p},\qquad s=\frac{1+q}{p^2}.\end{aligned}">\begin{aligned}ps&amp;=1+\frac{2q}p=\frac{p+2q}{p}\\&amp;=\frac{1+q}{p},\qquad s=\frac{1+q}{p^2}.\end{aligned}</div>
+      <p>ここから平均の二乗を引きます。</p>
       <div class="equation" data-tex="V[G]=s-m^2=\frac{1+q}{p^2}-\frac1{p^2}=\frac{q}{p^2}.">V[G]=s-m^2=\frac{1+q}{p^2}-\frac1{p^2}=\frac{q}{p^2}.</div>
       <p>正整数 <span class="inline-math" data-tex="r">r</span> について、第 <span class="inline-math" data-tex="r">r</span> 成功までの<strong>失敗数</strong>を <span class="inline-math" data-tex="Y">Y</span> とする負の二項分布では、各成功までに使う試行数 <span class="inline-math" data-tex="G_i">G_i</span> は独立な幾何分布です。成功した <span class="inline-math" data-tex="r">r</span> 回を引きます。</p>
       <div class="equation" data-tex="\begin{aligned}Y&amp;=\sum_{i=1}^r G_i-r,\\E[Y]&amp;=r/p-r=rq/p,\\V[Y]&amp;=rV[G]=rq/p^2.\end{aligned}">\begin{aligned}Y&amp;=\sum_{i=1}^r G_i-r,\\E[Y]&amp;=r/p-r=rq/p,\\V[Y]&amp;=rV[G]=rq/p^2.\end{aligned}</div>
@@ -165,16 +199,24 @@
       <p>一定区間の件数 <span class="inline-math" data-tex="X">X</span> が平均パラメータ <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> のポアソン分布に従うとき、<span class="inline-math" data-tex="p_k=P(X=k)=e^{-\lambda}\lambda^k/k!">p_k=P(X=k)=e^{-\lambda}\lambda^k/k!</span>。<span class="inline-math" data-tex="k\ge1">k\ge1</span> で</p>
       <div class="equation" data-tex="k p_k=\frac{e^{-\lambda}\lambda^k}{(k-1)!}=\lambda p_{k-1}.">k p_k=\frac{e^{-\lambda}\lambda^k}{(k-1)!}=\lambda p_{k-1}.</div>
       <p>和の添字を <span class="inline-math" data-tex="j=k-1">j=k-1</span> に変えます。<span class="inline-math" data-tex="k=0">k=0</span> の項は <span class="inline-math" data-tex="k">k</span> が掛かるので0です。</p>
-      <div class="equation" data-tex="\begin{aligned}E[X]&amp;=\sum_{k=1}^\infty k p_k=\lambda\sum_{j=0}^\infty p_j=\lambda,\\ E[X(X-1)]&amp;=\lambda\sum_{j=0}^\infty j p_j=\lambda^2.\end{aligned}">\begin{aligned}E[X]&amp;=\sum_{k=1}^\infty k p_k=\lambda\sum_{j=0}^\infty p_j=\lambda,\\ E[X(X-1)]&amp;=\lambda\sum_{j=0}^\infty j p_j=\lambda^2.\end{aligned}</div>
+      <div class="equation" data-tex="\begin{aligned}E[X]&amp;=\sum_{k=1}^{\infty} kp_k\\&amp;=\lambda\sum_{j=0}^\infty p_j=\lambda\cdot1.\end{aligned}">\begin{aligned}E[X]&amp;=\sum_{k=1}^{\infty} kp_k\\&amp;=\lambda\sum_{j=0}^\infty p_j=\lambda\cdot1.\end{aligned}</div>
+      <p>二次積率のために、同じ式の両辺に <span class="inline-math" data-tex="k-1">k-1</span> を掛けて和を取ります。</p>
+      <div class="equation" data-tex="\begin{aligned}E[X(X-1)]&amp;=\sum_{k=1}^{\infty}(k-1)kp_k\\&amp;=\lambda\sum_{j=0}^\infty jp_j\\&amp;=\lambda E[X]=\lambda^2.\end{aligned}">\begin{aligned}E[X(X-1)]&amp;=\sum_{k=1}^{\infty}(k-1)kp_k\\&amp;=\lambda\sum_{j=0}^\infty jp_j\\&amp;=\lambda E[X]=\lambda^2.\end{aligned}</div>
       <p><span class="inline-math" data-tex="X^2=X(X-1)+X">X^2=X(X-1)+X</span> に戻せば <span class="inline-math" data-tex="V[X]=(\lambda^2+\lambda)-\lambda^2=\lambda">V[X]=(\lambda^2+\lambda)-\lambda^2=\lambda</span>。平均と分散が同じ値になります。</p>
     </details>
     <details id="gamma">
       <summary>ガンマ分布：指数分布とカイ二乗分布を同じ式から</summary>
       <p>形状 <span class="inline-math" data-tex="\alpha&gt;0">\alpha&gt;0</span>、<strong>率</strong> <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> とし、<span class="inline-math" data-tex="X">X</span> の密度を <span class="inline-math" data-tex="x&gt;0">x&gt;0</span> で次のように定め、ほかでは0とします。尺度を使う流儀なら尺度は <span class="inline-math" data-tex="1/\lambda">1/\lambda</span> です。</p>
       <div class="equation" data-tex="f_{\alpha,\lambda}(x)=\frac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)}.">f_{\alpha,\lambda}(x)=\frac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)}.</div>
-      <p>ここで <span class="inline-math" data-tex="\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du">\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du</span>（<span class="inline-math" data-tex="a&gt;0">a&gt;0</span>）。<span class="inline-math" data-tex="u=\lambda x">u=\lambda x</span> と置けば密度の積分は1です。部分積分で <span class="inline-math" data-tex="\Gamma(a+1)=a\Gamma(a)">\Gamma(a+1)=a\Gamma(a)</span> なので、<span class="inline-math" data-tex="x">x</span> を掛けて形状を1増やすと</p>
+      <p>ここで <span class="inline-math" data-tex="\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du">\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du</span>（<span class="inline-math" data-tex="a&gt;0">a&gt;0</span>）。率を消すには <span class="inline-math" data-tex="u=\lambda x">u=\lambda x</span> と置きます。<span class="inline-math" data-tex="x=u/\lambda">x=u/\lambda</span>、<span class="inline-math" data-tex="dx=du/\lambda">dx=du/\lambda</span> なので</p>
+      <div class="equation" data-tex="\begin{aligned}\lambda^\alpha x^{\alpha-1}\,dx&amp;=\lambda^\alpha\frac{u^{\alpha-1}}{\lambda^{\alpha-1}}\frac{du}\lambda\\&amp;=u^{\alpha-1}\,du.\end{aligned}">\begin{aligned}\lambda^\alpha x^{\alpha-1}\,dx&amp;=\lambda^\alpha\frac{u^{\alpha-1}}{\lambda^{\alpha-1}}\frac{du}\lambda\\&amp;=u^{\alpha-1}\,du.\end{aligned}</div>
+      <div class="equation" data-tex="\begin{aligned}\int_0^\infty f_{\alpha,\lambda}(x)\,dx&amp;=\frac{\int_0^\infty u^{\alpha-1}e^{-u}\,du}{\Gamma(\alpha)}\\&amp;=\frac{\Gamma(\alpha)}{\Gamma(\alpha)}=1.\end{aligned}">\begin{aligned}\int_0^\infty f_{\alpha,\lambda}(x)\,dx&amp;=\frac{\int_0^\infty u^{\alpha-1}e^{-u}\,du}{\Gamma(\alpha)}\\&amp;=\frac{\Gamma(\alpha)}{\Gamma(\alpha)}=1.\end{aligned}</div>
+      <p>次に形状を1だけ増やす準備です。<span class="inline-math" data-tex="u^a">u^a</span> を微分し、<span class="inline-math" data-tex="e^{-u}">e^{-u}</span> を積分します。</p>
+      <div class="equation" data-tex="\begin{aligned}\Gamma(a+1)&amp;=\int_0^\infty u^ae^{-u}\,du\\&amp;=[-u^ae^{-u}]_0^\infty\\&amp;\quad +a\int_0^\infty u^{a-1}e^{-u}\,du\\&amp;=0+a\Gamma(a).\end{aligned}">\begin{aligned}\Gamma(a+1)&amp;=\int_0^\infty u^ae^{-u}\,du\\&amp;=[-u^ae^{-u}]_0^\infty\\&amp;\quad +a\int_0^\infty u^{a-1}e^{-u}\,du\\&amp;=0+a\Gamma(a).\end{aligned}</div>
+      <p>端の項は、0では <span class="inline-math" data-tex="a&gt;0">a&gt;0</span> だから、無限大では指数関数がべきより速く減衰するから0です。<span class="inline-math" data-tex="\Gamma(\alpha+1)=\alpha\Gamma(\alpha)">\Gamma(\alpha+1)=\alpha\Gamma(\alpha)</span> を使って密度に <span class="inline-math" data-tex="x">x</span> を掛けた式を書き直すと</p>
       <div class="equation" data-tex="\begin{aligned}x f_{\alpha,\lambda}(x)&amp;=\frac{\lambda^\alpha x^\alpha e^{-\lambda x}}{\Gamma(\alpha)}\\ &amp;=\frac{\alpha}{\lambda}\frac{\lambda^{\alpha+1}x^\alpha e^{-\lambda x}}{\Gamma(\alpha+1)}\\ &amp;=\frac{\alpha}{\lambda} f_{\alpha+1,\lambda}(x).\end{aligned}">\begin{aligned}x f_{\alpha,\lambda}(x)&amp;=\frac{\lambda^\alpha x^\alpha e^{-\lambda x}}{\Gamma(\alpha)}\\ &amp;=\frac{\alpha}{\lambda}\frac{\lambda^{\alpha+1}x^\alpha e^{-\lambda x}}{\Gamma(\alpha+1)}\\ &amp;=\frac{\alpha}{\lambda} f_{\alpha+1,\lambda}(x).\end{aligned}</div>
       <p>両辺を積分すると右の密度は積分が1。もう一度 <span class="inline-math" data-tex="x">x</span> を掛けた場合は、形状 <span class="inline-math" data-tex="\alpha+1">\alpha+1</span> で同じ操作を繰り返します。</p>
+      <div class="equation" data-tex="\begin{aligned}x^2 f_{\alpha,\lambda}(x)&amp;=\frac{\alpha}{\lambda}\,x f_{\alpha+1,\lambda}(x)\\&amp;=\frac{\alpha(\alpha+1)}{\lambda^2}f_{\alpha+2,\lambda}(x).\end{aligned}">\begin{aligned}x^2 f_{\alpha,\lambda}(x)&amp;=\frac{\alpha}{\lambda}\,x f_{\alpha+1,\lambda}(x)\\&amp;=\frac{\alpha(\alpha+1)}{\lambda^2}f_{\alpha+2,\lambda}(x).\end{aligned}</div>
       <div class="equation" data-tex="\begin{aligned}E[X]&amp;=\alpha/\lambda,\\ E[X^2]&amp;=\frac{\alpha}{\lambda}\frac{\alpha+1}{\lambda},\\ V[X]&amp;=\frac{\alpha(\alpha+1)-\alpha^2}{\lambda^2}=\frac{\alpha}{\lambda^2}.\end{aligned}">\begin{aligned}E[X]&amp;=\alpha/\lambda,\\ E[X^2]&amp;=\frac{\alpha}{\lambda}\frac{\alpha+1}{\lambda},\\ V[X]&amp;=\frac{\alpha(\alpha+1)-\alpha^2}{\lambda^2}=\frac{\alpha}{\lambda^2}.\end{aligned}</div>
       <ul class="summary-list">
         <li><strong>指数分布</strong>は <span class="inline-math" data-tex="\alpha=1">\alpha=1</span>。期待値 <span class="inline-math" data-tex="1/\lambda">1/\lambda</span>、分散 <span class="inline-math" data-tex="1/\lambda^2">1/\lambda^2</span>。<a href="#waiting">待ち時間の図</a>で率を2倍にすると平均は半分、分散は4分の1です。</li>
@@ -185,7 +227,9 @@
       <summary>歪度・尖度、分位点は何を測るか</summary>
       <p><span class="inline-math" data-tex="\mu&gt;0">\mu&gt;0</span> なら変動係数 <span class="inline-math" data-tex="\sigma/\mu">\sigma/\mu</span> は平均に対するばらつきです。<span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span> として <span class="inline-math" data-tex="Z=(X-\mu)/\sigma">Z=(X-\mu)/\sigma</span> に直すと、歪度 <span class="inline-math" data-tex="E[Z^3]">E[Z^3]</span> は左右の非対称さを、尖度 <span class="inline-math" data-tex="E[Z^4]">E[Z^4]</span> は中心から離れた値の寄与を測ります。標準正規分布の尖度は3なので、3を引いた値を超過尖度と呼びます。</p>
       <p><span class="inline-math" data-tex="0&lt;u&lt;1">0&lt;u&lt;1</span> で下側 <span class="inline-math" data-tex="100u">100u</span> パーセント点は <span class="inline-math" data-tex="Q(u)=\inf\{x:F_X(x)\ge u\}">Q(u)=\inf\{x:F_X(x)\ge u\}</span>。中央値は <span class="inline-math" data-tex="Q(0.5)">Q(0.5)</span>、四分位範囲は <span class="inline-math" data-tex="Q(0.75)-Q(0.25)">Q(0.75)-Q(0.25)</span>。標本の範囲は最大値から最小値を引いたものです。確率関数や密度が最大となる値は最頻値で、一つとは限りません。</p>
-      <p>指数分布なら <span class="inline-math" data-tex="1-e^{-\lambda x}=1/2">1-e^{-\lambda x}=1/2</span> を解き、中央値は <span class="inline-math" data-tex="(\log 2)/\lambda">(\log 2)/\lambda</span>。右の長い裾に引かれて平均 <span class="inline-math" data-tex="1/\lambda">1/\lambda</span> のほうが大きくなります。</p>
+      <p>指数分布の中央値 <span class="inline-math" data-tex="m">m</span> は、累積確率がちょうど半分になる時刻です。</p>
+      <div class="equation" data-tex="\begin{aligned}1-e^{-\lambda m}&amp;=\tfrac12\\ e^{-\lambda m}&amp;=\tfrac12\\-\lambda m&amp;=\log(1/2)=-\log2\\m&amp;=\frac{\log2}{\lambda}.\end{aligned}">\begin{aligned}1-e^{-\lambda m}&amp;=\tfrac12\\ e^{-\lambda m}&amp;=\tfrac12\\-\lambda m&amp;=\log(1/2)=-\log2\\m&amp;=\frac{\log2}{\lambda}.\end{aligned}</div>
+      <p><span class="inline-math" data-tex="\log 2\approx0.693&lt;1">\log 2\approx0.693&lt;1</span> なので、右の長い裾に引かれる平均 <span class="inline-math" data-tex="1/\lambda">1/\lambda</span> のほうが大きくなります。</p>
     </details>
     <p>複数の変数の分散を足せたのは、独立という条件があったからです。独立でない場合の交差項を、次に計算します。</p>
   </section>
@@ -202,22 +246,35 @@
       <tfoot><tr><th scope="row">合計</th><td>3/8</td><td>5/8</td><td>1</td></tr></tfoot>
     </table>
     <p>列を足した下端は <span class="inline-math" data-tex="Y">Y</span> の<strong>周辺分布</strong>。例えば <span class="inline-math" data-tex="P(Y=1)=2/8+3/8=5/8">P(Y=1)=2/8+3/8=5/8</span>。その列を列合計で割ると、<span class="inline-math" data-tex="Y=1">Y=1</span> のもとでの <span class="inline-math" data-tex="X">X</span> の<strong>条件付き分布</strong>は0に <span class="inline-math" data-tex="2/5">2/5</span>、1に <span class="inline-math" data-tex="3/5">3/5</span> を割り当てます。</p>
-    <p>組で平均を取るとき、<span class="inline-math" data-tex="XY">XY</span> が1になるのは右下の組だけです。平均からのずれの積を平均した<strong>共分散</strong>は</p>
-    <div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(X,Y)&amp;=E[(X-E[X])(Y-E[Y])]\\&amp;=E[XY]-E[X]E[Y]\\&amp;=\frac38-\frac12\frac58=\frac1{16}.\end{aligned}">\begin{aligned}\operatorname{Cov}(X,Y)&amp;=E[(X-E[X])(Y-E[Y])]\\&amp;=E[XY]-E[X]E[Y]\\&amp;=\frac38-\frac12\frac58=\frac1{16}.\end{aligned}</div>
+    <p>積 <span class="inline-math" data-tex="XY">XY</span> が1になるのは偏ったコインで表が出たときだけ。したがって <span class="inline-math" data-tex="E[XY]=3/8">E[XY]=3/8</span>。行と列の合計から求めた平均を <span class="inline-math" data-tex="a=E[X]=1/2">a=E[X]=1/2</span>、<span class="inline-math" data-tex="b=E[Y]=5/8">b=E[Y]=5/8</span> とおきます。ずれの積を平均した<strong>共分散</strong>は</p>
+    <div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(X,Y)&amp;=E[(X-a)(Y-b)]\\&amp;=E[XY-bX-aY+ab]\\&amp;=E[XY]-ba-ab+ab\\&amp;=E[XY]-ab\\&amp;=\frac38-\frac12\cdot\frac58\\&amp;=\frac6{16}-\frac5{16}=\frac1{16}.\end{aligned}">\begin{aligned}\operatorname{Cov}(X,Y)&amp;=E[(X-a)(Y-b)]\\&amp;=E[XY-bX-aY+ab]\\&amp;=E[XY]-ba-ab+ab\\&amp;=E[XY]-ab\\&amp;=\frac38-\frac12\cdot\frac58\\&amp;=\frac6{16}-\frac5{16}=\frac1{16}.\end{aligned}</div>
     <p>両方の標準偏差が正のとき、標準偏差の積で割ると単位に依存しない<strong>相関係数</strong>になります。各変数はベルヌーイ変数なので</p>
-    <div class="equation" data-tex="\rho_{XY}=\frac{1/16}{\sqrt{(1/4)(15/64)}}=\frac1{\sqrt{15}}.">\rho_{XY}=\frac{1/16}{\sqrt{(1/4)(15/64)}}=\frac1{\sqrt{15}}.</div>
+    <div class="equation" data-tex="\begin{aligned}V[X]&amp;=a(1-a)=\tfrac12\cdot\tfrac12=\tfrac14,\\V[Y]&amp;=b(1-b)=\tfrac58\cdot\tfrac38=\tfrac{15}{64}.\end{aligned}">\begin{aligned}V[X]&amp;=a(1-a)=\tfrac12\cdot\tfrac12=\tfrac14,\\V[Y]&amp;=b(1-b)=\tfrac58\cdot\tfrac38=\tfrac{15}{64}.\end{aligned}</div>
+    <div class="equation" data-tex="\begin{aligned}\rho_{XY}&amp;=\frac{\operatorname{Cov}(X,Y)}{\sqrt{V[X]V[Y]}}\\&amp;=\frac{1/16}{\sqrt{15/256}}\\&amp;=\frac{1/16}{\sqrt{15}/16}=\frac1{\sqrt{15}}.\end{aligned}">\begin{aligned}\rho_{XY}&amp;=\frac{\operatorname{Cov}(X,Y)}{\sqrt{V[X]V[Y]}}\\&amp;=\frac{1/16}{\sqrt{15/256}}\\&amp;=\frac{1/16}{\sqrt{15}/16}=\frac1{\sqrt{15}}.\end{aligned}</div>
+    <p>正の符号は、偏ったコインを選んだときに表が出やすいことと対応します。</p>
     <details id="conditional">
       <summary>密度での条件づけと、条件付き平均・分散</summary>
       <p>同時密度 <span class="inline-math" data-tex="f_{X,Y}">f_{X,Y}</span> を持つ連続型では、表の和を積分に替えます。<span class="inline-math" data-tex="f_Y(y)&gt;0">f_Y(y)&gt;0</span> で同時密度を周辺密度で割ると、<span class="inline-math" data-tex="x">x</span> について積分が1になります。</p>
       <div class="equation" data-tex="\begin{aligned}f_Y(y)&amp;=\int_{-\infty}^\infty f_{X,Y}(x,y)\,dx,\\ f_{X\mid Y}(x\mid y)&amp;=\frac{f_{X,Y}(x,y)}{f_Y(y)}.\end{aligned}">\begin{aligned}f_Y(y)&amp;=\int_{-\infty}^\infty f_{X,Y}(x,y)\,dx,\\ f_{X\mid Y}(x\mid y)&amp;=\frac{f_{X,Y}(x,y)}{f_Y(y)}.\end{aligned}</div>
-      <p>各条件での平均を <span class="inline-math" data-tex="m(Y)=E[X\mid Y]">m(Y)=E[X\mid Y]</span> とすれば、これを <span class="inline-math" data-tex="Y">Y</span> の分布で平均し直すと <span class="inline-math" data-tex="E[m(Y)]=E[X]">E[m(Y)]=E[X]</span>。上の表でも <span class="inline-math" data-tex="(3/8)(1/3)+(5/8)(3/5)=1/2">(3/8)(1/3)+(5/8)(3/5)=1/2</span> です。</p>
-      <p>全体のずれを <span class="inline-math" data-tex="(X-m(Y))+(m(Y)-E[X])">(X-m(Y))+(m(Y)-E[X])</span> と分けます。第1項は <span class="inline-math" data-tex="Y">Y</span> を固定して平均すると0なので、二乗を展開した交差項も平均が0。よって全分散の公式は</p>
-      <div class="equation" data-tex="V[X]=E[V[X\mid Y]]+V[m(Y)].">V[X]=E[V[X\mid Y]]+V[m(Y)].</div>
+      <p>各条件での平均を <span class="inline-math" data-tex="m(Y)=E[X\mid Y]">m(Y)=E[X\mid Y]</span> とします。上の表で、裏の列に占める偏ったコインの割合は <span class="inline-math" data-tex="(1/8)/(3/8)=1/3">(1/8)/(3/8)=1/3</span>、表の列では <span class="inline-math" data-tex="(3/8)/(5/8)=3/5">(3/8)/(5/8)=3/5</span> です。したがって <span class="inline-math" data-tex="m(0)=1/3">m(0)=1/3</span>、<span class="inline-math" data-tex="m(1)=3/5">m(1)=3/5</span>。</p>
+      <div class="equation" data-tex="\begin{aligned}E[m(Y)]&amp;=\tfrac38\cdot\tfrac13+\tfrac58\cdot\tfrac35\\&amp;=\tfrac18+\tfrac38=\tfrac12=E[X].\end{aligned}">\begin{aligned}E[m(Y)]&amp;=\tfrac38\cdot\tfrac13+\tfrac58\cdot\tfrac35\\&amp;=\tfrac18+\tfrac38=\tfrac12=E[X].\end{aligned}</div>
+      <p>一般にも、条件付き平均を <span class="inline-math" data-tex="Y">Y</span> の分布で平均し直すと、割っていた周辺確率を掛け戻すことになります。<span class="inline-math" data-tex="p_{xy}=P(X=x,Y=y)">p_{xy}=P(X=x,Y=y)</span>、<span class="inline-math" data-tex="p_y=P(Y=y)&gt;0">p_y=P(Y=y)&gt;0</span> と書けば</p>
+      <div class="equation" data-tex="\begin{aligned}E[m(Y)]&amp;=\sum_y p_y\sum_x x\frac{p_{xy}}{p_y}\\&amp;=\sum_x x\sum_y p_{xy}\\&amp;=\sum_x xP(X=x)=E[X].\end{aligned}">\begin{aligned}E[m(Y)]&amp;=\sum_y p_y\sum_x x\frac{p_{xy}}{p_y}\\&amp;=\sum_x x\sum_y p_{xy}\\&amp;=\sum_x xP(X=x)=E[X].\end{aligned}</div>
+      <p>密度がある場合も、確率を密度に、和を積分に替えるだけです。</p>
+      <p>では分散はどうでしょう。<span class="inline-math" data-tex="A=X-m(Y)">A=X-m(Y)</span> を条件内のずれ、<span class="inline-math" data-tex="B=m(Y)-E[X]">B=m(Y)-E[X]</span> を条件間のずれとおきます。<span class="inline-math" data-tex="Y">Y</span> を固定すると <span class="inline-math" data-tex="B">B</span> は定数です。</p>
+      <div class="equation" data-tex="\begin{aligned}E[A\mid Y]&amp;=m(Y)-m(Y)=0,\\ E[AB\mid Y]&amp;=B\,E[A\mid Y]=0.\end{aligned}">\begin{aligned}E[A\mid Y]&amp;=m(Y)-m(Y)=0,\\ E[AB\mid Y]&amp;=B\,E[A\mid Y]=0.\end{aligned}</div>
+      <p>この0をもう一度平均しても0です。<span class="inline-math" data-tex="E[A^2\mid Y]=V[X\mid Y]">E[A^2\mid Y]=V[X\mid Y]</span> と、<span class="inline-math" data-tex="E[m(Y)]=E[X]">E[m(Y)]=E[X]</span> も使います。</p>
+      <div class="equation" data-tex="\begin{aligned}V[X]&amp;=E[(A+B)^2]\\&amp;=E[A^2]+2E[AB]+E[B^2]\\&amp;=E[V[X\mid Y]]+V[m(Y)].\end{aligned}">\begin{aligned}V[X]&amp;=E[(A+B)^2]\\&amp;=E[A^2]+2E[AB]+E[B^2]\\&amp;=E[V[X\mid Y]]+V[m(Y)].\end{aligned}</div>
+      <p>これが<strong>全分散の公式</strong>です。表の数値でも、条件内の分散を平均した値は</p>
+      <div class="equation" data-tex="\begin{aligned}E[V[X\mid Y]]&amp;=\tfrac38\cdot\tfrac13\cdot\tfrac23+\tfrac58\cdot\tfrac35\cdot\tfrac25\\&amp;=\tfrac1{12}+\tfrac3{20}=\tfrac7{30}.\end{aligned}">\begin{aligned}E[V[X\mid Y]]&amp;=\tfrac38\cdot\tfrac13\cdot\tfrac23+\tfrac58\cdot\tfrac35\cdot\tfrac25\\&amp;=\tfrac1{12}+\tfrac3{20}=\tfrac7{30}.\end{aligned}</div>
+      <p>したがって条件間の分散は <span class="inline-math" data-tex="V[m(Y)]=1/4-7/30=1/60">V[m(Y)]=1/4-7/30=1/60</span>。コインの種類に関する不確かさの多くが、表か裏かを知った後にも残ります。</p>
     </details>
     <details id="partial">
       <summary>第3の変数の線形な影響を除く：偏相関係数</summary>
       <p><span class="inline-math" data-tex="X,Y,Z">X,Y,Z</span> をそれぞれ平均0、分散1に標準化します。<span class="inline-math" data-tex="X">X</span> から <span class="inline-math" data-tex="Z">Z</span> 方向の成分 <span class="inline-math" data-tex="\rho_{XZ}Z">\rho_{XZ}Z</span> を引くと、残りと <span class="inline-math" data-tex="Z">Z</span> の共分散は <span class="inline-math" data-tex="\rho_{XZ}-\rho_{XZ}=0">\rho_{XZ}-\rho_{XZ}=0</span>。<span class="inline-math" data-tex="Y">Y</span> にも同じ操作をします。</p>
-      <p>残りどうしの共分散は展開すると <span class="inline-math" data-tex="\rho_{XY}-2\rho_{XZ}\rho_{YZ}+\rho_{XZ}\rho_{YZ}">\rho_{XY}-2\rho_{XZ}\rho_{YZ}+\rho_{XZ}\rho_{YZ}</span>。残りの分散はいずれも正とすれば、その相関は</p>
+      <p>残りを <span class="inline-math" data-tex="R_X=X-aZ">R_X=X-aZ</span>、<span class="inline-math" data-tex="R_Y=Y-bZ">R_Y=Y-bZ</span>、ただし <span class="inline-math" data-tex="a=\rho_{XZ}">a=\rho_{XZ}</span>、<span class="inline-math" data-tex="b=\rho_{YZ}">b=\rho_{YZ}</span> と書きます。標準化したので <span class="inline-math" data-tex="E[XZ]=a">E[XZ]=a</span>、<span class="inline-math" data-tex="E[YZ]=b">E[YZ]=b</span>、<span class="inline-math" data-tex="E[Z^2]=1">E[Z^2]=1</span> です。残りの平均も0なので</p>
+      <div class="equation" data-tex="\begin{aligned}E[R_XR_Y]&amp;=E[XY]-bE[XZ]\\&amp;\quad-aE[YZ]+abE[Z^2]\\&amp;=\rho_{XY}-ba-ab+ab\\&amp;=\rho_{XY}-ab,\\ V[R_X]&amp;=1-2a\cdot a+a^2=1-a^2,\\ V[R_Y]&amp;=1-2b\cdot b+b^2=1-b^2.\end{aligned}">\begin{aligned}E[R_XR_Y]&amp;=E[XY]-bE[XZ]\\&amp;\quad-aE[YZ]+abE[Z^2]\\&amp;=\rho_{XY}-ba-ab+ab\\&amp;=\rho_{XY}-ab,\\ V[R_X]&amp;=1-2a\cdot a+a^2=1-a^2,\\ V[R_Y]&amp;=1-2b\cdot b+b^2=1-b^2.\end{aligned}</div>
+      <p>残りの分散がどちらも正なら、その標準偏差の積で共分散を割ると</p>
       <div class="equation" data-tex="\rho_{XY\cdot Z}=\frac{\rho_{XY}-\rho_{XZ}\rho_{YZ}}{\sqrt{(1-\rho_{XZ}^2)(1-\rho_{YZ}^2)}}.">\rho_{XY\cdot Z}=\frac{\rho_{XY}-\rho_{XZ}\rho_{YZ}}{\sqrt{(1-\rho_{XZ}^2)(1-\rho_{YZ}^2)}}.</div>
       <p>これは線形成分を取り除いた後の相関で、一般には <span class="inline-math" data-tex="Z">Z</span> の値を固定した条件付き相関と同じではありません。</p>
     </details>
@@ -225,53 +282,76 @@
   <section id="transforms">
     <h2>6. 記録する量を変えたら</h2>
     <p>待ち時間 <span class="inline-math" data-tex="T">T</span> の代わりに、長い待ち時間ほど大きい値となる <span class="inline-math" data-tex="Y=T^2">Y=T^2</span> を記録します。<span class="inline-math" data-tex="T\ge0">T\ge0</span> なので <span class="inline-math" data-tex="y&gt;0">y&gt;0</span> では <span class="inline-math" data-tex="Y\le y">Y\le y</span> と <span class="inline-math" data-tex="T\le\sqrt y">T\le\sqrt y</span> は同じ事象です。</p>
-    <div class="equation" data-tex="\begin{aligned}F_Y(y)&amp;=F_T(\sqrt y)=1-e^{-\lambda\sqrt y},\\ f_Y(y)&amp;=f_T(\sqrt y)\frac{d\sqrt y}{dy}\\&amp;=\frac{\lambda e^{-\lambda\sqrt y}}{2\sqrt y}.\end{aligned}">\begin{aligned}F_Y(y)&amp;=F_T(\sqrt y)=1-e^{-\lambda\sqrt y},\\ f_Y(y)&amp;=f_T(\sqrt y)\frac{d\sqrt y}{dy}\\&amp;=\frac{\lambda e^{-\lambda\sqrt y}}{2\sqrt y}.\end{aligned}</div>
+    <div class="equation" data-tex="\begin{aligned}F_Y(y)&amp;=F_T(\sqrt y)=1-e^{-\lambda\sqrt y},\\ \frac{d\sqrt y}{dy}&amp;=\frac{d}{dy}y^{1/2}=\frac1{2\sqrt y},\\ f_Y(y)&amp;=f_T(\sqrt y)\frac{d\sqrt y}{dy}\\&amp;=\frac{\lambda e^{-\lambda\sqrt y}}{2\sqrt y}.\end{aligned}">\begin{aligned}F_Y(y)&amp;=F_T(\sqrt y)=1-e^{-\lambda\sqrt y},\\ \frac{d\sqrt y}{dy}&amp;=\frac{d}{dy}y^{1/2}=\frac1{2\sqrt y},\\ f_Y(y)&amp;=f_T(\sqrt y)\frac{d\sqrt y}{dy}\\&amp;=\frac{\lambda e^{-\lambda\sqrt y}}{2\sqrt y}.\end{aligned}</div>
     <p>幅の伸び縮みを補う <span class="inline-math" data-tex="1/(2\sqrt y)">1/(2\sqrt y)</span> を忘れると、全体を積分しても通常は1になりません。</p>
     <details id="jacobian">
       <summary>逆関数が一つでない場合と、多変数の変換</summary>
       <p>滑らかな単調区間ごとの逆関数を <span class="inline-math" data-tex="x_j(y)">x_j(y)</span> とします。逆関数の微分が存在する通常の点では、同じ値に移るすべての枝の密度を足します。減少する枝の幅も正なので絶対値を取ります。</p>
       <div class="equation" data-tex="f_Y(y)=\sum_j f_X(x_j(y))\left|\frac{dx_j}{dy}\right|.">f_Y(y)=\sum_j f_X(x_j(y))\left|\frac{dx_j}{dy}\right|.</div>
-      <p><span class="inline-math" data-tex="X">X</span> が正負両方を取るなら二乗の逆像は <span class="inline-math" data-tex="\pm\sqrt y">\pm\sqrt y</span>。<span class="inline-math" data-tex="y&gt;0">y&gt;0</span> で分子が <span class="inline-math" data-tex="f_X(\sqrt y)+f_X(-\sqrt y)">f_X(\sqrt y)+f_X(-\sqrt y)</span>、分母が <span class="inline-math" data-tex="2\sqrt y">2\sqrt y</span> です。</p>
+      <p>正負両方を取る連続変数 <span class="inline-math" data-tex="X">X</span> を二乗すると、<span class="inline-math" data-tex="y&gt;0">y&gt;0</span> の逆像は <span class="inline-math" data-tex="\pm\sqrt y">\pm\sqrt y</span>。負の枝が確率を減らさないのは、累積確率からも確かめられます。</p>
+      <div class="equation" data-tex="\begin{aligned}F_Y(y)&amp;=P(-\sqrt y\le X\le\sqrt y)\\&amp;=F_X(\sqrt y)-F_X(-\sqrt y),\\ f_Y(y)&amp;=\frac{f_X(\sqrt y)}{2\sqrt y}-f_X(-\sqrt y)\frac{-1}{2\sqrt y}\\&amp;=\frac{f_X(\sqrt y)+f_X(-\sqrt y)}{2\sqrt y}.\end{aligned}">\begin{aligned}F_Y(y)&amp;=P(-\sqrt y\le X\le\sqrt y)\\&amp;=F_X(\sqrt y)-F_X(-\sqrt y),\\ f_Y(y)&amp;=\frac{f_X(\sqrt y)}{2\sqrt y}-f_X(-\sqrt y)\frac{-1}{2\sqrt y}\\&amp;=\frac{f_X(\sqrt y)+f_X(-\sqrt y)}{2\sqrt y}.\end{aligned}</div>
       <p>2変数なら長さの比を面積の比に替えます。例えば <span class="inline-math" data-tex="U=X+Y">U=X+Y</span>、<span class="inline-math" data-tex="W=X">W=X</span> とすると逆変換とヤコビアンは</p>
-      <div class="equation" data-tex="x=w,\quad y=u-w,\quad\left|\det\begin{pmatrix}0&amp;1\\1&amp;-1\end{pmatrix}\right|=1.">x=w,\quad y=u-w,\quad\left|\det\begin{pmatrix}0&amp;1\\1&amp;-1\end{pmatrix}\right|=1.</div>
+      <div class="equation" data-tex="\begin{aligned}x&amp;=w,\qquad y=u-w,\\\frac{\partial(x,y)}{\partial(u,w)}&amp;=\begin{pmatrix}0&amp;1\\1&amp;-1\end{pmatrix}.\end{aligned}">\begin{aligned}x&amp;=w,\qquad y=u-w,\\\frac{\partial(x,y)}{\partial(u,w)}&amp;=\begin{pmatrix}0&amp;1\\1&amp;-1\end{pmatrix}.\end{aligned}</div>
+      <p>1行目は <span class="inline-math" data-tex="x">x</span> を <span class="inline-math" data-tex="u,w">u,w</span> の順に微分したもの、2行目は <span class="inline-math" data-tex="y">y</span> を同じ順に微分したものです。面積の倍率は行列式の絶対値で、<span class="inline-math" data-tex="|0\cdot(-1)-1\cdot1|=1">|0\cdot(-1)-1\cdot1|=1</span>。</p>
       <p>したがって <span class="inline-math" data-tex="f_{U,W}(u,w)=f_{X,Y}(w,u-w)">f_{U,W}(u,w)=f_{X,Y}(w,u-w)</span>。さらに独立なら右辺は密度の積となり、<span class="inline-math" data-tex="w">w</span> を積分して和の密度（畳み込み）が得られます。</p>
       <div class="equation" data-tex="f_U(u)=\int_{-\infty}^\infty f_X(w)f_Y(u-w)\,dw.">f_U(u)=\int_{-\infty}^\infty f_X(w)f_Y(u-w)\,dw.</div>
     </details>
     <h3>線形結合の分散を計算する</h3>
     <p>定数 <span class="inline-math" data-tex="a,b">a,b</span> で作る <span class="inline-math" data-tex="L=aX+bY">L=aX+bY</span> では、平均も <span class="inline-math" data-tex="E[L]=aE[X]+bE[Y]">E[L]=aE[X]+bE[Y]</span>。平均を引いて二乗すれば、交差項が共分散に変わります。</p>
-    <div class="equation" data-tex="\begin{aligned}V[L]&amp;=E[(a(X-E[X])+b(Y-E[Y]))^2]\\&amp;=a^2V[X]+b^2V[Y]\\&amp;\quad+2ab\operatorname{Cov}(X,Y).\end{aligned}">\begin{aligned}V[L]&amp;=E[(a(X-E[X])+b(Y-E[Y]))^2]\\&amp;=a^2V[X]+b^2V[Y]\\&amp;\quad+2ab\operatorname{Cov}(X,Y).\end{aligned}</div>
+    <p><span class="inline-math" data-tex="A=X-E[X]">A=X-E[X]</span>、<span class="inline-math" data-tex="B=Y-E[Y]">B=Y-E[Y]</span> と書くと <span class="inline-math" data-tex="L-E[L]=aA+bB">L-E[L]=aA+bB</span> なので</p>
+    <div class="equation" data-tex="\begin{aligned}V[L]&amp;=E[(aA+bB)^2]\\&amp;=a^2E[A^2]+2abE[AB]+b^2E[B^2]\\&amp;=a^2V[X]+b^2V[Y]\\&amp;\quad+2ab\operatorname{Cov}(X,Y).\end{aligned}">\begin{aligned}V[L]&amp;=E[(aA+bB)^2]\\&amp;=a^2E[A^2]+2abE[AB]+b^2E[B^2]\\&amp;=a^2V[X]+b^2V[Y]\\&amp;\quad+2ab\operatorname{Cov}(X,Y).\end{aligned}</div>
     <h3 id="generating">和の分布を一つの関数で追う</h3>
     <p>平均と分散だけでなく分布も求めたいとき、独立な和を積に変えるのが母関数です。非負整数値の <span class="inline-math" data-tex="X">X</span> に対する<strong>確率母関数</strong>、0の近くで有限なときの<strong>積率母関数</strong>をそれぞれ</p>
-    <div class="equation" data-tex="\begin{aligned}G_X(s)&amp;=E[s^X]=\sum_{k\ge0}P(X=k)s^k,\quad |s|\le1,\\M_X(t)&amp;=E[e^{tX}]\end{aligned}">\begin{aligned}G_X(s)&amp;=E[s^X]=\sum_{k\ge0}P(X=k)s^k,\quad |s|\le1,\\M_X(t)&amp;=E[e^{tX}]\end{aligned}</div>
+    <div class="equation" data-tex="\begin{aligned}G_X(s)&amp;=E[s^X]\\&amp;=\sum_{k\ge0}P(X=k)s^k,\quad |s|\le1,\\M_X(t)&amp;=E[e^{tX}]\end{aligned}">\begin{aligned}G_X(s)&amp;=E[s^X]\\&amp;=\sum_{k\ge0}P(X=k)s^k,\quad |s|\le1,\\M_X(t)&amp;=E[e^{tX}]\end{aligned}</div>
     <p>とします。独立な <span class="inline-math" data-tex="X,Y">X,Y</span> なら <span class="inline-math" data-tex="e^{t(X+Y)}=e^{tX}e^{tY}">e^{t(X+Y)}=e^{tX}e^{tY}</span> の期待値が積に分かれるので <span class="inline-math" data-tex="M_{X+Y}(t)=M_X(t)M_Y(t)">M_{X+Y}(t)=M_X(t)M_Y(t)</span>。確率母関数でも同様です。</p>
-    <p>表なら1、裏なら0の <span class="inline-math" data-tex="I">I</span> で、<span class="inline-math" data-tex="q=1-p">q=1-p</span>。<span class="inline-math" data-tex="G_I(s)=q+ps">G_I(s)=q+ps</span> なので、独立な <span class="inline-math" data-tex="n">n</span> 個の和 <span class="inline-math" data-tex="X">X</span> の確率母関数は</p>
-    <div class="equation" data-tex="G_X(s)=(q+ps)^n=\sum_{k=0}^n\binom nk p^kq^{n-k}s^k.">G_X(s)=(q+ps)^n=\sum_{k=0}^n\binom nk p^kq^{n-k}s^k.</div>
+    <p>表なら1、裏なら0の <span class="inline-math" data-tex="I">I</span> で、<span class="inline-math" data-tex="q=1-p">q=1-p</span>。<span class="inline-math" data-tex="G_I(s)=qs^0+ps^1=q+ps">G_I(s)=qs^0+ps^1=q+ps</span> です。独立な <span class="inline-math" data-tex="n">n</span> 個の和 <span class="inline-math" data-tex="X">X</span> の確率母関数は、これを <span class="inline-math" data-tex="n">n</span> 回掛けたもの。<span class="inline-math" data-tex="n">n</span> 個の因子から <span class="inline-math" data-tex="ps">ps</span> を選ぶ場所が <span class="inline-math" data-tex="k">k</span> か所なら、残りは <span class="inline-math" data-tex="q">q</span> です。</p>
+    <div class="equation" data-tex="\begin{aligned}G_X(s)&amp;=(q+ps)^n\\&amp;=\sum_{k=0}^n\binom nk p^kq^{n-k}s^k.\end{aligned}">\begin{aligned}G_X(s)&amp;=(q+ps)^n\\&amp;=\sum_{k=0}^n\binom nk p^kq^{n-k}s^k.\end{aligned}</div>
     <p><span class="inline-math" data-tex="s^k">s^k</span> の係数は<a href="#binomial">二項分布の確率</a>そのものです。</p>
     <details id="mgf">
       <summary>どこで微分するか：積率母関数は0、確率母関数は1</summary>
       <p>積率母関数が0の近傍で有限なら、微分を期待値の中に入れられます。<span class="inline-math" data-tex="e^{tX}">e^{tX}</span> の微分で <span class="inline-math" data-tex="X">X</span> が1個ずつ出て、<span class="inline-math" data-tex="t=0">t=0</span> で指数部分が1です。</p>
-      <div class="equation" data-tex="M_X&#x27;(0)=E[X],\qquad M_X&#x27;&#x27;(0)=E[X^2].">M_X&#x27;(0)=E[X],\qquad M_X&#x27;&#x27;(0)=E[X^2].</div>
+      <div class="equation" data-tex="\begin{aligned}M_X&#x27;(t)&amp;=E[Xe^{tX}],\\ M_X&#x27;(0)&amp;=E[Xe^0]=E[X],\\ M_X&#x27;&#x27;(t)&amp;=E[X^2e^{tX}],\\ M_X&#x27;&#x27;(0)&amp;=E[X^2e^0]=E[X^2].\end{aligned}">\begin{aligned}M_X&#x27;(t)&amp;=E[Xe^{tX}],\\ M_X&#x27;(0)&amp;=E[Xe^0]=E[X],\\ M_X&#x27;&#x27;(t)&amp;=E[X^2e^{tX}],\\ M_X&#x27;&#x27;(0)&amp;=E[X^2e^0]=E[X^2].\end{aligned}</div>
       <p>これに対して、確率母関数では <span class="inline-math" data-tex="s^k">s^k</span> の2回微分で <span class="inline-math" data-tex="k(k-1)s^{k-2}">k(k-1)s^{k-2}</span> が出ます。二次積率が有限なら、1での左微分を使って</p>
-      <div class="equation" data-tex="\begin{aligned}G_X&#x27;(1)&amp;=E[X],\\G_X&#x27;&#x27;(1)&amp;=E[X(X-1)],\\V[X]&amp;=G_X&#x27;&#x27;(1)+G_X&#x27;(1)-G_X&#x27;(1)^2.\end{aligned}">\begin{aligned}G_X&#x27;(1)&amp;=E[X],\\G_X&#x27;&#x27;(1)&amp;=E[X(X-1)],\\V[X]&amp;=G_X&#x27;&#x27;(1)+G_X&#x27;(1)-G_X&#x27;(1)^2.\end{aligned}</div>
+      <div class="equation" data-tex="\begin{aligned}G_X&#x27;(1)&amp;=\sum_{k\ge1}kP(X=k)=E[X],\\G_X&#x27;&#x27;(1)&amp;=\sum_{k\ge2}k(k-1)P(X=k)\\&amp;=E[X^2]-E[X].\end{aligned}">\begin{aligned}G_X&#x27;(1)&amp;=\sum_{k\ge1}kP(X=k)=E[X],\\G_X&#x27;&#x27;(1)&amp;=\sum_{k\ge2}k(k-1)P(X=k)\\&amp;=E[X^2]-E[X].\end{aligned}</div>
+      <p>したがって <span class="inline-math" data-tex="E[X^2]=G_X&#x27;&#x27;(1)+G_X&#x27;(1)">E[X^2]=G_X&#x27;&#x27;(1)+G_X&#x27;(1)</span>。ここから平均の二乗を引いて</p>
+      <div class="equation" data-tex="\begin{aligned}V[X]&amp;=G_X&#x27;&#x27;(1)+G_X&#x27;(1)-G_X&#x27;(1)^2.\end{aligned}">\begin{aligned}V[X]&amp;=G_X&#x27;&#x27;(1)+G_X&#x27;(1)-G_X&#x27;(1)^2.\end{aligned}</div>
+      <p>例えば <span class="inline-math" data-tex="G_X(s)=(q+ps)^n">G_X(s)=(q+ps)^n</span>、<span class="inline-math" data-tex="n\ge2">n\ge2</span> なら <span class="inline-math" data-tex="q+p=1">q+p=1</span> を使って</p>
+      <div class="equation" data-tex="\begin{aligned}G_X&#x27;(1)&amp;=np(q+p)^{n-1}=np,\\G_X&#x27;&#x27;(1)&amp;=n(n-1)p^2(q+p)^{n-2}\\&amp;=n(n-1)p^2,\\V[X]&amp;=n(n-1)p^2+np-n^2p^2\\&amp;=np-np^2=np(1-p).\end{aligned}">\begin{aligned}G_X&#x27;(1)&amp;=np(q+p)^{n-1}=np,\\G_X&#x27;&#x27;(1)&amp;=n(n-1)p^2(q+p)^{n-2}\\&amp;=n(n-1)p^2,\\V[X]&amp;=n(n-1)p^2+np-n^2p^2\\&amp;=np-np^2=np(1-p).\end{aligned}</div>
+      <p>指示変数の和で計算した結果と一致しました。</p>
     </details>
   </section>
   <section id="approximation">
     <h2>7. 試行回数を増やすと何に近づくか</h2>
-    <p>表の割合は次第に <span class="inline-math" data-tex="p">p</span> に近づきます。それでも、表の<strong>回数</strong>の標準偏差は <span class="inline-math" data-tex="\sqrt{np(1-p)}">\sqrt{np(1-p)}</span> と大きくなります。この違いを確かめます。</p>
+    <p>表の確率を <span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> に固定します。表の割合は次第に <span class="inline-math" data-tex="p">p</span> に近づきます。それでも、表の<strong>回数</strong>の標準偏差は <span class="inline-math" data-tex="\sqrt{np(1-p)}">\sqrt{np(1-p)}</span> と大きくなります。この違いを確かめます。</p>
     <p>独立で同じ分布を持つ <span class="inline-math" data-tex="X_1,\ldots,X_n">X_1,\ldots,X_n</span> の平均を <span class="inline-math" data-tex="\bar X_n">\bar X_n</span>、各変数の平均を <span class="inline-math" data-tex="\mu">\mu</span>、有限な分散を <span class="inline-math" data-tex="\sigma^2&gt;0">\sigma^2&gt;0</span> とします。和を <span class="inline-math" data-tex="n">n</span> で割るので</p>
-    <div class="equation" data-tex="E[\bar X_n]=\mu,\quad V[\bar X_n]=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.">E[\bar X_n]=\mu,\quad V[\bar X_n]=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.</div>
-    <p>任意の <span class="inline-math" data-tex="\varepsilon&gt;0">\varepsilon&gt;0</span> に対し、平均との差の絶対値が <span class="inline-math" data-tex="\varepsilon">\varepsilon</span> 以上なら二乗は少なくとも <span class="inline-math" data-tex="\varepsilon^2">\varepsilon^2</span>。この事象だけに絞って二乗を平均すると</p>
-    <div class="equation" data-tex="\begin{aligned}\varepsilon^2 P(|\bar X_n-\mu|\ge\varepsilon)&amp;\le V[\bar X_n],\\ P(|\bar X_n-\mu|\ge\varepsilon)&amp;\le\frac{\sigma^2}{n\varepsilon^2}\to0.\end{aligned}">\begin{aligned}\varepsilon^2 P(|\bar X_n-\mu|\ge\varepsilon)&amp;\le V[\bar X_n],\\ P(|\bar X_n-\mu|\ge\varepsilon)&amp;\le\frac{\sigma^2}{n\varepsilon^2}\to0.\end{aligned}</div>
+    <div class="equation" data-tex="\begin{aligned}\bar X_n&amp;=\frac{1}{n}\sum_{i=1}^n X_i,\\ E[\bar X_n]&amp;=\frac1n\sum_{i=1}^n E[X_i]=\frac{n\mu}n=\mu,\\ V[\bar X_n]&amp;=\frac1{n^2}\sum_{i=1}^n V[X_i]\\&amp;=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.\end{aligned}">\begin{aligned}\bar X_n&amp;=\frac{1}{n}\sum_{i=1}^n X_i,\\ E[\bar X_n]&amp;=\frac1n\sum_{i=1}^n E[X_i]=\frac{n\mu}n=\mu,\\ V[\bar X_n]&amp;=\frac1{n^2}\sum_{i=1}^n V[X_i]\\&amp;=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.\end{aligned}</div>
+    <p>分散には倍率の二乗が掛かります。独立性から交差項は0です。公平なコインなら1回の分散は <span class="inline-math" data-tex="0.5\times0.5=1/4">0.5\times0.5=1/4</span>。表の回数の標準偏差は <span class="inline-math" data-tex="\sqrt{n/4}">\sqrt{n/4}</span>、割合の標準偏差はその <span class="inline-math" data-tex="1/n">1/n</span> 倍です。</p>
+    <figure class="lab spread">
+      <svg role="img" aria-label="4回から100回に増やすと、回数の標準偏差は1回から5回へ伸び、割合の標準偏差は0.25から0.05へ縮む" viewBox="0 0 340 184">
+        <text x="4" y="16">回数の標準偏差（回）</text>
+        <text x="4" y="43">4回</text><rect x="58" y="30" width="39" height="15" class="mass"/><text x="104" y="43">√(4/4) = 1</text>
+        <text x="4" y="69">100回</text><rect x="58" y="56" width="195" height="15" class="mass"/><text x="260" y="69">√25 = 5</text>
+        <text x="4" y="108">割合の標準偏差</text>
+        <text x="4" y="135">4回</text><rect x="58" y="122" width="195" height="15" class="current"/><text x="258" y="135">1/4 = 0.25</text>
+        <text x="4" y="161">100回</text><rect x="58" y="148" width="39" height="15" class="current"/><text x="104" y="161">5/100 = 0.05</text>
+      </svg>
+      <figcaption>どちらも左端が0。同じ単位の2本ずつを比べます。100回なら分散は100÷4＝25です。試行数が25倍になると、回数のばらつきは5倍。でも割合に直すときは25倍の数で割るので、ばらつきは5分の1になります。</figcaption>
+    </figure>
+    <p>任意の <span class="inline-math" data-tex="\varepsilon&gt;0">\varepsilon&gt;0</span> に対し、平均との差の絶対値が <span class="inline-math" data-tex="\varepsilon">\varepsilon</span> 以上なら二乗は少なくとも <span class="inline-math" data-tex="\varepsilon^2">\varepsilon^2</span>。ずれを <span class="inline-math" data-tex="D=\bar X_n-\mu">D=\bar X_n-\mu</span>、この事象が起きたときだけ1となる指示変数を <span class="inline-math" data-tex="I">I</span> と置きます。</p>
+    <div class="equation" data-tex="P(|\bar X_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}\to0.">P(|\bar X_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}\to0.</div>
     <p>これが有限分散の場合の<strong>大数の弱法則</strong>です。一方、平均との差を標準偏差で割って拡大したときの分布を教えるのが<strong>中心極限定理</strong>です。<span class="inline-math" data-tex="\xrightarrow{d}">\xrightarrow{d}</span> は分布収束を表します。</p>
     <div class="equation" data-tex="\frac{\bar X_n-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1).">\frac{\bar X_n-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1).</div>
     <h3>正規近似：整数1個に幅1を割り当てる</h3>
     <p>表の確率 <span class="inline-math" data-tex="p">p</span> を固定し、<span class="inline-math" data-tex="n">n</span> 回中の表の回数を <span class="inline-math" data-tex="S_n">S_n</span> とします。指示変数の和なので <span class="inline-math" data-tex="\bar X_n=S_n/n">\bar X_n=S_n/n</span>、<span class="inline-math" data-tex="\mu=p">\mu=p</span>、<span class="inline-math" data-tex="\sigma^2=p(1-p)">\sigma^2=p(1-p)</span>。上の分子と分母に <span class="inline-math" data-tex="n">n</span> を掛ければ</p>
-    <div class="equation" data-tex="\frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1).">\frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1).</div>
-    <p>例として公平なコインを100回投げます。平均50、標準偏差5。45回を区間 <span class="inline-math" data-tex="[44.5,45.5)">[44.5,45.5)</span> で表す<strong>連続修正</strong>をすると、45回以下の境界は45.5です。標準正規分布のCDFを <span class="inline-math" data-tex="\Phi">\Phi</span> とすれば</p>
+    <div class="equation" data-tex="\begin{aligned}\frac{S_n/n-p}{\sqrt{p(1-p)}/\sqrt n}&amp;=\frac{S_n-np}{\sqrt n\sqrt{p(1-p)}}\\&amp;=\frac{S_n-np}{\sqrt{np(1-p)}}\\&amp;\xrightarrow{d}N(0,1).\end{aligned}">\begin{aligned}\frac{S_n/n-p}{\sqrt{p(1-p)}/\sqrt n}&amp;=\frac{S_n-np}{\sqrt n\sqrt{p(1-p)}}\\&amp;=\frac{S_n-np}{\sqrt{np(1-p)}}\\&amp;\xrightarrow{d}N(0,1).\end{aligned}</div>
+    <p>例として公平なコインを100回投げます。平均は <span class="inline-math" data-tex="100\times0.5=50">100\times0.5=50</span>、標準偏差は <span class="inline-math" data-tex="\sqrt{100\times0.5^2}=5">\sqrt{100\times0.5^2}=5</span>。45回を区間 <span class="inline-math" data-tex="[44.5,45.5)">[44.5,45.5)</span> で表す<strong>連続修正</strong>をすると、45回以下の境界は45.5です。標準正規分布のCDFを <span class="inline-math" data-tex="\Phi">\Phi</span> とすれば</p>
     <div class="equation" data-tex="\begin{aligned}P(S_{100}\le45)&amp;\approx\Phi\!\left(\frac{45.5-50}{5}\right)\\&amp;=\Phi(-0.9)\approx0.18406.\end{aligned}">\begin{aligned}P(S_{100}\le45)&amp;\approx\Phi\!\left(\frac{45.5-50}{5}\right)\\&amp;=\Phi(-0.9)\approx0.18406.\end{aligned}</div>
     <p>二項分布で直接足した値は <span class="inline-math" data-tex="\sum_{k=0}^{45}\binom{100}k 2^{-100}\approx0.18410">\sum_{k=0}^{45}\binom{100}k 2^{-100}\approx0.18410</span>。表または裏が極端に少ないと左右対称な正規分布では形を捉えにくくなります。</p>
     <h3>ポアソン近似：まれな成功を数える</h3>
-    <p>今度は <span class="inline-math" data-tex="n">n</span> とともに成功確率を <span class="inline-math" data-tex="p_n=\lambda/n">p_n=\lambda/n</span> に下げ、期待回数 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> を保ちます。<span class="inline-math" data-tex="k">k</span> を固定し <span class="inline-math" data-tex="n">n</span> を十分大きく取ると</p>
+    <p>今度は <span class="inline-math" data-tex="n">n</span> とともに成功確率を <span class="inline-math" data-tex="p_n=\lambda/n">p_n=\lambda/n</span> に下げ、期待回数 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> を保ちます。<span class="inline-math" data-tex="k">k</span> を固定し <span class="inline-math" data-tex="n">n</span> を十分大きく取ります。</p>
+    <p>二項係数の分子にある <span class="inline-math" data-tex="k">k</span> 個の因子を、成功確率から出た <span class="inline-math" data-tex="n^k">n^k</span> で一つずつ割ります。</p>
+    <div class="equation" data-tex="\begin{aligned}\frac{\binom nk}{n^k}&amp;=\frac1{k!}\frac nn\frac{n-1}n\cdots\frac{n-k+1}n\\&amp;=\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right).\end{aligned}">\begin{aligned}\frac{\binom nk}{n^k}&amp;=\frac1{k!}\frac nn\frac{n-1}n\cdots\frac{n-k+1}n\\&amp;=\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right).\end{aligned}</div>
+    <p><span class="inline-math" data-tex="k=0">k=0</span> なら因子がないので積は1です。失敗側の <span class="inline-math" data-tex="n-k">n-k</span> 乗は、<span class="inline-math" data-tex="n">n</span> 乗を <span class="inline-math" data-tex="k">k</span> 乗で割った形にします。</p>
     <div class="equation" data-tex="\begin{aligned}P(S_n=k)&amp;=\binom nk(\lambda/n)^k(1-\lambda/n)^{n-k}\\&amp;=\frac{\lambda^k}{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right)\\&amp;\quad\times\frac{(1-\lambda/n)^n}{(1-\lambda/n)^k}.\end{aligned}">\begin{aligned}P(S_n=k)&amp;=\binom nk(\lambda/n)^k(1-\lambda/n)^{n-k}\\&amp;=\frac{\lambda^k}{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right)\\&amp;\quad\times\frac{(1-\lambda/n)^n}{(1-\lambda/n)^k}.\end{aligned}</div>
     <p>階乗から出た積の因子は有限個で、一つずつ1に近づきます。最後の分母も1、分子は <span class="inline-math" data-tex="e^{-\lambda}">e^{-\lambda}</span> へ。極限は <span class="inline-math" data-tex="e^{-\lambda}\lambda^k/k!">e^{-\lambda}\lambda^k/k!</span> で、これが少数法則の一例です。</p>
     <p>例えば <span class="inline-math" data-tex="n=1000">n=1000</span>、<span class="inline-math" data-tex="p=0.002">p=0.002</span> では <span class="inline-math" data-tex="np=2">np=2</span>。0件の確率は厳密には <span class="inline-math" data-tex="0.998^{1000}\approx0.13506">0.998^{1000}\approx0.13506</span>、ポアソン近似では <span class="inline-math" data-tex="e^{-2}\approx0.13534">e^{-2}\approx0.13534</span> です。</p>
@@ -286,6 +366,7 @@
     <details id="uniform-discrete">
       <summary>離散一様分布 <span>等確率の整数</span></summary>
       <p><span class="inline-math" data-tex="1,\ldots,m">1,\ldots,m</span> のどれも確率 <span class="inline-math" data-tex="1/m">1/m</span>。整数の和と二乗和をそれぞれ <span class="inline-math" data-tex="m">m</span> で割ると平均 <span class="inline-math" data-tex="(m+1)/2">(m+1)/2</span>、二次積率 <span class="inline-math" data-tex="(m+1)(2m+1)/6">(m+1)(2m+1)/6</span>。平均の二乗を引けば分散は <span class="inline-math" data-tex="(m^2-1)/12">(m^2-1)/12</span> です。</p>
+      <div class="equation" data-tex="\begin{aligned}V[X]&amp;=\frac{(m+1)(2m+1)}6-\frac{(m+1)^2}4\\&amp;=\frac{m+1}{12}\{2(2m+1)-3(m+1)\}\\&amp;=\frac{(m+1)(m-1)}{12}.\end{aligned}">\begin{aligned}V[X]&amp;=\frac{(m+1)(2m+1)}6-\frac{(m+1)^2}4\\&amp;=\frac{m+1}{12}\{2(2m+1)-3(m+1)\}\\&amp;=\frac{(m+1)(m-1)}{12}.\end{aligned}</div>
     </details>
     <details id="bernoulli">
       <summary>ベルヌーイ分布 <span>1回の成否</span></summary>
@@ -300,6 +381,10 @@
       <p><span class="inline-math" data-tex="N">N</span> 個中当たり <span class="inline-math" data-tex="K">K</span> 個から、<span class="inline-math" data-tex="n">n</span> 個を無作為に非復元抽出します。全組合せのうち、当たり <span class="inline-math" data-tex="k">k</span> 個と外れ <span class="inline-math" data-tex="n-k">n-k</span> 個を選ぶ組合せの割合は</p>
       <div class="equation" data-tex="P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}.">P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}.</div>
       <p><span class="inline-math" data-tex="p=K/N">p=K/N</span> とすると平均 <span class="inline-math" data-tex="np">np</span>。<span class="inline-math" data-tex="N&gt;1">N&gt;1</span> なら分散は <span class="inline-math" data-tex="npq(N-n)/(N-1)">npq(N-n)/(N-1)</span>。全部引けば当たり数は必ず <span class="inline-math" data-tex="K">K</span> で分散0です。</p>
+      <p><span class="inline-math" data-tex="N&gt;1">N&gt;1</span> とし、<span class="inline-math" data-tex="i">i</span> 回目の当たりを1、外れを0とする <span class="inline-math" data-tex="I_i">I_i</span> を考えます。順番を固定しても当たる確率は <span class="inline-math" data-tex="p">p</span>。ただし異なる2回がともに当たりとなる順序の数は <span class="inline-math" data-tex="K(K-1)">K(K-1)</span> です。</p>
+      <div class="equation" data-tex="\begin{aligned}E[I_iI_j]&amp;=\frac{K(K-1)}{N(N-1)}=p\frac{K-1}{N-1},\\ \operatorname{Cov}(I_i,I_j)&amp;=p\left(\frac{K-1}{N-1}-\frac KN\right)\\&amp;=p\frac{K-N}{N(N-1)}=-\frac{pq}{N-1}.\end{aligned}">\begin{aligned}E[I_iI_j]&amp;=\frac{K(K-1)}{N(N-1)}=p\frac{K-1}{N-1},\\ \operatorname{Cov}(I_i,I_j)&amp;=p\left(\frac{K-1}{N-1}-\frac KN\right)\\&amp;=p\frac{K-N}{N(N-1)}=-\frac{pq}{N-1}.\end{aligned}</div>
+      <p><span class="inline-math" data-tex="X=\sum_i I_i">X=\sum_i I_i</span> の分散では、同じ回の項が <span class="inline-math" data-tex="n">n</span> 個、異なる回の組が順序込みで <span class="inline-math" data-tex="n(n-1)">n(n-1)</span> 個。当たりと外れが混在し、2個以上引くときには、負の共分散の分だけ二項分布より分散が小さくなります。</p>
+      <div class="equation" data-tex="\begin{aligned}V[X]&amp;=npq-n(n-1)\frac{pq}{N-1}\\&amp;=npq\left(1-\frac{n-1}{N-1}\right)\\&amp;=npq\,\frac{N-n}{N-1}.\end{aligned}">\begin{aligned}V[X]&amp;=npq-n(n-1)\frac{pq}{N-1}\\&amp;=npq\left(1-\frac{n-1}{N-1}\right)\\&amp;=npq\,\frac{N-n}{N-1}.\end{aligned}</div>
     </details>
     <details id="geometric-guide">
       <summary>幾何分布 <span>初成功までの試行数</span></summary>
@@ -318,66 +403,113 @@
     <details id="multinomial">
       <summary>多項分布 <span>複数カテゴリの件数</span></summary>
       <p>各試行で <span class="inline-math" data-tex="d">d</span> 種類のうち1つに分類し、確率を <span class="inline-math" data-tex="p_i">p_i</span>（合計1）とします。独立な <span class="inline-math" data-tex="n">n</span> 試行でカテゴリごとの件数 <span class="inline-math" data-tex="X_i">X_i</span> が <span class="inline-math" data-tex="k_i">k_i</span>（合計 <span class="inline-math" data-tex="n">n</span>）となる確率は</p>
-      <div class="equation" data-tex="P(X_1=k_1,\ldots,X_d=k_d)=\frac{n!}{\prod_i k_i!}\prod_i p_i^{k_i}.">P(X_1=k_1,\ldots,X_d=k_d)=\frac{n!}{\prod_i k_i!}\prod_i p_i^{k_i}.</div>
+      <div class="equation" data-tex="\begin{aligned}&amp;P(X_1=k_1,\ldots,X_d=k_d)\\&amp;\qquad=\frac{n!}{\prod_i k_i!}\prod_i p_i^{k_i}.\end{aligned}">\begin{aligned}&amp;P(X_1=k_1,\ldots,X_d=k_d)\\&amp;\qquad=\frac{n!}{\prod_i k_i!}\prod_i p_i^{k_i}.\end{aligned}</div>
       <p>各 <span class="inline-math" data-tex="X_i">X_i</span> は二項分布。別カテゴリとは1回の試行で両立しないため、<span class="inline-math" data-tex="i\ne j">i\ne j</span> で共分散は <span class="inline-math" data-tex="n(0-p_i p_j)=-np_i p_j">n(0-p_i p_j)=-np_i p_j</span> です。</p>
+      <p>具体的に、1回の試行でカテゴリ <span class="inline-math" data-tex="i">i</span> に入る指示変数を <span class="inline-math" data-tex="I_i">I_i</span> とすると <span class="inline-math" data-tex="I_iI_j=0">I_iI_j=0</span>。したがって <span class="inline-math" data-tex="E[I_iI_j]-E[I_i]E[I_j]=0-p_ip_j">E[I_iI_j]-E[I_i]E[I_j]=0-p_ip_j</span>。異なる試行の組は独立で共分散0なので、同じ試行の分だけが <span class="inline-math" data-tex="n">n</span> 個残ります。</p>
     </details>
     <h3 id="continuous">連続型：どこでどんな値を取るか</h3>
     <details id="uniform">
       <summary>連続一様分布 <span>区間上で密度が一定</span></summary>
       <p><span class="inline-math" data-tex="a&lt;b">a&lt;b</span> とし、区間 <span class="inline-math" data-tex="[a,b]">[a,b]</span> で <span class="inline-math" data-tex="f(x)=1/(b-a)">f(x)=1/(b-a)</span>、外で0。区間内のCDFは <span class="inline-math" data-tex="(x-a)/(b-a)">(x-a)/(b-a)</span>。平均は区間の中央 <span class="inline-math" data-tex="(a+b)/2">(a+b)/2</span>、分散は <span class="inline-math" data-tex="(b-a)^2/12">(b-a)^2/12</span> です。</p>
+      <p>区間の幅を <span class="inline-math" data-tex="w=b-a">w=b-a</span>、左端からの距離を <span class="inline-math" data-tex="Y=X-a">Y=X-a</span> とします。<span class="inline-math" data-tex="0\le y\le w">0\le y\le w</span> で密度は <span class="inline-math" data-tex="1/w">1/w</span> なので</p>
+      <div class="equation" data-tex="\begin{aligned}E[Y]&amp;=\left[\frac{y^2}{2w}\right]_0^w=\frac w2,\\ E[Y^2]&amp;=\left[\frac{y^3}{3w}\right]_0^w=\frac{w^2}3.\end{aligned}">\begin{aligned}E[Y]&amp;=\left[\frac{y^2}{2w}\right]_0^w=\frac w2,\\ E[Y^2]&amp;=\left[\frac{y^3}{3w}\right]_0^w=\frac{w^2}3.\end{aligned}</div>
+      <p>元に戻せば <span class="inline-math" data-tex="E[X]=a+w/2=(a+b)/2">E[X]=a+w/2=(a+b)/2</span>。平行移動で分散は変わらず、<span class="inline-math" data-tex="V[X]=w^2(1/3-1/4)=w^2/12">V[X]=w^2(1/3-1/4)=w^2/12</span> です。</p>
     </details>
     <details id="normal">
       <summary>正規分布（ガウス分布） <span>平均を中心に左右対称な釣鐘形</span></summary>
       <p>平均 <span class="inline-math" data-tex="\mu">\mu</span>、分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span>（<span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span>）の <span class="inline-math" data-tex="N(\mu,\sigma^2)">N(\mu,\sigma^2)</span> の密度は実数全体で</p>
       <div class="equation" data-tex="f(x)=\frac1{\sqrt{2\pi}\sigma}\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].">f(x)=\frac1{\sqrt{2\pi}\sigma}\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].</div>
-      <p>標準化すれば <span class="inline-math" data-tex="F(x)=\Phi((x-\mu)/\sigma)">F(x)=\Phi((x-\mu)/\sigma)</span>。<a href="#approximation">二項分布の正規近似</a></p>
+      <p><span class="inline-math" data-tex="Z=(X-\mu)/\sigma">Z=(X-\mu)/\sigma</span> とおくと <span class="inline-math" data-tex="x=\mu+\sigma z">x=\mu+\sigma z</span>、<span class="inline-math" data-tex="dx=\sigma\,dz">dx=\sigma\,dz</span>。密度の <span class="inline-math" data-tex="1/\sigma">1/\sigma</span> が消え、<span class="inline-math" data-tex="Z">Z</span> は標準正規分布になります。<span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span> なので不等号の向きは同じです。</p>
+      <div class="equation" data-tex="\begin{aligned}F_X(x)&amp;=P\left(Z\le\frac{x-\mu}\sigma\right)\\&amp;=\Phi\left(\frac{x-\mu}\sigma\right).\end{aligned}">\begin{aligned}F_X(x)&amp;=P\left(Z\le\frac{x-\mu}\sigma\right)\\&amp;=\Phi\left(\frac{x-\mu}\sigma\right).\end{aligned}</div>
+      <p><a href="#approximation">二項分布の正規近似</a></p>
     </details>
     <details id="exponential">
       <summary>指数分布 <span>次の到着までの時間</span></summary>
       <p><span class="inline-math" data-tex="t\ge0">t\ge0</span> で <span class="inline-math" data-tex="f(t)=\lambda e^{-\lambda t}">f(t)=\lambda e^{-\lambda t}</span>。平均 <span class="inline-math" data-tex="1/\lambda">1/\lambda</span>、分散 <span class="inline-math" data-tex="1/\lambda^2">1/\lambda^2</span>。<a href="#waiting">待ち時間の操作図</a></p>
     </details>
     <details id="gamma-guide">
-      <summary>ガンマ分布 <span>複数の待ち時間の和</span></summary>
+      <summary>ガンマ分布 <span>同じ率での待ち時間の和</span></summary>
       <p>形状 <span class="inline-math" data-tex="\alpha&gt;0">\alpha&gt;0</span>、率 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> で平均 <span class="inline-math" data-tex="\alpha/\lambda">\alpha/\lambda</span>、分散 <span class="inline-math" data-tex="\alpha/\lambda^2">\alpha/\lambda^2</span>。形状が正整数 <span class="inline-math" data-tex="r">r</span> なら、率が等しい独立な指数変数 <span class="inline-math" data-tex="r">r</span> 個の和です。<a href="#gamma">密度と積率の導出</a></p>
+      <p>この和の形を確かめましょう。率 <span class="inline-math" data-tex="\lambda">\lambda</span> の指数変数 <span class="inline-math" data-tex="T">T</span> に対し <span class="inline-math" data-tex="s&lt;\lambda">s&lt;\lambda</span> なら</p>
+      <div class="equation" data-tex="\begin{aligned}M_T(s)&amp;=\int_0^\infty \lambda e^{-(\lambda-s)x}\,dx\\&amp;=\frac{\lambda}{\lambda-s}.\end{aligned}">\begin{aligned}M_T(s)&amp;=\int_0^\infty \lambda e^{-(\lambda-s)x}\,dx\\&amp;=\frac{\lambda}{\lambda-s}.\end{aligned}</div>
+      <p>一方、形状 <span class="inline-math" data-tex="\alpha">\alpha</span>、率 <span class="inline-math" data-tex="\lambda">\lambda</span> のガンマ変数 <span class="inline-math" data-tex="X">X</span> でも、密度に <span class="inline-math" data-tex="e^{sx}">e^{sx}</span> を掛けると指数部分の率が <span class="inline-math" data-tex="\lambda-s">\lambda-s</span> になります。積分が1の密度を作るように係数を補うと</p>
+      <div class="equation" data-tex="\begin{aligned}M_X(s)&amp;=\int_0^\infty\frac{\lambda^\alpha x^{\alpha-1}e^{-(\lambda-s)x}}{\Gamma(\alpha)}\,dx\\&amp;=\left(\frac{\lambda}{\lambda-s}\right)^\alpha\!\int_0^\infty f_{\alpha,\lambda-s}(x)\,dx\\&amp;=\left(\frac{\lambda}{\lambda-s}\right)^\alpha.\end{aligned}">\begin{aligned}M_X(s)&amp;=\int_0^\infty\frac{\lambda^\alpha x^{\alpha-1}e^{-(\lambda-s)x}}{\Gamma(\alpha)}\,dx\\&amp;=\left(\frac{\lambda}{\lambda-s}\right)^\alpha\!\int_0^\infty f_{\alpha,\lambda-s}(x)\,dx\\&amp;=\left(\frac{\lambda}{\lambda-s}\right)^\alpha.\end{aligned}</div>
+      <span class="inline-math" data-tex="\alpha=r">\alpha=r</span> なら <span class="inline-math" data-tex="M_T(s)^r">M_T(s)^r</span>。これは独立な待ち時間 <span class="inline-math" data-tex="r">r</span> 個の和の積率母関数です。0の近くで積率母関数が一致するので分布も同じです。
     </details>
     <details id="beta">
       <summary>ベータ分布 <span>0と1の間の割合</span></summary>
-      <p><span class="inline-math" data-tex="a,b&gt;0">a,b&gt;0</span> とし、<span class="inline-math" data-tex="0&lt;x&lt;1">0&lt;x&lt;1</span> で <span class="inline-math" data-tex="f(x)=x^{a-1}(1-x)^{b-1}/B(a,b)">f(x)=x^{a-1}(1-x)^{b-1}/B(a,b)</span>。<span class="inline-math" data-tex="B(a,b)">B(a,b)</span> は分子を0から1まで積分した値です。<span class="inline-math" data-tex="x">x</span> を掛けた積分は <span class="inline-math" data-tex="B(a+1,b)/B(a,b)">B(a+1,b)/B(a,b)</span> なので、平均は <span class="inline-math" data-tex="a/(a+b)">a/(a+b)</span>。同様に二次積率から求めた分散は <span class="inline-math" data-tex="ab/[(a+b)^2(a+b+1)]">ab/[(a+b)^2(a+b+1)]</span> です。</p>
+      <p><span class="inline-math" data-tex="a,b&gt;0">a,b&gt;0</span> とし、<span class="inline-math" data-tex="0&lt;x&lt;1">0&lt;x&lt;1</span> で <span class="inline-math" data-tex="f(x)=x^{a-1}(1-x)^{b-1}/B(a,b)">f(x)=x^{a-1}(1-x)^{b-1}/B(a,b)</span>。<span class="inline-math" data-tex="B(a,b)">B(a,b)</span> は分子を0から1まで積分した値です。平均では <span class="inline-math" data-tex="x">x</span> を掛けるので、分子の第1引数が1増えます。</p>
+      <div class="equation" data-tex="\begin{aligned}E[X]&amp;=\frac{B(a+1,b)}{B(a,b)}.\end{aligned}">\begin{aligned}E[X]&amp;=\frac{B(a+1,b)}{B(a,b)}.\end{aligned}</div>
+      <p>この比を求めるため、<span class="inline-math" data-tex="B(a,b)">B(a,b)</span> の被積分関数に <span class="inline-math" data-tex="1=x+(1-x)">1=x+(1-x)</span> を掛けます。</p>
+      <div class="equation" data-tex="B(a,b)=B(a+1,b)+B(a,b+1).">B(a,b)=B(a+1,b)+B(a,b+1).</div>
+      <p>一方、<span class="inline-math" data-tex="x^a(1-x)^b">x^a(1-x)^b</span> は両端で0。微分して0から1まで積分すれば</p>
+      <div class="equation" data-tex="\begin{aligned}0&amp;=\int_0^1 ax^{a-1}(1-x)^b\,dx\\&amp;\quad-\int_0^1 bx^a(1-x)^{b-1}\,dx\\&amp;=aB(a,b+1)-bB(a+1,b).\end{aligned}">\begin{aligned}0&amp;=\int_0^1 ax^{a-1}(1-x)^b\,dx\\&amp;\quad-\int_0^1 bx^a(1-x)^{b-1}\,dx\\&amp;=aB(a,b+1)-bB(a+1,b).\end{aligned}</div>
+      <p><span class="inline-math" data-tex="B(a,b+1)">B(a,b+1)</span> を最初の和から消すと</p>
+      <div class="equation" data-tex="\begin{aligned}B(a,b)&amp;=\left(1+\frac ba\right)B(a+1,b),\\ E[X]&amp;=\frac{a}{a+b}.\end{aligned}">\begin{aligned}B(a,b)&amp;=\left(1+\frac ba\right)B(a+1,b),\\ E[X]&amp;=\frac{a}{a+b}.\end{aligned}</div>
+      <p>もう一度 <span class="inline-math" data-tex="x">x</span> を掛けた積分では、<span class="inline-math" data-tex="c=a+b">c=a+b</span> とおくと</p>
+      <div class="equation" data-tex="\begin{aligned}E[X^2]&amp;=\frac{B(a+2,b)}{B(a+1,b)}\frac{B(a+1,b)}{B(a,b)}\\&amp;=\frac{a+1}{c+1}\frac ac,\\ V[X]&amp;=\frac{a(a+1)}{c(c+1)}-\frac{a^2}{c^2}\\&amp;=\frac{a\{(a+1)c-a(c+1)\}}{c^2(c+1)}\\&amp;=\frac{ab}{(a+b)^2(a+b+1)}.\end{aligned}">\begin{aligned}E[X^2]&amp;=\frac{B(a+2,b)}{B(a+1,b)}\frac{B(a+1,b)}{B(a,b)}\\&amp;=\frac{a+1}{c+1}\frac ac,\\ V[X]&amp;=\frac{a(a+1)}{c(c+1)}-\frac{a^2}{c^2}\\&amp;=\frac{a\{(a+1)c-a(c+1)\}}{c^2(c+1)}\\&amp;=\frac{ab}{(a+b)^2(a+b+1)}.\end{aligned}</div>
+      <p>最後は <span class="inline-math" data-tex="c-a=b">c-a=b</span> を使いました。</p>
     </details>
     <details id="cauchy">
       <summary>コーシー分布 <span>左右対称だが平均が存在しない</span></summary>
-      <p>標準形は実数全体で <span class="inline-math" data-tex="f(x)=1/[\pi(1+x^2)]">f(x)=1/[\pi(1+x^2)]</span>。正の側だけでも <span class="inline-math" data-tex="\int_0^R xf(x)\,dx=\log(1+R^2)/(2\pi)">\int_0^R xf(x)\,dx=\log(1+R^2)/(2\pi)</span> が発散します。中央値は0ですが、平均も分散も定義できません。</p>
+      <p>標準形は実数全体で <span class="inline-math" data-tex="f(x)=1/[\pi(1+x^2)]">f(x)=1/[\pi(1+x^2)]</span>。正の側で <span class="inline-math" data-tex="u=1+x^2">u=1+x^2</span> と置けば <span class="inline-math" data-tex="du=2x\,dx">du=2x\,dx</span> なので</p>
+      <div class="equation" data-tex="\begin{aligned}\int_0^R xf(x)\,dx&amp;=\frac1{2\pi}\int_1^{1+R^2}\frac{du}{u}\\&amp;=\frac{\log(1+R^2)}{2\pi}\to\infty.\end{aligned}">\begin{aligned}\int_0^R xf(x)\,dx&amp;=\frac1{2\pi}\int_1^{1+R^2}\frac{du}{u}\\&amp;=\frac{\log(1+R^2)}{2\pi}\to\infty.\end{aligned}</div>
+      <p>負の側も符号を逆にして発散します。左右対称から中央値は0ですが、発散する積分どうしは相殺できず、平均も分散も定義できません。</p>
     </details>
     <details id="lognormal">
       <summary>対数正規分布 <span>対数を取ると正規分布</span></summary>
-      <p><span class="inline-math" data-tex="Z\sim N(\mu,\sigma^2)">Z\sim N(\mu,\sigma^2)</span> のとき <span class="inline-math" data-tex="X=e^Z">X=e^Z</span> は正の値を取ります。<span class="inline-math" data-tex="x&gt;0">x&gt;0</span> で <span class="inline-math" data-tex="F_X(x)=\Phi((\log x-\mu)/\sigma)">F_X(x)=\Phi((\log x-\mu)/\sigma)</span>。積率は <span class="inline-math" data-tex="E[X^r]=M_Z(r)=e^{r\mu+r^2\sigma^2/2}">E[X^r]=M_Z(r)=e^{r\mu+r^2\sigma^2/2}</span>。平均は <span class="inline-math" data-tex="e^{\mu+\sigma^2/2}">e^{\mu+\sigma^2/2}</span> で、中央値 <span class="inline-math" data-tex="e^\mu">e^\mu</span> とは異なります。</p>
+      <p><span class="inline-math" data-tex="Z\sim N(\mu,\sigma^2)">Z\sim N(\mu,\sigma^2)</span>、<span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span> のとき <span class="inline-math" data-tex="X=e^Z">X=e^Z</span> は正の値を取ります。<span class="inline-math" data-tex="x&gt;0">x&gt;0</span> で <span class="inline-math" data-tex="P(X\le x)=P(Z\le\log x)">P(X\le x)=P(Z\le\log x)</span> なので <span class="inline-math" data-tex="F_X(x)=\Phi((\log x-\mu)/\sigma)">F_X(x)=\Phi((\log x-\mu)/\sigma)</span>。</p>
+      <p>実数 <span class="inline-math" data-tex="r">r</span> に対して <span class="inline-math" data-tex="X^r=e^{rZ}">X^r=e^{rZ}</span>。この期待値を積分するとき、密度の指数部分と <span class="inline-math" data-tex="rz">rz</span> をまとめます。<span class="inline-math" data-tex="v=z-\mu">v=z-\mu</span> と置くと</p>
+      <div class="equation" data-tex="\begin{aligned}rz-\frac{(z-\mu)^2}{2\sigma^2}\\&amp;=r\mu-\frac{v^2-2r\sigma^2 v}{2\sigma^2}\\&amp;=r\mu+\frac{r^2\sigma^2}{2}-\frac{(v-r\sigma^2)^2}{2\sigma^2}.\end{aligned}">\begin{aligned}rz-\frac{(z-\mu)^2}{2\sigma^2}\\&amp;=r\mu-\frac{v^2-2r\sigma^2 v}{2\sigma^2}\\&amp;=r\mu+\frac{r^2\sigma^2}{2}-\frac{(v-r\sigma^2)^2}{2\sigma^2}.\end{aligned}</div>
+      <p>定数部分を積分の外に出せば、残りは平均 <span class="inline-math" data-tex="\mu+r\sigma^2">\mu+r\sigma^2</span>、分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> の正規密度。全体を積分すると1なので</p>
+      <div class="equation" data-tex="\begin{aligned}E[X^r]&amp;=M_Z(r)=e^{r\mu+r^2\sigma^2/2}.\end{aligned}">\begin{aligned}E[X^r]&amp;=M_Z(r)=e^{r\mu+r^2\sigma^2/2}.\end{aligned}</div>
+      <p><span class="inline-math" data-tex="r=1">r=1</span> の平均 <span class="inline-math" data-tex="e^{\mu+\sigma^2/2}">e^{\mu+\sigma^2/2}</span> は、<span class="inline-math" data-tex="Z">Z</span> の中央値 <span class="inline-math" data-tex="\mu">\mu</span> を指数変換した中央値 <span class="inline-math" data-tex="e^\mu">e^\mu</span> より大きくなります。</p>
     </details>
     <details id="weibull">
       <summary>ワイブル分布 <span>時間とともに変わる危険率</span></summary>
-      <p>尺度 <span class="inline-math" data-tex="a&gt;0">a&gt;0</span>、形状 <span class="inline-math" data-tex="b&gt;0">b&gt;0</span> とし、<span class="inline-math" data-tex="t\ge0">t\ge0</span> で <span class="inline-math" data-tex="S(t)=\exp[-(t/a)^b]">S(t)=\exp[-(t/a)^b]</span>。<span class="inline-math" data-tex="t&gt;0">t&gt;0</span> で <span class="inline-math" data-tex="h(t)=-S&#x27;(t)/S(t)=(b/a)(t/a)^{b-1}">h(t)=-S&#x27;(t)/S(t)=(b/a)(t/a)^{b-1}</span>。<span class="inline-math" data-tex="b=1">b=1</span> なら危険率一定の指数分布、<span class="inline-math" data-tex="b&gt;1">b&gt;1</span> なら増加、<span class="inline-math" data-tex="b&lt;1">b&lt;1</span> なら減少します。</p>
+      <p>尺度 <span class="inline-math" data-tex="a&gt;0">a&gt;0</span>、形状 <span class="inline-math" data-tex="b&gt;0">b&gt;0</span> とし、<span class="inline-math" data-tex="t\ge0">t\ge0</span> で生存関数は <span class="inline-math" data-tex="S(t)=\exp[-(t/a)^b]">S(t)=\exp[-(t/a)^b]</span>。<span class="inline-math" data-tex="t&gt;0">t&gt;0</span> で危険率を計算すると、対数を取ることで指数が外れます。</p>
+      <div class="equation" data-tex="\begin{aligned}h(t)&amp;=-\frac{S&#x27;(t)}{S(t)}=-\frac{d}{dt}\log S(t)\\&amp;=\frac{d}{dt}(t/a)^b\\&amp;=b(t/a)^{b-1}\cdot\frac1a.\end{aligned}">\begin{aligned}h(t)&amp;=-\frac{S&#x27;(t)}{S(t)}=-\frac{d}{dt}\log S(t)\\&amp;=\frac{d}{dt}(t/a)^b\\&amp;=b(t/a)^{b-1}\cdot\frac1a.\end{aligned}</div>
+      <p><span class="inline-math" data-tex="b=1">b=1</span> なら危険率は <span class="inline-math" data-tex="1/a">1/a</span> の一定値で、率 <span class="inline-math" data-tex="1/a">1/a</span> の指数分布です。<span class="inline-math" data-tex="b&gt;1">b&gt;1</span> なら時間とともに増加、<span class="inline-math" data-tex="b&lt;1">b&lt;1</span> なら減少します。</p>
     </details>
     <details id="logistic">
       <summary>ロジスティック分布 <span>オッズの対数が位置に比例</span></summary>
-      <p>位置 <span class="inline-math" data-tex="\mu">\mu</span>、尺度 <span class="inline-math" data-tex="s&gt;0">s&gt;0</span> とし、<span class="inline-math" data-tex="z=(x-\mu)/s">z=(x-\mu)/s</span> とおきます。実数全体で <span class="inline-math" data-tex="F(x)=1/(1+e^{-z})">F(x)=1/(1+e^{-z})</span> なので <span class="inline-math" data-tex="\log\{F(x)/(1-F(x))\}=z">\log\{F(x)/(1-F(x))\}=z</span>。密度は <span class="inline-math" data-tex="F(x)(1-F(x))/s">F(x)(1-F(x))/s</span> です。</p>
+      <p>位置 <span class="inline-math" data-tex="\mu">\mu</span>、尺度 <span class="inline-math" data-tex="s&gt;0">s&gt;0</span> とし、<span class="inline-math" data-tex="z=(x-\mu)/s">z=(x-\mu)/s</span> とおきます。実数全体で <span class="inline-math" data-tex="F(x)=1/(1+e^{-z})">F(x)=1/(1+e^{-z})</span>。残りの確率を同じ分母で表せば</p>
+      <div class="equation" data-tex="\begin{aligned}1-F(x)&amp;=\frac{e^{-z}}{1+e^{-z}},\\ \frac{F(x)}{1-F(x)}&amp;=\frac{1}{e^{-z}}=e^z.\end{aligned}">\begin{aligned}1-F(x)&amp;=\frac{e^{-z}}{1+e^{-z}},\\ \frac{F(x)}{1-F(x)}&amp;=\frac{1}{e^{-z}}=e^z.\end{aligned}</div>
+      <p>この比の対数が <span class="inline-math" data-tex="z">z</span> です。密度は <span class="inline-math" data-tex="dz/dx=1/s">dz/dx=1/s</span> を使って</p>
+      <div class="equation" data-tex="\begin{aligned}F&#x27;(x)&amp;=-\frac{-e^{-z}}{(1+e^{-z})^2}\frac1s\\&amp;=\frac{F(x)(1-F(x))}{s}.\end{aligned}">\begin{aligned}F&#x27;(x)&amp;=-\frac{-e^{-z}}{(1+e^{-z})^2}\frac1s\\&amp;=\frac{F(x)(1-F(x))}{s}.\end{aligned}</div>
     </details>
     <details id="mvn">
       <summary>多変量正規分布 <span>どの方向への射影も正規分布</span></summary>
       <p>平均ベクトル <span class="inline-math" data-tex="\boldsymbol\mu">\boldsymbol\mu</span>、正定値の共分散行列 <span class="inline-math" data-tex="\Sigma">\Sigma</span> を持つ多変量正規ベクトル <span class="inline-math" data-tex="\boldsymbol X">\boldsymbol X</span> は、任意の非零の定数ベクトル <span class="inline-math" data-tex="\boldsymbol a">\boldsymbol a</span> に対して</p>
       <div class="equation" data-tex="\boldsymbol a^\top\boldsymbol X\sim N(\boldsymbol a^\top\boldsymbol\mu,\boldsymbol a^\top\Sigma\boldsymbol a).">\boldsymbol a^\top\boldsymbol X\sim N(\boldsymbol a^\top\boldsymbol\mu,\boldsymbol a^\top\Sigma\boldsymbol a).</div>
+      <p>平均は線形性から <span class="inline-math" data-tex="\boldsymbol a^\top\boldsymbol\mu">\boldsymbol a^\top\boldsymbol\mu</span>。中心化したベクトルを <span class="inline-math" data-tex="\boldsymbol D=\boldsymbol X-\boldsymbol\mu">\boldsymbol D=\boldsymbol X-\boldsymbol\mu</span> とすれば、射影後のずれは実数なので転置しても同じです。</p>
+      <div class="equation" data-tex="\begin{aligned}V[\boldsymbol a^\top\boldsymbol X]&amp;=E[(\boldsymbol a^\top\boldsymbol D)(\boldsymbol D^\top\boldsymbol a)]\\&amp;=\boldsymbol a^\top E[\boldsymbol D\boldsymbol D^\top]\boldsymbol a\\&amp;=\boldsymbol a^\top\Sigma\boldsymbol a.\end{aligned}">\begin{aligned}V[\boldsymbol a^\top\boldsymbol X]&amp;=E[(\boldsymbol a^\top\boldsymbol D)(\boldsymbol D^\top\boldsymbol a)]\\&amp;=\boldsymbol a^\top E[\boldsymbol D\boldsymbol D^\top]\boldsymbol a\\&amp;=\boldsymbol a^\top\Sigma\boldsymbol a.\end{aligned}</div>
       <p>この同時正規性のもとでは、共分散が0の成分どうしは独立です。各成分の周辺分布が正規というだけでは同時正規性は保証されません。</p>
     </details>
     <h3 id="sampling">標本分布：標準正規変数の二乗と比</h3>
     <details id="chi-square">
       <summary>カイ二乗分布 <span>独立な標準正規変数の二乗和</span></summary>
       <p><span class="inline-math" data-tex="Z_1,\ldots,Z_\nu">Z_1,\ldots,Z_\nu</span> が独立な標準正規変数のとき <span class="inline-math" data-tex="\sum_i Z_i^2\sim\chi^2_\nu">\sum_i Z_i^2\sim\chi^2_\nu</span>。平均 <span class="inline-math" data-tex="\nu">\nu</span>、分散 <span class="inline-math" data-tex="2\nu">2\nu</span>。<a href="#gamma">ガンマ分布との関係</a></p>
+      <p>1個の標準正規変数 <span class="inline-math" data-tex="Z">Z</span> については、二乗の逆像が <span class="inline-math" data-tex="\sqrt x">\sqrt x</span> と <span class="inline-math" data-tex="-\sqrt x">-\sqrt x</span> の2個。標準正規密度を <span class="inline-math" data-tex="\phi">\phi</span> と書くと、<span class="inline-math" data-tex="x&gt;0">x&gt;0</span> で</p>
+      <div class="equation" data-tex="\begin{aligned}f_{Z^2}(x)&amp;=\frac{\phi(\sqrt x)+\phi(-\sqrt x)}{2\sqrt x}\\&amp;=\frac{2e^{-x/2}}{2\sqrt x\sqrt{2\pi}}\\&amp;=\frac{x^{-1/2}e^{-x/2}}{\sqrt{2\pi}}.\end{aligned}">\begin{aligned}f_{Z^2}(x)&amp;=\frac{\phi(\sqrt x)+\phi(-\sqrt x)}{2\sqrt x}\\&amp;=\frac{2e^{-x/2}}{2\sqrt x\sqrt{2\pi}}\\&amp;=\frac{x^{-1/2}e^{-x/2}}{\sqrt{2\pi}}.\end{aligned}</div>
+      <span class="inline-math" data-tex="x">x</span> のべきは <span class="inline-math" data-tex="1/2-1">1/2-1</span>、指数の率は <span class="inline-math" data-tex="1/2">1/2</span>。密度の積分は1なので形状・率ともに <span class="inline-math" data-tex="1/2">1/2</span> のガンマ分布です。独立な <span class="inline-math" data-tex="\nu">\nu</span> 個を足すと、積率母関数の積は
+      <div class="equation" data-tex="\left\{(1-2s)^{-1/2}\right\}^{\nu}=(1-2s)^{-\nu/2}.">\left\{(1-2s)^{-1/2}\right\}^{\nu}=(1-2s)^{-\nu/2}.</div>
+      <p>これは <span class="inline-math" data-tex="s&lt;1/2">s&lt;1/2</span> で形状 <span class="inline-math" data-tex="\nu/2">\nu/2</span>、率 <span class="inline-math" data-tex="1/2">1/2</span> のガンマ分布の積率母関数です。</p>
     </details>
     <details id="student">
       <summary>t分布 <span>標準正規変数をランダムな尺度で割る</span></summary>
       <p><span class="inline-math" data-tex="Z\sim N(0,1)">Z\sim N(0,1)</span>、<span class="inline-math" data-tex="U\sim\chi^2_\nu">U\sim\chi^2_\nu</span> が独立なら <span class="inline-math" data-tex="Z/\sqrt{U/\nu}\sim t_\nu">Z/\sqrt{U/\nu}\sim t_\nu</span>。<span class="inline-math" data-tex="\nu&gt;1">\nu&gt;1</span> で平均0、<span class="inline-math" data-tex="\nu&gt;2">\nu&gt;2</span> で分散 <span class="inline-math" data-tex="\nu/(\nu-2)">\nu/(\nu-2)</span>。自由度1では標準コーシー分布になります。</p>
+      <p>分散の分母の <span class="inline-math" data-tex="\nu-2">\nu-2</span> はどこから来るでしょうか。<span class="inline-math" data-tex="U">U</span> は形状 <span class="inline-math" data-tex="a=\nu/2">a=\nu/2</span>、率 <span class="inline-math" data-tex="\lambda=1/2">\lambda=1/2</span> のガンマ分布。<span class="inline-math" data-tex="s&gt;0">s&gt;0</span> として密度に <span class="inline-math" data-tex="u^{-s}">u^{-s}</span> を掛けると、形状が <span class="inline-math" data-tex="s">s</span> だけ小さくなります。<span class="inline-math" data-tex="a&gt;s">a&gt;s</span> のとき</p>
+      <div class="equation" data-tex="\begin{aligned}E[U^{-s}]&amp;=\frac{\lambda^a}{\Gamma(a)}\int_0^\infty u^{a-s-1}e^{-\lambda u}\,du\\&amp;=\frac{\lambda^a}{\Gamma(a)}\frac{\Gamma(a-s)}{\lambda^{a-s}}\\&amp;=\lambda^s\frac{\Gamma(a-s)}{\Gamma(a)}.\end{aligned}">\begin{aligned}E[U^{-s}]&amp;=\frac{\lambda^a}{\Gamma(a)}\int_0^\infty u^{a-s-1}e^{-\lambda u}\,du\\&amp;=\frac{\lambda^a}{\Gamma(a)}\frac{\Gamma(a-s)}{\lambda^{a-s}}\\&amp;=\lambda^s\frac{\Gamma(a-s)}{\Gamma(a)}.\end{aligned}</div>
+      <p><span class="inline-math" data-tex="a\le s">a\le s</span> では0付近のべきが <span class="inline-math" data-tex="-1">-1</span> 以下なので発散します。<span class="inline-math" data-tex="T=Z\sqrt{\nu/U}">T=Z\sqrt{\nu/U}</span> の絶対値の平均には <span class="inline-math" data-tex="s=1/2">s=1/2</span>、二乗の平均には <span class="inline-math" data-tex="s=1">s=1</span> が必要です。<span class="inline-math" data-tex="\nu&gt;1">\nu&gt;1</span> なら対称性から平均0。<span class="inline-math" data-tex="\nu&gt;2">\nu&gt;2</span> なら <span class="inline-math" data-tex="\Gamma(a)=(a-1)\Gamma(a-1)">\Gamma(a)=(a-1)\Gamma(a-1)</span> から</p>
+      <div class="equation" data-tex="\begin{aligned}E[U^{-1}]&amp;=\frac{\lambda}{a-1}=\frac{1/2}{\nu/2-1}\\&amp;=\frac1{\nu-2},\\V[T]&amp;=E[T^2]=\nu E[Z^2]E[U^{-1}]\\&amp;=\nu\cdot1\cdot\frac1{\nu-2}.\end{aligned}">\begin{aligned}E[U^{-1}]&amp;=\frac{\lambda}{a-1}=\frac{1/2}{\nu/2-1}\\&amp;=\frac1{\nu-2},\\V[T]&amp;=E[T^2]=\nu E[Z^2]E[U^{-1}]\\&amp;=\nu\cdot1\cdot\frac1{\nu-2}.\end{aligned}</div>
+      <p>積を分けられるのは <span class="inline-math" data-tex="Z">Z</span> と <span class="inline-math" data-tex="U">U</span> が独立だからです。</p>
     </details>
     <details id="fisher-f">
       <summary>F分布 <span>独立なカイ二乗変数を自由度で割って比を取る</span></summary>
       <p><span class="inline-math" data-tex="U\sim\chi^2_m">U\sim\chi^2_m</span>、<span class="inline-math" data-tex="V\sim\chi^2_n">V\sim\chi^2_n</span> が独立なら <span class="inline-math" data-tex="(U/m)/(V/n)\sim F_{m,n}">(U/m)/(V/n)\sim F_{m,n}</span>。分子と分母の順序が重要です。特に <span class="inline-math" data-tex="t_\nu">t_\nu</span> に従う変数を二乗すると、分子は自由度1のカイ二乗変数になり、比は <span class="inline-math" data-tex="F_{1,\nu}">F_{1,\nu}</span> に従います。</p>
+      <span class="inline-math" data-tex="Z\sim N(0,1)">Z\sim N(0,1)</span> と <span class="inline-math" data-tex="V\sim\chi^2_\nu">V\sim\chi^2_\nu</span> を独立に取り、分子を <span class="inline-math" data-tex="U=Z^2\sim\chi^2_1">U=Z^2\sim\chi^2_1</span> とします。<span class="inline-math" data-tex="T=Z/\sqrt{V/\nu}">T=Z/\sqrt{V/\nu}</span> の二乗は
+      <div class="equation" data-tex="\begin{aligned}T^2&amp;=\left(\frac{Z}{\sqrt{V/\nu}}\right)^2\\&amp;=\frac{Z^2/1}{V/\nu}\sim F_{1,\nu}.\end{aligned}">\begin{aligned}T^2&amp;=\left(\frac{Z}{\sqrt{V/\nu}}\right)^2\\&amp;=\frac{Z^2/1}{V/\nu}\sim F_{1,\nu}.\end{aligned}</div>
     </details>
   </section>
   <section id="problems">
@@ -396,11 +528,14 @@
     <details class="review" id="answer-2">
       <summary>解答を開く</summary>
       <p>合計4のもとでは <span class="inline-math" data-tex="X=k">X=k</span> なら <span class="inline-math" data-tex="Y=4-k">Y=4-k</span>。独立性から同時確率は、<span class="inline-math" data-tex="0\le k\le4">0\le k\le4</span> の整数について</p>
-      <div class="equation" data-tex="P(X=k,Y=4-k)=e^{-5}\frac{2^k3^{4-k}}{k!(4-k)!}.">P(X=k,Y=4-k)=e^{-5}\frac{2^k3^{4-k}}{k!(4-k)!}.</div>
+      <div class="equation" data-tex="\begin{aligned}&amp;P(X=k,Y=4-k)\\&amp;\quad=P(X=k)P(Y=4-k)\\&amp;\quad=e^{-2}\frac{2^k}{k!}\,e^{-3}\frac{3^{4-k}}{(4-k)!}\\&amp;\quad=e^{-5}\frac{2^k3^{4-k}}{k!(4-k)!}.\end{aligned}">\begin{aligned}&amp;P(X=k,Y=4-k)\\&amp;\quad=P(X=k)P(Y=4-k)\\&amp;\quad=e^{-2}\frac{2^k}{k!}\,e^{-3}\frac{3^{4-k}}{(4-k)!}\\&amp;\quad=e^{-5}\frac{2^k3^{4-k}}{k!(4-k)!}.\end{aligned}</div>
       <p>この式を <span class="inline-math" data-tex="k">k</span> について足すと、分母の階乗から二項係数が現れます。</p>
+      <div class="equation" data-tex="\frac1{k!(4-k)!}=\frac{1}{4!}\binom4k.">\frac1{k!(4-k)!}=\frac{1}{4!}\binom4k.</div>
       <div class="equation" data-tex="\begin{aligned}P(X+Y=4)&amp;=\frac{e^{-5}}{4!}\sum_{k=0}^4\binom4k2^k3^{4-k}\\&amp;=\frac{e^{-5}}{4!}(2+3)^4.\end{aligned}">\begin{aligned}P(X+Y=4)&amp;=\frac{e^{-5}}{4!}\sum_{k=0}^4\binom4k2^k3^{4-k}\\&amp;=\frac{e^{-5}}{4!}(2+3)^4.\end{aligned}</div>
       <p>同時確率をこの値で割ると共通の因子が消えます。条件付き分布は成功確率 <span class="inline-math" data-tex="2/5">2/5</span> の二項分布です。</p>
-      <div class="equation" data-tex="\begin{aligned}P(X=k\mid X+Y=4)&amp;=\binom4k(2/5)^k(3/5)^{4-k},\\P(X=1\mid X+Y=4)&amp;=4\cdot\frac25\cdot\frac{27}{125}=\frac{216}{625}.\end{aligned}">\begin{aligned}P(X=k\mid X+Y=4)&amp;=\binom4k(2/5)^k(3/5)^{4-k},\\P(X=1\mid X+Y=4)&amp;=4\cdot\frac25\cdot\frac{27}{125}=\frac{216}{625}.\end{aligned}</div>
+      <div class="equation" data-tex="\begin{aligned}&amp;P(X=k\mid X+Y=4)\\&amp;=\frac{(e^{-5}/4!)\binom4k 2^k3^{4-k}}{(e^{-5}/4!)5^4}\\&amp;=\binom4k\frac{2^k3^{4-k}}{5^k5^{4-k}}\\&amp;=\binom4k(2/5)^k(3/5)^{4-k}.\end{aligned}">\begin{aligned}&amp;P(X=k\mid X+Y=4)\\&amp;=\frac{(e^{-5}/4!)\binom4k 2^k3^{4-k}}{(e^{-5}/4!)5^4}\\&amp;=\binom4k\frac{2^k3^{4-k}}{5^k5^{4-k}}\\&amp;=\binom4k(2/5)^k(3/5)^{4-k}.\end{aligned}</div>
+      <p>ここで <span class="inline-math" data-tex="k=1">k=1</span> を代入すると</p>
+      <div class="equation" data-tex="\begin{aligned}&amp;P(X=1\mid X+Y=4)\\&amp;\quad=4\cdot\frac25\cdot\left(\frac35\right)^3\\&amp;\quad=4\cdot\frac25\cdot\frac{27}{125}=\frac{216}{625}.\end{aligned}">\begin{aligned}&amp;P(X=1\mid X+Y=4)\\&amp;\quad=4\cdot\frac25\cdot\left(\frac35\right)^3\\&amp;\quad=4\cdot\frac25\cdot\frac{27}{125}=\frac{216}{625}.\end{aligned}</div>
     </details>
     <h3>問3　最初に鳴るまでの時間</h3>
     <p>独立な2個のタイマーの待ち時間 <span class="inline-math" data-tex="T_1,T_2">T_1,T_2</span> は、それぞれ毎分1、毎分2を率とする指数分布です。どちらかが最初に鳴る時刻 <span class="inline-math" data-tex="W">W</span> の分布と平均を求めてください。</p>
@@ -408,13 +543,14 @@
       <summary>解答を開く</summary>
       <p>最小値 <span class="inline-math" data-tex="W=\min(T_1,T_2)">W=\min(T_1,T_2)</span> が <span class="inline-math" data-tex="t">t</span> より大きいとは、両方ともまだ鳴っていないこと。<span class="inline-math" data-tex="t\ge0">t\ge0</span> のとき</p>
       <div class="equation" data-tex="\begin{aligned}P(W&gt;t)&amp;=P(T_1&gt;t)P(T_2&gt;t)\\&amp;=e^{-t}e^{-2t}=e^{-3t}.\end{aligned}">\begin{aligned}P(W&gt;t)&amp;=P(T_1&gt;t)P(T_2&gt;t)\\&amp;=e^{-t}e^{-2t}=e^{-3t}.\end{aligned}</div>
-      <p>これは率3の<a href="#waiting">指数分布の生存関数</a>。平均は <span class="inline-math" data-tex="1/3">1/3</span> 分、つまり20秒です。</p>
+      <p>これは率3の<a href="#waiting">指数分布の生存関数</a>。平均は <span class="inline-math" data-tex="1/3">1/3</span> 分、つまり <span class="inline-math" data-tex="60\times(1/3)=20">60\times(1/3)=20</span> 秒です。</p>
     </details>
   </section>
   <footer>
     <p>学習範囲の参考：<a href="https://www.toukei-kentei.jp/hubfs/files/grade_range/grade1_hani_20150508_2.pdf#page=1">統計検定1級 出題範囲表（統計数理・1ページ目）</a>の「確率と確率変数」「種々の確率分布」。このページは独自の学習教材です。</p>
-    <nav aria-label="ページ末尾"><a href="#counts">最初の図に戻る</a><a href="../../">数学の可視化一覧</a><a href="../">統計学の入口</a></nav>
+    <nav class="course-next" aria-label="戻る"><a href="../">統計学の目次に戻る</a></nav>
   </footer>
+<details class="course-seealso"><summary>関連教材・資料</summary><ul><li><a href="../../statistics/pre-1/probability/">準1級：極限定理と変数変換</a></li></ul></details>
 </main>
 </body>
 </html>

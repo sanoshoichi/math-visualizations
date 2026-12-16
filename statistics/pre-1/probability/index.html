@@ -6,21 +6,23 @@
   <title>確率・分布と近似 · 数学の可視化</title>
   <meta name="description" content="データの要約から、変数変換・極限定理・非心分布まで。">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  <link rel="stylesheet" href="../../../assets/lesson.css">
+  <link rel="stylesheet" href="../../../assets/lesson.css?v=626463f85f">
   <link rel="stylesheet" href="../../../assets/figure-theme.css">
   <link rel="stylesheet" href="../../../assets/math-layout.css">
   <link rel="stylesheet" href="../../course.css">
+  <link rel="stylesheet" href="../../statistics.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
 </head>
 <body>
 <main class="course-frame">
-  <nav aria-label="現在地"><a href="../../../">数学の可視化</a><a href="../../">統計学</a><a href="../../#pre-1">準1級の全章</a></nav>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../#pre-1">統計学：準1級</a></nav>
+
   <header class="course-intro">
     <p class="eyebrow">統計検定準1級 · 第1章</p>
     <h1>確率・分布と近似</h1>
     <p class="lead">データの要約から、変数変換・極限定理・非心分布まで。</p>
-    <nav class="short-route" aria-label="この章の目次"><a href="#data-basics">データと2級の前提</a> <a href="#probability">確率と分布の基本</a> <a href="#box-cox">Box–Cox変換</a> <a href="#convergence">収束とデルタ法</a> <a href="#extreme">極値分布と近似</a> <a href="#noncentral">非心分布</a> </nav>
+
   </header>
   <div class="chapter-bar">
     <label for="chapter-select">節に移動</label>
@@ -48,12 +50,27 @@
     <p>各観測値を <span class="inline-math" data-tex="x_i">x_i</span>、平均を <span class="inline-math" data-tex="\bar x">\bar x</span>、人数を <span class="inline-math" data-tex="n=5">n=5</span> とします。平均からのずれは <span class="inline-math" data-tex="-2,-2,-1,-1,6">-2,-2,-1,-1,6</span> 分です。</p>
     <div class="equation" data-tex="\begin{aligned}\sum_{i=1}^n (x_i-\bar x)^2&amp;=4+4+1+1+36\\&amp;=46.\end{aligned}">\begin{aligned}\sum_{i=1}^n (x_i-\bar x)^2&amp;=4+4+1+1+36\\&amp;=46.\end{aligned}</div>
     <p>この5人の散らばりを記述する分散は <span class="inline-math" data-tex="46/5=9.2">46/5=9.2</span> 分²。独立に同じ母集団から抽出し、母分散を不偏推定するなら <span class="inline-math" data-tex="46/(5-1)=11.5">46/(5-1)=11.5</span> 分²です。標準偏差はそれぞれの平方根で、単位が分に戻ります。</p>
+    <details>
+      <summary>母分散を推定するときだけ、なぜ1を引く？</summary>
+      <p>独立で同じ分布の観測を <span class="inline-math" data-tex="X_i">X_i</span>、母平均を <span class="inline-math" data-tex="\mu">\mu</span>、母分散を <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> とします。母平均からのずれを、標本平均 <span class="inline-math" data-tex="\bar X">\bar X</span> の前後で分けます。</p>
+      <div class="equation" data-tex="X_i-\mu=(X_i-\bar X)+(\bar X-\mu).">X_i-\mu=(X_i-\bar X)+(\bar X-\mu).</div>
+      <p>二乗して足すと、交差項には <span class="inline-math" data-tex="\sum_i(X_i-\bar X)=n\bar X-n\bar X=0">\sum_i(X_i-\bar X)=n\bar X-n\bar X=0</span> が掛かります。最後の項は全員で同じです。</p>
+      <div class="equation" data-tex="\begin{aligned}\sum_i(X_i-\mu)^2&amp;=\sum_i(X_i-\bar X)^2\\&amp;\quad+n(\bar X-\mu)^2.\end{aligned}">\begin{aligned}\sum_i(X_i-\mu)^2&amp;=\sum_i(X_i-\bar X)^2\\&amp;\quad+n(\bar X-\mu)^2.\end{aligned}</div>
+      <p>左辺の期待値は <span class="inline-math" data-tex="n\sigma^2">n\sigma^2</span>。独立なので平均の分散は <span class="inline-math" data-tex="n\sigma^2/n^2=\sigma^2/n">n\sigma^2/n^2=\sigma^2/n</span> です。最後の項の期待値を引くと、</p>
+      <div class="equation" data-tex="\begin{aligned}E\!\left[\sum_i(X_i-\bar X)^2\right]&amp;=n\sigma^2-n\frac{\sigma^2}{n}\\&amp;=(n-1)\sigma^2.\end{aligned}">\begin{aligned}E\!\left[\sum_i(X_i-\bar X)^2\right]&amp;=n\sigma^2-n\frac{\sigma^2}{n}\\&amp;=(n-1)\sigma^2.\end{aligned}</div>
+      <p>したがって <span class="inline-math" data-tex="n\ge2">n\ge2</span> なら <span class="inline-math" data-tex="n-1">n-1</span> で割ると、標本を取り直したときの平均が母分散に一致します。</p>
+    </details>
     <h3>見えている差をどこまで解釈できるか</h3>
     <p>窓口に残った人だけに尋ねると、待ちきれず帰った人が抜けます。人数を増やすだけではこの選択の偏りは解消しません。<strong>無作為抽出</strong>は母集団から誰を観測するか、<strong>無作為割付</strong>は誰にどの条件を適用するかを決めます。</p>
     <p>混雑時だけ新方式を使ったという観察研究では、待ち時間の差に混雑度の違いも混ざります。実験なら、同じ時間帯の中で同等の窓口に新旧方式を無作為に割り付け、窓口ごとの結果を比べる設計が考えられます。行列の移動など窓口間の影響にも注意します。</p>
     <details>
       <summary>例題　前に並ぶ人が1人増えると何分延びる？</summary>
-      <p>前の人数 <span class="inline-math" data-tex="x">x</span> と待ち時間 <span class="inline-math" data-tex="y">y</span>（分）の組が <span class="inline-math" data-tex="(1,1),(2,2),(3,6)">(1,1),(2,2),(3,6)</span> なら、単回帰直線 <span class="inline-math" data-tex="\hat y=a+bx">\hat y=a+bx</span> を求めます。平均は <span class="inline-math" data-tex="\bar x=2,\ \bar y=3">\bar x=2,\ \bar y=3</span>。残差平方和を最小にする直線は平均の点を通り、傾きは次の比です。</p>
+      <p>前の人数 <span class="inline-math" data-tex="x">x</span> と待ち時間 <span class="inline-math" data-tex="y">y</span>（分）の組が <span class="inline-math" data-tex="(1,1),(2,2),(3,6)">(1,1),(2,2),(3,6)</span> なら、単回帰直線 <span class="inline-math" data-tex="\hat y=a+bx">\hat y=a+bx</span> を求めます。平均は <span class="inline-math" data-tex="\bar x=2,\ \bar y=3">\bar x=2,\ \bar y=3</span>。残差平方和をできるだけ小さくします。</p>
+      <p>傾き <span class="inline-math" data-tex="b">b</span> を固定すれば、切片 <span class="inline-math" data-tex="a">a</span> は <span class="inline-math" data-tex="y_i-bx_i">y_i-bx_i</span> に当てはめる定数です。二乗和 <span class="inline-math" data-tex="Q=\sum_i(y_i-bx_i-a)^2">Q=\sum_i(y_i-bx_i-a)^2</span> を微分すると、</p>
+      <div class="equation" data-tex="\begin{aligned}0&amp;=-2\sum_i(y_i-bx_i-a)\\&amp;=-2n(\bar y-b\bar x-a),\\a&amp;=\bar y-b\bar x.\end{aligned}">\begin{aligned}0&amp;=-2\sum_i(y_i-bx_i-a)\\&amp;=-2n(\bar y-b\bar x-a),\\a&amp;=\bar y-b\bar x.\end{aligned}</div>
+      <p>直線は平均の点を通ります。ここで <span class="inline-math" data-tex="u_i=x_i-\bar x">u_i=x_i-\bar x</span>、<span class="inline-math" data-tex="v_i=y_i-\bar y">v_i=y_i-\bar y</span> と置くと残差は <span class="inline-math" data-tex="v_i-bu_i">v_i-bu_i</span>。傾きで微分して、</p>
+      <div class="equation" data-tex="\begin{aligned}0&amp;=-2\sum_i u_i(v_i-bu_i),\\b\sum_i u_i^2&amp;=\sum_i u_i v_i.\end{aligned}">\begin{aligned}0&amp;=-2\sum_i u_i(v_i-bu_i),\\b\sum_i u_i^2&amp;=\sum_i u_i v_i.\end{aligned}</div>
+      <p>切片についての二次の係数は <span class="inline-math" data-tex="n">n</span>、傾きについては <span class="inline-math" data-tex="\sum_i u_i^2">\sum_i u_i^2</span>。どちらも正なので、微分が0になるところで最小です。</p>
       <div class="equation" data-tex="\begin{aligned}b&amp;=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2}\\&amp;=\frac{(-1)(-2)+0+1\cdot3}{1+0+1}=2.5,\\a&amp;=\bar y-b\bar x=3-2.5\cdot2=-2.\end{aligned}">\begin{aligned}b&amp;=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2}\\&amp;=\frac{(-1)(-2)+0+1\cdot3}{1+0+1}=2.5,\\a&amp;=\bar y-b\bar x=3-2.5\cdot2=-2.\end{aligned}</div>
       <p>1人増えると予測値は2.5分増えます。2人なら予測は <span class="inline-math" data-tex="-2+2.5\times2=3">-2+2.5\times2=3</span> 分、残差は実測から予測を引いて <span class="inline-math" data-tex="2-3=-1">2-3=-1</span> 分。0人での予測は負なので、観測範囲の外にはそのまま延ばせません。</p>
     </details>
@@ -63,7 +80,7 @@
       <p>公的統計など既存データを使うときは、調査した時期、母集団、定義、欠測を確認します。同じ「平均所得」でも、就業者だけが対象の集計を全住民の平均として使うことはできません。標本数を増やしても、対象外の人が最初から選ばれない偏りは解消しません。</p>
       <p>カテゴリは棒グラフ、総数に対する内訳は円グラフ、少数の数値は幹葉図、区間ごとの分布は度数分布表とヒストグラム。階級幅が異なるなら、棒の<strong>面積</strong>が度数（または相対度数）になる高さにします。累積度数の図は「ある値以下」を読む図。峰が二つあれば、異なる集団が混じっていないか確かめます。</p>
       <p>順に並べた値の中央が中央値、最も頻度が高い値が最頻値です。範囲は最大値と最小値の差、四分位範囲は <span class="inline-math" data-tex="Q_3-Q_1">Q_3-Q_1</span>。箱ひげ図を比べるときは、各図のひげの定義と軸の単位をそろえます。平均 <span class="inline-math" data-tex="\bar x">\bar x</span> からの偏差を使うと、標本の不偏分散と標準化は次の形です。</p>
-      <div class="equation" data-tex="s^2=\frac{\sum_{i=1}^n(x_i-\bar x)^2}{n-1},\qquad z_i=\frac{x_i-\bar x}{s}\quad(s&gt;0).">s^2=\sum (x_i-\bar x)^2/(n-1), z_i=(x_i-\bar x)/s.</div>
+      <div class="equation" data-tex="\begin{aligned}s^2&amp;=\frac{\sum_{i=1}^n(x_i-\bar x)^2}{n-1},\\z_i&amp;=\frac{x_i-\bar x}{s}\quad(s&gt;0).\end{aligned}">\begin{aligned}s^2&amp;=\frac{\sum_{i=1}^n(x_i-\bar x)^2}{n-1},\\z_i&amp;=\frac{x_i-\bar x}{s}\quad(s&gt;0).\end{aligned}</div>
       <p>2変数なら散布図・共分散・相関行列を確認し、層別した図と全体の図を比べます。たとえば学習時間と得点の関係をクラス別で見ると、全体の相関がクラス間の差だけで生じていると分かることがあります。2つともカテゴリなら <a href="../survey/#contingency">クロス表</a>へ。</p>
     </details>
     <details id="grade2-indices">
@@ -84,7 +101,7 @@
     <p>ここからは計算用のモデルです。分単位の待ち時間 <span class="inline-math" data-tex="X">X</span> が率1の指数分布に従うとします。密度 <span class="inline-math" data-tex="f(x)=e^{-x}">f(x)=e^{-x}</span> は <span class="inline-math" data-tex="x\ge0">x\ge0</span> での高さです。3分を超える確率は、そこから右の面積、つまり生存関数の値です。</p>
     <div class="equation" data-tex="\begin{aligned}p=P(X&gt;3)&amp;=\int_3^\infty e^{-x}\,dx\\&amp;=[-e^{-x}]_3^\infty=e^{-3}\\&amp;\approx0.0498.\end{aligned}">\begin{aligned}p=P(X&gt;3)&amp;=\int_3^\infty e^{-x}\,dx\\&amp;=[-e^{-x}]_3^\infty=e^{-3}\\&amp;\approx0.0498.\end{aligned}</div>
     <p><a href="../../probability/#waiting">待ち時間の図</a>で率を1、時間を3分にすると、累積確率は約0.9502。1から引いた残りが約0.0498です。この例ではたまたま <span class="inline-math" data-tex="f(3)=p">f(3)=p</span> ですが、連続型なので <span class="inline-math" data-tex="P(X=3)=0">P(X=3)=0</span> です。率を2に変えると、高さは <span class="inline-math" data-tex="2e^{-6}">2e^{-6}</span>、面積は <span class="inline-math" data-tex="e^{-6}">e^{-6}</span> になります。</p>
-    <p>独立な10人で同じモデルを仮定します。1人ずつ「3分超なら1、そうでなければ0」と記録するとベルヌーイ変数です。合計人数 <span class="inline-math" data-tex="K">K</span> は二項分布に従います。2人の選び方は <span class="inline-math" data-tex="\binom{10}{2}=45">\binom{10}{2}=45</span> 通りなので、</p>
+    <p>独立な10人で同じモデルを仮定します。1人ずつ「3分超なら1、そうでなければ0」と記録するとベルヌーイ変数です。合計人数 <span class="inline-math" data-tex="K">K</span> は二項分布に従います。2人の選び方は <span class="inline-math" data-tex="\binom{10}{2}=10\cdot9/2=45">\binom{10}{2}=10\cdot9/2=45</span> 通りなので、</p>
     <div class="equation" data-tex="\begin{aligned}P(K=2)&amp;=45p^2(1-p)^8\\&amp;=45e^{-6}(1-e^{-3})^8\\&amp;\approx0.0741.\end{aligned}">\begin{aligned}P(K=2)&amp;=45p^2(1-p)^8\\&amp;=45e^{-6}(1-e^{-3})^8\\&amp;\approx0.0741.\end{aligned}</div>
     <p>同じ行列で先頭の処理が遅れれば、後ろの数人も一緒に遅れます。この場合は各人の確率が同じでも、独立とは限りません。</p>
     <details>
@@ -93,21 +110,24 @@
       <div class="equation" data-tex="\begin{aligned}P(A\mid K=2)&amp;=\frac{P(A,\ K=2)}{P(K=2)}\\&amp;=\frac{9p^2(1-p)^8}{45p^2(1-p)^8}\\&amp;=\frac15.\end{aligned}">\begin{aligned}P(A\mid K=2)&amp;=\frac{P(A,\ K=2)}{P(K=2)}\\&amp;=\frac{9p^2(1-p)^8}{45p^2(1-p)^8}\\&amp;=\frac15.\end{aligned}</div>
       <p>条件を付ける前の約5%と、10人中2人と分かった後の20%は異なります。これは、当たりが2本のくじ10本から1本を引く超幾何分布でも求められます。</p>
     </details>
-    <h3>途中式や別の分布を確かめる</h3>
-    <p>下のリンクは共通教材「確率・分布」の該当箇所を開きます。分布名が分かっていれば<a href="../../probability/#guide">分布の一覧</a>からも引けます。</p>
-    <ul>
-      <li><a href="../../probability/#events">事象の計算</a>：独立と排反、包除原理、条件付き確率、ベイズの定理。</li>
-      <li><a href="../../probability/#counts">件数の図</a>で確率関数と累積分布関数を、<a href="../../probability/#waiting">時間の図</a>で確率密度関数と生存関数を比べる。</li>
-      <li><a href="../../probability/#moments">分布の特性値</a>：モーメント、<a href="../../probability/#shape">歪度・尖度、変動係数、分位点関数</a>。<a href="../../probability/#joint">同時分布の表と密度</a>：周辺分布・条件付き分布、<a href="../../probability/#conditional">条件付き期待値と分散</a>、相関係数と<a href="../../probability/#partial">偏相関係数</a>。</li>
-      <li><a href="../../probability/#transforms">変数変換と和の密度</a>：逆関数、ヤコビアン、畳み込み。<a href="../../probability/#generating">モーメント母関数（積率母関数）と確率母関数</a>：独立な和を積に直す。</li>
-      <li><a href="../../probability/#discrete">離散型</a>：等確率の番号なら離散一様、成否や件数ならベルヌーイ・二項・超幾何・ポアソン・多項、成功まで数えるなら幾何・負の二項。</li>
-      <li><a href="../../probability/#continuous">連続型</a>：連続一様・正規・多変量正規、正の量の指数・ガンマ・対数正規、割合のベータ、平均が存在しないコーシー。</li>
-      <li><a href="../../probability/#sampling">標本分布</a>：カイ二乗・t・F分布を作ってから、<a href="#noncentral">平均にずれがある場合</a>へ。</li>
-    </ul>
+    <details>
+      <summary>確率・分布の参考図と導出を探す（共通教材）</summary>
+      <p>下のリンクは共通教材「確率・分布」の該当箇所を開きます。分布名が分かっていれば<a href="../../probability/#guide">分布の一覧</a>からも引けます。</p>
+      <ul>
+        <li><a href="../../probability/#events">事象の計算</a>：独立と排反、包除原理、条件付き確率、ベイズの定理。</li>
+        <li><a href="../../probability/#counts">件数の図</a>で確率関数と累積分布関数を、<a href="../../probability/#waiting">時間の図</a>で確率密度関数と生存関数を比べる。</li>
+        <li><a href="../../probability/#moments">分布の特性値</a>：モーメント、<a href="../../probability/#shape">歪度・尖度、変動係数、分位点関数</a>。<a href="../../probability/#joint">同時分布の表と密度</a>：周辺分布・条件付き分布、<a href="../../probability/#conditional">条件付き期待値と分散</a>、相関係数と<a href="../../probability/#partial">偏相関係数</a>。</li>
+        <li><a href="../../probability/#transforms">変数変換と和の密度</a>：逆関数、ヤコビアン、畳み込み。<a href="../../probability/#generating">モーメント母関数（積率母関数）と確率母関数</a>：独立な和を積に直す。</li>
+        <li><a href="../../probability/#discrete">離散型</a>：等確率の番号なら離散一様、成否や件数ならベルヌーイ・二項・超幾何・ポアソン・多項、成功まで数えるなら幾何・負の二項。</li>
+        <li><a href="../../probability/#continuous">連続型</a>：連続一様・正規・多変量正規、正の量の指数・ガンマ・対数正規、割合のベータ、平均が存在しないコーシー。</li>
+        <li><a href="../../probability/#sampling">標本分布</a>：カイ二乗・t・F分布を作ってから、<a href="#noncentral">平均にずれがある場合</a>へ。</li>
+      </ul>
+    </details>
     <details>
       <summary>演習　2回の測定値の差はどんな分布？</summary>
       <p>2つの測定誤差 <span class="inline-math" data-tex="X,Y">X,Y</span> が同時に正規分布に従い、平均はともに0、標準偏差は順に2と3、相関係数は <span class="inline-math" data-tex="1/2">1/2</span> とします。差 <span class="inline-math" data-tex="D=X-Y">D=X-Y</span> は係数 <span class="inline-math" data-tex="(1,-1)">(1,-1)</span> の線形結合なので正規分布です。平均は0。共分散は <span class="inline-math" data-tex="2\cdot3/2=3">2\cdot3/2=3</span> なので、</p>
-      <div class="equation" data-tex="\begin{aligned}V[D]&amp;=V[X]+V[Y]-2\operatorname{Cov}(X,Y)\\&amp;=4+9-2\cdot3=7.\end{aligned}">\begin{aligned}V[D]&amp;=V[X]+V[Y]-2\operatorname{Cov}(X,Y)\\&amp;=4+9-2\cdot3=7.\end{aligned}</div>
+      <p>今回はどちらの平均も0なので、共分散は <span class="inline-math" data-tex="E[XY]">E[XY]</span>。差を二乗すると積が2回現れます。</p>
+      <div class="equation" data-tex="\begin{aligned}V[D]&amp;=E[(X-Y)^2]\\&amp;=E[X^2]-2E[XY]+E[Y^2]\\&amp;=4-2\cdot3+9=7.\end{aligned}">\begin{aligned}V[D]&amp;=E[(X-Y)^2]\\&amp;=E[X^2]-2E[XY]+E[Y^2]\\&amp;=4-2\cdot3+9=7.\end{aligned}</div>
       <p>したがって <span class="inline-math" data-tex="D\sim N(0,7)">D\sim N(0,7)</span>。第2引数は分散です。正の相関があると共通に動く部分が差で打ち消されます。個々の分布が正規というだけでは、差が正規とは限りません。</p>
     </details>
   </section>
@@ -122,8 +142,29 @@
       <li><span class="inline-math" data-tex="\lambda=1/2">\lambda=1/2</span> なら <span class="inline-math" data-tex="2(\sqrt{x}-1)">2(\sqrt{x}-1)</span>。大きい値ほど間隔を縮めます。</li>
       <li><span class="inline-math" data-tex="\lambda=0">\lambda=0</span> なら <span class="inline-math" data-tex="\log3-\log1=\log3">\log3-\log1=\log3</span>、<span class="inline-math" data-tex="\log9-\log3=\log3">\log9-\log3=\log3</span>。倍率が同じなら、変換後の差も同じです。</li>
     </ul>
+    <figure class="lab" id="box-cox-scale">
+      <strong>3分の印が真ん中に来るのはどの目盛り？</strong>
+      <svg viewBox="0 0 320 170" role="img" aria-label="変換後の1分と9分の位置を両端にそろえる。3分の位置は、元の目盛りでは左から4分の1、平方根では約37%、対数ではちょうど半分。">
+        <path class="grid" d="M190 8V161"/>
+        <g text-anchor="end"><text x="65" y="31">λ = 1</text><text x="65" y="87">λ = 1/2</text><text x="65" y="143">λ = 0</text></g>
+        <path stroke="var(--green)" stroke-width="3" d="M84 27H296 M84 83H296 M84 139H296"/>
+        <path stroke="var(--blue)" stroke-width="4" d="M84 27H137 M84 83H161.60 M84 139H190"/>
+        <path stroke="var(--ink)" stroke-width="1.5" d="M84 21v12 M296 21v12 M84 77v12 M296 77v12 M84 133v12 M296 133v12"/>
+        <circle class="point" cx="137" cy="27" r="5"/><circle class="point" cx="161.60" cy="83" r="5"/><circle class="point" cx="190" cy="139" r="5"/>
+        <g text-anchor="middle">
+          <text x="84" y="16">1分</text><text class="selected" x="137" y="16">3分</text><text x="296" y="16">9分</text>
+          <text x="110.5" y="49">2</text><text x="216.5" y="49">6</text>
+          <text x="123" y="105">1.46</text><text x="229" y="105">2.54</text>
+          <text x="137" y="161">log 3</text><text x="243" y="161">log 3</text>
+        </g>
+      </svg>
+      <figcaption>左右の端を1分と9分にそろえ、各段の中でだけ長さを比べます。数字は変換後の差。各段の中央を通る破線に3分の点が重なると、左右の「3倍」が同じ幅です。</figcaption>
+    </figure>
+    <p>例えば中央の段で、変換後の1分と9分は <span class="inline-math" data-tex="0">0</span> と <span class="inline-math" data-tex="2(3-1)=4">2(3-1)=4</span>。3分は <span class="inline-math" data-tex="2(\sqrt3-1)\approx1.46">2(\sqrt3-1)\approx1.46</span> なので、右側の幅は <span class="inline-math" data-tex="4-1.46=2.54">4-1.46=2.54</span> です。</p>
     <p>0のときだけ特別な式に見えますが、<span class="inline-math" data-tex="h(\lambda)=x^\lambda=e^{\lambda\log x}">h(\lambda)=x^\lambda=e^{\lambda\log x}</span> と置くと、分子は <span class="inline-math" data-tex="h(\lambda)-h(0)">h(\lambda)-h(0)</span>。微分の定義から</p>
-    <div class="equation" data-tex="\begin{aligned}\lim_{\lambda\to0}g_\lambda(x)&amp;=h&#x27;(0)\\&amp;=e^{0\log x}\log x=\log x.\end{aligned}">\begin{aligned}\lim_{\lambda\to0}g_\lambda(x)&amp;=h&#x27;(0)\\&amp;=e^{0\log x}\log x=\log x.\end{aligned}</div>
+    <div class="equation" data-tex="\begin{aligned}\lim_{\lambda\to0}g_\lambda(x)&amp;=\lim_{\lambda\to0}\frac{h(\lambda)-h(0)}{\lambda-0}\\&amp;=h&#x27;(0).\end{aligned}">\begin{aligned}\lim_{\lambda\to0}g_\lambda(x)&amp;=\lim_{\lambda\to0}\frac{h(\lambda)-h(0)}{\lambda-0}\\&amp;=h&#x27;(0).\end{aligned}</div>
+    <p>指数関数の微分では、指数の傾き <span class="inline-math" data-tex="\log x">\log x</span> も掛けます。</p>
+    <div class="equation" data-tex="\begin{aligned}h&#x27;(\lambda)&amp;=e^{\lambda\log x}\log x,\\h&#x27;(0)&amp;=e^0\log x=\log x.\end{aligned}">\begin{aligned}h&#x27;(\lambda)&amp;=e^{\lambda\log x}\log x,\\h&#x27;(0)&amp;=e^0\log x=\log x.\end{aligned}</div>
     <p>回帰で平均が大きいほど残差の幅が広がるときは、変換後の残差プロットを比べます。変換で必ず正規分布になるわけではありません。0や負の値にはこの形をそのまま使えません。</p>
     <details>
       <summary>演習　平方根の目盛りで4を観測した。元は何分？</summary>
@@ -149,19 +190,25 @@
       <p>次に <span class="inline-math" data-tex="Y">Y</span> が等確率で0か1をとり、すべての <span class="inline-math" data-tex="n">n</span> で <span class="inline-math" data-tex="Y_n=1-Y">Y_n=1-Y</span> とします。分布はいつも同じなので <span class="inline-math" data-tex="Y">Y</span> に分布収束しますが、<span class="inline-math" data-tex="|Y_n-Y|=1">|Y_n-Y|=1</span> なので <span class="inline-math" data-tex="Y">Y</span> に確率収束しません。</p>
     </details>
     <h3>標準偏差を標本から推定してよいか</h3>
-    <p>独立で同じ分布の正の待ち時間 <span class="inline-math" data-tex="X_1,\ldots,X_n">X_1,\ldots,X_n</span> の母平均を <span class="inline-math" data-tex="\mu">\mu</span>、有限な母分散を <span class="inline-math" data-tex="\sigma^2&gt;0">\sigma^2&gt;0</span>、標本平均を <span class="inline-math" data-tex="\bar X_n">\bar X_n</span> とします。<a href="../../probability/#approximation">分散が <span class="inline-math" data-tex="1/n">1/n</span> 倍になる計算</a>から大数の弱法則が得られ、さらに中心極限定理で誤差の分布が分かります。</p>
+    <p>独立で同じ分布の正の待ち時間 <span class="inline-math" data-tex="X_1,\ldots,X_n">X_1,\ldots,X_n</span> の母平均を <span class="inline-math" data-tex="\mu">\mu</span>、有限な母分散を <span class="inline-math" data-tex="\sigma^2&gt;0">\sigma^2&gt;0</span>、標本平均を <span class="inline-math" data-tex="\bar X_n">\bar X_n</span> とします。<a href="../../probability/#approximation">分散が <span class="inline-math" data-tex="1/n">1/n</span> 倍になる計算</a>をここで確かめます。独立なので和の分散は足し算になり、平均を作る係数は二乗して外に出ます。</p>
+    <div class="equation" data-tex="\begin{aligned}E[\bar X_n]&amp;=n\mu/n=\mu,\\V[\bar X_n]&amp;=\frac{1}{n^2}\sum_{i=1}^n V[X_i]\\&amp;=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.\end{aligned}">\begin{aligned}E[\bar X_n]&amp;=n\mu/n=\mu,\\V[\bar X_n]&amp;=\frac{1}{n^2}\sum_{i=1}^n V[X_i]\\&amp;=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.\end{aligned}</div>
+    <p>任意の <span class="inline-math" data-tex="\varepsilon&gt;0">\varepsilon&gt;0</span> について、平均のずれが <span class="inline-math" data-tex="\varepsilon">\varepsilon</span> 以上なら、ずれの二乗は少なくとも <span class="inline-math" data-tex="\varepsilon^2">\varepsilon^2</span> です。この範囲だけを残して期待値を下から押さえます。</p>
+    <div class="equation" data-tex="\begin{aligned}\frac{\sigma^2}{n}&amp;=E[(\bar X_n-\mu)^2]\\&amp;\ge\varepsilon^2 P(|\bar X_n-\mu|\ge\varepsilon).\end{aligned}">\begin{aligned}\frac{\sigma^2}{n}&amp;=E[(\bar X_n-\mu)^2]\\&amp;\ge\varepsilon^2 P(|\bar X_n-\mu|\ge\varepsilon).\end{aligned}</div>
+    <p>したがって確率は <span class="inline-math" data-tex="\sigma^2/(n\varepsilon^2)">\sigma^2/(n\varepsilon^2)</span> 以下で、0に近づきます。これがこの場合の<strong>大数の弱法則</strong>です。一方、誤差を標準偏差 <span class="inline-math" data-tex="\sigma/\sqrt n">\sigma/\sqrt n</span> で割ると、<strong>中心極限定理</strong>から2行目を得ます。</p>
     <div class="equation" data-tex="\begin{aligned}\bar X_n&amp;\xrightarrow{p}\mu,\\Z_n=\frac{\sqrt n(\bar X_n-\mu)}{\sigma}&amp;\xrightarrow{d}N(0,1).\end{aligned}">\begin{aligned}\bar X_n&amp;\xrightarrow{p}\mu,\\Z_n=\frac{\sqrt n(\bar X_n-\mu)}{\sigma}&amp;\xrightarrow{d}N(0,1).\end{aligned}</div>
     <p>母標準偏差 <span class="inline-math" data-tex="\sigma">\sigma</span> が未知なら、標本標準偏差 <span class="inline-math" data-tex="S_n">S_n</span> に置き換えたいところです。<span class="inline-math" data-tex="n\ge2">n\ge2</span> とし、標本分散の分子を展開します。<span class="inline-math" data-tex="\sum_i X_i=n\bar X_n">\sum_i X_i=n\bar X_n</span> なので、交差項と最後の項を合わせると <span class="inline-math" data-tex="-2n\bar X_n^2+n\bar X_n^2=-n\bar X_n^2">-2n\bar X_n^2+n\bar X_n^2=-n\bar X_n^2</span> です。</p>
     <div class="equation" data-tex="\begin{aligned}S_n^2&amp;=\frac{\sum_i(X_i-\bar X_n)^2}{n-1}\\&amp;=\frac{n}{n-1}\left(\frac1n\sum_i X_i^2-\bar X_n^2\right).\end{aligned}">\begin{aligned}S_n^2&amp;=\frac{\sum_i(X_i-\bar X_n)^2}{n-1}\\&amp;=\frac{n}{n-1}\left(\frac1n\sum_i X_i^2-\bar X_n^2\right).\end{aligned}</div>
-    <p><span class="inline-math" data-tex="E[X_i^2]">E[X_i^2]</span> が有限なので、二乗の平均も大数の弱法則で <span class="inline-math" data-tex="E[X_i^2]">E[X_i^2]</span> に確率収束します。<strong>連続写像定理</strong>では、極限で連続な関数を通しても収束が保たれます。二乗、差、平方根の順に使うと、</p>
+    <p><span class="inline-math" data-tex="E[X_i^2]">E[X_i^2]</span> が有限なので、二乗の平均も大数の弱法則で <span class="inline-math" data-tex="E[X_i^2]">E[X_i^2]</span> に確率収束します。ここでは有限な平均だけを仮定する大数の弱法則を使うので、4次モーメントは不要です。<strong>連続写像定理</strong>では、極限で連続な関数を通しても収束が保たれます。二乗、差、平方根の順に使うと、</p>
     <div class="equation" data-tex="S_n\xrightarrow{p}\sqrt{E[X_i^2]-\mu^2}=\sigma.">S_n\xrightarrow{p}\sqrt{E[X_i^2]-\mu^2}=\sigma.</div>
     <p><strong>スルツキーの補題</strong>により、分布収束する量に定数へ確率収束する量を掛けると、極限の分布にその定数を掛けたものになります。ここでは <span class="inline-math" data-tex="\sigma/S_n">\sigma/S_n</span> が1に確率収束するので、<span class="inline-math" data-tex="S_n&gt;0">S_n&gt;0</span> のとき</p>
     <div class="equation" data-tex="\frac{\sqrt n(\bar X_n-\mu)}{S_n}=Z_n\frac{\sigma}{S_n}\xrightarrow{d}N(0,1).">\frac{\sqrt n(\bar X_n-\mu)}{S_n}=Z_n\frac{\sigma}{S_n}\xrightarrow{d}N(0,1).</div>
     <p><span class="inline-math" data-tex="S_n=0">S_n=0</span> となる確率は0に近づくため、そのときだけ統計量を0と定めても極限は同じです。これは大標本での近似で、任意の母集団で小標本の比が厳密にt分布になるという主張ではありません。</p>
     <h3>デルタ法：平均の対数の誤差</h3>
     <p>分単位で測った平均を <span class="inline-math" data-tex="g(x)=\log x">g(x)=\log x</span> で変換すると、元の誤差は何倍になるでしょうか。<span class="inline-math" data-tex="\mu">\mu</span> の近くでは接線の傾き <span class="inline-math" data-tex="g&#x27;(\mu)=1/\mu">g&#x27;(\mu)=1/\mu</span> がその倍率です。平均値の定理で、<span class="inline-math" data-tex="\bar X_n">\bar X_n</span> と <span class="inline-math" data-tex="\mu">\mu</span> の間の点を <span class="inline-math" data-tex="C_n">C_n</span> として</p>
-    <div class="equation" data-tex="\begin{aligned}\log\bar X_n-\log\mu&amp;=\frac{\bar X_n-\mu}{C_n},\\\sqrt n(\log\bar X_n-\log\mu)&amp;=Z_n\frac{\sigma}{C_n}.\end{aligned}">\begin{aligned}\log\bar X_n-\log\mu&amp;=\frac{\bar X_n-\mu}{C_n},\\\sqrt n(\log\bar X_n-\log\mu)&amp;=Z_n\frac{\sigma}{C_n}.\end{aligned}</div>
-    <p>両端が <span class="inline-math" data-tex="\mu">\mu</span> に近づくので <span class="inline-math" data-tex="C_n\xrightarrow{p}\mu">C_n\xrightarrow{p}\mu</span>。したがって右辺の極限は <span class="inline-math" data-tex="N(0,\sigma^2/\mu^2)">N(0,\sigma^2/\mu^2)</span> です。一般に <span class="inline-math" data-tex="\mu">\mu</span> で微分可能な変換 <span class="inline-math" data-tex="g">g</span> では、元の漸近分散に <span class="inline-math" data-tex="[g&#x27;(\mu)]^2">[g&#x27;(\mu)]^2</span> を掛けます。傾きが0ならこの近似は退化し、より高次の項が必要になります。</p>
+    <div class="equation" data-tex="\log\bar X_n-\log\mu=\frac{\bar X_n-\mu}{C_n}.">\log\bar X_n-\log\mu=\frac{\bar X_n-\mu}{C_n}.</div>
+    <p>両辺に <span class="inline-math" data-tex="\sqrt n">\sqrt n</span> を掛け、右辺で <span class="inline-math" data-tex="\sigma">\sigma</span> を掛けて割ると、先ほどの <span class="inline-math" data-tex="Z_n">Z_n</span> が現れます。</p>
+    <div class="equation" data-tex="\begin{aligned}&amp;\sqrt n(\log\bar X_n-\log\mu)\\&amp;=\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\frac{\sigma}{C_n}\\&amp;=Z_n\frac{\sigma}{C_n}.\end{aligned}">\begin{aligned}&amp;\sqrt n(\log\bar X_n-\log\mu)\\&amp;=\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\frac{\sigma}{C_n}\\&amp;=Z_n\frac{\sigma}{C_n}.\end{aligned}</div>
+    <p>両端が <span class="inline-math" data-tex="\mu">\mu</span> に近づくので <span class="inline-math" data-tex="C_n\xrightarrow{p}\mu">C_n\xrightarrow{p}\mu</span>。スルツキーの補題より、標準正規変数を <span class="inline-math" data-tex="\sigma/\mu">\sigma/\mu</span> 倍した分布に近づきます。定数倍で分散は倍率の二乗倍なので、極限は <span class="inline-math" data-tex="N(0,\sigma^2/\mu^2)">N(0,\sigma^2/\mu^2)</span> です。一般に <span class="inline-math" data-tex="\mu">\mu</span> で微分可能な変換 <span class="inline-math" data-tex="g">g</span> では、元の漸近分散に <span class="inline-math" data-tex="[g&#x27;(\mu)]^2">[g&#x27;(\mu)]^2</span> を掛けます。傾きが0ならこの近似は退化し、より高次の項が必要になります。</p>
     <details>
       <summary>演習　母平均が2分、母標準偏差が2分、100人なら？</summary>
       <p>平均の標準誤差は <span class="inline-math" data-tex="2/\sqrt{100}=0.2">2/\sqrt{100}=0.2</span> 分。平均の対数の標準誤差は近似的に <span class="inline-math" data-tex="(1/2)\times0.2=0.1">(1/2)\times0.2=0.1</span> です。ここでの対象は <span class="inline-math" data-tex="\log\bar X_n">\log\bar X_n</span> であって、各人の対数を平均した量ではありません。</p>
@@ -186,9 +233,10 @@
     <p><a href="#probability">率1の指数分布の例</a>では <span class="inline-math" data-tex="F(3)=1-e^{-3}">F(3)=1-e^{-3}</span> です。10人の最大が3分以下の確率は <span class="inline-math" data-tex="(1-e^{-3})^{10}\approx0.6001">(1-e^{-3})^{10}\approx0.6001</span>。これは3分を超える人が0人の確率と一致します。</p>
     <h3>極値分布：最大値から何を引くか</h3>
     <p>人数が増えると、固定した時間内に全員が収まる確率は0に近づきます。そこで、超える人数の期待値がちょうど1人になる境界 <span class="inline-math" data-tex="b_n">b_n</span> を求めます。</p>
-    <div class="equation" data-tex="n e^{-b_n}=1\quad\Longrightarrow\quad b_n=\log n.">n e^{-b_n}=1\quad\Longrightarrow\quad b_n=\log n.</div>
+    <div class="equation" data-tex="\begin{aligned}ne^{-b_n}&amp;=1,\\e^{-b_n}&amp;=1/n,\\-b_n&amp;=\log(1/n)=-\log n,\\b_n&amp;=\log n.\end{aligned}">\begin{aligned}ne^{-b_n}&amp;=1,\\e^{-b_n}&amp;=1/n,\\-b_n&amp;=\log(1/n)=-\log n,\\b_n&amp;=\log n.\end{aligned}</div>
     <p>境界からのずれを実数 <span class="inline-math" data-tex="z">z</span> とし、<span class="inline-math" data-tex="n">n</span> が十分大きく <span class="inline-math" data-tex="\log n+z\ge0">\log n+z\ge0</span> となるとき、</p>
-    <div class="equation" data-tex="\begin{aligned}P(M_n-\log n\le z)&amp;=(1-e^{-(\log n+z)})^n\\&amp;=\left(1-\frac{e^{-z}}{n}\right)^n\\&amp;\longrightarrow \exp(-e^{-z}).\end{aligned}">\begin{aligned}P(M_n-\log n\le z)&amp;=(1-e^{-(\log n+z)})^n\\&amp;=\left(1-\frac{e^{-z}}{n}\right)^n\\&amp;\longrightarrow \exp(-e^{-z}).\end{aligned}</div>
+    <p><span class="inline-math" data-tex="e^{-(\log n+z)}=e^{-\log n}e^{-z}=e^{-z}/n">e^{-(\log n+z)}=e^{-\log n}e^{-z}=e^{-z}/n</span> と分けてから、全員が境界以下である確率を取ります。</p>
+    <div class="equation" data-tex="\begin{aligned}&amp;P(M_n-\log n\le z)\\&amp;=P(M_n\le\log n+z)\\&amp;=(1-e^{-(\log n+z)})^n\\&amp;=\left(1-\frac{e^{-z}}{n}\right)^n\\&amp;\longrightarrow \exp(-e^{-z}).\end{aligned}">\begin{aligned}&amp;P(M_n-\log n\le z)\\&amp;=P(M_n\le\log n+z)\\&amp;=(1-e^{-(\log n+z)})^n\\&amp;=\left(1-\frac{e^{-z}}{n}\right)^n\\&amp;\longrightarrow \exp(-e^{-z}).\end{aligned}</div>
     <p>最後は <span class="inline-math" data-tex="(1+a/n)^n\to e^a">(1+a/n)^n\to e^a</span> に <span class="inline-math" data-tex="a=-e^{-z}">a=-e^{-z}</span> を代入しました。これが<strong>ガンベル分布</strong>です。和を標準化したときに正規分布へ近づく例と違い、最大値の極限には元の分布の右裾が効きます。</p>
     <details>
       <summary>ほかの極値分布と見分けるには？</summary>
@@ -211,7 +259,7 @@
     <p>今度は正規母集団から独立に <span class="inline-math" data-tex="n\ge2">n\ge2</span> 個測定します。母平均は <span class="inline-math" data-tex="\mu">\mu</span>、母標準偏差は <span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span>、標本平均は <span class="inline-math" data-tex="\bar X">\bar X</span>、不偏分散の平方根は <span class="inline-math" data-tex="S">S</span> とします。基準値 <span class="inline-math" data-tex="\mu_0">\mu_0</span> と比較する統計量の分子を、偶然の誤差と真の差に分けます。</p>
     <div class="equation" data-tex="\begin{aligned}\bar X-\mu_0&amp;=(\bar X-\mu)+(\mu-\mu_0),\\Z&amp;=\frac{\sqrt n(\bar X-\mu)}{\sigma},\\\delta&amp;=\frac{\sqrt n(\mu-\mu_0)}{\sigma}.\end{aligned}">\begin{aligned}\bar X-\mu_0&amp;=(\bar X-\mu)+(\mu-\mu_0),\\Z&amp;=\frac{\sqrt n(\bar X-\mu)}{\sigma},\\\delta&amp;=\frac{\sqrt n(\mu-\mu_0)}{\sigma}.\end{aligned}</div>
     <p>正規標本では <span class="inline-math" data-tex="Z\sim N(0,1)">Z\sim N(0,1)</span> と <span class="inline-math" data-tex="U=(n-1)S^2/\sigma^2">U=(n-1)S^2/\sigma^2</span> は独立で、<span class="inline-math" data-tex="U">U</span> は自由度 <span class="inline-math" data-tex="\nu=n-1">\nu=n-1</span> のカイ二乗分布に従います。<span class="inline-math" data-tex="S/\sigma=\sqrt{U/\nu}">S/\sigma=\sqrt{U/\nu}</span> を使うと、</p>
-    <div class="equation" data-tex="T=\frac{\bar X-\mu_0}{S/\sqrt n}=\frac{Z+\delta}{\sqrt{U/\nu}}.">T=\frac{\bar X-\mu_0}{S/\sqrt n}=\frac{Z+\delta}{\sqrt{U/\nu}}.</div>
+    <div class="equation" data-tex="\begin{aligned}T&amp;=\frac{\bar X-\mu_0}{S/\sqrt n}\\&amp;=\frac{\sqrt n(\bar X-\mu_0)/\sigma}{S/\sigma}\\&amp;=\frac{Z+\delta}{\sqrt{U/\nu}}.\end{aligned}">\begin{aligned}T&amp;=\frac{\bar X-\mu_0}{S/\sqrt n}\\&amp;=\frac{\sqrt n(\bar X-\mu_0)/\sigma}{S/\sigma}\\&amp;=\frac{Z+\delta}{\sqrt{U/\nu}}.\end{aligned}</div>
     <p>これが自由度 <span class="inline-math" data-tex="\nu">\nu</span>、非心度 <span class="inline-math" data-tex="\delta">\delta</span> の<strong>非心t分布</strong>です。帰無仮説 <span class="inline-math" data-tex="\mu=\mu_0">\mu=\mu_0</span> では <span class="inline-math" data-tex="\delta=0">\delta=0</span> となり、<a href="../../probability/#sampling">通常のt分布</a>に戻ります。ずれは分母で割る前に加わるので、通常のt変数に定数を足したものではありません。</p>
     <h3>数値例：片側5%の検定</h3>
     <p><span class="inline-math" data-tex="n=25">n=25</span>、基準が10で、実際は <span class="inline-math" data-tex="\mu=10.8,\ \sigma=2">\mu=10.8,\ \sigma=2</span> と仮定します。自由度は24。増加だけを調べるので、統計量が大きい側で棄却します。帰無仮説の下の上側5%点 <span class="inline-math" data-tex="c">c</span> と、対立仮説の非心度は、</p>
@@ -232,8 +280,8 @@
     </details>
   </section>
   <footer>
-    <nav class="lesson-next" aria-label="前後の章"><a href="../../#pre-1">講座一覧に戻る</a><a href="../inference/">次の章：推定と検定</a></nav>
-    <p><a href="../../#coverage">公式出題範囲との対応表</a></p>
+    <nav class="lesson-next" aria-label="前後の章"><a href="../inference/">次へ：推定と検定</a></nav>
+    <p><a href="../../#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>
 </body>

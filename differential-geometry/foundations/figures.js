@@ -50,8 +50,13 @@ function sphereCircle(radius,latitudeMode=false) {
  const meridian=trace(t=>point(radius*t,Math.PI/2),green);
  return ellipse(cx,cy,R,R)+equator+ring(radius,false)+ring(radius,true)+
    (latitudeMode?"":meridian)+dot(north,green)+dot(end,blue)+
-   label(north[0]+8,north[1]+2,latitudeMode?"北極":"北極 P")+
-   (latitudeMode?"":label(225,81,"緑：測地半径 r"))+
+   label(north[0]+8,18,latitudeMode?"北極":"北極 P")+
+   (latitudeMode?
+     label(225,46,"加速度 "+fmt(Math.tan(Math.PI/2-radius)))+
+     line([225,65],[345,65],gray,1)+
+     [0,1,2,3].map(i=>line([225+i*40,61],[225+i*40,69])+label(221+i*40,85,String(i))).join("")+
+     '<g data-acceleration>'+line([225,65],[225+40*Math.tan(Math.PI/2-radius),65],red,5)+'</g>'
+     :label(225,81,"緑：測地半径 r"))+
    label(225,110,latitudeMode?"青：選んだ緯線":"青：測地円")+
    label(225,139,"灰：赤道")+label(225,161,"破線：輪の背面");
 }
@@ -88,6 +93,7 @@ const diagramNotes = [
   [
     "灰：元の座標軸",
     "緑：回した基底 <span class=\"inline-math\" data-tex=\"e&#x27;_{1}, e&#x27;_{2}\">e′₁, e′₂</span>",
+    "緑の点：青の先端から各軸に下ろした垂線の足。基底と逆向きなら成分は負",
     "青：同じベクトル <span class=\"inline-math\" data-tex=\"v\">v</span>。緑の基底で測ると成分が変わる"
   ],
   [
@@ -97,6 +103,7 @@ const diagramNotes = [
   ],
   [
     "灰：縦線は<span class=\"inline-math\" data-tex=\"f = x\">f = x</span> が一定の場所",
+    "緑：矢印の先端を水平軸に下ろした点。中央の縦線からの符号付きの幅が変化率",
     "青：方向 <span class=\"inline-math\" data-tex=\"v\">v</span>。縦線と平行なとき df<span class=\"inline-math\" data-tex=\"(v)\">(v)</span> はゼロ"
   ],
   [
@@ -126,7 +133,7 @@ const diagramNotes = [
   [
     "青：現在の緯線",
     "灰：赤道。緯度 <span class=\"inline-math\" data-tex=\"0^{\\circ}\">0°</span> では青と重なる",
-    "緯線が赤道から離れると接平面内の加速度が残る"
+    "赤：単位速さで回ったときの接平面内の加速度の大きさ。赤道でゼロになる"
   ],
   [
     "左：北極と赤道上の二点を回る閉経路",
@@ -134,7 +141,7 @@ const diagramNotes = [
   ],
   [
     "青：赤道から北極へ進む二本の経線",
-    "青い点：現在の位置。赤い線分：同じ緯度での間隔"
+    "青い点：現在の位置。赤い線分：今の間隔。下の灰色の破線いっぱいなら出発時と同じ幅"
   ],
   [
     "北極 <span class=\"inline-math\" data-tex=\"P\">P</span>：測地円の中心",
@@ -162,7 +169,10 @@ const topics=[
  return info(axes()+trace(t=>p(3*t-1.5,(3*t-1.5)**2/2))+line(p(-1.7,0),p(1.7,0),green,3)+arrow(P,p(1.5,.75*h),red)+dot(P)+dot(Q)+label(168,140,"P")+label(Q[0]+5,Q[1]-6,"Q"),"割線の傾きは "+fmt(h/2)+"。間隔を小さくすると 0 に近づく。","γ(<i>t</i>) = (<i>t</i>, <i>t</i>²/2)　　γ′(0) = (1, 0)");}],
 ["多様体・座標・座標基底","接平面を拡大した図。ベクトルを固定し、座標基底だけを回す。","基底の回転角",0,180,1,35,a=>{
  const t=rad(a),c=Math.cos(t),s=Math.sin(t);
- return info(axes("vˣ","vʸ")+arrow(p(0,0),p(c,s),green)+arrow(p(0,0),p(-s,c),green)+arrow(p(0,0),p(1,.5)), "青の矢印は同じ。回した基底での成分は ("+fmt(c+.5*s)+", "+fmt(-s+.5*c)+")。","<i>v</i> = <i>v</i>¹<i>e</i>₁ + <i>v</i>²<i>e</i>₂");}],
+ const u=c+.5*s,v=-s+.5*c;
+ const feet=[p(u*c,u*s),p(-v*s,v*c)];
+ const guides=feet.map(foot=>line(p(1,.5),foot,green,1.4,"4 3")+line(p(0,0),foot,green,1,"3 3")+dot(foot,green)).join("");
+ return info(axes("vˣ","vʸ")+'<g data-feet>'+guides+'</g>'+arrow(p(0,0),p(c,s),green)+arrow(p(0,0),p(-s,c),green)+arrow(p(0,0),p(1,.5)), "青の矢印は同じ。回した基底での成分は ("+fmt(c+.5*s)+", "+fmt(-s+.5*c)+")。","<i>v</i> = <i>v</i>¹<i>e</i>₁ + <i>v</i>²<i>e</i>₂");}],
 ["ベクトル場・流れ・Lie括弧","青は <span class=\"inline-math\" data-tex=\"X\">X</span> を先に、赤は <span class=\"inline-math\" data-tex=\"Y\">Y</span> を先に行う。<span class=\"inline-math\" data-tex=\"X\">X</span> は右への移動、<span class=\"inline-math\" data-tex=\"Y\">Y</span> は今いる <span class=\"inline-math\" data-tex=\"x\">x</span> 座標に応じた上下の移動。どちらも原点から始め、それぞれの操作を時間 <span class=\"inline-math\" data-tex=\"h\">h</span> だけ行う。","各流れの時間 <span class=\"inline-math\" data-tex=\"h\">h</span>",.05,1.2,.05,.65,h=>{
  const left=[35,170],right=[210,170],dx=86*h,dy=65*h*h;
  const B=[left[0]+dx,170],C=[B[0],170-dy],E=[right[0]+dx,170];
@@ -177,7 +187,9 @@ const topics=[
  table(["経路","終点 x","終点 y"],[["青：X → Y",fmt(h),fmt(h*h)],["赤：Y → X",fmt(h),fmt(0)]])+bracketFigure(h));}],
 ["双対空間・余ベクトル","縦の線は関数 <span class=\"inline-math\" data-tex=\"f = x\">f = x</span> の等高線。矢印を回して、余ベクトル df が返す値を見る。","矢印の角度",0,360,1,30,a=>{
  const t=rad(a);
- return info([-2,-1,0,1,2].map(x=>line(p(x,-1.4),p(x,1.4))+label(p(x,0)[0]-6,231,String(x))).join("")+arrow(p(0,0),p(Math.cos(t),Math.sin(t))),"右向きで正、左向きで負、等高線と平行ならゼロ。現在の値は "+fmt(Math.cos(t))+"。","d<i>f</i>(<i>v</i>) = d<i>x</i>(<i>v</i>) = cos θ");}],
+ const tip=p(Math.cos(t),Math.sin(t)),foot=p(Math.cos(t),0);
+ const projection='<g data-projection>'+line(tip,foot,green,1.3,"4 3")+line(p(0,0),foot,green,5)+dot(foot,green)+'</g>';
+ return info([-2,-1,0,1,2].map(x=>line(p(x,-1.4),p(x,1.4))+label(p(x,0)[0]-6,231,String(x))).join("")+projection+arrow(p(0,0),tip),"右向きで正、左向きで負、等高線と平行ならゼロ。現在の値は "+fmt(Math.cos(t))+"。","d<i>f</i>(<i>v</i>) = d<i>x</i>(<i>v</i>) = cos θ");}],
 ["テンソル・縮約","同じ対称な双線形形式を、回転する正規直交基底で表示する。楕円はその形式の等値線。","基底の回転角",0,180,1,35,a=>{
  const c=Math.cos(rad(a)),s=Math.sin(rad(a)),u=2*c*c+s*s,w=2*s*s+c*c,v=-s*c;
  return info(axes("vˣ","vʸ")+ellipse(180,120,65/Math.sqrt(2),65,blue)+arrow(p(0,0),p(c,s),green)+arrow(p(0,0),p(-s,c),green),"成分は変わるが、この正規直交基底での対角成分の和は 3。","tr <i>A</i> = "+fmt(u)+" + "+fmt(w)+" = 3","<h3>回転後の行列 A′</h3>"+table(["成分","1","2"],[["1",fmt(u),fmt(v)],["2",fmt(v),fmt(w)]]));}],
@@ -201,7 +213,10 @@ const topics=[
  return info(transportLoop(a),"この向きに一周すると、平行移動した矢印は回る。この球面三角形では回転角をラジアンで測ると囲んだ面積に等しい。","面積 = "+fmt(t)+"　　回転角 = "+a+"°");}],
 ["測地線偏差・Jacobi 場","単位球の赤道から北へ進む近接した二本の経線。下の線分は、赤道での微小間隔を1としたときの間隔の比。","進んだ角度",0,90,1,40,a=>{
  const t=rad(a),w=52*Math.cos(t);
- return info(ellipse(180,105,81,81)+trace(z=>[180-52*Math.cos(z*Math.PI/2),105-81*Math.sin(z*Math.PI/2)],blue)+trace(z=>[180+52*Math.cos(z*Math.PI/2),105-81*Math.sin(z*Math.PI/2)],blue)+dot([180-w,105-81*Math.sin(t)])+dot([180+w,105-81*Math.sin(t)])+line([180-w,207],[180+w,207],red,3),"赤道での微小な間隔を 1 とすると、一次近似での比は "+fmt(Math.cos(t))+"。北極で経線は合流する。","<i>j</i>(<i>s</i>)/<i>j</i>(0) = cos <i>s</i>");}],
+ return info(ellipse(180,105,81,81)+trace(z=>[180-52*Math.cos(z*Math.PI/2),105-81*Math.sin(z*Math.PI/2)],blue)+trace(z=>[180+52*Math.cos(z*Math.PI/2),105-81*Math.sin(z*Math.PI/2)],blue)+
+   line([128,207],[232,207],gray,1.5,"3 3")+
+   [-1,1].map(i=>line([180+i*w,105-81*Math.sin(t)],[180+i*w,207],gray,1,"3 3")).join("")+
+   dot([180-w,105-81*Math.sin(t)])+dot([180+w,105-81*Math.sin(t)])+line([180-w,207],[180+w,207],red,3),"赤道での微小な間隔を 1 とすると、一次近似での比は "+fmt(Math.cos(t))+"。北極で経線は合流する。","<i>j</i>(<i>s</i>)/<i>j</i>(0) = cos <i>s</i>");}],
 ["断面曲率・Gauss 曲率","北極 <span class=\"inline-math\" data-tex=\"P\">P</span> を中心に、球面上で距離 <span class=\"inline-math\" data-tex=\"r\">r</span> だけ離れた点を集める。緑の弧は球面に沿って測る半径、青い輪はその距離にある点の集合。下の線分で、同じ半径の平面の円と周長を比べる。","測地半径 <span class=\"inline-math\" data-tex=\"r\">r</span>",.1,1.5,.05,.9,r=>{
  const s=Math.sin(r);
  return info(sphereCircle(r),"球上の周長は "+fmt(2*Math.PI*s)+"、平面では "+fmt(2*Math.PI*r)+"。球上のほうが短い。","<i>L</i><sub>球</sub> = 2π sin <i>r</i>　　<i>L</i><sub>平面</sub> = 2π<i>r</i>",'<p>同じ測地半径での周長を比較する。</p><svg viewBox="0 0 360 125" role="img" aria-label="単位球と平面での測地円の周長を比較">'+label(25,26,"単位球")+line([25,42],[25+195*s,42],blue,5)+label(25,77,"平面")+line([25,93],[25+195*r,93],green,5)+'</svg><div class="figure-legend" role="group" aria-label="図の凡例"><strong>凡例</strong><ul><li><span class="figure-key " style="--key:var(--blue)" aria-hidden="true"></span><span>単位球上の周長</span></li><li><span class="figure-key " style="--key:var(--green)" aria-hidden="true"></span><span>平面上の周長</span></li></ul></div><p><a href="../surface-curvature/">法曲率と Gauss 曲率の断面図を開く</a></p>');}],
@@ -312,7 +327,57 @@ a=>"<i>j</i>(<i>s</i>) = cos("+a+"π/180) ≈ "+fmt(Math.cos(rad(a)))+"　　<i>
 r=>"Δ<i>L</i> = 2π("+fmt(r)+" − sin "+fmt(r)+") ≈ "+fmt(2*Math.PI*(r-Math.sin(r))),
 k=>"Ric(<i>u</i>,<i>u</i>) = −[0.6 − 0.3 + ("+fmt(k)+")] ≈ "+fmt(-(.3+k)),
 q=>"<i>R</i> = −("+fmt(q)+") + 1 + 2 + 0 ≈ "+fmt(3-q)+"　　<i>G</i>₀₀ = "+fmt(q)+" + ½ × "+fmt(3-q)+" ≈ "+fmt(q+(3-q)/2),
-t=>"<i>r</i><sub>横</sub> = 1 + τ²/2 ≈ "+fmt(1+t*t/2)+"　　<i>r</i><sub>縦</sub> = 1 − τ²/2 ≈ "+fmt(1-t*t/2)];
+t=>"<i>r</i><sub>横</sub> = 1 + "+fmt(t)+"²/2 ≈ "+fmt(1+t*t/2)+"　　<i>r</i><sub>縦</sub> = 1 − "+fmt(t)+"²/2 ≈ "+fmt(1-t*t/2)];
+
+// Show the current inputs before rounded outputs. Keep long vector calculations on separate lines.
+const liveMath = {
+  0: h => String.raw`\begin{aligned}
+  \frac{\Delta y}{h}&=\frac{${fmt(h)}^2/2-0}{${fmt(h)}}=\frac{${fmt(h)}}{2}\\
+   &=${fmt(h/2)} \xrightarrow{h\to0} 0,\\
+  \frac{\Delta\gamma}{h}&=(1,${fmt(h/2)})\to (1,0).
+  \end{aligned}`,
+  1: a => {
+    const c=Math.cos(rad(a)),s=Math.sin(rad(a));
+    return String.raw`\begin{aligned}
+    c&=\cos ${a}^\circ\approx${fmt(c)},\\
+    s&=\sin ${a}^\circ\approx${fmt(s)},\\
+    v'_1&=c+0.5s \approx${fmt(c+.5*s)},\\
+    v'_2&=-s+0.5c \approx${fmt(-s+.5*c)}.
+    \end{aligned}`;
+  },
+  2: h => String.raw`\begin{aligned}
+  \Delta y&=${fmt(h)}\times${fmt(h)}-0\\
+     &=${(h*h).toFixed(4)},\\
+  \frac{\Delta y}{h^2}&=\frac{${(h*h).toFixed(4)}}{${fmt(h)}^2}=1.
+  \end{aligned}`,
+  4: a => {
+    const c=Math.cos(rad(a)),s=Math.sin(rad(a));
+    return String.raw`\begin{aligned}
+    c&=\cos ${a}^\circ\approx${fmt(c)},\\
+    s&=\sin ${a}^\circ\approx${fmt(s)},\\
+    A'_{11}&=2c^2+s^2 \approx${fmt(2*c*c+s*s)},\\
+    A'_{22}&=2s^2+c^2 \approx${fmt(2*s*s+c*c)},\\
+    A'_{12}&=-2cs+sc \approx${fmt(-s*c)},\\
+    \operatorname{tr} A'&=3(c^2+s^2)=3.
+    \end{aligned}`;
+  },
+  8: a => String.raw`\begin{aligned}
+    V&=(0.7,0.3),\\
+    \dot\gamma&=(-\sin ${a}^\circ,\cos ${a}^\circ)\\
+    &\approx(${fmt(-Math.sin(rad(a)))},${fmt(Math.cos(rad(a)))}).
+    \end{aligned}`,
+  12: r => String.raw`\begin{aligned}
+    L_{\text{球}}&=2\pi\sin ${fmt(r)}\approx${fmt(2*Math.PI*Math.sin(r))},\\
+    L_{\text{平面}}&=2\pi\times ${fmt(r)}\approx${fmt(2*Math.PI*r)},\\
+    \Delta L&=L_{\text{平面}}-L_{\text{球}}\\
+    &=2\pi(r-\sin r)\approx ${(2*Math.PI*(r-Math.sin(r))).toFixed(4)}.
+    \end{aligned}`,
+  15: t => String.raw`\begin{aligned}
+    \frac{\tau^2}2&=\frac{${fmt(t)}^2}2\approx ${(t*t/2).toFixed(5)},\\
+    r_{\text{横}}&\approx1+\tau^2/2\approx${fmt(1+t*t/2)},\\
+    r_{\text{縦}}&\approx1-\tau^2/2\approx${fmt(1-t*t/2)}.
+    \end{aligned}`
+};
 
 const identityTex = ["v=\\dot\\gamma(0)\\in T_PM,\\quad v(f)=\\left.\\frac{d}{dt}f(\\gamma(t))\\right|_{t=0}","v=\\sum_i v^i\\partial_i,\\qquad v'=Q^\\mathsf{T}v","[X,Y](f)=X(Yf)-Y(Xf)","\\mathrm{d}f_p(v)=\\sum_i(\\partial_i f)(p)v^i","A'=Q^\\mathsf{T}AQ,\\qquad \\operatorname{tr}_g A=g^{ij}A_{ij}","\\begin{aligned}g_{\\mu\\nu}&=g(e_\\mu,e_\\nu)\\\\ (g_{\\mu\\nu})&=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix}\\quad (t,x)\\\\ g(u,v)&=-u^t v^t+u^x v^x\\end{aligned}","\\nabla_X(fY)=X(f)Y+f\\nabla_XY","\\begin{aligned}T(X,Y)&=\\nabla_XY-\\nabla_YX-[X,Y]\\\\ \\Gamma^i{}_{jk}&=\\tfrac12g^{i\\ell}(\\partial_jg_{k\\ell}+\\partial_kg_{j\\ell}-\\partial_\\ell g_{jk})\\end{aligned}","\\frac{\\mathrm{D}V^i}{\\mathrm{d}t}=\\frac{\\mathrm{d}V^i}{\\mathrm{d}t}+\\Gamma^i{}_{jk}\\dot\\gamma^j V^k=0","\\nabla_{\\dot\\gamma}\\dot\\gamma=0,\\qquad \\ddot\\gamma^i+\\Gamma^i{}_{jk}\\dot\\gamma^j\\dot\\gamma^k=0","R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z","\\frac{\\mathrm{D}^2J}{\\mathrm{d}s^2}=R(\\dot\\gamma,J)\\dot\\gamma","K(u,v)=\\frac{g(R(u,v)v,u)}{g(u,u)g(v,v)-g(u,v)^2}","\\operatorname{Ric}_{\\sigma\\nu}=R^\\rho{}_{\\sigma\\rho\\nu}","\\begin{aligned}R&=g^{\\mu\\nu}\\operatorname{Ric}_{\\mu\\nu}\\\\ G_{\\mu\\nu}&=\\operatorname{Ric}_{\\mu\\nu}-\\tfrac12 Rg_{\\mu\\nu}\\end{aligned}","C^\\rho{}_{\\sigma\\rho\\nu}=0,\\qquad \\operatorname{Ric}=0\\ \\Longrightarrow\\ C=R_{\\mathrm{Riemann}}"];
 const texTokens = {
@@ -386,7 +451,7 @@ function draw(){
  if (current === 13 || current === 15) get("extra").innerHTML += '<h3>粒子群の二つの断面</h3><p>初期の相対速度をゼロとし、方向別の加速度から短時間後の形を近似する。'+(current===13?" 図では経過時間を 0.5 に固定する。":"") + '</p><svg viewBox="0 0 360 190" role="img" aria-label="初期形状と変形後の粒子群の直交二断面">'+tidalShape(x,current===15)+'</svg><div class="figure-legend" role="group" aria-label="図の凡例"><strong>凡例</strong><ul><li><span class="figure-key " style="--key:var(--muted)" aria-hidden="true"></span><span>粒子群の初期断面</span></li><li><span class="figure-key " style="--key:var(--blue)" aria-hidden="true"></span><span>短時間後の断面</span></li></ul></div>';
  if (current === 2) displayEquation("bracket-operator","Yf = x → X(Yf) = 1<br>Xf = 0 → Y(Xf) = 0<br>[X,Y]f = 1 − 0 = 1","\\begin{aligned}Yf&=x\\,\\partial_y y=x,& X(Yf)&=\\partial_x x=1,\\\\ Xf&=\\partial_x y=0,& Y(Xf)&=x\\,\\partial_y 0=0,\\\\ [X,Y]f&=X(Yf)-Y(Xf)=1-0=1.\\end{aligned}");
  showBasisMatrices(x);
- if (current !== 5) displayEquation("calculation",calculations[current](x));
+ if (current !== 5) displayEquation("calculation",calculations[current](x),liveMath[current]?.(x));
 }
 const workedSteps = [
   [
@@ -402,7 +467,7 @@ const workedSteps = [
   [
     "二つの流れの順序を入れ替える",
     "<span class=\"inline-math\" data-tex=\"\\Phi\">Φ</span> は指定したベクトル場に沿って時間 <span class=\"inline-math\" data-tex=\"h\">h</span> だけ進める写像。合成は右から適用する。<span class=\"inline-math\" data-tex=\"Y\">Y</span> の上下方向の速さは、その時点の <span class=\"inline-math\" data-tex=\"x\">x</span> 座標で決まる。関数 f は二回連続微分できるとします。最後の引き算では、混合偏微分が等しいので x の掛かった項が消えます。",
-    "\\begin{aligned}\\Phi_X^h(x,y)&=(x+h,y),\\\\\\Phi_Y^h(x,y)&=(x,y+hx),\\\\\\Phi_Y^h(h,0)&=(h,0+h\\cdot h),\\\\\\Phi_X^h(0,0)&=(h,0).\\\\X(Yf)&=\\partial_x(x\\partial_y f)\\\\&=\\partial_y f+x\\partial_x\\partial_y f,\\\\Y(Xf)&=x\\partial_y\\partial_x f,\\\\[X,Y]f&=X(Yf)-Y(Xf)\\\\&=\\partial_y f.\\end{aligned}"
+    "\\begin{aligned}\\Phi_X^h(x,y)&=(x+h,y),\\\\\\Phi_Y^h(x,y)&=(x,y+hx),\\\\\\Phi_Y^h(h,0)&=(h,0+h\\cdot h),\\\\\\Phi_X^h(0,0)&=(h,0).\\\\X(Yf)&=\\partial_x(x\\partial_y f)\\\\&=\\partial_y f+x\\partial_x\\partial_y f,\\\\Y(Xf)&=x\\partial_y\\partial_x f,\\\\{}[X,Y]f&=X(Yf)-Y(Xf)\\\\&=\\partial_y f.\\end{aligned}"
   ],
   [
     "余ベクトルは矢印に数を返す",
@@ -447,7 +512,7 @@ const workedSteps = [
   [
     "測地線の間隔がどう変わるか",
     "弧長 <span class=\"inline-math\" data-tex=\"s\">s</span> を赤道から測る。<span class=\"inline-math\" data-tex=\"j\">j</span> は近接する経線の隔たりを初期値で割った、平行な横方向基底での成分。北極に近づくと <span class=\"inline-math\" data-tex=\"j\">j</span> がゼロに向かう。方程式の一般解で余弦と正弦に掛かる定数を A、B とし、赤道での二つの条件から決めます。",
-    "\\begin{aligned}j''+j&=0,\\qquad j(0)=1,\\quad j'(0)=0,\\\\ j(s)&=A\\cos s+B\\sin s,\\\\j(0)&=A=1,\\\\j\\prime(s)&=-A\\sin s+B\\cos s,\\\\j\\prime(0)&=B=0,\\\\j(s)&=\\cos s,\\quad j''(s)=-\\cos s.\\end{aligned}"
+    "\\begin{aligned}j''+j&=0,\\qquad j(0)=1,\\quad j'(0)=0,\\\\ j(s)&=A\\cos s+B\\sin s,\\\\j(0)&=A=1,\\\\j'(s)&=-A\\sin s+B\\cos s,\\\\j'(0)&=B=0,\\\\j(s)&=\\cos s,\\quad j''(s)=-\\cos s.\\end{aligned}"
   ],
   [
     "測地円の周長に現れる曲率",

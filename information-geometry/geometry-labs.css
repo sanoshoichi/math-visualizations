@@ -199,3 +199,24 @@
   height: .875rem;
   margin: 0;
 }
+
+.geometry-lab :is([data-projection-points], [data-projection-work], [data-path-readout],
+  [data-metric-values], [data-reading], [data-values], [data-normal-peak]), .kl-pair {
+  white-space:pre-line;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  font-size:.91rem;
+  line-height:1.75;
+  text-align:left;
+}
+.probability-shares { max-width:24rem; margin:1rem auto; }
+.probability-shares [data-share] {display:grid;grid-template-columns:2em 1fr 3em;gap:.5em;align-items:center;font-variant-numeric:tabular-nums}
+.probability-shares [data-share] div {height:.65em;background:var(--line)}
+.probability-shares [data-share] span {display:block;height:100%;background:var(--blue)}
+.probability-shares [data-share]:last-child span {background:var(--gold)}
+.kl-opposite {margin:.65rem 0;border-top:1px solid var(--line)}
+.kl-opposite p {margin:.5rem 0}
+.kl-opposite button, .comparison-button {
+  color:var(--ink);border:1px solid var(--blue);cursor:pointer;max-width:100%;
+  font:inherit;font-size:.88rem;white-space:normal;padding:.4rem .7rem;border-radius:.4rem;
+}

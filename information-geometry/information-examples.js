@@ -30,7 +30,7 @@
     const outputs = [...host.querySelectorAll('output')];
     function refresh() {
       const values = sliders.map(slider => slider.valueAsNumber);
-      values.forEach((value, i) => { outputs[i].value = value.toFixed(2); });
+      values.forEach((value, i) => { outputs[i].value = value.toFixed(sliders[i].step === '0.005' ? 3 : 2); });
       render(...values);
     }
     sliders.forEach(slider => slider.addEventListener('input', refresh));
@@ -75,7 +75,13 @@
     }
     point(pathsSvg, at(-1,1), ink, 'P', -6, 16);
     point(pathsSvg, at(1,1), ink, 'Q', -4, 16);
-    pathsReadout.textContent = '標準偏差　' + geodesics.map(({name, sigma}) => name + ' ' + sigma(mean).toFixed(3)).join(' ／ ');
+    const mu2 = '(' + mean.toFixed(2) + ')²';
+    pathsReadout.textContent = [
+      '指数接続　σ = 1',
+      'フィッシャー計量　σ = √(1.5 − ' + mu2 + '/2) ≈ ' + geodesics[2].sigma(mean).toFixed(3),
+      '混合接続　σ = √(2 − ' + mu2 + ') ≈ ' + geodesics[1].sigma(mean).toFixed(3),
+      '隣り合う分散の差はどちらも (1 − ' + mu2 + ')/2 = ' + ((1-mean*mean)/2).toFixed(5)
+    ].join('\n');
   });
 
   const lab = document.getElementById('projection-lab');
@@ -86,6 +92,13 @@
   const kl = (first, second) => first.reduce((sum, p, i) => sum + p * Math.log(p / second[i]), 0);
   const tuple = probabilities => '(' + probabilities.map(value => value.toFixed(5)).join(', ') + ')';
 
+  const share = document.getElementById('projection-candidate');
+  lab.querySelector('[data-match-optimum]')?.addEventListener('click', () => {
+    if (!share) return;
+    share.value = '0.375';
+    share.dispatchEvent(new Event('input', {bubbles: true}));
+  });
+
   bindSliders(lab.closest('section'), (r, a2Share) => {
     const remaining = 1 - r;
     const candidate = [r, remaining * a2Share, remaining * (1 - a2Share)];
@@ -95,9 +108,15 @@
     mark(svg, 'text', {x: 253, y: 218}, 'P(A₁)');
     mark(svg, 'text', {x: 14, y: 25}, 'P(A₂)');
     drawLine(svg, [[r,0], [r,remaining]].map(coordinates), muted, 2, '5 4');
-    point(svg, coordinates(candidate), gold, 'Q', 9, -8);
-    point(svg, coordinates(optimum), blue, 'Q*', -25, 15, true);
-    point(svg, coordinates(target), ink, 'P', -15, -11);
+    // Draw nested shapes so the minimum remains legible even when Q = Q* = P.
+    const [x, y] = coordinates(candidate);
+    const [u, v] = coordinates(optimum);
+    const [tx, ty] = coordinates(target);
+    point(svg, [u, v], blue, 'Q*', 10, 15, true);
+    mark(svg, 'circle', {cx:tx, cy:ty, r:3.4, fill:ink});
+    mark(svg, 'text', {x:tx-25, y:ty-10}, 'P');
+    mark(svg, 'circle', {cx:x, cy:y, r:7.5, fill:'none', stroke:gold, 'stroke-width':2.5});
+    mark(svg, 'text', {x:x+10, y:y-8}, 'Q');
 
     const minimum = kl(optimum, target);
     const move = kl(candidate, optimum);
@@ -105,6 +124,22 @@
     for (const [key, value] of Object.entries(values)) {
       lab.querySelector('[data-kl="' + key + '"]').textContent = Math.max(0, value).toFixed(6);
     }
-    readout.textContent = '候補 Q ' + tuple(candidate) + '　最小点 Q* ' + tuple(optimum);
+    const h = remaining.toFixed(2), a = a2Share.toFixed(3), b = (1-a2Share).toFixed(3);
+    const fixed = r.toFixed(2);
+    readout.textContent = [
+      'q = (1 − ' + fixed + ') × ' + a + ' = ' + candidate[1].toFixed(5),
+      '候補 Q ' + tuple(candidate),
+      '最小点 Q* ' + tuple(optimum),
+      a2Share === .375 ? (r === .20 ? 'Q = Q* = P。損失はゼロです。' :
+        'Q = Q*。配分による上乗せだけが消えました。') :
+        (r === .20 ? 'Q* = P。配分を直せば損失はすべて消えます。' : '残りを 3 : 5 に分けると、候補の輪が最小点に重なります。')
+    ].join('\n');
+    const work = lab.querySelector('[data-projection-work]');
+    if (work) work.textContent = [
+      '制約で決まる最小値（nat）',
+      fixed + ' log(' + fixed + '/0.20) + ' + h + ' log(' + h + '/0.80) ≈ ' + Math.max(0, minimum).toFixed(6),
+      '配分による上乗せ（nat）',
+      h + ' × [' + a + ' log(' + a + '/0.375) + ' + b + ' log(' + b + '/0.625)] ≈ ' + Math.max(0, move).toFixed(6)
+    ].join('\n');
   });
 })();

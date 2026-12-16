@@ -99,6 +99,19 @@
       '(ẋ, ẏ) = v(cos θ, sin θ)',
       '≈ 1 × (cos(' + last + '), sin(' + last + ')) ≈ (' + fixed(vx) + ', ' + fixed(vy) + ')'
     ].join('\n');
+    if (get("[data-speed-dot]")) {
+      const tipX = 80 + 54*vx, tipY = 91 - 54*vy;
+      get("[data-speed-legs]").setAttribute("d","M80 91 H"+tipX+" V"+tipY);
+      get("[data-speed-radius]").setAttribute("d","M80 91 L"+tipX+" "+tipY);
+      get("[data-speed-dot]").setAttribute("cx",tipX);
+      get("[data-speed-dot]").setAttribute("cy",tipY);
+      get("[data-speed-norm]").textContent = [
+        "床の (ẋ, ẏ) = (cos θ, sin θ)",
+        "θ = "+heading.value+" × π/180 + "+turn+" × "+fixed(t)+" ≈ "+last+" rad",
+        "(ẋ, ẏ) ≈ ("+fixed(vx)+", "+fixed(vy)+") m/s",
+        "速さ² = cos²θ + sin²θ = 1² + 0² = 1 (m/s)²"
+      ].join("\n");
+    }
     get("[data-body-omega]").textContent = fixed(w);
     get("#twist-world-title").textContent = "床での車体原点 (" + fixed(p.x) + ", " + fixed(p.y) + ") m、速度 (" + fixed(vx) + ", " + fixed(vy) + ") m/s";
   }

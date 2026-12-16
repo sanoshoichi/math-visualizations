@@ -38,7 +38,7 @@
     readout('coin-p', prob);
     readout('coin-k', k + '回');
     const width = (right-left)/(n+1), x = j => left+width*(j+.5);
-    let mass = axes(.5, x, n, k), steps = axes(1, x, n, k);
+    let mass = axes(1, x, n, k), steps = axes(1, x, n, k);
     let sum = 0, choose = 1, previous = 0, exact, cumulative, coefficient;
     steps += curve('M'+left+' '+bottom+'H'+x(0));
     for (let j = 0; j <= n; j++) {
@@ -52,22 +52,27 @@
       sum = j === n ? 1 : sum + value;
       if (j === k) cumulative = sum;
       const cls = j < k ? 'mass' : j === k ? 'current' : 'later';
-      const height = bottom-y(value,.5);
-      mass += '<rect class="'+cls+'" x="'+(x(j)-10)+'" y="'+y(value,.5)+'" width="20" height="'+height+'"/>';
+      const height = bottom-y(value);
+      mass += '<rect class="'+cls+'" x="'+(x(j)-10)+'" y="'+y(value)+'" width="20" height="'+height+'"/>';
       steps += curve('M'+x(j)+' '+y(sum)+'H'+(j === n ? right : x(j+1)));
       steps += '<circle cx="'+x(j)+'" cy="'+y(sum)+'" r="2.6" fill="var(--blue)"/>';
     }
     steps += line(x(k), bottom, x(k), y(cumulative), 'guide');
-    steps += line(x(k), y(previous), x(k), y(cumulative), 'current') + point(x(k), y(cumulative));
+    // Same scale in both panels: a bar is exactly as tall as its CDF jump.
+    steps += line(x(k), y(previous), x(k), y(cumulative), 'current');
+    steps += '<circle cx="'+x(k)+'" cy="'+y(previous)+'" r="3.5" stroke="var(--gold)" fill="var(--paper)" stroke-width="1.5"/>';
+    steps += point(x(k), y(cumulative));
     byId('mass').innerHTML = mass;
     byId('step').innerHTML = steps;
     byId('mass-value').value = 'P(X = '+k+') ≈ '+fmt(exact);
     byId('step-value').value = 'P(X ≤ '+k+') ≈ '+fmt(cumulative);
     byId('mass').setAttribute('aria-label', '表の回数ごとの確率。'+k+'回の棒の高さは約'+fmt(exact));
     byId('step').setAttribute('aria-label', '累積分布関数。'+k+'回までの合計は約'+fmt(cumulative));
+    const change = y(previous)-y(cumulative) < 9
+      ? '<p>段差が小さく、○と●が重なります。増えた分は上の P(X = '+k+') です。</p>' : '';
     byId('coin-work').innerHTML =
       '<p>P(X = '+k+') = '+coefficient+' × '+prob+'<sup>'+k+'</sup> × '+q+'<sup>'+(n-k)+'</sup> ≈ '+fmt(exact)+'</p>'+
-      '<p>F('+k+') = F('+(k-1)+') + P(X = '+k+')<br>≈ '+fmt(previous)+' + '+fmt(exact)+' ≈ '+fmt(cumulative)+'</p>';
+      '<p>F('+k+') = F('+(k-1)+') + P(X = '+k+')<br>≈ '+fmt(previous)+' + '+fmt(exact)+' ≈ '+fmt(cumulative)+'</p>'+change;
   }
 
   function wait() {
@@ -86,7 +91,8 @@
     const mark = h => line(x(time), bottom, x(time), h, 'guide')+point(x(time), h);
     byId('density').innerHTML = axes(2,x,4,time)+'<path class="area" d="'+area+'"/>'+
       curve(path(density,2,4))+mark(y(density(time),2));
-    byId('cdf').innerHTML = axes(1,x,4,time)+curve(path(cdf,1,4))+mark(y(cdf(time)));
+    byId('cdf').innerHTML = axes(1,x,4,time)+curve(path(cdf,1,4))+
+      line(left, y(cdf(time)), x(time), y(cdf(time)), 'guide')+mark(y(cdf(time)));
     byId('density-value').value = 'f('+t+') ≈ '+fmt(density(time));
     byId('cdf-value').value = 'F('+t+') ≈ '+fmt(cdf(time));
     byId('density').setAttribute('aria-label', t+'分の密度は約'+fmt(density(time))+'毎分');
@@ -95,6 +101,43 @@
     byId('wait-work').innerHTML =
       '<p>f('+t+') = '+r+' × '+power+' ≈ '+fmt(density(time))+'（1/分）</p>'+
       '<p>F('+t+') = 1 − '+power+' ≈ '+fmt(cdf(time))+'</p>';
+  }
+
+  // Stretch only the surviving part of the first strip to a unit interval.
+  const cohort = document.querySelector('#hazard .survivor');
+  const elapsed = cohort?.querySelector('input');
+  function zoom() {
+    const start = Number(elapsed.value);
+    const t = start.toFixed(1), end = (start+1).toFixed(1);
+    const remaining = Math.exp(-start), later = Math.exp(-start-1);
+    const next = remaining-later, ratio = next/remaining;
+    const percent = p => (100*p).toFixed(2)+'%';
+    cohort.querySelector('strong').textContent = t+'分';
+    elapsed.setAttribute('aria-valuetext', t+'分');
+    const strip = (at, height, share, color, cls) =>
+      '<rect x="'+at+'" y="'+height+'" width="'+320*share+'" height="25" fill="'+color+'" class="'+cls+'"/>';
+    const axis = q => 10+320*q;
+    const svg = cohort.querySelector('svg');
+    svg.innerHTML =
+      label(10, 16, '最初の全体：未到着 '+percent(remaining), 'start')+
+      strip(10, 24, 1-remaining, 'var(--line)', 'arrived')+
+      strip(axis(1-remaining), 24, next, 'var(--gold)', 'next')+
+      strip(axis(1-later), 24, later, 'var(--blue)', 'future')+
+      line(axis(1-remaining),49,10,78,'guide')+line(330,49,330,78,'guide')+
+      strip(10,78,ratio,'var(--gold)','conditional')+
+      strip(axis(ratio),78,1-ratio,'var(--blue)','residual')+
+      label(axis(ratio/2),96,'次の1分 '+percent(ratio),'middle','inside')+
+      label(axis((1+ratio)/2),96,percent(1-ratio),'middle','inside')+
+      label(10,124,'未到着の分だけで100%','start');
+    svg.setAttribute('aria-label', t+'分後に未到着の'+percent(remaining)+'のうち、次の1分に到着する割合は'+percent(ratio));
+    cohort.querySelector('.substitution').innerHTML =
+      '<p>未到着 S('+t+') = e<sup>−'+t+'</sup> ≈ '+fmt(remaining)+'</p>'+
+      '<p>上の金色：S('+t+') − S('+end+')<br>= e<sup>−'+t+'</sup> − e<sup>−'+end+'</sup> ≈ '+fmt(next)+'</p>'+
+      '<p>下の金色：(e<sup>−'+t+'</sup> − e<sup>−'+end+'</sup>) / e<sup>−'+t+'</sup><br>= 1 − e<sup>−1</sup> ≈ '+percent(ratio)+'</p>';
+  }
+  if (elapsed) {
+    elapsed.addEventListener('input', zoom);
+    zoom();
   }
 
   for (const id of ['coin-p', 'coin-k']) byId(id).addEventListener('input', coin);

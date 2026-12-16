@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>特殊相対性理論 — 二つの発光の時空図</title>
   <meta name="description" content="地上と列車の軸を同じ時空図に重ね、速度を変えて二つの発光の位置差・時刻差を比べる。">
-  <link rel="stylesheet" href="../../assets/lesson.css?v=walk1">
+  <link rel="stylesheet" href="../../assets/lesson.css?v=626463f85f">
   <link rel="stylesheet" href="../../assets/figure-theme.css?v=steps">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
   <link rel="stylesheet" href="../../assets/math-layout.css">
-  <link rel="stylesheet" href="spacetime.css">
+  <link rel="stylesheet" href="spacetime.css?v=cd6f88ba7a">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../assets/lesson.js"></script>
-  <script defer src="spacetime.js"></script>
+  <script defer src="spacetime.js?v=a5e0a649ca"></script>
 </head>
 <body>
 <main>
-  <nav aria-label="学習ページ"><a href="../../">数学の可視化一覧</a></nav>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">相対性理論</a></nav>
+
   <h1>特殊相対性理論</h1>
   <p class="lead">地上と列車で、二つのランプが光る順番を比べる。</p>
   <p>地上を慣性系 <var>S</var>、右へ走る列車を慣性系 <var>S′</var> とする。両系の原点がすれ違う点を <var>O</var> とし、そのとき両方の原点の時計をゼロに合わせる。各系では、離れた場所に置いた時計も、その系の中で同期してある。</p>
@@ -28,8 +29,10 @@
 
   <section id="boost">
     <h2>地上と列車の軸を一枚に重ねる</h2>
-    <p>横軸は地上での位置 <var>x</var>、縦軸は地上での時刻に光速を掛けた <var>ct</var>。どちらも光秒で描く。列車の速さ <span class="inline-math" data-tex="\beta=v/c">β = v/c</span> を変えると、青い軸と補助線が動く。二つの発光点は同じ場所に残る。</p>
+    <p>光は 1 秒で 1 光秒進む。横軸は地上での位置 <var>x</var>、縦軸は地上での時刻に光速を掛けた <var>ct</var>。どちらも光秒で描く。列車の速さ <span class="inline-math" data-tex="\beta=v/c">β = v/c</span> を変えると、青い軸と補助線が動く。二つの発光点は同じ場所に残る。</p>
 
+    <p>まず、列車で F と同時の出来事を結ぶ青い直線を見よう。地上の図では、この線の<b>上側なら F より後、下側なら F より前</b>だ。速度を 0 から上げると、この線が E を追い越す。発光の順番はどうなるだろう？</p>
+    <div class="boost-interactive">
     <div class="boost-controls">
       <label for="speed">列車の速さ <var>β</var> = <output id="speed-value" for="speed">0.600</output></label>
       <input id="speed" type="range" min="0" max="0.8" step="any" value="0.6">
@@ -37,6 +40,7 @@
         <button type="button" id="simultaneous-speed">同時になる速さに合わせる</button>
         <button type="button" id="example-speed"><var>β</var> = 0.60 に戻す</button>
       </div>
+      <p id="event-order" role="status">列車では E が F より 0.50 秒先に光る。</p>
     </div>
 
     <figure class="boost-figure">
@@ -44,6 +48,7 @@
       <figcaption id="plot-legend">
         <span><i class="ground-key" aria-hidden="true"></i> 地上 <var>S</var> の差</span>
         <span><i class="train-key" aria-hidden="true"></i> 列車 <var>S′</var> の差</span>
+        <span id="plot-reading"></span>
       </figcaption>
     </figure>
 
@@ -58,23 +63,41 @@
         <tr><th scope="row">時刻差</th><td>+1.25</td><td id="delta-t">−0.50</td></tr>
       </tbody>
     </table>
-<div id="boost-work" aria-label="現在の速さでの計算"><p id="factor-work"></p><p id="f-work"></p><p id="e-work"></p><p id="difference-work"></p></div>
-    <p class="reading" id="event-order" role="status">列車では <var>E</var> が <var>F</var> より 0.50 秒先に光る。</p>
-
+    </div>
+    <p>列車での発光の順番を決めるのは、F と同時の線が E の横位置でどこまで上がるかだ。地上の図での高さの差は、<span class="inline-math" data-tex="\Delta x=2.75">\Delta x=2.75</span> 光秒に直線の傾き β を掛けた分。E の実際の高さの差は <span class="inline-math" data-tex="3.25-2.00=1.25">3.25-2.00=1.25</span> 光秒なので、残りは <span class="inline-math" data-tex="1.25-2.75\beta">1.25-2.75\beta</span> 光秒になる。ここまでは縦軸 ct の差（光秒）だ。これを光速 c で割って時刻の単位（秒）に直し、正の倍率 γ を掛けると列車での時刻差になる。1 光秒 ÷ c = 1 秒なので、数値計算では c = 1 としてよい。</p>
+    <div id="boost-work" aria-label="現在の速さでの計算">
+      <p id="factor-work"></p>
+      <p id="difference-work" class="substitution"></p>
+      <details>
+        <summary>F と E の座標をそれぞれ計算する</summary>
+        <p>位置は光秒、時刻は秒で測るので、下の数値計算では c = 1。どちらの発光にも同じ変換を使う。</p>
+        <div class="equation" data-tex="\begin{aligned}x'&amp;=\gamma(x-\beta ct),\\ t'&amp;=\gamma(t-\beta x/c).\end{aligned}">\begin{aligned}x'&amp;=\gamma(x-\beta ct),\\ t'&amp;=\gamma(t-\beta x/c).\end{aligned}</div>
+        <p id="f-work" class="substitution"></p><p id="e-work" class="substitution"></p>
+      </details>
+    </div>
     <p><b>地上の破線</b>は <var>F</var> から右に 2.75 光秒、次に上へ 1.25 光秒（地上の時刻で 1.25 秒）進んで <var>E</var> に着く。<b>列車の青い矢印</b>は、まず <var>x′</var> 軸と平行に進み、次に <var>ct′</var> 軸と平行に進む。初期値 <span class="inline-math" data-tex="\beta=0.60">β = 0.60</span> では、最後の青い矢印は左下を向く。列車の時刻では、<var>E</var> が <var>F</var> より 0.50 秒早い。</p>
-    <p><var>ct′</var> 軸は列車の原点 <span class="inline-math" data-tex="x'=0">x′ = 0</span> の世界線。<var>x′</var> 軸は列車で <span class="inline-math" data-tex="t'=0">t′ = 0</span> の出来事を結んだ線。<var>x′</var> 軸と平行な線の上では、列車の時刻が同じになる。図で時刻差を読むには、<var>F</var> と <var>E</var> からそれぞれ <var>x′</var> 軸に平行な線を引く。その線が <var>ct′</var> 軸を横切る二つの目盛りの差が <var>cΔt′</var> になる。図の青い折れ線はこの作図を <var>F</var> から始めたものだ。</p>
+    <p><var>ct′</var> 軸は列車の原点 <span class="inline-math" data-tex="x'=0">x′ = 0</span> の世界線。<var>x′</var> 軸は列車で <span class="inline-math" data-tex="t'=0">t′ = 0</span> の出来事を結んだ線。<var>x′</var> 軸と平行な線の上では、列車の時刻が同じになる。E が F の同時線より下にあると、最後の矢印が <span class="inline-math" data-tex="ct'">ct'</span> 軸の負の向きになる。矢印の画面上の長さそのものが時刻差ではない。次に、この傾きと倍率 γ の由来を確かめよう。</p>
   </section>
 
   <section id="calculation">
     <h2>図の数値をローレンツ変換で求める</h2>
-<p>図の青い軸の傾きも、表の二つの列も、地上の座標から列車の座標に移す一つの式で決まる。まず一つの発光を取り、その地上座標を <span class="inline-math" data-tex="(ct,x)">(ct, x)</span> と書こう。時間の成分に光速を掛けると、位置と同じ単位で足し引きできる。</p><p>どちらも一定の速さで動く慣性系で、場所や時刻によって目盛りの換算率は変わらない。このとき座標変換は一次式で書ける。原点を通る出来事 O で位置も時刻もゼロに合わせたので定数項はゼロ。列車の原点は地上で <span class="inline-math" data-tex="x=vt=\beta ct">x = vt = βct</span> を満たし、その上ではいつでも列車の位置はゼロになる。そこで位置の式を次の形に絞れる。時間の式にはまだ二つの係数を残す。</p><div class="equation" data-tex="x&#x27;=A(x-\beta ct),\qquad ct&#x27;=Bct+Cx.">x′ = A(x − βct),　ct′ = Bct + Cx</div><p>A、B、C は列車の速さを決めると定まる係数。O から左右に光を出すと、どちらの系でも光速は同じだ。右向きの光には両方の系で位置＝光速×時刻、左向きには位置＝−光速×時刻を代入する。</p><div class="equation" data-tex="\begin{aligned}x=ct,\ x&#x27;=ct&#x27;&amp;:\quad A(1-\beta)=B+C,\\x=-ct,\ x&#x27;=-ct&#x27;&amp;:\quad A(1+\beta)=B-C.\end{aligned}">右向きから A(1−β) = B+C、左向きから A(1+β) = B−C</div><p>左向きでは <span class="inline-math" data-tex="x=-ct">x=-ct</span> と <span class="inline-math" data-tex="x'=-ct'">x'=-ct'</span> の両方に負号があります。発光後の <span class="inline-math" data-tex="ct&gt;0">ct&gt;0</span> で割る前の式を並べると</p>
-<div class="equation" data-tex="\begin{aligned}A(ct-\beta ct)&amp;=Bct+Cct,\\A(-ct-\beta ct)&amp;=-(Bct-Cct).\end{aligned}">\begin{aligned}A(ct-\beta ct)&amp;=Bct+Cct,\\A(-ct-\beta ct)&amp;=-(Bct-Cct).\end{aligned}</div>
-<p>二行目の両辺に −1 を掛けるので、左辺に <span class="inline-math" data-tex="1+\beta">1+\beta</span> が出ます。</p>
-<p>二式を足すと 2A＝2B。上から下を引くと −2Aβ＝2C。これで時間の式も位置の式と同じ係数 A で書ける。</p><div class="equation" data-tex="ct&#x27;=A(ct-\beta x),\qquad x&#x27;=A(x-\beta ct).">ct′ = A(ct − βx),　x′ = A(x − βct)</div><p>最後に目盛りの倍率 A を決める。列車からは地上が反対向きに動く。左右の向きを反転しても目盛りの倍率は等しいので、逆変換では同じ A を使い、β の符号を変えればよい。位置を列車の座標へ移してから地上に戻すと、元の x になる。</p><div class="equation" data-tex="\begin{aligned}x &amp;= A(x&#x27;+\beta ct&#x27;)\\ &amp;= A^2\{(x-\beta ct)+\beta(ct-\beta x)\}\\ &amp;= A^2(1-\beta^2)x.\end{aligned}">x = A(x′ + βct′) = A²(1 − β²)x</div><p>任意の x で成り立つので係数は 1。β＝0 で両系の目盛りが一致し、向きも保つ正の解を <span class="inline-math" data-tex="\gamma">γ</span> と書く。</p><div class="equation" data-tex="\gamma=A=\frac{1}{\sqrt{1-\beta^2}}.">γ = 1/√(1 − β²)</div><p>列車の位置の式で x′＝0 と置くと x＝βct となり、図の青い時間軸が出る。時刻の式で ct′＝0 と置くと ct＝βx となる。こちらが青い空間軸だ。</p><p>ここまでは一つの発光の座標だった。次に E の式から F の式を引く。たとえば時間の差では、同じ γ をくくってから地上の時刻と位置をそれぞれまとめる。</p><div class="equation" data-tex="\begin{aligned}c\Delta t&#x27;&amp;=ct&#x27;_E-ct&#x27;_F\\&amp;=\gamma[(ct_E-\beta x_E)-(ct_F-\beta x_F)]\\&amp;=\gamma[c(t_E-t_F)-\beta(x_E-x_F)]\\&amp;=\gamma(c\Delta t-\beta\Delta x).\end{aligned}">cΔt′ = ct′E − ct′F = γ[c(tE−tF) − β(xE−xF)]</div><div class="equation" data-tex="\begin{aligned}\Delta x'&amp;=x'_E-x'_F\\&amp;=\gamma[(x_E-\beta ct_E)-(x_F-\beta ct_F)]\\&amp;=\gamma[(x_E-x_F)-\beta c(t_E-t_F)].\end{aligned}">\begin{aligned}\Delta x'&amp;=x'_E-x'_F\\&amp;=\gamma[(x_E-\beta ct_E)-(x_F-\beta ct_F)]\\&amp;=\gamma[(x_E-x_F)-\beta c(t_E-t_F)].\end{aligned}</div>
+<p>図の青い軸の傾きも、表の二つの列も、地上の座標から列車の座標に移す一つの式で決まる。まず一つの発光を取り、その地上座標を <span class="inline-math" data-tex="(ct,x)">(ct, x)</span> と書こう。時間の成分に光速を掛けると、位置と同じ単位で足し引きできる。</p><p>どちらも一定の速さで動く慣性系で、場所や時刻によって目盛りの換算率は変わらない。このとき座標変換は一次式で書ける。原点を通る出来事 O で位置も時刻もゼロに合わせたので定数項はゼロ。列車の原点は地上で <span class="inline-math" data-tex="x=vt=\beta ct">x = vt = βct</span> を満たし、その上ではいつでも列車の位置はゼロになる。そこで位置の式を次の形に絞れる。時間の式にはまだ二つの係数を残す。</p><p>速さだけで決まる係数 A、D を使って位置を <span class="inline-math" data-tex="x'=Ax+Dct">x'=Ax+Dct</span> と書く。ここに <span class="inline-math" data-tex="x=\beta ct">x=\beta ct</span> を入れると <span class="inline-math" data-tex="0=(A\beta+D)ct">0=(A\beta+D)ct</span>。どの時刻でもゼロなので <span class="inline-math" data-tex="D=-A\beta">D=-A\beta</span> だ。</p>
+<div class="equation" data-tex="\begin{aligned}x'&amp;=A(x-\beta ct),\\ ct'&amp;=Bct+Cx.\end{aligned}">\begin{aligned}x'&amp;=A(x-\beta ct),\\ ct'&amp;=Bct+Cx.\end{aligned}</div>
+<p>B、C も列車の速さで定まる係数だ。O から左右に光を出すと、どちらの系でも光速は同じだ。</p><p>右向きなら <span class="inline-math" data-tex="x=ct,\ x'=ct'">x=ct,\ x'=ct'</span>、左向きなら <span class="inline-math" data-tex="x=-ct,\ x'=-ct'">x=-ct,\ x'=-ct'</span>。代入すると順に、</p>
+<div class="equation" data-tex="\begin{aligned} A(ct-\beta ct)&amp;=Bct+Cct,\\ A(-ct-\beta ct)&amp;=-(Bct-Cct).\end{aligned}">\begin{aligned} A(ct-\beta ct)&amp;=Bct+Cct,\\ A(-ct-\beta ct)&amp;=-(Bct-Cct).\end{aligned}</div>
+<p>発光後なので <span class="inline-math" data-tex="ct&gt;0">ct&gt;0</span>。上を <span class="inline-math" data-tex="ct">ct</span>、下を <span class="inline-math" data-tex="-ct">-ct</span> で割ると、左向きでは両辺の負号が消える。</p>
+<div class="equation" data-tex="\begin{aligned} A(1-\beta)&amp;=B+C,\\ A(1+\beta)&amp;=B-C.\end{aligned}">\begin{aligned} A(1-\beta)&amp;=B+C,\\ A(1+\beta)&amp;=B-C.\end{aligned}</div>
+<p>二式を足すと 2A＝2B。上から下を引くと −2Aβ＝2C。<span class="inline-math" data-tex="B=A,\ C=-A\beta">B=A,\ C=-A\beta</span> なので、時間の式も位置の式と同じ係数 A で書ける。</p><div class="equation" data-tex="\begin{aligned}ct'&amp;=Act-A\beta x=A(ct-\beta x),\\x'&amp;=A(x-\beta ct).\end{aligned}">\begin{aligned}ct'&amp;=Act-A\beta x=A(ct-\beta x),\\x'&amp;=A(x-\beta ct).\end{aligned}</div>
+<p>最後に目盛りの倍率 A を決める。列車からは地上が反対向きに動く。左右の向きを反転しても目盛りの倍率は等しいので、逆変換では同じ A を使い、β の符号を変えればよい。位置を列車の座標へ移してから地上に戻すと、元の x になる。</p><div class="equation" data-tex="\begin{aligned}x &amp;= A(x'+\beta ct')\\  &amp;= A^2\{(x-\beta ct)+\beta(ct-\beta x)\}\\  &amp;= A^2(x-\beta ct+\beta ct-\beta^2 x)\\  &amp;= A^2(1-\beta^2)x.\end{aligned}">\begin{aligned}x &amp;= A(x'+\beta ct')\\  &amp;= A^2\{(x-\beta ct)+\beta(ct-\beta x)\}\\  &amp;= A^2(x-\beta ct+\beta ct-\beta^2 x)\\  &amp;= A^2(1-\beta^2)x.\end{aligned}</div><p>任意の x で成り立つので係数は 1。β＝0 で両系の目盛りが一致し、向きも保つ正の解を <span class="inline-math" data-tex="\gamma">γ</span> と書く。</p><div class="equation" data-tex="\begin{aligned}A^2(1-\beta^2)&amp;=1,\\A^2&amp;=1/(1-\beta^2),\\\gamma=A&amp;=\frac{1}{\sqrt{1-\beta^2}}\quad (0\le\beta&lt;1).\end{aligned}">\begin{aligned}A^2(1-\beta^2)&amp;=1,\\A^2&amp;=1/(1-\beta^2),\\\gamma=A&amp;=\frac{1}{\sqrt{1-\beta^2}}\quad (0\le\beta&lt;1).\end{aligned}</div>
+<p>列車の位置の式で x′＝0 と置くと x＝βct となり、図の青い時間軸が出る。時刻の式で ct′＝0 と置くと ct＝βx となる。こちらが青い空間軸だ。同じように F と同時である条件は <span class="inline-math" data-tex="c\Delta t'=0">c\Delta t'=0</span>。次の引き算で、この条件が <span class="inline-math" data-tex="c\Delta t=\beta\Delta x">c\Delta t=\beta\Delta x</span> になることも分かる。</p><p>ここまでは一つの発光の座標だった。次に E の式から F の式を引く。たとえば時間の差では、同じ γ をくくってから地上の時刻と位置をそれぞれまとめる。</p><div class="equation" data-tex="\begin{aligned}c\Delta t&#x27;&amp;=ct&#x27;_E-ct&#x27;_F\\&amp;=\gamma[(ct_E-\beta x_E)-(ct_F-\beta x_F)]\\&amp;=\gamma[c(t_E-t_F)-\beta(x_E-x_F)]\\&amp;=\gamma(c\Delta t-\beta\Delta x).\end{aligned}">cΔt′ = ct′E − ct′F = γ[c(tE−tF) − β(xE−xF)]</div><div class="equation" data-tex="\begin{aligned}\Delta x'&amp;=x'_E-x'_F\\&amp;=\gamma[(x_E-\beta ct_E)-(x_F-\beta ct_F)]\\&amp;=\gamma[(x_E-x_F)-\beta c(t_E-t_F)].\end{aligned}">\begin{aligned}\Delta x'&amp;=x'_E-x'_F\\&amp;=\gamma[(x_E-\beta ct_E)-(x_F-\beta ct_F)]\\&amp;=\gamma[(x_E-x_F)-\beta c(t_E-t_F)].\end{aligned}</div>
 <p>位置も同じ順に引くと <span class="inline-math" data-tex="\Delta x&#x27;=\gamma(\Delta x-\beta c\Delta t)">Δx′ = γ(Δx − βcΔt)</span>。この二式を、時間、位置の順に並べたものが次の行列である。</p>
     <div class="equation" data-tex="\begin{pmatrix}c\Delta t'\\\Delta x'\end{pmatrix}=\gamma\begin{pmatrix}1&-\beta\\-\beta&1\end{pmatrix}\begin{pmatrix}c\Delta t\\\Delta x\end{pmatrix}.">(cΔt′, Δx′) = γ(cΔt − βΔx, Δx − βcΔt)</div>
-    <p><span class="inline-math" data-tex="\beta=0.60">β = 0.60</span> なら <span class="inline-math" data-tex="\gamma=1.25">γ = 1.25</span>。光秒を単位に、行列の各行を計算すると、</p>
-    <div class="equation" data-tex="\begin{aligned}c\Delta t&#x27;&amp;=1.25\bigl(1.25-\textcolor{#d9b8ff}{\underbrace{0.60\times2.75}_{\text{空間差が入る}}}\bigr)=-0.50,\\\Delta x&#x27;&amp;=1.25\bigl(2.75-\textcolor{#8bc5ff}{\underbrace{0.60\times1.25}_{\text{時間差が入る}}}\bigr)=+2.50.\end{aligned}">cΔt′ = −0.50 光秒、Δx′ = +2.50 光秒</div>
+    <p>初期値の β = 0.60 では、まず倍率を求める。</p>
+    <div class="equation" data-tex="\begin{aligned}\gamma&amp;=1/\sqrt{1-0.60^2}\\&amp;=1/\sqrt{0.64}=1/0.80=1.25.\end{aligned}">\begin{aligned}\gamma&amp;=1/\sqrt{1-0.60^2}\\&amp;=1/\sqrt{0.64}=1/0.80=1.25.\end{aligned}</div>
+    <p>上の行では位置差の 0.60 倍を引く。これが地上の時刻差を上回る。</p>
+    <div class="equation" data-tex="\begin{aligned}c\Delta t'&amp;=1.25(1.25-0.60\times2.75)\\&amp;=1.25(1.25-1.65)\\&amp;=1.25(-0.40)=-0.50.\end{aligned}">\begin{aligned}c\Delta t'&amp;=1.25(1.25-0.60\times2.75)\\&amp;=1.25(1.25-1.65)\\&amp;=1.25(-0.40)=-0.50.\end{aligned}</div>
+    <p>下の行では、逆に時間方向の差の 0.60 倍を引く。二つの結果の単位は光秒。</p>
+    <div class="equation" data-tex="\begin{aligned}\Delta x'&amp;=1.25(2.75-0.60\times1.25)\\&amp;=1.25(2.75-0.75)\\&amp;=1.25\times2.00=2.50.\end{aligned}">\begin{aligned}\Delta x'&amp;=1.25(2.75-0.60\times1.25)\\&amp;=1.25(2.75-0.75)\\&amp;=1.25\times2.00=2.50.\end{aligned}</div>
 <p>この例で負になったのは列車の時刻差だった。次は列車の速さを少しずつ変え、その差がちょうどゼロになる境目を探そう。</p>
   </section>
   <section id="simultaneity">
@@ -82,40 +105,37 @@
     <p>「同時になる速さに合わせる」を押すと、<var>F</var> と <var>E</var> を結ぶ青い矢印が <var>x′</var> 軸と平行になり、時間方向の矢印が消える。地上の座標で見た線 <var>FE</var> の傾きに、<var>x′</var> 軸の傾きが一致した状態だ。</p>
 <p>先ほど計算した時刻差の式に同時の条件を入れる。γ は正でゼロにならないので、ゼロになるのは括弧の中だ。</p><div class="equation" data-tex="\begin{aligned}0=c\Delta t&#x27;&amp;=\gamma(c\Delta t-\beta\Delta x),\\0&amp;=c\Delta t-\beta\Delta x,\\\beta\Delta x&amp;=c\Delta t.\end{aligned}">0 = γ(cΔt − βΔx) より βΔx = cΔt</div><p>地上から見ると、E は F より 2.75 光秒右、1.25 秒あと。位置差で両辺を割ろう。</p>    <div class="equation" data-tex="\begin{aligned}\beta&amp;=\frac{c\Delta t}{\Delta x}=\frac{1.25}{2.75}\\&amp;=\textcolor{#ffd479}{\underbrace{\frac{5}{11}}_{\text{約分}}}\approx0.4545.\end{aligned}">β = 1.25 / 2.75 = 5/11 ≈ 0.4545</div>
     <figure class="snapshot">
-<strong>列車の速度で発光の順番が入れ替わる</strong>
-<svg viewBox="0 0 320 155" role="img" aria-label="列車の速度で発光の順番が入れ替わる">
-<path d="M52 18V115H302 M52 78H302" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
-<path d="M188.36 78V115" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
-<path d="M52 18L292 123.6" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-<circle cx="52" cy="18" r="4" fill="var(--blue)"/><circle cx="188.36" cy="78" r="4" fill="var(--gold)"/><circle cx="232" cy="97.2" r="4" fill="var(--blue)"/><text x="28" y="22" text-anchor="middle" style="fill:var(--ink)">1.25</text>
-<text x="36" y="82" text-anchor="middle" style="fill:var(--ink)">0</text>
-<text x="30" y="111" text-anchor="middle" style="fill:var(--ink)">−0.5</text>
-<text x="52" y="138" text-anchor="middle" style="fill:var(--ink)">0</text>
-<text x="172" y="138" text-anchor="middle" style="fill:var(--ink)">5/11</text>
-<text x="232" y="138" text-anchor="middle" style="fill:var(--ink)">0.6</text>
-<text x="300" y="139" text-anchor="middle" style="fill:var(--ink)">β</text>
-<text x="200" y="18" text-anchor="middle" style="fill:var(--ink)">縦軸　1.25 − 2.75β</text>
-<text x="107" y="68" text-anchor="middle" style="fill:var(--ink)">F が先</text>
-<text x="212" y="65" text-anchor="middle" style="fill:var(--gold)">同時</text>
-<text x="277" y="96" text-anchor="middle" style="fill:var(--ink)">E が先</text>
-
+<strong>青い同時線が E を越すと、時刻差は負になる</strong>
+<svg viewBox="0 0 320 164" role="img" aria-label="青い直線は時刻差を倍率γで割った値。βが十一分の五を超えると負に変わる。白い輪は上の操作図と連動。">
+  <path d="M47 27V137 M47 91H302" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+  <path d="M190.18 91V140 M236 110.2V140 M299 136.6V140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>
+  <path d="M47 31L299 136.6" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+  <g fill="var(--blue)"><circle cx="47" cy="31" r="3.5"/><circle cx="190.18" cy="91" r="4" fill="var(--gold)"/><circle cx="236" cy="110.2" r="3.5"/></g>
+  <circle id="sign-marker" cx="236" cy="110.2" r="6.5" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="23" y="35">1.25</text><text x="33" y="95">0</text><text x="23" y="119">−0.40</text>
+    <text x="47" y="156">0</text><text x="190.18" y="156">5/11</text><text x="236" y="156">0.6</text><text x="299" y="156">0.8</text>
+    <text x="165" y="16">Δt′ / γ ＝ 1.25 − 2.75β（秒）</text>
+    <text x="305" y="83">β</text><text x="89" y="80">F が先</text><text x="190" y="74" style="fill:var(--gold)">同時</text><text x="166" y="125">E が先</text>
+  </g>
 </svg>
-<figcaption>時刻差の式の括弧だけを描きました（秒）。倍率 γ は正なので、順番はこの直線の符号で決まります。β = 0.6 では 1.25 − 2.75 × 0.6 = −0.40。γ = 1.25 を掛けると時刻差は −0.50 秒です。</figcaption>
+<figcaption>輪は上の速度設定に対応する。直線が示すのは時刻差そのものではなく、正の倍率 γ を掛ける前の値だ。β = 5/11 なら (5/11) × (11/4) = 5/4 = 1.25 なので残りは 0。β = 0.60 なら 1.25 − 2.75 × 0.60 = −0.40 で、時刻差は −0.50 秒となる。</figcaption>
 </figure>
-
-<p>この例では位置差が正なので、β を増やすと括弧の中は正から負に変わる。この速さより遅い列車では <var>F</var> が先、速い列車では <var>E</var> が先。<var>F</var> と <var>E</var> は、別々の場所で起きた二つの発光だ。地上でも列車でも同じ二つの出来事を記録する。変わるのは、それぞれの系の時計が発光に付ける時刻だ。</p>
+<p>この例では位置差が正なので、β を増やすと括弧の中は正から負に変わる。β = 5/11 より遅い列車では <var>F</var> が先、速い列車では <var>E</var> が先。<var>F</var> と <var>E</var> は、別々の場所で起きた二つの発光だ。地上でも列車でも同じ二つの出来事を記録する。変わるのは、それぞれの系の時計が発光に付ける時刻だ。</p>
   </section>
 
   <section id="interval">
     <h2>どちらの系でも同じ値</h2>
     <p>いま見た二つの座標差を、どの列車でも同じ答えになるように組み合わせられるだろうか。空間の差の二乗から時間の差の二乗を引き、さきほどの変換を代入する。ここでは空間方向を正に取る。</p>
-<div class="equation" data-tex="\begin{aligned}(\Delta x&#x27;)^2-(c\Delta t&#x27;)^2 &amp;=\gamma^2[(\Delta x-\beta c\Delta t)^2\\&amp;\qquad -(c\Delta t-\beta\Delta x)^2].\end{aligned}">変換後の二乗差 = γ²[(Δx − βcΔt)² − (cΔt − βΔx)²]</div><p>長いので <span class="inline-math" data-tex="X=\Delta x">X=\Delta x</span>、<span class="inline-math" data-tex="T=c\Delta t">T=c\Delta t</span> と置いて、括弧を一つずつ展開します。</p>
+<div class="equation" data-tex="\begin{aligned}(\Delta x&#x27;)^2-(c\Delta t&#x27;)^2 &amp;=\gamma^2[(\Delta x-\beta c\Delta t)^2\\&amp;\qquad -(c\Delta t-\beta\Delta x)^2].\end{aligned}">変換後の二乗差 = γ²[(Δx − βcΔt)² − (cΔt − βΔx)²]</div><p>式を短くするため、<span class="inline-math" data-tex="X=\Delta x">X=\Delta x</span>、<span class="inline-math" data-tex="T=c\Delta t">T=c\Delta t</span> と置き、括弧を一つずつ展開する。</p>
 <div class="equation" data-tex="\begin{aligned}(X-\beta T)^2&amp;=X^2-2\beta XT+\beta^2T^2,\\(T-\beta X)^2&amp;=T^2-2\beta TX+\beta^2X^2.\end{aligned}">\begin{aligned}(X-\beta T)^2&amp;=X^2-2\beta XT+\beta^2T^2,\\(T-\beta X)^2&amp;=T^2-2\beta TX+\beta^2X^2.\end{aligned}</div>
 <p>両方の平方に同じ交差項 −2βΔx cΔt がある。引き算でこの項が消えるので、残る二乗の項を集められる。</p><div class="equation" data-tex="\begin{aligned}(\Delta x&#x27;)^2-(c\Delta t&#x27;)^2&amp;=\gamma^2[(1-\beta^2)(\Delta x)^2\\&amp;\quad -(1-\beta^2)(c\Delta t)^2]\\&amp;=(\Delta x)^2-(c\Delta t)^2.\end{aligned}">γ²(1−β²) = 1 なので、どの速さでも二乗差は同じ</div><div class="equation" data-tex="\gamma^2(1-\beta^2)=\frac{1-\beta^2}{1-\beta^2}=1.">\gamma^2(1-\beta^2)=\frac{1-\beta^2}{1-\beta^2}=1.</div>
 <p>これを時空間隔の二乗という。図の初期値を両方の式に入れると、単位は光秒の二乗で、</p>    <div class="equation" data-tex="\begin{aligned}S:\quad &amp;\textcolor{#8bc5ff}{\underbrace{2.75^2-1.25^2}_{\text{変換前}}}=6,\\S&#x27;\ (\beta=0.60):\quad &amp;\textcolor{#83dfb2}{\underbrace{2.50^2-(-0.50)^2}_{\text{変換後}}}=6.\end{aligned}">S: 2.75² − 1.25² = 6。S′: 2.50² − (−0.50)² = 6。</div>
-    <p>地上では、光でも1.25秒で2.75光秒は進めない。二つの発光は空間的に隔たっているので、発光の順番が変わる慣性系がある。同時になる系では時間の差がゼロになり、二点の距離は <span class="inline-math" data-tex="\sqrt6">√6</span> 光秒になる。</p>
-<p>この二乗差を、自由に進む粒子の運動にも使う。<a href="../general/">一般相対性理論の「測地線」</a>では、同じ符号の約束を使い、平坦な時空での直線から始める。</p>
+    <p>上の二乗差は 7.5625 − 1.5625、下は 6.25 − 0.25 で、どちらも 6 だ。</p>
+    <p>地上では、光でも1.25秒で2.75光秒は進めない。二つの発光は空間的に隔たっているので、発光の順番が変わる慣性系がある。同時になる系では <span class="inline-math" data-tex="\Delta t'=0">\Delta t'=0</span>。したがって <span class="inline-math" data-tex="(\Delta x')^2-0^2=6">(\Delta x')^2-0^2=6</span> より、二点の距離は <span class="inline-math" data-tex="|\Delta x'|=\sqrt6">|\Delta x'|=\sqrt6</span> 光秒になる。</p>
+<p>同じ二つの出来事でも、座標の差と、どの系でも変わらない量は別物だった。直線運動でも、座標の選び方で加速度があるように見えることがある。</p>
   </section>
+  <footer><a href="../mechanics/">次へ：極座標で見る直線運動 →</a></footer>
 </main>
 </body>
 </html>

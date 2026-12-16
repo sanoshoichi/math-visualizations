@@ -23,3 +23,14 @@
 .boost-values caption { text-align: left; color: var(--muted); font-size: .9rem; }
 .boost-values td { white-space: nowrap; }
 var { font-family: Georgia, serif; }
+#event-order { font-size:.92rem; font-weight:600; margin:.1rem 0; color:var(--gold); }
+#plot-reading { flex-basis:100%; }
+#spacetime text { paint-order:stroke; stroke:var(--paper); stroke-width:3px; stroke-linejoin:round; }
+.boost-values { font-variant-numeric:tabular-nums; }
+@media(max-width:420px) {
+  .boost-actions { gap:.25rem; }
+  .boost-actions button { font-size:.79rem; padding:.3rem .4rem; }
+  .boost-values th, .boost-values td { font-size:.8rem; padding-inline:.2rem; }
+  .boost-values td { white-space:normal; }
+}
+@media(max-height:520px) { .boost-controls { position:static; } }

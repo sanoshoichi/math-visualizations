@@ -37,3 +37,12 @@ main h1 {
 .contents a:is(:hover, :focus-visible) {
   background: var(--wash);
 }
+
+/* A topic hub is a short reading itinerary, not a wall of entry links. */
+body { padding-top:clamp(1.1rem, 5vh, 3rem); }
+main h1 { margin-bottom:.55rem; }
+.contents a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; padding:.8rem .6rem; }
+.contents a:has(.contents-num) { grid-template-columns:1.8rem minmax(0,1fr) auto; gap:.6rem; }
+.contents-num { font-size:.85rem; font-variant-numeric:tabular-nums; color:var(--green); }
+.contents-note { display:block; font-size:.9rem; line-height:1.6; font-weight:400; color:var(--muted); }
+.contents strong { display:block; line-height:1.5; }

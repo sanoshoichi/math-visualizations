@@ -12,6 +12,28 @@ for (const figure of document.querySelectorAll('[data-kl-compare]')) {
   const binomialQ = figure.querySelector('[data-kl-binomial-q]');
   const exactValue = figure.querySelector('[data-kl-exact]');
   const quadraticValue = figure.querySelector('[data-kl-quadratic]');
+  // The second point changes only the sign of the displacement, not the order of the KL arguments.
+  const mirror = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  mirror.setAttribute('stroke', 'currentColor');
+  mirror.setAttribute('stroke-width', 1.6);
+  mirror.setAttribute('fill', 'none');
+  mirror.setAttribute('data-opposite', '');
+  dot.parentElement.append(mirror);
+  const compare = document.createElement('div');
+  compare.className = 'kl-opposite';
+  const switchSide = document.createElement('button');
+  switchSide.type = 'button';
+  switchSide.textContent = 'ずれの符号を反転';
+  switchSide.addEventListener('click', () => {
+    slider.value = String(-slider.valueAsNumber);
+    slider.dispatchEvent(new Event('input', {bubbles:true}));
+  });
+  const task = document.createElement('p');
+  task.textContent = '実際の分布は固定し、予測だけを反対側へ。● と ◇ の高さは違っても、二次近似 □ の高さは変わりません。ずれを 0 に近づけてみましょう。';
+  const pair = document.createElement('p');
+  pair.className = 'kl-pair';
+  compare.append(task, switchSide, pair);
+  figure.querySelector('.kl-legend')?.after(compare);
   const work = document.createElement('output');
   work.className = 'substitution';
   work.htmlFor.add(slider.id);
@@ -54,6 +76,9 @@ for (const figure of document.querySelectorAll('[data-kl-compare]')) {
     const i = Math.round((t + 1) * (values.length - 1) / 2);
     const p = exact.points.getItem(i);
     const q = quadratic.points.getItem(i);
+    const j = values.length - 1 - i;
+    const other = exact.points.getItem(j);
+    mirror.setAttribute('d', 'M' + other.x + ' ' + other.y + ' m0 -6 l6 6 -6 6 -6 -6 Z');
     cursor.setAttribute('x1', p.x);
     cursor.setAttribute('x2', p.x);
     dot.setAttribute('cx', p.x);
@@ -63,6 +88,15 @@ for (const figure of document.querySelectorAll('[data-kl-compare]')) {
     output.value = t.toFixed(2);
     const exactText = values[i].toFixed(6);
     const quadraticText = (metric * t * t / 2).toFixed(6);
+    const ratio = t === 0
+      ? 't = 0 では 0/0。比は定義せず、極限 ½ L″(0) ≈ ' + (metric/2).toFixed(6) + ' を使います。'
+      : 'L(t)/t² ≈ ' + (values[i]/(t*t)).toFixed(6) + '　比較：½ L″(0) ≈ ' + (metric/2).toFixed(6);
+    pair.textContent = [
+      '● L(' + t.toFixed(2) + ') ≈ ' + exactText + ' nat',
+      '◇ L(' + (-t).toFixed(2) + ') ≈ ' + values[j].toFixed(6) + ' nat',
+      '□ どちらの側も ' + quadraticText + ' nat',
+      ratio
+    ].join('\n');
     work.textContent = [...substitution(t), '≈ ' + exactText + ' nat',
       '二次近似 ½ L″(0) t² ≈ ½ × ' + metric.toFixed(8) +
       ' × (' + t.toFixed(2) + ')² ≈ ' + quadraticText + ' nat'].join('\n');

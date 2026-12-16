@@ -97,5 +97,16 @@
    get('[data-tails]').textContent='1 − '+number(q)+' = '+number(100*(1-q))+'%';
    get('[data-speed]').textContent=signed(a);
  }
- input.addEventListener('input',draw);rate.addEventListener('input',draw);new ResizeObserver(draw).observe(root);draw();
+ input.addEventListener('input',draw);
+ rate.addEventListener('input',draw);
+ draw();
+ // A hidden panel reports width zero. Replacing the SVG viewBox then would change
+ // its height again when the panel reopens. Only redraw after a real width change.
+ let drawnWidth=root.clientWidth;
+ new ResizeObserver(()=>{
+   const width=root.clientWidth;
+   if(!width || width===drawnWidth)return;
+   drawnWidth=width;
+   requestAnimationFrame(()=>{if(root.clientWidth===width) draw();});
+ }).observe(root);
 })();

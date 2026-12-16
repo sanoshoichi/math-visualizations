@@ -6,7 +6,7 @@
   <title>標本調査とデータ分析 · 数学の可視化</title>
   <meta name="description" content="標本の取り方、カテゴリの関係、欠測、モデル比較。">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  <link rel="stylesheet" href="../../../assets/lesson.css">
+  <link rel="stylesheet" href="../../../assets/lesson.css?v=626463f85f">
   <link rel="stylesheet" href="../../../assets/figure-theme.css">
   <link rel="stylesheet" href="../../../assets/math-layout.css">
   <link rel="stylesheet" href="../../course.css">
@@ -15,12 +15,13 @@
 </head>
 <body>
 <main class="course-frame">
-  <nav aria-label="現在地"><a href="../../../">数学の可視化</a><a href="../../">統計学</a><a href="../../#pre-1">準1級の全章</a></nav>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../#pre-1">統計学：準1級</a></nav>
+
   <header class="course-intro">
     <p class="eyebrow">統計検定準1級 · 第5章</p>
     <h1>標本調査とデータ分析</h1>
     <p class="lead">標本の取り方、カテゴリの関係、欠測、モデル比較。</p>
-    <nav class="short-route" aria-label="この章の目次"><a href="#sampling">標本調査法</a> <a href="#contingency">分割表の解析</a> <a href="#loglinear">分割表のモデル</a> <a href="#missing">不完全データ</a> <a href="#selection">モデル選択</a> </nav>
+
   </header>
   <div class="chapter-bar">
     <label for="chapter-select">節に移動</label>
@@ -51,6 +52,25 @@
     <p>昼の人は母集団の20%なのに、標本の50%を占めます。単純に割った40%は、再来場率が低い昼の人を重く見すぎています。公演ごとの集団を<strong>層</strong>と呼びます。層 <span class="inline-math" data-tex="h">h</span> の人数を <span class="inline-math" data-tex="N_h">N_h</span>、標本数を <span class="inline-math" data-tex="n_h">n_h</span>、標本再来場率を <span class="inline-math" data-tex="\hat p_h">\hat p_h</span>、総人数を <span class="inline-math" data-tex="N">N</span> とします。層ごとの再来場者数を <span class="inline-math" data-tex="N_h\hat p_h">N_h\hat p_h</span> と推定して足し、総人数で割ります。</p>
     <div class="equation" data-tex="\begin{aligned}\hat p_{\mathrm{st}}&amp;=\frac{\sum_h N_h\hat p_h}{N}\\&amp;=\frac{200(8/40)+800(24/40)}{1000}\\&amp;=\frac{40+480}{1000}=0.52.\end{aligned}">\begin{aligned}\hat p_{\mathrm{st}}&amp;=\frac{\sum_h N_h\hat p_h}{N}\\&amp;=\frac{200(8/40)+800(24/40)}{1000}\\&amp;=\frac{40+480}{1000}=0.52.\end{aligned}</div>
     <p>1人に注目しても同じです。各層で重複なく単純無作為に抽出すると、その人が選ばれる確率は <span class="inline-math" data-tex="\pi_h=n_h/N_h">\pi_h=n_h/N_h</span>。逆数 <span class="inline-math" data-tex="1/\pi_h">1/\pi_h</span> が調査の<strong>重み</strong>です。昼の1人は5人、夜の1人は20人を代表するので、再来場者は <span class="inline-math" data-tex="8\times5+24\times20=520">8\times5+24\times20=520</span> 人と推定できます。</p>
+    <figure class="snapshot" id="sampling-weights">
+      <strong>同じ80人の回答で、なぜ40%と52%になる？</strong>
+      <svg viewBox="0 0 316 184" role="img" aria-label="再来場率は昼20%、夜60%。昼夜を半々に混ぜると40%。夜の重みを8割にすると、平均は夜の60%に近づいて52%になる。">
+        <g text-anchor="middle">
+          <text x="38" y="16">昼 20%</text><text x="278" y="16">夜 60%</text>
+          <text x="158" y="49">回答者の比　昼 5：夜 5</text>
+          <text x="158" y="122">名簿の比　昼 2：夜 8</text>
+          <text x="158" y="92">40%</text><text x="230" y="165">52%</text>
+        </g>
+        <path d="M38 25V150M278 25V150M158 98V147" stroke="var(--muted)" stroke-dasharray="3 4" fill="none"/>
+        <path d="M38 67H278M38 140H278" stroke="var(--blue)" stroke-width="2.5"/>
+        <g fill="var(--blue)"><circle cx="38" cy="67" r="4"/><circle cx="38" cy="140" r="4"/><circle cx="278" cy="67" r="4"/><circle cx="278" cy="140" r="4"/></g>
+        <path d="M158 59l8 8-8 8-8-8Z M230 132l8 8-8 8-8-8Z" fill="var(--gold)"/>
+      </svg>
+      <figcaption>横は再来場率。両端の率は固定したまま、夜に置く重みだけを変えます。◆は昼から夜までの差を、上では半分、下では8割進んだ点です。</figcaption>
+    </figure>
+    <p>夜の重みを <span class="inline-math" data-tex="w">w</span>、昼を <span class="inline-math" data-tex="1-w">1-w</span> とします。夜に重みを移すと、昼の分が同じだけ減るので、</p>
+    <div class="equation" data-tex="\begin{aligned}\hat p(w)&amp;=(1-w)\cdot0.2+w\cdot0.6\\&amp;=0.2+w(0.6-0.2),\\\hat p(0.5)&amp;=0.2+0.5\cdot0.4=0.40,\\\hat p(0.8)&amp;=0.2+0.8\cdot0.4=0.52.\end{aligned}">\begin{aligned}\hat p(w)&amp;=(1-w)\cdot0.2+w\cdot0.6\\&amp;=0.2+w(0.6-0.2),\\\hat p(0.5)&amp;=0.2+0.5\cdot0.4=0.40,\\\hat p(0.8)&amp;=0.2+0.8\cdot0.4=0.52.\end{aligned}</div>
+    <p>違いの12ポイントは <span class="inline-math" data-tex="(0.8-0.5)\times0.4=0.12">(0.8-0.5)\times0.4=0.12</span>。もし昼と夜で標本再来場率が同じなら、どの重みで混ぜても平均は同じです。</p>
     <h3>何を無作為に選ぶか</h3>
     <ul class="summary-list">
       <li><strong>単純無作為抽出</strong>：非復元なら、名簿から異なる <span class="inline-math" data-tex="n">n</span> 人を選ぶ全ての組を等確率にします。公演別の人数はあらかじめ固定しません。</li>
@@ -80,9 +100,15 @@
       <summary>層ごとの分散と標本数の配分</summary>
       <p>各層の母集団分散を <span class="inline-math" data-tex="S_h^2">S_h^2</span>、重みを <span class="inline-math" data-tex="W_h=N_h/N">W_h=N_h/N</span> とします。各層で独立に単純無作為・非復元で選ぶと、層平均 <span class="inline-math" data-tex="\bar Y_h">\bar Y_h</span> 同士の共分散は0。定数倍の分散には重みの2乗が掛かります。</p>
       <div class="equation" data-tex="\begin{aligned}\bar Y_{\mathrm{st}}&amp;=\sum_h W_h\bar Y_h,\\\operatorname{Var}(\bar Y_{\mathrm{st}})&amp;=\sum_h W_h^2\left(1-\frac{n_h}{N_h}\right)\frac{S_h^2}{n_h}.\end{aligned}">\begin{aligned}\bar Y_{\mathrm{st}}&amp;=\sum_h W_h\bar Y_h,\\\operatorname{Var}(\bar Y_{\mathrm{st}})&amp;=\sum_h W_h^2\left(1-\frac{n_h}{N_h}\right)\frac{S_h^2}{n_h}.\end{aligned}</div>
-      <p>総標本数を固定し、1人当たりの費用が同じなら、分散のうち配分で変わるのは <span class="inline-math" data-tex="\sum_h W_h^2 S_h^2/n_h">\sum_h W_h^2 S_h^2/n_h</span> です。コーシー・シュワルツの不等式を <span class="inline-math" data-tex="W_hS_h/\sqrt{n_h}">W_hS_h/\sqrt{n_h}</span> と <span class="inline-math" data-tex="\sqrt{n_h}">\sqrt{n_h}</span> に適用すると、</p>
-      <div class="equation" data-tex="\left(\sum_h W_hS_h\right)^2\le\left(\sum_h\frac{W_h^2S_h^2}{n_h}\right)\sum_h n_h.">\left(\sum_h W_hS_h\right)^2\le\left(\sum_h\frac{W_h^2S_h^2}{n_h}\right)\sum_h n_h.</div>
-      <p>両列が比例すれば等号です。各層のばらつきが正で、整数や人数の上限をいったん無視すれば、<span class="inline-math" data-tex="n_h\propto N_hS_h">n_h\propto N_hS_h</span> とする<strong>ネイマン配分</strong>で分散が最小になります。人数だけでなく、ばらつきの大きい層にも多く割り当てます。</p>
+      <p>各層が全体の分散に与える寄与を、標本数で変わる項と変わらない項に分けます。</p>
+      <div class="equation" data-tex="\begin{aligned}&amp;W_h^2S_h^2\left(1-\frac{n_h}{N_h}\right)\frac1{n_h}\\&amp;=W_h^2 S_h^2\left(\frac1{n_h}-\frac1{N_h}\right)\\&amp;=\frac{W_h^2S_h^2}{n_h}-\frac{W_h^2S_h^2}{N_h}.\end{aligned}">\begin{aligned}&amp;W_h^2S_h^2\left(1-\frac{n_h}{N_h}\right)\frac1{n_h}\\&amp;=W_h^2 S_h^2\left(\frac1{n_h}-\frac1{N_h}\right)\\&amp;=\frac{W_h^2S_h^2}{n_h}-\frac{W_h^2S_h^2}{N_h}.\end{aligned}</div>
+      <p>総標本数 <span class="inline-math" data-tex="n=\sum_h n_h">n=\sum_h n_h</span> を固定し、1人当たりの費用が同じなら、分散のうち配分で変わるのは <span class="inline-math" data-tex="\sum_h W_h^2 S_h^2/n_h">\sum_h W_h^2 S_h^2/n_h</span> です。コーシー・シュワルツの不等式を <span class="inline-math" data-tex="W_hS_h/\sqrt{n_h}">W_hS_h/\sqrt{n_h}</span> と <span class="inline-math" data-tex="\sqrt{n_h}">\sqrt{n_h}</span> に適用すると、</p>
+      <div class="equation" data-tex="\left(\sum_h W_hS_h\right)^2\le n\sum_h\frac{W_h^2S_h^2}{n_h}.">\left(\sum_h W_hS_h\right)^2\le n\sum_h\frac{W_h^2S_h^2}{n_h}.</div>
+      <p>右辺の和 <span class="inline-math" data-tex="\sum_h W_h^2S_h^2/n_h">\sum_h W_h^2S_h^2/n_h</span> は左辺を <span class="inline-math" data-tex="n">n</span> で割った値より小さくできません。等号条件を正の定数 <span class="inline-math" data-tex="c">c</span> で書くと、</p>
+      <div class="equation" data-tex="\begin{aligned}\frac{W_h S_h}{\sqrt{n_h}}&amp;=c\sqrt{n_h},\\ n_h&amp;=\frac{W_hS_h}{c},\\ n&amp;=\frac{\sum_h W_hS_h}{c}.\end{aligned}">\begin{aligned}\frac{W_h S_h}{\sqrt{n_h}}&amp;=c\sqrt{n_h},\\ n_h&amp;=\frac{W_hS_h}{c},\\ n&amp;=\frac{\sum_h W_hS_h}{c}.\end{aligned}</div>
+      <p>最後の2行の比を取り、<span class="inline-math" data-tex="W_h=N_h/N">W_h=N_h/N</span> を代入します。</p>
+      <div class="equation" data-tex="\frac{n_h}{n}=\frac{W_h S_h}{\sum_j W_jS_j}=\frac{N_hS_h}{\sum_j N_jS_j}.">\frac{n_h}{n}=\frac{W_h S_h}{\sum_j W_jS_j}=\frac{N_hS_h}{\sum_j N_jS_j}.</div>
+      <p>各層のばらつきが正で、整数や人数の上限をいったん無視すれば、<span class="inline-math" data-tex="n_h\propto N_hS_h">n_h\propto N_hS_h</span> とする<strong>ネイマン配分</strong>で分散が最小になります。人数だけでなく、ばらつきの大きい層にも多く割り当てます。</p>
     </details>
     <p><strong>演習</strong>　昼・夜の標準偏差がそれぞれ4分と1分の場合、80人を比例配分とネイマン配分で何人ずつにしますか。</p>
     <details class="review">
@@ -123,6 +149,7 @@
     <p>少人数なので近似を使わず計算します。独立という帰無仮説のもとで再来場者10人と非再来場者10人を固定すると、案内ありの10人を選ぶ <span class="inline-math" data-tex="\binom{20}{10}">\binom{20}{10}</span> 通りは等確率です。左上の人数を <span class="inline-math" data-tex="X">X</span> とすると、再来場者から <span class="inline-math" data-tex="x">x</span> 人、非再来場者から残りを選ぶので、条件付き分布は超幾何分布です。</p>
     <div class="equation" data-tex="P(X=x)=\frac{\binom{10}{x}\binom{10}{10-x}}{\binom{20}{10}},\quad x=0,\ldots,10.">P(X=x)=\frac{\binom{10}{x}\binom{10}{10-x}}{\binom{20}{10}},\quad x=0,\ldots,10.</div>
     <p>事前に「案内ありの方が高い」と決めた片側検定なら、観測値8以上を足します。9人なら再来場者の選び方が10通り、残り1人も10通りです。</p>
+    <p>8人なら <span class="inline-math" data-tex="\binom{10}{8}=\binom{10}{2}=10\cdot9/2=45">\binom{10}{8}=\binom{10}{2}=10\cdot9/2=45</span> 通り、残り2人も45通り。10人なら全員を選ぶ1通りです。</p>
     <div class="equation" data-tex="\begin{aligned}P(X\ge8)&amp;=\frac{45^2+10^2+1^2}{184756}\\&amp;=\frac{2126}{184756}\approx0.0115.\end{aligned}">\begin{aligned}P(X\ge8)&amp;=\frac{45^2+10^2+1^2}{184756}\\&amp;=\frac{2126}{184756}\approx0.0115.\end{aligned}</div>
     <p>観測表以下の確率を持つ表を全て足す両側検定では、ここでは <span class="inline-math" data-tex="X\le2">X\le2</span> も該当し、対称性から <span class="inline-math" data-tex="p\approx0.0230">p\approx0.0230</span>。一般には片側の2倍とは限りません。5%水準で独立を棄却できますが、案内を送ったことが原因とはまだ言えません。</p>
     <h3>連関係数は、符号と分母を確認する</h3>
@@ -130,6 +157,15 @@
     <div class="equation" data-tex="\phi=\frac{ad-bc}{\sqrt{(a+b)(c+d)(a+c)(b+d)}}.">\phi=\frac{ad-bc}{\sqrt{(a+b)(c+d)(a+c)(b+d)}}.</div>
     <div class="equation" data-tex="\phi=\frac{8\cdot8-2\cdot2}{\sqrt{10^4}}=0.60.">\phi=\frac{8\cdot8-2\cdot2}{\sqrt{10^4}}=0.60.</div>
     <p>2×2表では連続性補正なしの <span class="inline-math" data-tex="X^2=n\phi^2">X^2=n\phi^2</span> で、実際 <span class="inline-math" data-tex="20(0.60)^2=7.2">20(0.60)^2=7.2</span>。片方の0と1を交換すると <span class="inline-math" data-tex="\phi">\phi</span> は負になります。絶対値だけをファイ係数と呼ぶ場合もあります。</p>
+    <details>
+      <summary>相関の分子が「対角の積の差」になる理由</summary>
+      <p>案内と再来場の指標を <span class="inline-math" data-tex="U,V">U,V</span> とし、表から無作為に1人選びます。<span class="inline-math" data-tex="UV=1">UV=1</span> は両方が1のときだけです。<span class="inline-math" data-tex="n=a+b+c+d">n=a+b+c+d</span> なので、</p>
+      <div class="equation" data-tex="\begin{aligned}E[UV]&amp;=a/n,\\E[U]E[V]&amp;=\frac{(a+b)(a+c)}{n^2}.\end{aligned}">\begin{aligned}E[UV]&amp;=a/n,\\E[U]E[V]&amp;=\frac{(a+b)(a+c)}{n^2}.\end{aligned}</div>
+      <div class="equation" data-tex="\begin{aligned}&amp;n^2\operatorname{Cov}(U,V)\\&amp;=an-(a+b)(a+c)\\&amp;=a(a+b+c+d)\\&amp;\quad-(a^2+ab+ac+bc)\\&amp;=ad-bc.\end{aligned}">\begin{aligned}&amp;n^2\operatorname{Cov}(U,V)\\&amp;=an-(a+b)(a+c)\\&amp;=a(a+b+c+d)\\&amp;\quad-(a^2+ab+ac+bc)\\&amp;=ad-bc.\end{aligned}</div>
+      <p>0と1の変数の分散は、1の割合と0の割合の積です。</p>
+      <div class="equation" data-tex="\begin{aligned}\operatorname{Var}(U)&amp;=(a+b)(c+d)/n^2,\\\operatorname{Var}(V)&amp;=(a+c)(b+d)/n^2.\end{aligned}">\begin{aligned}\operatorname{Var}(U)&amp;=(a+b)(c+d)/n^2,\\\operatorname{Var}(V)&amp;=(a+c)(b+d)/n^2.\end{aligned}</div>
+      <p>両方の分散が正なら、共分散を標準偏差の積で割れます。分子と分母の <span class="inline-math" data-tex="1/n^2">1/n^2</span> が消え、上の式になります。</p>
+    </details>
     <p>一般の分割表では「連関係数」という名前だけで式を決めず、次のどちらかを確認します。いずれも符号は持ちません。</p>
     <ul class="summary-list">
       <li><strong>クラメールの連関係数</strong>は <span class="inline-math" data-tex="V=\sqrt{X^2/[n\min(I-1,J-1)]}">V=\sqrt{X^2/[n\min(I-1,J-1)]}</span>。この表では <span class="inline-math" data-tex="\sqrt{7.2/20}=0.60">\sqrt{7.2/20}=0.60</span> で、2×2表では <span class="inline-math" data-tex="|\phi|">|\phi|</span> と一致します。</li>
@@ -161,6 +197,9 @@
     <h3>足してから比べるか、分けてから比べるか</h3>
     <p>資格を無視して足すと、案内ありの行は <span class="inline-math" data-tex="(34,16)">(34,16)</span>、なしの行は <span class="inline-math" data-tex="(16,34)">(16,34)</span>。<a href="#contingency">オッズ比</a>は <span class="inline-math" data-tex="34^2/16^2\approx4.52">34^2/16^2\approx4.52</span> です。ところが、会員内の再来場率は案内ありで <span class="inline-math" data-tex="32/40">32/40</span>、なしで <span class="inline-math" data-tex="8/10">8/10</span> と両方80%。非会員でも <span class="inline-math" data-tex="2/10">2/10</span> と <span class="inline-math" data-tex="8/40">8/40</span> で両方20%です。</p>
     <p>案内ありの50人中40人は会員ですが、案内なしでは50人中10人だけです。この構成比の違いだけで、全体では関連が現れます。表の内訳に合う仮説は、<strong>会員資格を固定すると案内と再来場は独立</strong>という条件付き独立 <span class="inline-math" data-tex="A\perp B\mid C">A\perp B\mid C</span> です。全体での独立 <span class="inline-math" data-tex="A\perp B">A\perp B</span> とは異なります。</p>
+    <p>全体での再来場率の差を、会員の割合と、資格別の率に分けてみます。案内ありの会員比は <span class="inline-math" data-tex="40/50=0.8">40/50=0.8</span>、なしでは <span class="inline-math" data-tex="10/50=0.2">10/50=0.2</span>。どちらも非会員の再来場率0.2から出発します。</p>
+    <div class="equation" data-tex="\begin{aligned}\text{案内あり}:&amp;\quad0.2+0.8(0.8-0.2)=0.68,\\\text{案内なし}:&amp;\quad0.2+0.2(0.8-0.2)=0.32.\end{aligned}">\begin{aligned}\text{案内あり}:&amp;\quad0.2+0.8(0.8-0.2)=0.68,\\\text{案内なし}:&amp;\quad0.2+0.2(0.8-0.2)=0.32.\end{aligned}</div>
+    <p>差の <span class="inline-math" data-tex="0.68-0.32=0.36">0.68-0.32=0.36</span> は「会員比の差 <span class="inline-math" data-tex="0.6">0.6</span>」と「会員と非会員の再来場率の差 <span class="inline-math" data-tex="0.6">0.6</span>」の積です。</p>
     <h3>対数線形モデルでは、掛け算を足し算にする</h3>
     <p>各セルの度数を独立なポアソン変数として、その正の平均をモデル化します。総度数を固定して条件付ければ多項分布になります。まず2変数で、案内の区分を <span class="inline-math" data-tex="i">i</span>、再来場の区分を <span class="inline-math" data-tex="j">j</span> とし、平均総数を <span class="inline-math" data-tex="m">m</span>、周辺確率を <span class="inline-math" data-tex="p_i,q_j">p_i,q_j</span> とします。独立なら、セルの平均 <span class="inline-math" data-tex="m_{ij}">m_{ij}</span> は</p>
     <div class="equation" data-tex="\begin{aligned}m_{ij}&amp;=m\,p_iq_j,\\\log m_{ij}&amp;=\log m+\log p_i+\log q_j.\end{aligned}">\begin{aligned}m_{ij}&amp;=m\,p_iq_j,\\\log m_{ij}&amp;=\log m+\log p_i+\log q_j.\end{aligned}</div>
@@ -173,6 +212,9 @@
     <p><strong>階層モデル</strong>では、ある交互作用を入れると、そこに含まれる低次の効果も全て入れます。最大の組だけを角括弧で示します。例えば <span class="inline-math" data-tex="[AC][BC]">[AC][BC]</span> は、定数項、3つの主効果、<span class="inline-math" data-tex="AC,BC">AC,BC</span> の交互作用を含み、<span class="inline-math" data-tex="AB,ABC">AB,ABC</span> は含みません。</p>
     <p>会員資格の区分を <span class="inline-math" data-tex="k">k</span> とすると、このモデルは資格ごとに定数 <span class="inline-math" data-tex="u_k">u_k</span>、行効果 <span class="inline-math" data-tex="v_{ik}">v_{ik}</span>、列効果 <span class="inline-math" data-tex="w_{jk}">w_{jk}</span> を使って書けます。<span class="inline-math" data-tex="k">k</span> を固定すると、</p>
     <div class="equation" data-tex="\begin{aligned}\log m_{ijk}&amp;=u_k+v_{ik}+w_{jk},\\m_{ijk}&amp;=e^{u_k}e^{v_{ik}}e^{w_{jk}}.\end{aligned}">\begin{aligned}\log m_{ijk}&amp;=u_k+v_{ik}+w_{jk},\\m_{ijk}&amp;=e^{u_k}e^{v_{ik}}e^{w_{jk}}.\end{aligned}</div>
+    <p>例えば同じ資格 <span class="inline-math" data-tex="k">k</span> の中で対角の2セルの平均を掛けると、</p>
+    <div class="equation" data-tex="\begin{aligned}m_{11k}m_{00k}&amp;=e^{2u_k+v_{1k}+v_{0k}+w_{1k}+w_{0k}}\\&amp;=m_{10k}m_{01k}.\end{aligned}">\begin{aligned}m_{11k}m_{00k}&amp;=e^{2u_k+v_{1k}+v_{0k}+w_{1k}+w_{0k}}\\&amp;=m_{10k}m_{01k}.\end{aligned}</div>
+    <p>どちらの積にも行と列の効果が1回ずつ現れるので、比を取ると打ち消し合います。</p>
     <p>行だけの因子と列だけの因子に分かれるので、各層のオッズ比は1です。会員50人のうち案内あり40人、再来場40人なら、このモデルの当てはめ値は <span class="inline-math" data-tex="40\times40/50=32">40\times40/50=32</span> 人。表の左上と一致します。</p>
     <p><strong>グラフィカルモデル</strong>では、変数を点、関連を許す組を無向の辺で表します。次のグラフで <span class="inline-math" data-tex="C">C</span> を取り除くと <span class="inline-math" data-tex="A">A</span> から <span class="inline-math" data-tex="B">B</span> へ行けません。この分離が <span class="inline-math" data-tex="A\perp B\mid C">A\perp B\mid C</span> に対応します。線は因果の矢印ではありません。</p>
     <div class="equation" data-tex="\underbrace{A}_{\text{案内}}\;\rule{1.1em}{0.04em}\;\underbrace{C}_{\text{会員資格}}\;\rule{1.1em}{0.04em}\;\underbrace{B}_{\text{再来場}}">\underbrace{A}_{\text{案内}}\;\rule{1.1em}{0.04em}\;\underbrace{C}_{\text{会員資格}}\;\rule{1.1em}{0.04em}\;\underbrace{B}_{\text{再来場}}</div>
@@ -220,6 +262,7 @@
       <summary>多重代入では、補い方によるばらつきも足す</summary>
       <p>妥当な予測モデルのもとで、パラメータの不確実性も含めて欠測値を複数回生成します。<span class="inline-math" data-tex="M\ge2">M\ge2</span> 組の完成データで同じ量を推定し、推定値の平均を報告します。各組で求めた推定分散の平均を <span class="inline-math" data-tex="W">W</span>、組ごとの推定値の不偏分散を <span class="inline-math" data-tex="B">B</span> とすると、ルービンの結合則による総分散の推定値は</p>
       <div class="equation" data-tex="\widehat{\operatorname{Var}}=W+(1+1/M)B.">\widehat{\operatorname{Var}}=W+(1+1/M)B.</div>
+      <p><span class="inline-math" data-tex="B">B</span> は、補い方を変えたために推定値がどれだけ揺れるかを表します。有限回の平均しか取れない分の <span class="inline-math" data-tex="B/M">B/M</span> をこれに足すので、<span class="inline-math" data-tex="W+B+B/M=W+(1+1/M)B">W+B+B/M=W+(1+1/M)B</span>。何回補っても、欠測自体による <span class="inline-math" data-tex="B">B</span> は残ります。</p>
       <p>例えば <span class="inline-math" data-tex="M=5,\ W=0.010,\ B=0.002">M=5,\ W=0.010,\ B=0.002</span> なら、<span class="inline-math" data-tex="0.010+1.2\times0.002=0.0124">0.010+1.2\times0.002=0.0124</span>。多重代入だけでMNARの問題が解決するわけではなく、無回答者の率をずらすなどの感度分析も必要です。</p>
     </details>
     <h3>EMアルゴリズム：未知の人数を期待値にして更新する</h3>
@@ -229,10 +272,12 @@
     <p><strong>Eステップ</strong>：現在値 <span class="inline-math" data-tex="p_t">p_t</span> のもとで、観測データを条件とした完全データの対数尤度の期待値を取ります。今回は式が <span class="inline-math" data-tex="Z">Z</span> の一次式なので、<span class="inline-math" data-tex="Z">Z</span> を期待値 <span class="inline-math" data-tex="10p_t">10p_t</span> に置き換えれば十分です。</p>
     <div class="equation" data-tex="\begin{aligned}Q(p\mid p_t)&amp;=(32+10p_t)\log p\\&amp;\quad+(18-10p_t)\log(1-p).\end{aligned}">\begin{aligned}Q(p\mid p_t)&amp;=(32+10p_t)\log p\\&amp;\quad+(18-10p_t)\log(1-p).\end{aligned}</div>
     <p><strong>Mステップ</strong>：<span class="inline-math" data-tex="p_t">p_t</span> は固定し、<span class="inline-math" data-tex="Q">Q</span> を最大にする <span class="inline-math" data-tex="p">p</span> を次の値にします。期待再来場人数を <span class="inline-math" data-tex="s=32+10p_t">s=32+10p_t</span> と置くと、</p>
-    <div class="equation" data-tex="\begin{aligned}\frac{\partial Q}{\partial p}&amp;=\frac{s}{p}-\frac{50-s}{1-p}\\&amp;=\frac{s-50p}{p(1-p)}.\end{aligned}">\begin{aligned}\frac{\partial Q}{\partial p}&amp;=\frac{s}{p}-\frac{50-s}{1-p}\\&amp;=\frac{s-50p}{p(1-p)}.\end{aligned}</div>
+    <div class="equation" data-tex="\begin{aligned}\frac{\partial Q}{\partial p}&amp;=\frac{s}{p}-\frac{50-s}{1-p}\\&amp;=\frac{s(1-p)-(50-s)p}{p(1-p)}\\&amp;=\frac{s-sp-50p+sp}{p(1-p)}\\&amp;=\frac{s-50p}{p(1-p)}.\end{aligned}">\begin{aligned}\frac{\partial Q}{\partial p}&amp;=\frac{s}{p}-\frac{50-s}{1-p}\\&amp;=\frac{s(1-p)-(50-s)p}{p(1-p)}\\&amp;=\frac{s-sp-50p+sp}{p(1-p)}\\&amp;=\frac{s-50p}{p(1-p)}.\end{aligned}</div>
     <p><span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> で分母は正。分子が正から負に変わる <span class="inline-math" data-tex="p=s/50">p=s/50</span> で最大です。初期値を <span class="inline-math" data-tex="p_0=0.5">p_0=0.5</span> とすると、</p>
     <div class="equation" data-tex="\begin{aligned}p_{t+1}&amp;=\frac{32+10p_t}{50},\\p_1&amp;=(32+5)/50=0.74,\\p_2&amp;=(32+7.4)/50=0.788.\end{aligned}">\begin{aligned}p_{t+1}&amp;=\frac{32+10p_t}{50},\\p_1&amp;=(32+5)/50=0.74,\\p_2&amp;=(32+7.4)/50=0.788.\end{aligned}</div>
     <p>更新が止まる値は <span class="inline-math" data-tex="50p=32+10p">50p=32+10p</span> を解いて <span class="inline-math" data-tex="p=32/40=0.8">p=32/40=0.8</span>。毎回0.8との差が <span class="inline-math" data-tex="10/50">10/50</span> 倍に縮みます。この例では直接求めた回答者内の率と一致します。一般のEMでも正確な各更新で観測データの尤度は下がりませんが、常に大域的な最大点に届くとは限りません。</p>
+    <p>固定点を更新式から引くと、無回答の多さと収束の速さが結びつきます。</p>
+    <div class="equation" data-tex="\begin{aligned}p_{t+1}-0.8&amp;=\frac{32+10p_t}{50}-\frac{32+10(0.8)}{50}\\&amp;=\frac{10}{50}(p_t-0.8).\end{aligned}">\begin{aligned}p_{t+1}-0.8&amp;=\frac{32+10p_t}{50}-\frac{32+10(0.8)}{50}\\&amp;=\frac{10}{50}(p_t-0.8).\end{aligned}</div>
     <p><strong>演習</strong>　同じ初期値で非会員だけにEMを適用すると、最初の更新値と収束先はどうなりますか。</p>
     <details class="review">
       <summary>解答：無回答の多い層では更新が小さい</summary>
@@ -243,7 +288,10 @@
     <h2>モデル選択｜変数を1つ増やす価値はあるか</h2>
     <p>次の来場者が再来場する確率を予測します。説明変数に案内の有無だけを使うか、会員資格も加えるか。変数を加えても、新しい係数を0にすれば元のモデルに戻れます。したがって、訓練データの最大尤度だけなら複雑な方が不利になることはありません。未知の人への予測でも有利かをどう判定するのでしょうか。</p>
     <h3>情報量規準：当てはまりの改善とパラメータの数を比べる</h3>
-    <p>欠測のない独立な <span class="inline-math" data-tex="n">n</span> 人の同じ応答に、2つのロジスティック回帰を最尤法で当てはめます。各人 <span class="inline-math" data-tex="i">i</span> の再来場を <span class="inline-math" data-tex="y_i\in\{0,1\}">y_i\in\{0,1\}</span>、モデルが与える確率を <span class="inline-math" data-tex="p_i">p_i</span> とします。ベルヌーイ確率の積の自然対数は、</p>
+    <p>欠測のない独立な <span class="inline-math" data-tex="n">n</span> 人の同じ応答に、2つのロジスティック回帰を最尤法で当てはめます。各人 <span class="inline-math" data-tex="i">i</span> の再来場を <span class="inline-math" data-tex="y_i\in\{0,1\}">y_i\in\{0,1\}</span>、モデルが与える確率を <span class="inline-math" data-tex="p_i">p_i</span> とします。これらから対数尤度を作ります。</p>
+    <p>再来場の有無を記したデータでは、<span class="inline-math" data-tex="y_i=1">y_i=1</span> なら <span class="inline-math" data-tex="p_i">p_i</span>、<span class="inline-math" data-tex="y_i=0">y_i=0</span> なら <span class="inline-math" data-tex="1-p_i">1-p_i</span> が尤度への寄与です。0乗が1になることを使えば、2通りをまとめて書けます。</p>
+    <div class="equation" data-tex="L=\prod_{i=1}^n p_i^{y_i}(1-p_i)^{1-y_i}.">L=\prod_{i=1}^n p_i^{y_i}(1-p_i)^{1-y_i}.</div>
+    <p>自然対数を取ると積は和に、指数は係数に移ります。</p>
     <div class="equation" data-tex="\begin{aligned}\ell&amp;=\sum_{i=1}^n y_i\log p_i\\&amp;\quad+\sum_{i=1}^n(1-y_i)\log(1-p_i).\end{aligned}">\begin{aligned}\ell&amp;=\sum_{i=1}^n y_i\log p_i\\&amp;\quad+\sum_{i=1}^n(1-y_i)\log(1-p_i).\end{aligned}</div>
     <p>最大化した対数尤度を <span class="inline-math" data-tex="\hat\ell">\hat\ell</span>、独立に動かせるパラメータの数を <span class="inline-math" data-tex="k">k</span> とします。通常の正則な最尤モデルで使う赤池情報量規準（AIC）とベイズ情報量規準（BIC）は、どちらも<strong>小さい方</strong>を選びます。</p>
     <div class="equation" data-tex="\begin{aligned}\mathrm{AIC}&amp;=-2\hat\ell+2k,\\\mathrm{BIC}&amp;=-2\hat\ell+k\log n.\end{aligned}">\begin{aligned}\mathrm{AIC}&amp;=-2\hat\ell+2k,\\\mathrm{BIC}&amp;=-2\hat\ell+k\log n.\end{aligned}</div>
@@ -259,7 +307,8 @@
         </tbody>
       </table>
     </div>
-    <p>例えばモデル2では <span class="inline-math" data-tex="-2(-58.5)=117">-2(-58.5)=117</span> に、AICなら <span class="inline-math" data-tex="2\times3=6">2\times3=6</span>、BICなら <span class="inline-math" data-tex="3\log100\approx13.82">3\log100\approx13.82</span> を足します。差を「モデル2からモデル1を引く」と決めると、</p>
+    <p>例えばモデル2では <span class="inline-math" data-tex="-2(-58.5)=117">-2(-58.5)=117</span> に、AICなら <span class="inline-math" data-tex="2\times3=6">2\times3=6</span>、BICなら <span class="inline-math" data-tex="3\log100\approx13.82">3\log100\approx13.82</span> を足します。差は「モデル2からモデル1を引く」と決めます。</p>
+    <p>対数尤度の差は <span class="inline-math" data-tex="-58.5-(-60.0)=1.5">-58.5-(-60.0)=1.5</span>、係数の数の差は <span class="inline-math" data-tex="3-2=1">3-2=1</span>。共通の項は消えるので、この2つの差だけを各規準に代入します。</p>
     <div class="equation" data-tex="\begin{aligned}\Delta\mathrm{AIC}&amp;=-2(1.5)+2=-1,\\\Delta\mathrm{BIC}&amp;=-2(1.5)+\log100\approx1.61.\end{aligned}">\begin{aligned}\Delta\mathrm{AIC}&amp;=-2(1.5)+2=-1,\\\Delta\mathrm{BIC}&amp;=-2(1.5)+\log100\approx1.61.\end{aligned}</div>
     <p>当てはまりの改善3はAICの罰則増2を上回りますが、BICの罰則増4.61には届きません。よってAICではモデル2、BICではモデル1です。この差は有意確率ではありません。</p>
     <details>
@@ -282,8 +331,8 @@
     </details>
   </section>
   <footer>
-    <nav class="lesson-next" aria-label="前後の章"><a href="../multivariate/">前の章：多変量・時系列・確率過程</a><a href="../computation/">次の章：ベイズ・計算・因果推論</a></nav>
-    <p><a href="../../#coverage">公式出題範囲との対応表</a></p>
+    <nav class="lesson-next" aria-label="前後の章"><a href="../multivariate/">前へ：多変量・時系列・確率過程</a><a href="../computation/">次へ：ベイズ・計算・因果推論</a></nav>
+    <p><a href="../../#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>
 </body>

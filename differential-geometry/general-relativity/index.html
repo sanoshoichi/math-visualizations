@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>微分幾何学</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><style>:root{color-scheme:light dark;--blue:light-dark(#12579c,#8ac6ff);--red:light-dark(#a42f52,#ff9ab6);--green:light-dark(#126947,#7de0ab)}body{max-width:43rem;margin:auto;padding:1rem;font:1rem/1.65 system-ui,sans-serif}h1{font-size:1.65rem}h2{font-size:1.25rem}h1,h2,p{margin:.6rem 0}section{margin:1.4rem 0}nav{display:flex;gap:.7rem;flex-wrap:wrap}.controls{position:sticky;top:0;background:Canvas;z-index:1;border-bottom:1px solid GrayText}label{display:flex;align-items:center;gap:.55rem;min-height:44px;flex-wrap:wrap}input{flex:1;min-width:8rem;min-height:44px}svg:not(.katex svg){display:block;width:100%;max-height:255px}svg:not(.katex svg) text{fill:CanvasText;font:12px system-ui}.equation{text-align:center;font:1.1rem/1.5 serif}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0}.reading{padding:.4rem .65rem;border-inline-start:3px solid var(--blue)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid GrayText;text-align:right;padding:.3rem}th:first-child{text-align:left}.derivation-figure{margin:1rem 0}.derivation-figure figcaption{font-size:.92rem}.derivation-figure svg:not(.katex svg){height:auto}
-</style><link rel="stylesheet" href="../../assets/lesson.css?v=walk1"><script defer src="../../assets/lesson.js"></script><link rel="stylesheet" href="../../assets/figure-theme.css?v=steps">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>曲率から重力へ｜微分幾何学</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><style>:root{color-scheme:light dark;--blue:light-dark(#12579c,#8ac6ff);--red:light-dark(#a42f52,#ff9ab6);--green:light-dark(#126947,#7de0ab)}body{max-width:43rem;margin:auto;padding:1rem;font:1rem/1.65 system-ui,sans-serif}h1{font-size:1.65rem}h2{font-size:1.25rem}h1,h2,p{margin:.6rem 0}section{margin:1.4rem 0}nav{display:flex;gap:.7rem;flex-wrap:wrap}.controls{position:sticky;top:0;background:Canvas;z-index:1;border-bottom:1px solid GrayText}label{display:flex;align-items:center;gap:.55rem;min-height:44px;flex-wrap:wrap}input{flex:1;min-width:8rem;min-height:44px}svg:not(.katex svg){display:block;width:100%;max-height:255px}svg:not(.katex svg) text{fill:CanvasText;font:12px system-ui}.equation{text-align:center;font:1.1rem/1.5 serif}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0}.reading{padding:.4rem .65rem;border-inline-start:3px solid var(--blue)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid GrayText;text-align:right;padding:.3rem}th:first-child{text-align:left}.derivation-figure{margin:1rem 0}.derivation-figure figcaption{font-size:.92rem}.derivation-figure svg:not(.katex svg){height:auto}
+</style><link rel="stylesheet" href="../../assets/lesson.css?v=626463f85f"><script defer src="../../assets/lesson.js"></script><link rel="stylesheet" href="../../assets/figure-theme.css?v=steps">
 <link rel="stylesheet" href="../../assets/math-layout.css">
 <link rel="stylesheet" href="../../assets/geometry-course.css">
 <script defer src="../../assets/geometry-course.js?v=steps"></script>
@@ -41,11 +41,12 @@
 #three-curvatures .section-values {display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.1rem;margin:.35rem 0}
 #three-curvatures .angle-labels text {paint-order:stroke;stroke:var(--paper);stroke-width:3;stroke-linejoin:round}
 </style>
-<script defer src="../../assets/curvature-lab.js"></script>
+<script defer src="../../assets/curvature-lab.js?v=a05638031b"></script>
 <link rel="stylesheet" href="../../assets/space-flow.css"><script defer src="sphere-chart.js"></script>
 </head><body data-legacy="geometry"><main>
-<nav aria-label="学習ページ"><a href="../../">数学の可視化一覧</a><a href="../../relativity/special/">特殊相対性理論</a><a href="../../relativity/general/">一般相対性理論 · 測地線</a><a href="backup/">旧版のバックアップ</a></nav>
-<h1>微分幾何学</h1>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">微分幾何学</a></nav>
+
+<h1>曲率から重力へ</h1>
 <nav class="short-route"><a href="#parallel">矢印を運ぶ</a><a href="#riemann">一周したずれを測る</a><a href="#ricci">曲率を足す</a><a href="#newton">重力と結び付ける</a></nav>
 <p class="lead">ベクトルを比べる規則から始め、曲率を計算し、重力の式につなぐ。</p>
 <p>ロボットの姿勢と車体速度を接空間から考える例は <a href="../lie-groups/">リー群・リー代数と平面移動ロボット</a> へ。</p>
@@ -75,12 +76,13 @@
     <span><i class="sphere-key sphere-phi" aria-hidden="true"></i><span class="inline-math" data-tex="e_\phi">eφ</span> の長さ <output id="sphere-phi-length" class="tabular-nums">0.819</output></span>
   </div>
   <div class="sphere-status text-small" aria-live="polite"></div>
+  <output class="substitution" data-basis-work></output>
 </figure>
 <figure class="space-flow" id="sphere-chart-map">
   <figcaption>上の球面の点を、二つの座標で読む</figcaption>
   <ol>
-    <li class="map-node"><span>上の球面で選んだ点</span><div class="inline-math" data-tex="Pin S^2">P ∈ S²</div></li>
-    <li class="map-link"><i aria-hidden="true">↓</i><div><span class="inline-math" data-tex="Pmapsto(	heta(P),phi(P))">P ↦ (θ(P), φ(P))</span><small>緯度の代わりに、北極からの角度 θ を使う</small></div></li>
+    <li class="map-node"><span>上の球面で選んだ点</span><div class="inline-math" data-tex="P\in S^2">P ∈ S²</div></li>
+    <li class="map-link"><i aria-hidden="true">↓</i><div><span class="inline-math" data-tex="P\mapsto(\theta(P),\phi(P))">P ↦ (θ(P), φ(P))</span><small>緯度の代わりに、北極からの角度 θ を使う</small></div></li>
     <li class="map-node">
       <span>座標値の長方形</span>
       <div class="tabular-nums" data-sphere-coordinates aria-live="polite"></div>
@@ -97,10 +99,12 @@
       </svg>
     </li>
   </ol>
-  <p>局所座標として使う範囲は <span class="inline-math" data-tex="0&lt;	heta&lt;pi,quad 0&lt;phi&lt;2pi">0 &lt; θ &lt; π、0 &lt; φ &lt; 2π</span> です。長方形の縦の両端は球面上では同じ経線に対応し、上辺と下辺ではそれぞれ南極と北極に点が集まります。</p>
+  <p>局所座標として使う範囲は <span class="inline-math" data-tex="0&lt;\theta&lt;\pi,\quad 0&lt;\phi&lt;2\pi">0 &lt; θ &lt; π、0 &lt; φ &lt; 2π</span> です。長方形の左右の辺は球面上では同じ経線に対応し、上辺と下辺ではそれぞれ南極と北極に点が集まります。</p>
 </figure>
 <p>青の <span class="inline-math" data-tex="e_\theta">eθ</span> は経線に沿う。金の <span class="inline-math" data-tex="e_\phi">eφ</span> は緯線に沿う。緯線の半径は <span class="inline-math" data-tex="\sin\theta">sin θ</span> なので、極に近づくほど、同じ角度だけ経度を変えたときの移動距離が短くなる。角度はスライダーでは度で表示し、偏微分はラジアンで取っている。長さの数値は三次元での長さで、画面上では見る角度によって矢印が短く見える。</p>
 <p>極以外では二本が直交する。基底同士の内積を取ると、球面の計量の成分が分かる。</p>
+<p>水平方向の単位ベクトルを H＝(cos φ, sin φ, 0)、東向きを E＝(−sin φ, cos φ, 0)、真上を Z＝(0, 0, 1) とします。H と E の内積は −cos φ sin φ＋sin φ cos φ＝0。どちらも Z と直交します。</p>
+<div class="equation" data-tex="\begin{aligned}e_\theta&amp;=\cos\theta\,H-\sin\theta\,Z,\\e_\phi&amp;=\sin\theta\,E,\\ e_\theta\cdot e_\theta&amp;=\cos^2\theta+\sin^2\theta=1,\\e_\theta\cdot e_\phi&amp;=\sin\theta(\cos\theta\cdot0-\sin\theta\cdot0),\\e_\phi\cdot e_\phi&amp;=\sin^2\theta\cdot1.\end{aligned}">\begin{aligned}e_\theta&amp;=\cos\theta\,H-\sin\theta\,Z,\\e_\phi&amp;=\sin\theta\,E,\\ e_\theta\cdot e_\theta&amp;=\cos^2\theta+\sin^2\theta=1,\\e_\theta\cdot e_\phi&amp;=\sin\theta(\cos\theta\cdot0-\sin\theta\cdot0),\\e_\phi\cdot e_\phi&amp;=\sin^2\theta\cdot1.\end{aligned}</div>
 <div class="equation" data-tex="g_{\theta\theta}=1,\qquad g_{\theta\phi}=g_{\phi\theta}=0,\qquad g_{\phi\phi}=\sin^2\theta">gθθ = 1、gθφ = gφθ = 0、gφφ = sin² θ</div>
 <p>極では経度を変えても点が動かず、<span class="inline-math" data-tex="\partial F/\partial\phi">∂F/∂φ</span> は零ベクトルになる。球面には極でも接平面があり、この球座標で二本の基底を選べなくなる。</p>
 </section>
@@ -112,8 +116,12 @@
 <p>各点で接ベクトル <span class="inline-math" data-tex="Y(t)\in T_{\gamma(t)}M">Y(t) ∈ Tγ(t)M</span> を選ぶ。点が移ると、成分とその成分が掛かる基底の両方が変わる。基底を運ぶ規則を接続 <span class="inline-math" data-tex="\nabla">∇</span> と呼ぶ。その規則による基底の微分の係数が <span class="inline-math" data-tex="\Gamma^k_{ij}">Γᵏᵢⱼ</span> である。</p>
 <div class="equation" data-tex="Y(t)=\sum_jY^j(t)e_j(p),\qquad (\nabla_{e_i}e_j)_p=\sum_k\Gamma^k_{ij}(p)e_k(p).">Y(t) = Σ Yʲ(t)eⱼ(p)。∇eⱼ を基底で展開した係数が Γ。</div>
 <p>積の微分則で <span class="inline-math" data-tex="Y">Y</span> を曲線に沿って微分し、第 <span class="inline-math" data-tex="k">k</span> 成分を読む。以下、上下で繰り返す添字は全座標について足し合わせる。</p>
+<p>まず基底そのものを、経路の速度で微分します。そのあと、各基底に掛かる係数をまとめます。</p>
+<div class="equation" data-tex="\begin{aligned}\frac{De_j}{Dt}&amp;=\dot x^i\nabla_{e_i}e_j=\dot x^i\Gamma^k_{ij}e_k,\\\frac{DY}{Dt}&amp;=\dot Y^je_j+Y^j\frac{De_j}{Dt}\\&amp;=\dot Y^k e_k+Y^j\dot x^i\Gamma^k_{ij}e_k.\end{aligned}">\begin{aligned}\frac{De_j}{Dt}&amp;=\dot x^i\nabla_{e_i}e_j=\dot x^i\Gamma^k_{ij}e_k,\\\frac{DY}{Dt}&amp;=\dot Y^je_j+Y^j\frac{De_j}{Dt}\\&amp;=\dot Y^k e_k+Y^j\dot x^i\Gamma^k_{ij}e_k.\end{aligned}</div>
 <div class="equation" data-tex="\left(\frac{DY}{Dt}\right)^k=\textcolor{#8bc5ff}{\underbrace{\frac{\mathrm dY^k}{\mathrm dt}}_{\text{成分の変化}}}+\textcolor{#d9b8ff}{\underbrace{\Gamma^k_{ij}\dot x^iY^j}_{\text{基底の変化}}}.">\left(\frac{DY}{Dt}\right)^k=\underbrace{\frac{\mathrm dY^k}{\mathrm dt}}_{\text{成分の変化}}+\underbrace{\Gamma^k_{ij}\dot x^iY^j}_{\text{基底の変化}}.</div>
 <p>単位球を三次元に埋め込み、余緯度 <span class="inline-math" data-tex="\theta">\theta</span> を固定して経度 <span class="inline-math" data-tex="\phi=t">\phi=t</span> に沿う。<span class="inline-math" data-tex="Y=e_\phi=(-\sin\theta\sin\phi,\sin\theta\cos\phi,0)">Y=e_\phi=(-\sin\theta\sin\phi,\sin\theta\cos\phi,0)</span> とすると座標成分は <span class="inline-math" data-tex="(0,1)">(0,1)</span> で一定。三次元で微分して <span class="inline-math" data-tex="e_\theta">e_\theta</span> と単位法線 <span class="inline-math" data-tex="n">n</span> への成分を取ると、</p>
+<p>経度だけを動かすと E の微分は −H。球面の外向き法線は位置そのものです。各方向にどれだけ残るかを、さきほどの直交関係で測ります。</p>
+<div class="equation" data-tex="\begin{aligned}n&amp;=\sin\theta\,H+\cos\theta\,Z,\\Y&amp;=\sin\theta\,E,\quad \dot Y=-\sin\theta\,H,\\\dot Y\cdot E&amp;=-\sin\theta\cdot0=0,\\\dot Y\cdot e_\theta&amp;=-\sin\theta\,(\cos\theta-0),\\\dot Y\cdot n&amp;=-\sin\theta\,(\sin\theta+0).\end{aligned}">\begin{aligned}n&amp;=\sin\theta\,H+\cos\theta\,Z,\\Y&amp;=\sin\theta\,E,\quad \dot Y=-\sin\theta\,H,\\\dot Y\cdot E&amp;=-\sin\theta\cdot0=0,\\\dot Y\cdot e_\theta&amp;=-\sin\theta\,(\cos\theta-0),\\\dot Y\cdot n&amp;=-\sin\theta\,(\sin\theta+0).\end{aligned}</div>
 <div class="equation" data-tex="\begin{aligned}\frac{\mathrm dY}{\mathrm dt}&amp;=\textcolor{#83dfb2}{\underbrace{-\sin\theta\cos\theta\,e_\theta}_{\text{接平面に残る}}}\\&amp;\quad+\textcolor{#ff9aaf}{\underbrace{(-\sin^2\theta\,n)}_{\text{法線成分}}}.\end{aligned}">\frac{\mathrm dY}{\mathrm dt}=\underbrace{-\sin\theta\cos\theta\,e_\theta}_{DY/Dt}+\underbrace{-\sin^2\theta\,n}_{\text{法線成分}}.</div>
 <p><span class="inline-math" data-tex="e_\theta">e_\theta</span> の係数は <span class="inline-math" data-tex="\Gamma^\theta_{\phi\phi}=-\sin\theta\cos\theta">\Gamma^\theta_{\phi\phi}=-\sin\theta\cos\theta</span>。ここで接平面への射影を使えるのは、球面の計量が三次元の内積から誘導されているため。一般の計量でも上の成分式で共変微分を計算できる。</p>
 <figure class="sr-lab" data-gr-lab="covariant">
@@ -159,6 +167,8 @@
 <h2>5.3 測地線は接ベクトル自身を運ぶ</h2>
 <p>曲線 <span class="inline-math" data-tex="x(s)">x(s)</span> の接ベクトルを <span class="inline-math" data-tex="U=\mathrm dx/\mathrm ds">U=\mathrm dx/\mathrm ds</span> とする。一定の速さで進みながら、接平面の中で方向を変えない条件が測地線の式になる。</p>
 <div class="equation" data-tex="\nabla_U U=0\quad\Longleftrightarrow\quad\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0.">\nabla_U U=0\quad\Longleftrightarrow\quad\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0.</div>
+<p>ここではドットは s による微分です。5.1 で運ぶ矢印を速度 U に取り替えると、成分 Uʲ は ẋʲ、その微分は ẍʲ になります。</p>
+<div class="equation" data-tex="\begin{aligned}\left(\frac{DU}{Ds}\right)^k&amp;=\frac{\mathrm d U^k}{\mathrm ds}+\Gamma^k_{ij}\dot x^i U^j\\&amp;=\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j.\end{aligned}">\begin{aligned}\left(\frac{DU}{Ds}\right)^k&amp;=\frac{\mathrm d U^k}{\mathrm ds}+\Gamma^k_{ij}\dot x^i U^j\\&amp;=\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j.\end{aligned}</div>
 <p>単位球の大円を <span class="inline-math" data-tex="x(s)=(\cos s,\sin s,0)">x(s)=(\cos s,\sin s,0)</span> と書くと、<span class="inline-math" data-tex="\ddot x=-x">\ddot x=-x</span> は法線方向だけ。従って接平面への射影はゼロ。比較として余緯度 <span class="inline-math" data-tex="\theta">\theta</span> の緯線を弧長で進むと、接成分は <span class="inline-math" data-tex="-\cot\theta\,e_\theta">-\cot\theta\,e_\theta</span> になる。赤道 <span class="inline-math" data-tex="\theta=90^\circ">\theta=90^\circ</span> でのみゼロになる（極では緯線が点に退化する）。</p>
 <details><summary>緯線に沿う加速度の符号を確かめる</summary>
 <p>緯線の半径は <span class="inline-math" data-tex="\sin\theta">\sin\theta</span> です。東へ進むと <span class="inline-math" data-tex="\mathrm ds=\sin\theta\,\mathrm d\phi">\mathrm ds=\sin\theta\,\mathrm d\phi</span>。余緯度 θ は一定なので <span class="inline-math" data-tex="\dot\theta=\ddot\theta=0">\dot\theta=\ddot\theta=0</span>、<span class="inline-math" data-tex="\dot\phi=1/\sin\theta">\dot\phi=1/\sin\theta</span> です。5.1 の接続係数を入れます。</p>
@@ -184,9 +194,15 @@
 <h2>5.4 接続係数を一点でゼロにする</h2>
 <p>座標を変えると接続係数には変換の二階微分が入る。元の座標で点 <span class="inline-math" data-tex="p">p</span> を原点に移し、そこでの一次微分が単位行列になる変換を選ぶ。接続がねじれを持たない場合、二次の項を次のように取ればその点で二つの項が打ち消し合う。</p>
 <div class="equation" data-tex="x&#x27;^k=x^k+\tfrac12\Gamma^k_{ij}(p)x^ix^j,\qquad\Gamma&#x27;^k_{ij}(p)=0.">x&#x27;^k=x^k+\tfrac12\Gamma^k_{ij}(p)x^ix^j,\qquad\Gamma&#x27;^k_{ij}(p)=0.</div>
-<p>打ち消しを確認するため、点 <var>p</var> を通る測地線を一つ取る。ドットはその曲線のアフィンパラメータでの微分とする。座標変換を曲線に沿って二度微分すると、一次微分を掛けた加速度と、二次微分を掛けた速度の積が出る。点 <var>p</var> では、変換の一次微分は単位行列で、二次微分は<span class="inline-math" data-tex="\Gamma^k_{ij}(p)">Γ</span>になる。二次の項の係数 1/2 は、下の添字が対称なので、積を二度微分するときの二通りの項で消える。</p>
+<p>打ち消しを確認するため、点 <var>p</var> を通る測地線を一つ取る。ドットはその曲線のアフィンパラメータでの微分とする。座標変換を曲線に沿って二度微分すると、一次微分を掛けた加速度と、二次微分を掛けた速度の積が出る。点 <var>p</var> では、変換の一次微分は単位行列で、二次微分は<span class="inline-math" data-tex="\Gamma^k_{ij}(p)">Γ</span>になる。二次の項の係数 1/2 は、積を二度微分して速度の積が二回現れるために消える。</p>
+<details><summary>二つの微分を一行ずつ追う</summary>
+<p>接続係数は p での値に固定しています。積の二階微分を取り、p では x の因子を含む項だけを消します。</p>
+<div class="equation" data-tex="\begin{aligned}\tfrac{\mathrm d}{\mathrm ds}(x^ix^j)&amp;=\dot x^ix^j+x^i\dot x^j,\\\tfrac{\mathrm d^2}{\mathrm ds^2}(x^ix^j)&amp;=\ddot x^ix^j+\dot x^i\dot x^j\\&amp;\quad+\dot x^i\dot x^j+x^i\ddot x^j,\\\left.\tfrac12\tfrac{\mathrm d^2}{\mathrm ds^2}(x^ix^j)\right|_p&amp;=\tfrac12(0+2\dot x^i\dot x^j+0).\end{aligned}">\begin{aligned}\tfrac{\mathrm d}{\mathrm ds}(x^ix^j)&amp;=\dot x^ix^j+x^i\dot x^j,\\\tfrac{\mathrm d^2}{\mathrm ds^2}(x^ix^j)&amp;=\ddot x^ix^j+\dot x^i\dot x^j\\&amp;\quad+\dot x^i\dot x^j+x^i\ddot x^j,\\\left.\tfrac12\tfrac{\mathrm d^2}{\mathrm ds^2}(x^ix^j)\right|_p&amp;=\tfrac12(0+2\dot x^i\dot x^j+0).\end{aligned}</div>
+<p>したがって二次の項の二階微分は接続係数と速度二つの積です。係数の反対称な部分は速度の積に掛けると見えないので、係数自体の消失にはねじれゼロが必要です。</p>
+</details>
 <div class="equation" data-tex="\left.\ddot x&#x27;^k\right|_p=\left.\ddot x^k\right|_p+\left.\sum_{i,j}\Gamma^k_{ij}(p)\dot x^i\dot x^j\right|_p=0.">点 p で新座標の加速度は、元の座標の測地線方程式の左辺なのでゼロ。</div>
 <p>最後の等号には元の座標での測地線方程式を使った。この点では初期速度をどの方向にも取れるので、新しい座標の測地線方程式で速度の積に掛かる対称な係数はすべてゼロになる。</p>
+<p>実際、初速を第 i 基底だけに取れば対角成分が 0 です。第 i と第 j 基底の和を入れると、既に消えた対角項を除いて、残るのは等しい二つの交差項。和が 0 なら各項も 0 です。</p>
 <p>例として直線上の距離座標 <span class="inline-math" data-tex="X">X</span> を <span class="inline-math" data-tex="X=x+x^2/2">X=x+x^2/2</span> と書き換える。<span class="inline-math" data-tex="x&gt;-1">x&gt;-1</span> で <span class="inline-math" data-tex="g_{xx}=(1+x)^2">g_{xx}=(1+x)^2</span>、<span class="inline-math" data-tex="\Gamma^x_{xx}=1/(1+x)">\Gamma^x_{xx}=1/(1+x)</span>。同じ平坦な直線でも <span class="inline-math" data-tex="x=0">x=0</span> で接続係数は 1、距離座標 <span class="inline-math" data-tex="X">X</span> では 0 になる。曲率のある空間でも一点で接続を消せるが、その近くの曲率は残る。</p>
 <p>距離座標 X では計量の成分は1です。<span class="inline-math" data-tex="\mathrm dX=(1+x)\mathrm dx">\mathrm dX=(1+x)\mathrm dx</span> だから、<span class="inline-math" data-tex="\mathrm dX^2=(1+x)^2\mathrm dx^2">\mathrm dX^2=(1+x)^2\mathrm dx^2</span>。この係数と逆数を一次元の公式に入れます。</p>
 <div class="equation" data-tex="\begin{aligned}\Gamma^x_{xx}&amp;=\tfrac12g^{xx}(\partial_xg_{xx}+\partial_xg_{xx}-\partial_xg_{xx})\\&amp;=\frac{2(1+x)}{2(1+x)^2}=\frac1{1+x},\\\Gamma^X_{XX}&amp;=\tfrac12\partial_X 1=0.\end{aligned}">\begin{aligned}\Gamma^x_{xx}&amp;=\tfrac12g^{xx}(\partial_xg_{xx}+\partial_xg_{xx}-\partial_xg_{xx})\\&amp;=\frac{2(1+x)}{2(1+x)^2}=\frac1{1+x},\\\Gamma^X_{XX}&amp;=\tfrac12\partial_X 1=0.\end{aligned}</div>
@@ -243,6 +259,12 @@
 <div class="equation" data-tex="\text{回転角の大きさ}=\int_{\triangle NAB} K\,\mathrm dA=\alpha\quad(\text{ラジアン}).">\text{回転角の大きさ}=\int_{\triangle NAB} K\,\mathrm dA=\alpha\quad(\text{ラジアン}).</div>
 <p>単位球の面積要素は二本の直交基底の長さの積から <span class="inline-math" data-tex="\sin\theta\,\mathrm d\theta\,\mathrm d\phi">\sin\theta\,\mathrm d\theta\,\mathrm d\phi</span> です。北極から赤道まで積分すると</p>
 <div class="equation" data-tex="\begin{aligned}\int_0^{\pi/2}\sin\theta\,\mathrm d\theta&amp;=[-\cos\theta]_0^{\pi/2}=1,\\\int_0^\alpha 1\,\mathrm d\phi&amp;=\alpha.\end{aligned}">\begin{aligned}\int_0^{\pi/2}\sin\theta\,\mathrm d\theta&amp;=[-\cos\theta]_0^{\pi/2}=1,\\\int_0^\alpha 1\,\mathrm d\phi&amp;=\alpha.\end{aligned}</div>
+<details><summary>面積の公式に頼らず、矢印を三辺で運ぶ</summary>
+<p>北極で最初の矢印を (1,0,0) とします。子午線を下る間、これは大円の単位接線です。大円の加速度は面に垂直なので、5.3 より平行移動になります。赤道に着くと真下 (0,0,−1) を向きます。</p>
+<p>赤道を進む間、この真下の矢印はずっと球面に接し、空間内でも一定です。B から北極へ戻るときは、進行方向とは逆を向く単位接線になります。</p>
+<div class="equation" data-tex="\begin{aligned}F(\theta,\alpha)&amp;=\sin\theta\,H+\cos\theta\,Z,\\H&amp;=(\cos\alpha,\sin\alpha,0),\\e_\theta&amp;=\cos\theta\,H-\sin\theta\,Z,\\e_\theta(\pi/2,\alpha)&amp;=-Z,\qquad e_\theta(0,\alpha)=H.\end{aligned}">\begin{aligned}F(\theta,\alpha)&amp;=\sin\theta\,H+\cos\theta\,Z,\\H&amp;=(\cos\alpha,\sin\alpha,0),\\e_\theta&amp;=\cos\theta\,H-\sin\theta\,Z,\\e_\theta(\pi/2,\alpha)&amp;=-Z,\qquad e_\theta(0,\alpha)=H.\end{aligned}</div>
+<p>最後の式は子午線沿いの極限です。北極の接平面で (1,0,0) から H に回る角度が、図の α です。</p>
+</details>
 <p>単位球では <span class="inline-math" data-tex="K=1">K=1</span>。赤道と二つの子午線で囲む部分の面積は <span class="inline-math" data-tex="\alpha">\alpha</span> なので、経度差がそのまま回転角の大きさになる。一般の微小ループでは曲率作用素が面積あたりの変化を与える。ここで <span class="inline-math" data-tex="[X,Y]">[X,Y]</span> はベクトル場の Lie 括弧。</p>
 <div class="equation" data-tex="R(X,Y)Z=\nabla_X\nabla_Y Z-\nabla_Y\nabla_X Z-\nabla_{[X,Y]}Z.">R(X,Y)Z=\nabla_X\nabla_Y Z-\nabla_Y\nabla_X Z-\nabla_{[X,Y]}Z.</div>
 <figure class="sr-lab" data-gr-lab="holonomy">
@@ -264,6 +286,9 @@
 <section id="ricci" class="sr-topic">
 <h2>5.7 Ricci は同じ方向を含む断面曲率の和</h2>
 <p>リーマン曲率の添字を縮約すると <span class="inline-math" data-tex="R_{ij}=R^k{}_{ikj}">R_{ij}=R^k{}_{ikj}</span>。リーマン計量の正規直交基底 <span class="inline-math" data-tex="(v,e_2,\ldots,e_n)">(v,e_2,\ldots,e_n)</span> で <span class="inline-math" data-tex="v">v</span> が単位ベクトルなら、<span class="inline-math" data-tex="\operatorname{Ric}(v,v)">\operatorname{Ric}(v,v)</span> は <span class="inline-math" data-tex="v">v</span> を含む直交断面の曲率の和になる。</p>
+<p>添字の順は下式の通りです。縮約は、入力した方向と同じ方向にどれだけ戻ったかを足す操作です。</p>
+<div class="equation" data-tex="\begin{aligned}R(e_k,e_j)e_i&amp;=R^m{}_{ikj}e_m,\\R_{ij}&amp;=\sum_k g(R(e_k,e_j)e_i,e_k).\end{aligned}">\begin{aligned}R(e_k,e_j)e_i&amp;=R^m{}_{ikj}e_m,\\R_{ij}&amp;=\sum_k g(R(e_k,e_j)e_i,e_k).\end{aligned}</div>
+<p>ここでは正規直交基底を使いました。i と j の両方を 1 にして e₁＝v とすると、k＝1 の項は R(v,v)＝0。残りは直交する二方向の断面曲率です。</p>
 <div class="equation" data-tex="\operatorname{Ric}(v,v)=\sum_{a=2}^n K(v,e_a),\qquad R=\sum_{a=1}^n\operatorname{Ric}(e_a,e_a).">\operatorname{Ric}(v,v)=\sum_{a=2}^n K(v,e_a),\qquad R=\sum_{a=1}^n\operatorname{Ric}(e_a,e_a).</div>
 <figure class="snapshot">
 <strong>三つの方向から、同じ断面を何回数える？</strong>
@@ -310,6 +335,7 @@
  <button id="tc-tab-scalar" role="tab" aria-selected="false" aria-controls="tc-scalar" type="button">スカラー曲率</button>
 </div>
 <section id="tc-derivative" role="tabpanel" aria-labelledby="tc-tab-derivative" hidden>
+<p>金の矢印があるだけで面が曲がっていると言えるでしょうか。平面に切り替え、半径だけを変えてみます。</p>
  <div class="fields">
   <label class="form-label">曲面<select class="form-select" data-geometry><option value="sphere">単位球面</option><option value="plane">平面</option></select></label>
   <label class="form-label"><span data-coordinate>半径 r</span> <output data-coordinate-value></output><input data-location class="form-range" type="range" min="20" max="130" value="55"></label>
@@ -319,11 +345,15 @@
  <svg class="figure" role="img" aria-label="単位矢印とその共変微分。球面では北極からの角度と赤道上で測る経度も表示できる。"></svg>
  <div class="legend"><span><i class="key" aria-hidden="true"></i>円周・緯線に沿う単位ベクトル Y</span><span><i class="key second" aria-hidden="true"></i>φ 方向の共変微分</span></div>
  <output class="answer tabular-nums" aria-live="polite"></output>
+ <output class="substitution" data-lab-work></output>
  <p>円周や緯線に沿う単位ベクトル <span class="inline-math" data-tex="Y=e_\phi/\lVert e_\phi\rVert">Y = eφ/‖eφ‖</span> を、偏角・経度を増やす方向に共変微分します。角度の微分はラジアンで取ります。</p>
  <div class="equation" data-tex="\text{平面}\colon\ \nabla_{e_\phi}Y=-e_r,\qquad \text{単位球面}\colon\ \nabla_{e_\phi}Y=-\cos\theta\,e_\theta.">平面では −eᵣ、単位球面では −cos θ eθ。</div>
  <p>平面でも金の矢印が現れます。青の矢印として選んだ <span class="inline-math" data-tex="Y">Y</span> が、円周に沿って向きを変えるためです。</p>
+<p>平面では Y＝(−sin φ, cos φ) の微分がそのまま内向きです。球面では 5.1 で得た微分を、緯線上で一定な基底の長さ sin θ で割ります。</p>
+<div class="equation" data-tex="\begin{aligned}\nabla_{e_\phi}Y&amp;=\frac{\nabla_{e_\phi}e_\phi}{\sin\theta}\\ &amp;=\frac{-\sin\theta\cos\theta}{\sin\theta}e_\theta.\end{aligned}">\begin{aligned}\nabla_{e_\phi}Y&amp;=\frac{\nabla_{e_\phi}e_\phi}{\sin\theta}\\ &amp;=\frac{-\sin\theta\cos\theta}{\sin\theta}e_\theta.\end{aligned}</div>
 </section>
 <section id="tc-riemann" role="tabpanel" aria-labelledby="tc-tab-riemann">
+<p>経度の幅は同じでも、北極に近づくと矢印のずれはどうなるでしょうか。出発点の θ だけを変えて、右の二本の開きを見ます。</p>
  <div class="fields">
   <label class="form-label">曲面<select class="form-select" data-geometry><option value="sphere">単位球面</option><option value="plane">平面</option></select></label>
   <label class="form-label" data-start-theta-control>出発点 P の θ <output data-start-theta-value></output><input data-start-theta class="form-range" type="range" min="25" max="95" value="50"></label>
@@ -334,11 +364,23 @@
  <svg class="figure" role="img" aria-label="同じ出発点と終点を結ぶ二経路と、終点での矢印の比較"></svg>
  <div class="legend"><span><i class="key" aria-hidden="true"></i>A　半径・経線 → 円弧・緯線</span><span><i class="key second" aria-hidden="true"></i>B　円弧・緯線 → 半径・経線</span></div>
  <output class="answer tabular-nums" aria-live="polite"></output>
+ <output class="substitution" data-lab-work></output>
  <p>同じ矢印を二つの経路で運び、右側の <span class="inline-math" data-tex="T_QM">T_QM</span> で比べます。単位球面で囲む面積は、北極からの角度の範囲にも依存します。式では <span class="inline-math" data-tex="\Delta\phi">Δφ</span> をラジアンで代入します。</p>
  <div class="equation" data-tex="A=\textcolor{#8bc5ff}{\underbrace{\Delta\phi}_{\text{経度の幅}}}\textcolor{#d9b8ff}{\underbrace{\bigl(\cos\theta_P-\cos(\theta_P+\Delta\theta)\bigr)}_{\text{緯度方向の積分}}}.">A = Δφ［cos θP − cos(θP + Δθ)］。</div>
  <p>単位球面では、図の向きで測った二本の角度差はラジアンで <span class="inline-math" data-tex="A">A</span> に等しく、平面ではゼロです。<span class="inline-math" data-tex="\Delta\theta=0">Δθ = 0</span> では二つの道が重なり、囲む面積がゼロになるので比は定まりません。</p>
+<details><summary>なぜ矢印の差が面積と等しくなる？</summary>
+<p>出発時の矢印は南向き。右図の上を終点の南向き、右を東向きに取ります。経線に沿って進むときは南向きの単位基底 u も東向きの E も平行に運ばれます。u は大円の接線、E はその経線上で一定だからです。</p>
+<p>一方、緯線では u＝cos θ H−sin θ Z。経度 φ で H を微分すると E です。東向きの E の微分は一つ前のタブで求めました。</p>
+<div class="equation" data-tex="\begin{aligned}\nabla_{e_\phi}u&amp;=\cos\theta\,E,\\\nabla_{e_\phi} E&amp;=-\cos\theta\,u.\end{aligned}">\begin{aligned}\nabla_{e_\phi}u&amp;=\cos\theta\,E,\\\nabla_{e_\phi} E&amp;=-\cos\theta\,u.\end{aligned}</div>
+<p>南から東へ測った向きを β とし、運ぶ矢印を V＝cos β u＋sin β E と表します。プライムは φ 微分です。</p>
+<div class="equation" data-tex="\begin{aligned}\nabla_{e_\phi}V&amp;=-\beta^{\prime}\sin\beta\,u+\cos\beta\cos\theta\,E\\&amp;\quad+\beta^{\prime}\cos\beta\,E-\sin\beta\cos\theta\,u\\&amp;=(\beta^{\prime}+\cos\theta)\\&amp;\quad\cdot(-\sin\beta\,u+\cos\beta\,E).\end{aligned}">\begin{aligned}\nabla_{e_\phi}V&amp;=-\beta^{\prime}\sin\beta\,u+\cos\beta\cos\theta\,E\\&amp;\quad+\beta^{\prime}\cos\beta\,E-\sin\beta\cos\theta\,u\\&amp;=(\beta^{\prime}+\cos\theta)\\&amp;\quad\cdot(-\sin\beta\,u+\cos\beta\,E).\end{aligned}</div>
+<p>最後の括弧は単位ベクトル。平行移動なら β′＝−cos θ です。A は終点の緯線、B は出発点の緯線でだけ β が変わります。</p>
+<div class="equation" data-tex="\begin{aligned}\beta_A&amp;=-\cos\theta_Q\,\Delta\phi,\\\beta_B&amp;=-\cos\theta_P\,\Delta\phi,\\\beta_A-\beta_B&amp;=(\cos\theta_P-\cos\theta_Q)\Delta\phi\\&amp;=\Delta\phi\int_{\theta_P}^{\theta_Q}\sin\theta\,\mathrm d\theta.\end{aligned}">\begin{aligned}\beta_A&amp;=-\cos\theta_Q\,\Delta\phi,\\\beta_B&amp;=-\cos\theta_P\,\Delta\phi,\\\beta_A-\beta_B&amp;=(\cos\theta_P-\cos\theta_Q)\Delta\phi\\&amp;=\Delta\phi\int_{\theta_P}^{\theta_Q}\sin\theta\,\mathrm d\theta.\end{aligned}</div>
+<p>最後の行が単位球の面積です。平面なら半径方向の基底が回る速さは常に 1 なので、どちらの順でも β は −Δφ です。</p>
+</details>
 </section>
 <section id="tc-scalar" role="tabpanel" aria-labelledby="tc-tab-scalar" hidden>
+<p>球の半径を変えずに断面を切り替えます。円周が変わっても、三枚を合計したスカラー曲率は変わりません。</p>
  <div class="fields">
   <label class="form-label">空間<select class="form-select" data-geometry><option value="sphere">球面 × 直線</option><option value="plane">ユークリッド空間 ℝ³</option></select></label>
   <label class="form-label">球面の半径 a <output data-radius-value></output><input data-radius class="form-range" type="range" min=".5" max="2.5" step=".05" value="1"></label>
@@ -351,9 +393,12 @@
    <span>K₁₂ <output data-k="0"></output></span><span>K₁₃ <output data-k="1"></output></span><span>K₂₃ <output data-k="2"></output></span>
  </div>
  <output class="answer tabular-nums" aria-live="polite"></output>
+ <output class="substitution" data-lab-work></output>
  <p><span class="inline-math" data-tex="e_1,e_2">e₁, e₂</span> は球面に沿う方向、<span class="inline-math" data-tex="e_3">e₃</span> は直線方向です。選んだ断面で、中心から断面に沿って同じ距離だけ進んだ点を結びます。球面の二方向の断面では、球の半径 <span class="inline-math" data-tex="a">a</span> を小さくすると、この円の円周が短くなり、<span class="inline-math" data-tex="K_{12}=1/a^2">K₁₂ = 1/a²</span> が大きくなります。</p>
  <div class="equation" data-tex="\mathrm{Scal}=2(K_{12}+K_{13}+K_{23}).">Scal = 2(K₁₂ + K₁₃ + K₂₃)。</div>
  <p>三つの断面のうち、直線方向を含む二つの座標断面は平らです。各断面はリッチ曲率の対角和で二回ずつ数えられるので、和を二倍します。</p>
+<p>球面上を距離 r＝0.55 だけ進むと、中心角は r/a ラジアン。輪を空間内で見た半径は a sin(r/a) です。平らな断面なら半径はそのまま r。</p>
+<div class="equation" data-tex="\begin{aligned}L_{12}&amp;=2\pi a\sin(r/a),\\L_{13}&amp;=L_{23}=2\pi r\quad(S^2(a)\times\mathbb R).\end{aligned}">\begin{aligned}L_{12}&amp;=2\pi a\sin(r/a),\\L_{13}&amp;=L_{23}=2\pi r\quad(S^2(a)\times\mathbb R).\end{aligned}</div>
 </section>
 </div>
 </section>
@@ -361,12 +406,19 @@
 <section id="bianchi" class="sr-topic">
 <h2>5.8 ビアンキの恒等式と発散の消える組</h2>
 <p>第二ビアンキ恒等式は、曲率を三つの方向で微分したときの循環和がゼロになることを述べる。<span class="inline-math" data-tex="\Gamma(p)=0">\Gamma(p)=0</span> の座標ではその点で共変微分が偏微分になり、曲率の二次項を微分したものも消える。残る二階微分は順序を入れ替えると対で打ち消し合う。</p>
+<details><summary>どの二階微分と、どの二階微分が消える？</summary>
+<p>点 p に限って接続係数がゼロになる座標を使います。まず座標基底の共変微分を二度取り、順序を変えて引きます。ρ, σ は固定し、<span class="inline-math" data-tex="A_i=\Gamma^\rho_{i\sigma}">Aᵢ</span>と略します。</p>
+<div class="equation" data-tex="\begin{aligned}R^\rho{}_{\sigma\mu\nu}&amp;=\partial_\mu A_\nu-\partial_\nu A_\mu\\&amp;\quad+\Gamma^\rho_{\mu j}\Gamma^j_{\nu\sigma}-\Gamma^\rho_{\nu j}\Gamma^j_{\mu\sigma}.\end{aligned}">\begin{aligned}R^\rho{}_{\sigma\mu\nu}&amp;=\partial_\mu A_\nu-\partial_\nu A_\mu\\&amp;\quad+\Gamma^\rho_{\mu j}\Gamma^j_{\nu\sigma}-\Gamma^\rho_{\nu j}\Gamma^j_{\mu\sigma}.\end{aligned}</div>
+<p>微分してから p に代入します。各積の微分には必ず未微分の Γ が一つ残るので、その項は 0。残った三つの差を縦に足します。</p>
+<div class="equation" data-tex="\begin{aligned}&amp;\partial_\lambda\partial_\mu A_\nu-\partial_\lambda\partial_\nu A_\mu\\+{}&amp;\partial_\mu\partial_\nu A_\lambda-\partial_\mu\partial_\lambda A_\nu\\+{}&amp;\partial_\nu\partial_\lambda A_\mu-\partial_\nu\partial_\mu A_\lambda=0.\end{aligned}">\begin{aligned}&amp;\partial_\lambda\partial_\mu A_\nu-\partial_\lambda\partial_\nu A_\mu\\+{}&amp;\partial_\mu\partial_\nu A_\lambda-\partial_\mu\partial_\lambda A_\nu\\+{}&amp;\partial_\nu\partial_\lambda A_\mu-\partial_\nu\partial_\mu A_\lambda=0.\end{aligned}</div>
+<p>例えば Aν の項は一行目の左と二行目の右。係数が滑らかなので混合偏微分を交換でき、残り二組も同じく消えます。結果はテンソルの等式なので座標を戻しても成り立ちます。</p>
+</details>
 <div class="equation" data-tex="\nabla_\lambda R^\rho{}_{\sigma\mu\nu}+\nabla_\mu R^\rho{}_{\sigma\nu\lambda}+\nabla_\nu R^\rho{}_{\sigma\lambda\mu}=0.">\nabla_\lambda R^\rho{}_{\sigma\mu\nu}+\nabla_\mu R^\rho{}_{\sigma\nu\lambda}+\nabla_\nu R^\rho{}_{\sigma\lambda\mu}=0.</div>
 <p>縮約の順序を追う。まず上添字 ρ と下添字 μ を同じ添字にして和を取る。第一項はリッチテンソルの微分になる。第三項は曲率の最後の二添字を交換すると負号が付くので、第二項だけにリーマン曲率が残る。</p>
 <div class="equation" data-tex="\nabla_\lambda R_{\sigma\nu}+\nabla_\rho R^\rho{}_{\sigma\nu\lambda}-\nabla_\nu R_{\sigma\lambda}=0.">上添字 ρ と下添字 μ を縮約。第三項は曲率の最後の二添字を交換して負号。</div>
 <p>次に逆計量を用いて σ と ν を縮約する。逆計量の共変微分はゼロなので、逆計量を微分の内側に入れられる。第一項はスカラー曲率の微分。第二項では曲率の上添字を一度下げ、最初の二添字を交換すると、リッチテンソルの縮約に負号が付く。第三項も同じリッチテンソルの発散になる。</p>
 <div class="equation" data-tex="\begin{aligned}g^{\sigma\nu}R_{\alpha\sigma\nu\lambda}&amp;=-g^{\sigma\nu}R_{\sigma\alpha\nu\lambda}=-R_{\alpha\lambda},\\0&amp;=\partial_\lambda R-\nabla^\rho R_{\rho\lambda}-\nabla^\nu R_{\nu\lambda}\\&amp;=\partial_\lambda R-2\nabla^\nu R_{\nu\lambda}.\end{aligned}">逆計量で縮約すると、スカラー曲率の微分からリッチテンソルの発散を二回引いた式になる。</div>
-<p>これを二回縮約し <span class="inline-math" data-tex="\nabla g=0">\nabla g=0</span> を使うと <span class="inline-math" data-tex="\nabla^\mu R_{\mu\nu}=\tfrac12\partial_\nu R">\nabla^\mu R_{\mu\nu}=\tfrac12\partial_\nu R</span>。従って <span class="inline-math" data-tex="G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}">G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}</span> は <span class="inline-math" data-tex="\nabla^\mu G_{\mu\nu}=0">\nabla^\mu G_{\mu\nu}=0</span> を満たす。係数 <span class="inline-math" data-tex="1/2">1/2</span> は二つの発散を打ち消す。</p>
+<p>以上の二回の縮約で、最後の式の第二項を右へ移して 2 で割る。さらに <span class="inline-math" data-tex="\nabla g=0">\nabla g=0</span> を使うと <span class="inline-math" data-tex="\nabla^\mu R_{\mu\nu}=\tfrac12\partial_\nu R">\nabla^\mu R_{\mu\nu}=\tfrac12\partial_\nu R</span>。従って <span class="inline-math" data-tex="G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}">G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}</span> は <span class="inline-math" data-tex="\nabla^\mu G_{\mu\nu}=0">\nabla^\mu G_{\mu\nu}=0</span> を満たす。係数 <span class="inline-math" data-tex="1/2">1/2</span> は二つの発散を打ち消す。</p>
 <figure class="sr-lab" data-gr-lab="bianchi">
   <figcaption>スカラー曲率が場所によって変わるとき</figcaption>
   <div class="controls sr-controls">
@@ -384,11 +436,16 @@
 
 <section id="newton" class="sr-topic">
 <h2>5.9 低速・弱い重力で Newton の運動に戻る</h2>
+<p>ここからは時空の計量を使います。ギリシャ文字の添字は 0〜3、i, j は空間方向 1〜3 です。ゆっくり落ちる物体の加速度を、測地線の式から読み取ります。</p>
 <p>静的な弱い重力場で、時間成分を <span class="inline-math" data-tex="g_{00}\simeq-(1+2\Phi/c^2)">g_{00}\simeq-(1+2\Phi/c^2)</span> と置く。<span class="inline-math" data-tex="g_{0i}">g_{0i}</span> を無視し、空間の逆計量を <span class="inline-math" data-tex="\delta^{ij}">\delta^{ij}</span> で近似する。計量に時間依存がないため、<span class="inline-math" data-tex="\Gamma^i_{00}">\Gamma^i_{00}</span> には空間微分だけが残る。</p>
 <div class="equation" data-tex="\Gamma^i_{00}\simeq-\tfrac12\delta^{ij}\textcolor{#d9b8ff}{\underbrace{\partial_j g_{00}}_{\text{重力ポテンシャルを代入}}}=\frac{\partial_i\Phi}{c^2}.">\Gamma^i_{00}\simeq-\tfrac12\delta^{ij}\partial_j g_{00}=\frac{\partial_i\Phi}{c^2}.</div>
 <p>ここで Φ は単位質量あたりの重力ポテンシャルです。静的なので時刻による偏微分はゼロです。残る空間微分は</p>
 <div class="equation" data-tex="\begin{aligned}\partial_jg_{00}&amp;\simeq-\partial_j 1-\tfrac{2}{c^2}\partial_j\Phi\\&amp;=-\tfrac{2}{c^2}\partial_j\Phi,\\-\tfrac12\delta^{ij}\partial_jg_{00}&amp;\simeq\tfrac1{c^2}\delta^{ij}\partial_j\Phi=\tfrac1{c^2}\partial_i\Phi.\end{aligned}">\begin{aligned}\partial_jg_{00}&amp;\simeq-\partial_j 1-\tfrac{2}{c^2}\partial_j\Phi\\&amp;=-\tfrac{2}{c^2}\partial_j\Phi,\\-\tfrac12\delta^{ij}\partial_jg_{00}&amp;\simeq\tfrac1{c^2}\delta^{ij}\partial_j\Phi=\tfrac1{c^2}\partial_i\Phi.\end{aligned}</div>
 <p>低速なら四元速度の時間成分は <span class="inline-math" data-tex="U^0\simeq c">U^0\simeq c</span> で、空間成分を含む項は小さい。測地線の式に残る <span class="inline-math" data-tex="-c^2\Gamma^i_{00}">-c^2\Gamma^i_{00}</span> が <span class="inline-math" data-tex="\mathrm d^2 x^i/\mathrm dt^2\simeq-\partial_i\Phi">\mathrm d^2 x^i/\mathrm dt^2\simeq-\partial_i\Phi</span> になる。球対称な天体の外なら <span class="inline-math" data-tex="\Phi=-GM/r">\Phi=-GM/r</span> なので加速度は内向き。</p>
+<p>固有時 τ で測った速度を U とすると、低速・弱場の最低次では τ と t を同じ速さで進むとみなせます。</p>
+<div class="equation" data-tex="\begin{aligned}U^0&amp;=\frac{\mathrm d(ct)}{\mathrm d\tau}\simeq c,\\\frac{\mathrm d^2 x^i}{\mathrm dt^2}&amp;\simeq -\Gamma^i_{00}(U^0)^2\\&amp;\simeq -\frac{\partial_i\Phi}{c^2}c^2=-\partial_i\Phi.\end{aligned}">\begin{aligned}U^0&amp;=\frac{\mathrm d(ct)}{\mathrm d\tau}\simeq c,\\\frac{\mathrm d^2 x^i}{\mathrm dt^2}&amp;\simeq -\Gamma^i_{00}(U^0)^2\\&amp;\simeq -\frac{\partial_i\Phi}{c^2}c^2=-\partial_i\Phi.\end{aligned}</div>
+<p>天体の質量を M、万有引力定数を G とします。外向きを正に取り、距離 r で微分すると、図の接線が右上がりでも加速度は負です。</p>
+<div class="equation" data-tex="\begin{aligned}\frac{\mathrm d\Phi}{\mathrm dr}&amp;=-GM\cdot(-r^{-2})=\frac{GM}{r^2},\\a_r&amp;=-\frac{GM}{r^2}.\end{aligned}">\begin{aligned}\frac{\mathrm d\Phi}{\mathrm dr}&amp;=-GM\cdot(-r^{-2})=\frac{GM}{r^2},\\a_r&amp;=-\frac{GM}{r^2}.\end{aligned}</div>
 <figure class="sr-lab" data-gr-lab="newton">
   <figcaption>ポテンシャルの傾きから落下の向きを読む</figcaption>
   <div class="controls sr-controls">
@@ -515,6 +572,10 @@
     local("phi-value").textContent = phi.value + "°";
     local("theta-length").textContent = polar ? "—" : "1.000";
     local("phi-length").textContent = polar ? "0.000" : Math.abs(Math.sin(t)).toFixed(3);
+    root.querySelector("[data-basis-work]").textContent = polar
+      ? "sin("+theta.value+"°)＝0。経度を変えても同じ極を表し、経度方向の偏微分は零ベクトルです。"
+      : "‖eθ‖＝√(cos²θ＋sin²θ)＝1\n‖eφ‖＝√(sin²θ)＝sin("+theta.value+"°) ≈ "+Math.sin(t).toFixed(3)+
+        "。経度 φ を動かしても、同じ緯線上なら長さは変わりません。";
     const message = polar ? "極では φ が定まらず、座標基底は作れません" : hidden ? "点 P は球面の裏側" : "";
     if(status.textContent !== message) status.textContent = message;
     parts.push(`<circle cx="${cx}" cy="${cy}" r="${radius}" fill="var(--wash)" fill-opacity=".70" stroke="${gridColor}" stroke-opacity=".58"/>`);
@@ -544,4 +605,5 @@
   draw();
 })();
 </script>
+<details class="course-seealso"><summary>関連教材・資料</summary><ul><li><a href="../../differential-geometry/general-relativity/backup/">旧版（保存資料）</a></li></ul></details>
 </main></body></html>

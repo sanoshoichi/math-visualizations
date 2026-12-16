@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="極座標での自由粒子から、ラグランジュ方程式と測地線方程式の関係を導き、一般相対論での惑星の運動に応用する。">
-  <title>解析力学と一般相対性理論のアナロジー</title>
+  <title>極座標で見る直線運動 — 解析力学と一般相対性理論</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  <link rel="stylesheet" href="../../assets/lesson.css?v=walk1">
+  <link rel="stylesheet" href="../../assets/lesson.css?v=626463f85f">
   <link rel="stylesheet" href="../../assets/figure-theme.css?v=steps">
   <link rel="stylesheet" href="../../assets/math-layout.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -22,13 +22,11 @@
 </head>
 <body>
 <main>
-  <nav aria-label="学習ページ">
-    <a href="../../">数学の可視化一覧</a>
-    <a href="../../differential-geometry/general-relativity/#geodesics">微分幾何学の測地線</a>
-    <a href="../general/#geodesic">一般相対性理論の測地線</a>
-  </nav>
-  <h1>解析力学と一般相対性理論のアナロジー</h1>
-  <p class="lead">極座標で自由粒子を追うと、ラグランジュ方程式に、座標基底の変化を表す項が現れます。その項をクリストッフェル記号で書き直し、一般相対論の自由落下に同じ計算を使います。</p>
+<nav class="course-crumb" aria-label="上位の目次"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">相対性理論</a></nav>
+
+  <h1>極座標で見る直線運動</h1>
+  <p class="lead">まっすぐ同じ速さで進む粒子でも、原点からの距離は縮んだあとに伸びる。距離の変化率が変わるのに、なぜ加速度はゼロなのだろう？</p>
+  <p>半径方向と角度方向が途中で回ることに注目しよう。まず平面で計算し、次に任意の座標で同じ計算をする。最後に、時刻も座標に加えて惑星の運動を考える。</p>
   <ol class="mechanics-order" aria-label="ページ内の目次">
     <li><a href="#polar">極座標の自由粒子</a></li>
     <li><a href="#derive">測地線方程式の導出</a></li>
@@ -52,10 +50,13 @@
         <path d="M58 158 150 80 M58 158 272 80 M58 158H357" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
         <path d="M40 80H365" fill="none" stroke="var(--green)" stroke-width="2.5" marker-end="url(#polar-tip-path)"/>
         <g fill="none" stroke-width="2.1">
-          <path d="M150 80l29 -24.6 M272 80l35.7 -13.0" stroke="var(--blue)" marker-end="url(#polar-tip-r)"/>
-          <path d="M150 80l-24.6 -29 M272 80l-13.0 -35.7" stroke="var(--gold)" marker-end="url(#polar-tip-phi)"/>
+          <path d="M150 80l29 -24.6" stroke="var(--blue)" marker-end="url(#polar-tip-r)"/>
+          <path d="M272 80l35.7 -13.0" stroke="var(--blue)" marker-end="url(#polar-tip-r)"/>
+          <path d="M150 80l-24.6 -29" stroke="var(--gold)" marker-end="url(#polar-tip-phi)"/>
+          <path d="M272 80l-13.0 -35.7" stroke="var(--gold)" marker-end="url(#polar-tip-phi)"/>
         </g>
         <g fill="var(--ink)"><circle cx="58" cy="158" r="3"/><circle cx="150" cy="80" r="3"/><circle cx="272" cy="80" r="3"/></g>
+        <g><text x="184" y="51">半径</text><text x="314" y="64">半径</text><text x="92" y="39">偏角</text><text x="239" y="33">偏角</text></g>
         <g font-size="15"><text x="48" y="180">O</text><text x="148" y="101">P</text><text x="271" y="101">Q</text></g>
       </svg>
       <div class="figure-legend" aria-label="図の凡例">
@@ -67,8 +68,9 @@
       </div>
       <figcaption>点 <span class="inline-math" data-tex="p\in\{P,Q\}">p ∈ {P,Q}</span> から出る二本は、それぞれ単位長さにそろえた矢印です。青は <span class="inline-math" data-tex="\left.\frac{\partial}{\partial r}\right|_p">∂/∂r at p</span>。金は <span class="inline-math" data-tex="\frac{1}{r(p)}\left.\frac{\partial}{\partial\phi}\right|_p">(1/r(p)) ∂/∂φ at p</span> です。半径を固定すると弧長の増分は半径と角度変化の積なので、偏角の座標基底そのものの長さは <span class="inline-math" data-tex="r(p)">r(p)</span> になります。</figcaption>
     </figure>
+    <p>たとえば <span class="inline-math" data-tex="P">P</span> で青い矢印に掛けた速度成分を、そのまま <span class="inline-math" data-tex="Q">Q</span> の青い矢印に掛けると違う向きの速度になります。方向の変化と成分の変化を分けましょう。</p>
     <p>時刻 <span class="inline-math" data-tex="t">t</span> で微分した量をドットで表します。半径が <span class="inline-math" data-tex="r">r</span> の円では、角度の変化率 <span class="inline-math" data-tex="\dot\phi">φ̇</span> に <span class="inline-math" data-tex="r">r</span> を掛けると円周方向の速度成分になります。二方向は直交するので、単位質量あたりの運動エネルギーを自由粒子のラグランジアンに取ると、次の式になります。</p>
-    <p>直交座標から確かめます。角度をラジアンで測り、<span class="inline-math" data-tex="C=\cos\phi">C=\cos\phi</span>、<span class="inline-math" data-tex="S=\sin\phi">S=\sin\phi</span> と書きます。</p>
+    <p>直交座標から確かめます。角度をラジアンで測り、<span class="inline-math" data-tex="C=\cos\phi">C=\cos\phi</span>、<span class="inline-math" data-tex="S=\sin\phi">S=\sin\phi</span> と書きます。合成関数の微分から <span class="inline-math" data-tex="\dot C=-S\dot\phi">\dot C=-S\dot\phi</span>、<span class="inline-math" data-tex="\dot S=C\dot\phi">\dot S=C\dot\phi</span>。<span class="inline-math" data-tex="x=r C,\ y=r S">x=r C,\ y=r S</span> のそれぞれに積の微分を使います。</p>
 <div class="equation" data-tex="\begin{aligned}\dot x&amp;=\dot r C-rS\dot\phi,\\\dot y&amp;=\dot r S+rC\dot\phi,\\\dot x^2&amp;=\dot r^2 C^2-2r\dot r CS\dot\phi+r^2 S^2\dot\phi^2,\\\dot y^2&amp;=\dot r^2 S^2+2r\dot r SC\dot\phi+r^2 C^2\dot\phi^2.\end{aligned}">\begin{aligned}\dot x&amp;=\dot r C-rS\dot\phi,\\\dot y&amp;=\dot r S+rC\dot\phi,\\\dot x^2&amp;=\dot r^2 C^2-2r\dot r CS\dot\phi+r^2 S^2\dot\phi^2,\\\dot y^2&amp;=\dot r^2 S^2+2r\dot r SC\dot\phi+r^2 C^2\dot\phi^2.\end{aligned}</div>
 <p>交差項は足すとゼロです。残る二組に <span class="inline-math" data-tex="C^2+S^2=1">C^2+S^2=1</span> を使い、全体を2で割ります。</p>
 <div class="equation" data-tex="L=\tfrac12\bigl(\dot r^2+r^2\dot\phi^2\bigr)">L=\tfrac12\bigl(\dot r^2+r^2\dot\phi^2\bigr)</div>
@@ -77,8 +79,11 @@
 <p>半径方向のラグランジュ方程式では、<span class="inline-math" data-tex="\partial L/\partial r">∂L/∂r</span> を求めるときに <span class="inline-math" data-tex="r^2">r²</span> を微分します。偏角方向では、<span class="inline-math" data-tex="r^2\dot\phi">r²φ̇</span> を時間微分します。</p>
     <div class="equation" data-tex="\begin{aligned}\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot r}-\frac{\partial L}{\partial r}&amp;=\ddot r-\textcolor{#d9b8ff}{\underbrace{r\dot\phi^2}_{\text{半径で微分}}}=0,\\ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot\phi}&amp;=r^2\ddot\phi+\textcolor{#8bc5ff}{\underbrace{2r\dot r\dot\phi}_{\text{係数の微分}}}=0.\end{aligned}">\begin{aligned}\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot r}-\frac{\partial L}{\partial r}&amp;=\ddot r-r\dot\phi^2=0,\\ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot\phi}&amp;=r^2\ddot\phi+2r\dot r\dot\phi=0.\end{aligned}</div>
     <p><span class="inline-math" data-tex="\ddot r">r̈</span> は原点からの距離の二階微分です。物理的な加速度の半径方向成分は <span class="inline-math" data-tex="\ddot r-r\dot\phi^2">r̈−rφ̇²</span> で、図のような等速直線運動ではこの組がゼロになります。</p>
-  </section>
-
+    <p>本当にこの組が半径方向の加速度になるか、図の矢印を微分して確かめます。半径と偏角の単位ベクトルを <span class="inline-math" data-tex="e_r=(C,S)">e_r=(C,S)</span> と <span class="inline-math" data-tex="e_\phi=(-S,C)">e_\phi=(-S,C)</span> と書くと、</p>
+    <div class="equation" data-tex="\begin{aligned}\dot e_r&amp;=(-S,C)\dot\phi=\dot\phi\,e_\phi,\\\dot e_\phi&amp;=(-C,-S)\dot\phi=-\dot\phi\,e_r.\end{aligned}">\begin{aligned}\dot e_r&amp;=(-S,C)\dot\phi=\dot\phi\,e_\phi,\\\dot e_\phi&amp;=(-C,-S)\dot\phi=-\dot\phi\,e_r.\end{aligned}</div>
+    <p>速度 <span class="inline-math" data-tex="\boldsymbol v=(\dot x,\dot y)">\boldsymbol v=(\dot x,\dot y)</span> は、上で求めた二成分のうち <span class="inline-math" data-tex="\dot r">\dot r</span> が付く組と <span class="inline-math" data-tex="r\dot\phi">r\dot\phi</span> が付く組に分けられます。矢印そのものも微分すると、</p>
+    <div class="equation" data-tex="\begin{aligned}\boldsymbol v&amp;=\dot r\,e_r+r\dot\phi\,e_\phi,\\\dot{\boldsymbol v}&amp;=\ddot r\,e_r+\dot r\dot\phi\,e_\phi\\&amp;\quad+(\dot r\dot\phi+r\ddot\phi)e_\phi\\&amp;\quad-r\dot\phi^2\,e_r\\&amp;=(\ddot r-r\dot\phi^2)e_r\\&amp;\quad+(2\dot r\dot\phi+r\ddot\phi)e_\phi.\end{aligned}">\begin{aligned}\boldsymbol v&amp;=\dot r\,e_r+r\dot\phi\,e_\phi,\\\dot{\boldsymbol v}&amp;=\ddot r\,e_r+\dot r\dot\phi\,e_\phi\\&amp;\quad+(\dot r\dot\phi+r\ddot\phi)e_\phi\\&amp;\quad-r\dot\phi^2\,e_r\\&amp;=(\ddot r-r\dot\phi^2)e_r\\&amp;\quad+(2\dot r\dot\phi+r\ddot\phi)e_\phi.\end{aligned}</div>
+    <p>最後の項の係数に <span class="inline-math" data-tex="r">r</span> を掛けると、偏角についてのラグランジュ方程式の左辺です。<span class="inline-math" data-tex="r&gt;0">r&gt;0</span> なので、それぞれの係数がゼロになることと、先ほどの二本の式が成り立つことは同じです。</p>
   <figure class="snapshot">
 <strong>直進中でも、原点までの距離は曲線になる</strong>
 <svg viewBox="0 0 320 149" role="img" aria-label="直進中でも、原点までの距離は曲線になる">
@@ -89,15 +94,29 @@
 <text x="76" y="16" text-anchor="middle" style="fill:var(--ink)">位置 (t, 1)</text>
 <text x="90" y="129" text-anchor="middle" style="fill:var(--ink)">原点</text>
 <text x="242" y="16" text-anchor="middle" style="fill:var(--ink)">距離 r</text>
-<text x="304" y="130" text-anchor="middle" style="fill:var(--ink)">t</text>
+<g text-anchor="middle">
+  <text x="20" y="75">−1</text><text x="66" y="75">0</text><text x="133" y="75">1</text>
+  <text x="186" y="130">−1</text><text x="242" y="130">0</text><text x="298" y="130">1</text>
+  <text x="313" y="106">t</text><text x="222" y="70">1</text>
+  <text x="185" y="23">√2</text><text x="297" y="23">√2</text>
+</g>
+<path d="M186 36V111M298 36V111" stroke="var(--muted)" stroke-dasharray="2 4"/>
 <path d="M186.00,31.80 187.87,33.11 189.73,34.40 191.60,35.66 193.47,36.90 195.33,38.10 197.20,39.29 199.07,40.44 200.93,41.56 202.80,42.64 204.67,43.70 206.53,44.71 208.40,45.69 210.27,46.63 212.13,47.53 214.00,48.39 215.87,49.20 217.73,49.97 219.60,50.69 221.47,51.35 223.33,51.97 225.20,52.53 227.07,53.04 228.93,53.50 230.80,53.89 232.67,54.23 234.53,54.50 236.40,54.72 238.27,54.88 240.13,54.97 242.00,55.00 243.87,54.97 245.73,54.88 247.60,54.72 249.47,54.50 251.33,54.23 253.20,53.89 255.07,53.50 256.93,53.04 258.80,52.53 260.67,51.97 262.53,51.35 264.40,50.69 266.27,49.97 268.13,49.20 270.00,48.39 271.87,47.53 273.73,46.63 275.60,45.69 277.47,44.71 279.33,43.70 281.20,42.64 283.07,41.56 284.93,40.44 286.80,39.29 288.67,38.10 290.53,36.90 292.40,35.66 294.27,34.40 296.13,33.11 298.00,31.80" fill="none" stroke="var(--green)" stroke-width="2.5"/>
 <circle cx="20" cy="55" r="4" fill="var(--blue)"/><circle cx="186" cy="31.804040507106677" r="4" fill="var(--green)"/><circle cx="76" cy="55" r="4" fill="var(--blue)"/><circle cx="242" cy="55.0" r="4" fill="var(--green)"/><circle cx="132" cy="55" r="4" fill="var(--blue)"/><circle cx="298" cy="31.804040507106677" r="4" fill="var(--green)"/>
 </svg>
 <figcaption>横の位置が t、縦が 1 の例。左の破線の長さを右に移しました。三平方の定理で r = √(t² + 1)。時刻 −1、0、1 で順に √2、1、√2 です。</figcaption>
 </figure>
 
+<p>原点に一番近い <span class="inline-math" data-tex="t=0">t=0</span> で、二つの項を比べます。<span class="inline-math" data-tex="r^2=t^2+1">r^2=t^2+1</span> の両辺を微分したあと、もう一度積の微分を使います。</p>
+<div class="equation" data-tex="\begin{aligned}2r\dot r&amp;=2t,\\2\dot r^2+2r\ddot r&amp;=2.\end{aligned}">\begin{aligned}2r\dot r&amp;=2t,\\2\dot r^2+2r\ddot r&amp;=2.\end{aligned}</div>
+<p><span class="inline-math" data-tex="r=1,\ t=0">r=1,\ t=0</span> を一行目に入れると <span class="inline-math" data-tex="\dot r=0">\dot r=0</span>。二行目は <span class="inline-math" data-tex="0+2\ddot r=2">0+2\ddot r=2</span> だから <span class="inline-math" data-tex="\ddot r=1">\ddot r=1</span> です。このとき <span class="inline-math" data-tex="\phi=\pi/2">\phi=\pi/2</span> なので、先ほどの速度の式に <span class="inline-math" data-tex="C=0,\ S=1">C=0,\ S=1</span> を入れると、</p>
+<div class="equation" data-tex="\begin{aligned}1=\dot x&amp;=0-1\cdot1\cdot\dot\phi,\\\dot\phi&amp;=-1,\\\ddot r-r\dot\phi^2&amp;=1-1(-1)^2=0.\end{aligned}">\begin{aligned}1=\dot x&amp;=0-1\cdot1\cdot\dot\phi,\\\dot\phi&amp;=-1,\\\ddot r-r\dot\phi^2&amp;=1-1(-1)^2=0.\end{aligned}</div>
+<p>距離のグラフが曲がっても、粒子は曲がりません。座標の向きが変わる分を差し引くと、確かにゼロです。</p>
+</section>
+
 <section id="derive">
     <h2>2. 計量の微分をクリストッフェル記号にまとめる</h2>
+    <p>極座標に限らず、運動エネルギーの係数から基底の変化を読み取れるでしょうか。<span class="inline-math" data-tex="q^i">q^i</span> は座標番号 <span class="inline-math" data-tex="i">i</span> の成分で、上付きの <span class="inline-math" data-tex="i">i</span> はべき乗ではありません。<span class="inline-math" data-tex="\partial_i=\partial/\partial q^i">\partial_i=\partial/\partial q^i</span> と略記します。</p>
     <p>曲線を <span class="inline-math" data-tex="\gamma(\lambda)">γ(λ)</span> とし、ここからドットはパラメータ <span class="inline-math" data-tex="\lambda">λ</span> による微分とします。座標関数 <span class="inline-math" data-tex="q^i">qⁱ</span> の曲線に沿った変化率を <span class="inline-math" data-tex="\dot q^i">q̇ⁱ</span> と書きます。接ベクトルを、その点での座標基底を使って書くと、</p>
     <div class="equation" data-tex="\dot\gamma(\lambda)=\sum_i\dot q^i(\lambda)\left.\frac{\partial}{\partial q^i}\right|_{\gamma(\lambda)}.">\dot\gamma(\lambda)=\sum_i\dot q^i(\lambda)\left.\frac{\partial}{\partial q^i}\right|_{\gamma(\lambda)}.</div>
     <p>この接ベクトルを、同じ点の計量 <span class="inline-math" data-tex="g_{\gamma(\lambda)}">g</span> に二回入れます。<span class="inline-math" data-tex="g_{ij}">gᵢⱼ</span> はその点で基底二本を計量に入れた値です。以下では上下で繰り返す添字について和を取ります。</p>
@@ -108,6 +127,7 @@
 <p>三行目から四行目では、和を取る添字 i の名前を j に替えました。最後に <span class="inline-math" data-tex="g_{jk}=g_{kj}">g_{jk}=g_{kj}</span> を使います。</p>
 <div class="equation" data-tex="\frac{\partial L}{\partial\dot q^k}=g_{kj}\dot q^j,\qquad \frac{\partial L}{\partial q^k}=\tfrac12(\partial_k g_{ij})\dot q^i\dot q^j.">\frac{\partial L}{\partial\dot q^k}=g_{kj}\dot q^j,\qquad \frac{\partial L}{\partial q^k}=\tfrac12(\partial_k g_{ij})\dot q^i\dot q^j.</div>
     <p>一つ目を曲線に沿って微分し、二つ目を引きます。積の微分で、速度の係数が変化する項と、点が移って計量成分が変化する項が出ます。</p>
+    <div class="equation" data-tex="\begin{aligned}\frac{\mathrm d}{\mathrm d\lambda}g_{kj}(q(\lambda))&amp;=(\partial_i g_{kj})\dot q^i,\\ \frac{\mathrm d}{\mathrm d\lambda}(g_{kj}\dot q^j)&amp;=g_{kj}\ddot q^j\\&amp;\quad+(\partial_i g_{kj})\dot q^i\dot q^j.\end{aligned}">\begin{aligned}\frac{\mathrm d}{\mathrm d\lambda}g_{kj}(q(\lambda))&amp;=(\partial_i g_{kj})\dot q^i,\\ \frac{\mathrm d}{\mathrm d\lambda}(g_{kj}\dot q^j)&amp;=g_{kj}\ddot q^j\\&amp;\quad+(\partial_i g_{kj})\dot q^i\dot q^j.\end{aligned}</div>
     <div class="equation" data-tex="\begin{aligned}0&amp;=\textcolor{#8bc5ff}{\underbrace{g_{kj}\ddot q^j}_{\text{速度を微分}}}\\&amp;\quad+\textcolor{#d9b8ff}{\underbrace{(\partial_i g_{kj})\dot q^i\dot q^j}_{\text{係数を微分}}}\\&amp;\quad-\textcolor{#ff9aaf}{\underbrace{\tfrac12(\partial_k g_{ij})\dot q^i\dot q^j}_{\text{座標で偏微分}}}.\end{aligned}">0=g_{kj}\ddot q^j+\underbrace{(\partial_i g_{kj})\dot q^i\dot q^j-\tfrac12(\partial_k g_{ij})\dot q^i\dot q^j}_{\text{計量成分を微分した項}}.</div>
     <p>係数を微分した項を <span class="inline-math" data-tex="B_k">B_k</span> と書きます。和の添字 i と j の名前を交換しても、足す項の順が変わるだけです。</p>
 <div class="equation" data-tex="\begin{aligned}B_k&amp;=(\partial_i g_{kj})\dot q^i\dot q^j\\&amp;=(\partial_j g_{ki})\dot q^j\dot q^i,\\2B_k&amp;=(\partial_i g_{kj}+\partial_j g_{ki})\dot q^i\dot q^j.\end{aligned}">\begin{aligned}B_k&amp;=(\partial_i g_{kj})\dot q^i\dot q^j\\&amp;=(\partial_j g_{ki})\dot q^j\dot q^i,\\2B_k&amp;=(\partial_i g_{kj}+\partial_j g_{ki})\dot q^i\dot q^j.\end{aligned}</div>
@@ -115,16 +135,21 @@
 <div class="equation" data-tex="\begin{aligned}0&amp;=\underbrace{g^{ak}g_{kj}}_{\delta^a_j}\ddot q^j\\&amp;\quad+\tfrac12 g^{ak}(\partial_i g_{kj}+\partial_j g_{ki}\\&amp;\qquad-\partial_k g_{ij})\dot q^i\dot q^j.\end{aligned}">\begin{aligned}0&amp;=\underbrace{g^{ak}g_{kj}}_{\delta^a_j}\ddot q^j\\&amp;\quad+\tfrac12 g^{ak}(\partial_i g_{kj}+\partial_j g_{ki}\\&amp;\qquad-\partial_k g_{ij})\dot q^i\dot q^j.\end{aligned}</div>
 <p>先頭は <span class="inline-math" data-tex="\ddot q^a">\ddot q^a</span> です。速度の積に掛かる係数をクリストッフェル記号と呼びます。</p>
 <div class="equation" data-tex="\Gamma^a_{ij}=\tfrac12g^{ak}\bigl(\partial_i g_{kj}+\partial_j g_{ki}-\partial_k g_{ij}\bigr).">\Gamma^a_{ij}=\tfrac12g^{ak}\bigl(\partial_i g_{kj}+\partial_j g_{ki}-\partial_k g_{ij}\bigr).</div>
-    <div class="equation" data-tex="\boxed{\ddot q^a+\Gamma^a_{ij}\dot q^i\dot q^j=0}\qquad\Longleftrightarrow\qquad\frac{D\dot\gamma}{\mathrm d\lambda}=0.">\boxed{\ddot q^a+\Gamma^a_{ij}\dot q^i\dot q^j=0}\qquad\Longleftrightarrow\qquad\frac{D\dot\gamma}{\mathrm d\lambda}=0.</div>
-    <p>右の式は、曲線の接ベクトルをその曲線に沿って平行に運ぶという測地線の定義です。共変微分を展開すると、座標成分を微分した項が <span class="inline-math" data-tex="\ddot q^a">q̈ᵃ</span>、座標基底を共変微分した項が <span class="inline-math" data-tex="\Gamma^a_{ij}\dot q^i\dot q^j">Γᵃᵢⱼq̇ⁱq̇ʲ</span> です。この形を満たす <span class="inline-math" data-tex="\lambda">λ</span> をアフィンパラメータと呼びます。</p>
+    <div class="equation" data-tex="\begin{aligned}&amp;\boxed{\ddot q^a+\Gamma^a_{ij}\dot q^i\dot q^j=0}\\&amp;\quad\Longleftrightarrow\quad\frac{D\dot\gamma}{\mathrm d\lambda}=0.\end{aligned}">\begin{aligned}&amp;\boxed{\ddot q^a+\Gamma^a_{ij}\dot q^i\dot q^j=0}\\&amp;\quad\Longleftrightarrow\quad\frac{D\dot\gamma}{\mathrm d\lambda}=0.\end{aligned}</div>
+    <p>下の式は、曲線の接ベクトルをその曲線に沿って平行に運ぶという測地線の定義です。共変微分を展開すると、座標成分を微分した項が <span class="inline-math" data-tex="\ddot q^a">q̈ᵃ</span>、座標基底を共変微分した項が <span class="inline-math" data-tex="\Gamma^a_{ij}\dot q^i\dot q^j">Γᵃᵢⱼq̇ⁱq̇ʲ</span> です。この形を満たす <span class="inline-math" data-tex="\lambda">λ</span> をアフィンパラメータと呼びます。</p>
     <p>極座標では <span class="inline-math" data-tex="g_{rr}=1,\;g_{\phi\phi}=r^2,\;g_{r\phi}=0">gᵣᵣ=1, gφφ=r², gᵣφ=0</span> です。上の公式を使うと、先ほどの二本の式に現れた補正項を再現できます。</p>
-    <div class="equation" data-tex="\begin{aligned}\Gamma^r_{\phi\phi}&amp;=-\tfrac12\,\textcolor{#8bc5ff}{\underbrace{\partial_r(r^2)}_{\text{角度方向の計量}}}=-r,\\\Gamma^\phi_{r\phi}&amp;=\Gamma^\phi_{\phi r}=\tfrac1r.\end{aligned}">\Gamma^r_{\phi\phi}=-\tfrac12\partial_r(r^2)=-r,\qquad \Gamma^\phi_{r\phi}=\Gamma^\phi_{\phi r}=\tfrac1r.</div>
-    <p>力学で質量 <span class="inline-math" data-tex="m">m</span> を戻し、ポテンシャルエネルギー <span class="inline-math" data-tex="V(q)">V(q)</span> を引いたラグランジアンを使うと、右辺に力が入ります。ここでは計量は時刻に陽に依存しないものとします。</p>
+    <p>逆行列は対角成分が <span class="inline-math" data-tex="1,1/r^2">1,1/r^2</span>。計量成分の微分でゼロでないのは <span class="inline-math" data-tex="\partial_r g_{\phi\phi}=2r">\partial_r g_{\phi\phi}=2r</span> だけです。公式の括弧内の三項を残して代入します。</p>
+    <div class="equation" data-tex="\begin{aligned}\Gamma^r_{\phi\phi}&amp;=\tfrac12(0+0-2r)=-r,\\\Gamma^\phi_{r\phi}&amp;=\tfrac1{2r^2}(2r+0-0)=1/r,\\\Gamma^\phi_{\phi r}&amp;=\tfrac1{2r^2}(0+2r-0)=1/r.\end{aligned}">\begin{aligned}\Gamma^r_{\phi\phi}&amp;=\tfrac12(0+0-2r)=-r,\\\Gamma^\phi_{r\phi}&amp;=\tfrac1{2r^2}(2r+0-0)=1/r,\\\Gamma^\phi_{\phi r}&amp;=\tfrac1{2r^2}(0+2r-0)=1/r.\end{aligned}</div>
+    <p>偏角の式には <span class="inline-math" data-tex="(r,\phi)">(r,\phi)</span> と <span class="inline-math" data-tex="(\phi,r)">(\phi,r)</span> が一回ずつ入ります。</p>
+    <div class="equation" data-tex="\begin{aligned}0&amp;=\ddot r-r\dot\phi^2,\\0&amp;=\ddot\phi+\dot r\dot\phi/r+\dot\phi\dot r/r.\end{aligned}">\begin{aligned}0&amp;=\ddot r-r\dot\phi^2,\\0&amp;=\ddot\phi+\dot r\dot\phi/r+\dot\phi\dot r/r.\end{aligned}</div>
+    <p>二行目の両辺に <span class="inline-math" data-tex="r^2">r^2</span> を掛けると <span class="inline-math" data-tex="r^2\ddot\phi+2r\dot r\dot\phi=0">r^2\ddot\phi+2r\dot r\dot\phi=0</span>。最初と同じ二本の式です。</p>
+    <p>力学で質量 <span class="inline-math" data-tex="m">m</span> を戻し、ポテンシャルエネルギー <span class="inline-math" data-tex="V(q)">V(q)</span> を引いたラグランジアンを使うと、右辺に力が入ります。ここでは計量は時刻に陽に依存しないものとします。<span class="inline-math" data-tex="-V">-V</span> は速度微分では消え、位置微分を引くと <span class="inline-math" data-tex="+\partial_k V">+\partial_k V</span> として左辺に残ります。これを右辺へ移し、逆計量を掛けて質量で割ります。</p>
     <div class="equation" data-tex="\begin{aligned}L&amp;=\tfrac m2 g_{ij}\dot q^i\dot q^j-V,\\ \ddot q^a+\Gamma^a_{ij}\dot q^i\dot q^j&amp;=\textcolor{#ff9aaf}{\underbrace{-\tfrac1m g^{ak}\partial_k V}_{\text{ポテンシャルが作る加速度}}}.\end{aligned}">\begin{aligned}L&amp;=\tfrac m2 g_{ij}\dot q^i\dot q^j-V,\\ \ddot q^a+\Gamma^a_{ij}\dot q^i\dot q^j&amp;=-\tfrac1m g^{ak}\partial_k V.\end{aligned}</div>
   </section>
 
   <section id="compare">
     <h2>3. 配置空間の測地線と時空の測地線</h2>
+    <p>配置空間は「どこにいるか」を、時空は「いつ、どこにいるか」を点として扱います。時間が座標に加わると、重力はどこに入るでしょうか。</p>
     <div class="table-wrap">
       <table class="mechanics-compare">
         <thead><tr><th scope="col">観点</th><th scope="col">ニュートン力学をラグランジュ形式で書く</th><th scope="col">一般相対論で自由落下を求める</th></tr></thead>
@@ -141,20 +166,45 @@
 
   <section id="orbit">
     <h2>4. 同じ手順で惑星の軌道を求める</h2>
+    <p>惑星の半径の変化を、平面の場合と比べてみます。太陽の質量を <span class="inline-math" data-tex="M">M</span>、万有引力定数を <span class="inline-math" data-tex="G">G</span>、光速を <span class="inline-math" data-tex="c">c</span> とし、<span class="inline-math" data-tex="r">r</span> は円周が <span class="inline-math" data-tex="2\pi r">2\pi r</span> となる半径座標です。</p>
     <p>太陽を球対称で回転しないと近似すると、その外側にはシュワルツシルト計量を使えます。球対称性により、座標を取って惑星の軌道面を赤道面に置けます。世界線を <span class="inline-math" data-tex="(t(\tau),r(\tau),\phi(\tau))">(t(τ),r(τ),φ(τ))</span> とし、ドットを固有時 <span class="inline-math" data-tex="\tau">τ</span> での微分とします。単位質量あたりの二次形式は</p>
     <div class="equation" data-tex="\begin{aligned}L&amp;=\tfrac12\left(-c^2 f(r)\dot t^{\,2}+\frac{\dot r^{\,2}}{f(r)}+r^2\dot\phi^{\,2}\right),\\ f(r)&amp;=1-\frac{2GM}{rc^2}.\end{aligned}">\begin{aligned}L&amp;=\tfrac12\left(-c^2 f(r)\dot t^{\,2}+\frac{\dot r^{\,2}}{f(r)}+r^2\dot\phi^{\,2}\right),\\ f(r)&amp;=1-\frac{2GM}{rc^2}.\end{aligned}</div>
-    <p><span class="inline-math" data-tex="M">M</span> は太陽の質量、<span class="inline-math" data-tex="G">G</span> は万有引力定数、<span class="inline-math" data-tex="c">c</span> は光速です。極座標の平面で出てきた <span class="inline-math" data-tex="r^2\dot\phi^2">r²φ̇²</span> が残り、時刻方向と半径方向には <span class="inline-math" data-tex="f(r)">f(r)</span> が入ります。</p>
+    <p>極座標の平面で出てきた <span class="inline-math" data-tex="r^2\dot\phi^2">r²φ̇²</span> が残り、時刻方向と半径方向には <span class="inline-math" data-tex="f(r)">f(r)</span> が入ります。</p>
     <p>ラグランジアンに <span class="inline-math" data-tex="t,\phi">t, φ</span> 自体は現れず、その変化率だけが現れます。循環座標のラグランジュ方程式から、それぞれに対応する保存量が得られます。</p>
-    <div class="equation" data-tex="E=-\frac{\partial L}{\partial\dot t}=c^2 f(r)\dot t,\qquad \ell=\frac{\partial L}{\partial\dot\phi}=r^2\dot\phi.">E=-\frac{\partial L}{\partial\dot t}=c^2 f(r)\dot t,\qquad \ell=\frac{\partial L}{\partial\dot\phi}=r^2\dot\phi.</div>
+    <div class="equation" data-tex="\begin{aligned}\frac{\mathrm d}{\mathrm d\tau}\frac{\partial L}{\partial\dot t}&amp;=\partial_tL=0,\\\frac{\mathrm d}{\mathrm d\tau}\frac{\partial L}{\partial\dot\phi}&amp;=\partial_\phi L=0.\end{aligned}">\begin{aligned}\frac{\mathrm d}{\mathrm d\tau}\frac{\partial L}{\partial\dot t}&amp;=\partial_tL=0,\\\frac{\mathrm d}{\mathrm d\tau}\frac{\partial L}{\partial\dot\phi}&amp;=\partial_\phi L=0.\end{aligned}</div>
+    <p>それぞれの偏微分が一定です。時刻の項には計量の負号があるので、符号を反転して正のエネルギーを定めます。</p>
+    <div class="equation" data-tex="\begin{aligned}E&amp;=-\tfrac12(-c^2 f)(2\dot t)=c^2f\dot t,\\ \ell&amp;=\tfrac12r^2(2\dot\phi)=r^2\dot\phi.\end{aligned}">\begin{aligned}E&amp;=-\tfrac12(-c^2 f)(2\dot t)=c^2f\dot t,\\ \ell&amp;=\tfrac12r^2(2\dot\phi)=r^2\dot\phi.\end{aligned}</div>
     <p>変分のときは世界線を指定するパラメータを固定して計算し、得られた時間的な測地線を固有時でたどるものとします。<span class="inline-math" data-tex="E">E</span> と <span class="inline-math" data-tex="\ell">ℓ</span> は、それぞれ単位質量あたりの保存エネルギーと角運動量です。固有時で測った接ベクトル <span class="inline-math" data-tex="U=\mathrm d\gamma/\mathrm d\tau">U</span> は <span class="inline-math" data-tex="g(U,U)=-c^2">g(U,U)=−c²</span> を満たします。これに保存量で表した <span class="inline-math" data-tex="\dot t,\dot\phi">ṫ, φ̇</span> を代入し、両辺に <span class="inline-math" data-tex="f(r)">f(r)</span> を掛けると、半径方向の式が得られます。</p>
     <p>ここで保存量の二式を速度について解くと、ṫ＝E/(c²f)、φ̇＝ℓ/r² です。これを正規化条件 2L＝−c² に代入して平方を整理します。</p><div class="equation" data-tex="\begin{aligned}-c^2&amp;=-c^2f\left(\frac{E}{c^2f}\right)^2+\frac{\dot r^2}{f}+r^2\left(\frac{\ell}{r^2}\right)^2\\&amp;=-\frac{E^2}{c^2f}+\frac{\dot r^2}{f}+\frac{\ell^2}{r^2}.\end{aligned}">\begin{aligned}-c^2&amp;=-c^2f\left(\frac{E}{c^2f}\right)^2+\frac{\dot r^2}{f}+r^2\left(\frac{\ell}{r^2}\right)^2\\&amp;=-\frac{E^2}{c^2f}+\frac{\dot r^2}{f}+\frac{\ell^2}{r^2}.\end{aligned}</div>
 <p>太陽の外側で f が正の範囲を扱っています。両辺に f を掛け、エネルギーと角運動量の項を反対側に移します。</p><div class="equation" data-tex="\dot r^{\,2}=\frac{E^2}{c^2}-f(r)\left(c^2+\frac{\ell^2}{r^2}\right).">\dot r^{\,2}=\frac{E^2}{c^2}-f(r)\left(c^2+\frac{\ell^2}{r^2}\right).</div>
-    <p>積を展開すると、定数 c² に掛かる補正と、角運動量の項に掛かる補正の二つが出ます。</p><div class="equation" data-tex="f(r)\left(c^2+\frac{\ell^2}{r^2}\right)=c^2+\frac{\ell^2}{r^2}-\frac{2GM}{r}-\frac{2GM\ell^2}{c^2r^3}.">f(r)\left(c^2+\frac{\ell^2}{r^2}\right)=c^2+\frac{\ell^2}{r^2}-\frac{2GM}{r}-\frac{2GM\ell^2}{c^2r^3}.</div>
-<p>括弧を展開すると、半径方向の運動を有効ポテンシャルで表せます。</p>
+    <p>積を展開すると、定数 c² に掛かる補正と、角運動量の項に掛かる補正の二つが出ます。</p><div class="equation" data-tex="\begin{aligned}&amp;f(r)\left(c^2+\frac{\ell^2}{r^2}\right)\\&amp;=c^2+\frac{\ell^2}{r^2}-\frac{2GM}{rc^2}\left(c^2+\frac{\ell^2}{r^2}\right)\\&amp;=c^2+\frac{\ell^2}{r^2}-\frac{2GM}{r}-\frac{2GM\ell^2}{c^2 r^3}.\end{aligned}">\begin{aligned}&amp;f(r)\left(c^2+\frac{\ell^2}{r^2}\right)\\&amp;=c^2+\frac{\ell^2}{r^2}-\frac{2GM}{rc^2}\left(c^2+\frac{\ell^2}{r^2}\right)\\&amp;=c^2+\frac{\ell^2}{r^2}-\frac{2GM}{r}-\frac{2GM\ell^2}{c^2 r^3}.\end{aligned}</div>
+<p>この積を左へ戻し、定数 <span class="inline-math" data-tex="c^2">c^2</span> だけ右に残して両辺を 2 で割ります。左辺で <span class="inline-math" data-tex="r">r</span> だけに依存する三項の和を有効ポテンシャルと呼びます。</p>
     <div class="equation" data-tex="\begin{aligned}\tfrac12\dot r^2&amp;-\frac{GM}{r}+\frac{\ell^2}{2r^2}\\&amp;\quad-\textcolor{#ff9aaf}{\underbrace{\frac{GM\ell^2}{c^2r^3}}_{\text{相対論で現れる補正}}}\\&amp;=\tfrac12\left(\frac{E^2}{c^2}-c^2\right).\end{aligned}">\tfrac12\dot r^{\,2}+\underbrace{\left(-\frac{GM}{r}+\frac{\ell^2}{2r^2}-\frac{GM\ell^2}{c^2r^3}\right)}_{\text{半径方向の有効ポテンシャル}}=\tfrac12\left(\frac{E^2}{c^2}-c^2\right).</div>
     <p>左辺の −GM/r と角運動量の項はニュートン力学の中心力問題にも現れます。その次が相対論の補正です。水星のような軌道では、この補正によって近日点から次の近日点までに偏角が一周よりわずかに多く進み、近日点の向きがずれていきます。</p>
+    <details id="perihelion"><summary>なぜ一周より多く進む？　近日点のずれを一次近似で追う</summary>
+    <p>軌道面の向きを <span class="inline-math" data-tex="\ell&gt;0">\ell&gt;0</span> となるように取り、半径が最小になる点を出発点 <span class="inline-math" data-tex="\phi=0">\phi=0</span> とします。<span class="inline-math" data-tex="u=1/r">u=1/r</span> とし、ここだけプライムを偏角 <span class="inline-math" data-tex="\phi">\phi</span> による微分とします。角運動量の保存から <span class="inline-math" data-tex="\dot\phi=\ell/r^2">\dot\phi=\ell/r^2</span> なので、</p>
+    <div class="equation" data-tex="\dot r=\frac{\mathrm dr}{\mathrm du}\,u'\dot\phi=(-r^2)u'\frac{\ell}{r^2}=-\ell u'.">\dot r=\frac{\mathrm dr}{\mathrm du}\,u'\dot\phi=(-r^2)u'\frac{\ell}{r^2}=-\ell u'.</div>
+    <p>先ほどの式にこの結果を入れ、両辺を <span class="inline-math" data-tex="\ell^2">\ell^2</span> で割ります。右辺を定数 <span class="inline-math" data-tex="K">K</span> とすると、</p>
+    <div class="equation" data-tex="\tfrac12(u')^2-\tfrac{GM}{\ell^2}u+\tfrac12u^2-\tfrac{GM}{c^2}u^3=K.">\tfrac12(u')^2-\tfrac{GM}{\ell^2}u+\tfrac12u^2-\tfrac{GM}{c^2}u^3=K.</div>
+    <p><span class="inline-math" data-tex="\phi">\phi</span> で微分すると、全項に <span class="inline-math" data-tex="u'">u'</span> が現れます。</p>
+    <div class="equation" data-tex="\begin{aligned}0&amp;=u'\bigl(u''-\tfrac{GM}{\ell^2}+u\\&amp;\qquad-\tfrac{3GM}{c^2}u^2\bigr),\\u''+u&amp;=\tfrac{GM}{\ell^2}+\tfrac{3GM}{c^2}u^2.\end{aligned}">\begin{aligned}0&amp;=u'\bigl(u''-\tfrac{GM}{\ell^2}+u\\&amp;\qquad-\tfrac{3GM}{c^2}u^2\bigr),\\u''+u&amp;=\tfrac{GM}{\ell^2}+\tfrac{3GM}{c^2}u^2.\end{aligned}</div>
+    <p>下の式は <span class="inline-math" data-tex="u'\ne0">u'\ne0</span> の区間で割り、折り返し点へ連続に延ばしました。円軌道は除きます。長さ <span class="inline-math" data-tex="p=\ell^2/(GM)">p=\ell^2/(GM)</span> を掛け、<span class="inline-math" data-tex="w=pu">w=pu</span> と、弱い重力場で小さい量 <span class="inline-math" data-tex="\varepsilon=3GM/(pc^2)">\varepsilon=3GM/(pc^2)</span> を使います。定数項は p × GM/ℓ² = 1 です。</p>
+    <div class="equation" data-tex="\begin{aligned}w''+w&amp;=1+\frac{3GMp}{c^2}\left(\frac{w}{p}\right)^2\\&amp;=1+\frac{3GM}{pc^2}w^2=1+\varepsilon w^2.\end{aligned}">w''+w=1+εw².</div>
+    <p>補正がなければ <span class="inline-math" data-tex="w_0=1+e\cos\phi">w_0=1+e\cos\phi</span> が解です。<span class="inline-math" data-tex="0&lt;e&lt;1">0&lt;e&lt;1</span> は離心率。<span class="inline-math" data-tex="w=w_0+\varepsilon z">w=w_0+\varepsilon z</span> を代入し、<span class="inline-math" data-tex="w_0''+w_0=1">w_0''+w_0=1</span> を引きます。右辺の <span class="inline-math" data-tex="\varepsilon w^2">\varepsilon w^2</span> では <span class="inline-math" data-tex="\varepsilon^2">\varepsilon^2</span> 以上を無視するので、一次の係数は</p>
+    <div class="equation" data-tex="\begin{aligned}z''+z&amp;=w_0^2\\&amp;=1+2e\cos\phi+e^2\cos^2\phi\\&amp;=1+\tfrac{e^2}{2}+2e\cos\phi\\&amp;\quad+\tfrac{e^2}{2}\cos2\phi.\end{aligned}">\begin{aligned}z''+z&amp;=w_0^2\\&amp;=1+2e\cos\phi+e^2\cos^2\phi\\&amp;=1+\tfrac{e^2}{2}+2e\cos\phi\\&amp;\quad+\tfrac{e^2}{2}\cos2\phi.\end{aligned}</div>
+    <p>一周ごとに残るのは <span class="inline-math" data-tex="2e\cos\phi">2e\cos\phi</span> への応答です。実際、</p>
+    <div class="equation" data-tex="\begin{aligned}(\phi\sin\phi)'&amp;=\sin\phi+\phi\cos\phi,\\(\phi\sin\phi)''&amp;=2\cos\phi-\phi\sin\phi.\end{aligned}">\begin{aligned}(\phi\sin\phi)'&amp;=\sin\phi+\phi\cos\phi,\\(\phi\sin\phi)''&amp;=2\cos\phi-\phi\sin\phi.\end{aligned}</div>
+    <p>二階微分に元の関数を足すと <span class="inline-math" data-tex="2\cos\phi">2\cos\phi</span>。一方、定数はそのまま、<span class="inline-math" data-tex="\cos2\phi">\cos2\phi</span> は <span class="inline-math" data-tex="-4+1=-3">-4+1=-3</span> 倍になります。したがって</p>
+    <div class="equation" data-tex="\begin{aligned}z={}&amp;1+\tfrac{e^2}{2}-\tfrac{e^2}{6}\cos2\phi\\&amp;+e\phi\sin\phi+A\cos\phi.\end{aligned}">\begin{aligned}z={}&amp;1+\tfrac{e^2}{2}-\tfrac{e^2}{6}\cos2\phi\\&amp;+e\phi\sin\phi+A\cos\phi.\end{aligned}</div>
+    <p>定数 <span class="inline-math" data-tex="A">A</span> は初期の半径で決まります。<span class="inline-math" data-tex="\sin\phi">\sin\phi</span> の項は出発点で <span class="inline-math" data-tex="w'(0)=0">w'(0)=0</span> なので不要です。上式の周期的な項は一周後にも傾きゼロ。一方、<span class="inline-math" data-tex="e\phi\sin\phi">e\phi\sin\phi</span> の傾きは <span class="inline-math" data-tex="e(0+2\pi\cdot1)=2\pi e">e(0+2\pi\cdot1)=2\pi e</span> です。つまり一周後も <span class="inline-math" data-tex="w">w</span> はまだ増加中です。</p>
+    <p>次の極大を <span class="inline-math" data-tex="2\pi+\delta">2\pi+\delta</span> とします。<span class="inline-math" data-tex="\delta">\delta</span> は一次の微小量なので、<span class="inline-math" data-tex="w_0'">w_0'</span> は <span class="inline-math" data-tex="-e\sin(2\pi+\delta)\simeq-e\delta">-e\sin(2\pi+\delta)\simeq-e\delta</span> と近似し、すでに <span class="inline-math" data-tex="\varepsilon">\varepsilon</span> が掛かる <span class="inline-math" data-tex="z'">z'</span> は <span class="inline-math" data-tex="2\pi">2\pi</span> で評価します。</p>
+    <div class="equation" data-tex="\begin{aligned}0&amp;\simeq-e\delta+\varepsilon(2\pi e),\\ \delta&amp;\simeq 2\pi\varepsilon=\frac{6\pi GM}{pc^2}&gt;0.\end{aligned}">\begin{aligned}0&amp;\simeq-e\delta+\varepsilon(2\pi e),\\ \delta&amp;\simeq 2\pi\varepsilon=\frac{6\pi GM}{pc^2}&gt;0.\end{aligned}</div>
+    <p><span class="inline-math" data-tex="r=p/w">r=p/w</span> なので、この極大が次の近日点です。これは弱い重力場での一周あたりのずれで、角度の単位はラジアンです。</p>
+    </details>
     <p>参考資料 <a href="https://www.damtp.cam.ac.uk/user/us248/Lectures/Notes/grII.pdf">Cambridge 講義ノート「Schwarzschild solution and classic tests of GR」</a></p>
   </section>
+  <footer><a href="../general/">次へ：一般相対論と自由落下 →</a></footer>
+<details class="course-seealso"><summary>関連教材・資料</summary><ul><li><a href="../../differential-geometry/general-relativity/#geodesics">微分幾何学の測地線</a></li></ul></details>
 </main>
 </body>
 </html>
