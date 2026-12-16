@@ -75,6 +75,7 @@ test('all Grade 1 and Pre-1 main topics have an embedded MP4 and narration trans
       assert.ok(!expected.has(src),src);
       assert.ok(existsSync(join(root,src)),src);
       assert.ok(statSync(join(root,src)).size>4000,src);
+      assert.ok(readFileSync(join(root,src)).includes(Buffer.from('mp4a')), src+' must include narration audio');
       assert.equal(f.querySelectorAll('.film-transcript li').length,3,src);
       expected.add(src);
     }

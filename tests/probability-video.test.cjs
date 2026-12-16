@@ -14,6 +14,15 @@ test('the probability lesson offers inline video and a readable alternative with
   assert.equal(doc.querySelector('#video figcaption a').getAttribute('href'), source);
   assert.equal(readFileSync(join(chapter, source)).toString('ascii', 4, 8), 'ftyp');
   assert.equal(readFileSync(join(chapter, video.getAttribute('poster'))).readUInt16BE(), 0xffd8);
+  const media = readFileSync(join(chapter, source));
+  assert.ok(media.includes(Buffer.from('mp4a')), 'AAC narration track');
+  assert.match(doc.querySelector('#video figcaption').textContent, /日本語の音声/);
+  const captions = video.querySelector('track[kind="captions"][srclang="ja"]');
+  assert.ok(captions);
+  const vtt = readFileSync(join(chapter, captions.getAttribute('src')), 'utf8');
+  assert.match(vtt, /^WEBVTT\n/);
+  assert.equal((vtt.match(/ --> /g) || []).length, 9);
+  assert.match(vtt, /ポアソン近似/);
   assert.ok(doc.getElementById(video.getAttribute('aria-labelledby')).textContent.trim());
   const text = doc.getElementById(video.getAttribute('aria-details'));
   assert.ok(text.matches('details') && text.querySelector('summary'));

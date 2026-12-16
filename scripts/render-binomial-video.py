@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Render the chapter's captioned Japanese 2D explainer. Requires Pillow, FFmpeg and Noto Sans CJK."""
+"""Render the chapter's captioned Japanese 2D explainer. Requires Pillow, FFmpeg, Noto Sans CJK and pyopenjtalk-plus."""
 import argparse
 from functools import lru_cache
 from math import comb, erf, exp, factorial, sqrt
 from pathlib import Path
 import subprocess
+import tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, DUR = 720, 864, 20, 70
@@ -53,7 +54,7 @@ class Renderer:
         self.d.rounded_rectangle(b,radius=18,fill=fill,outline=outline,width=2)
 
     def heading(self,step,title,sub):
-        self.text(40,38,'統計検定準1級  /  確率・分布と近似',25,SOFT,True)
+        self.text(40,38,'統計検定1級  /  確率・分布と近似',25,SOFT,True)
         self.d.line((40,84,680,84),fill=AXIS,width=2)
         self.text(42,108,step,27,MINT,True)
         self.text(40,153,title,48,WHITE,True)
@@ -197,6 +198,61 @@ class Renderer:
         else: self.recap(s[1])
         return im
 
+
+# These time windows follow the chart transitions in stages().
+NARRATION = (
+    (0.25, 5.85, 'コインを投げる回数を増やすと、二項分布は何に近づくでしょう。'),
+    (6.20, 11.85, '公平なコインを八回。表がちょうど三回なら、三の棒だけを見ます。'),
+    (12.20, 18.85, '三回以下なら、ゼロ回から三回までの四本を足します。'),
+    (19.25, 29.80, 'まず、表の確率を二分の一に固定します。正規近似では、整数一つの確率を、その整数の前後に、ゼロ点五ずつ取った区間の面積で表します。'),
+    (30.25, 38.80, '二十回から八十回に増やすと、平均は十から四十に移り、棒と丸が近づきます。'),
+    (39.25, 48.80, '次は、表の平均回数を三に固定します。回数を増やすほど、一回あたりの表の確率は小さくなります。'),
+    (49.20, 57.80, '六十回では表の確率はゼロ点ゼロ五。棒は、平均三のポアソン分布に近づきます。'),
+    (58.10, 62.80, '表がゼロ回の確率は、およそゼロ点ゼロ五に近づきます。'),
+    (63.20, 69.80, '表の確率が一定なら、正規近似。平均回数を一定にして確率を下げるなら、ポアソン近似です。'),
+)
+
+def timecode(seconds):
+    minutes, milliseconds = divmod(round(seconds * 1000), 60000)
+    return f'00:{minutes:02}:{milliseconds // 1000:02}.{milliseconds % 1000:03}'
+
+def render_narration(wav_path, captions):
+    import numpy as np
+    import pyopenjtalk
+    import wave
+
+    rate = 48000
+    pcm = np.zeros(DUR * rate, dtype='<i2')
+    cues = []
+    for start, limit, words in NARRATION:
+        samples, sr = pyopenjtalk.tts(words, speed=1.04)
+        if sr != rate:
+            raise ValueError(f'Unexpected speech sample rate: {sr}')
+        # Keep each spoken sentence within the visuals it describes.
+        # Retain the full sentence, including the final mora.
+        available = int((limit - start) * rate)
+        if len(samples) > available:
+            factor = 1.04 * len(samples) / available * 1.045
+            if factor > 1.40:
+                raise ValueError(f'Speech window too short: {words}')
+            samples, sr = pyopenjtalk.tts(words, speed=factor)
+        if len(samples) > available:
+            raise ValueError(f'Speech overflows its scene: {words}')
+        offset = round(start * rate)
+        peak = float(np.max(np.abs(samples)))
+        if peak < 10:
+            raise ValueError(f'Synthesis produced no speech for {words}')
+        pcm[offset:offset + len(samples)] = np.rint(samples * (22500.0 / peak)).astype('<i2')
+        spoken_end = start + len(samples) / rate
+        print(f'{start:.2f}–{spoken_end:.2f} s: {words}', flush=True)
+        cues.append(f'{timecode(start)} --> {timecode(spoken_end)}\n{words}\n')
+    with wave.open(str(wav_path), 'wb') as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(rate)
+        output.writeframes(pcm.tobytes())
+    captions.write_text('WEBVTT\n\n' + '\n'.join(cues), encoding='utf-8')
+
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('out',type=Path)
@@ -206,22 +262,27 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     r=Renderer(args.fonts)
     r.frame(('poster',)).save(out/'binomial-two-limits.jpg',quality=86,optimize=True)
-    cmd=['ffmpeg','-y','-hide_banner','-loglevel','error','-f','rawvideo','-pixel_format','rgb24',
-         '-video_size',f'{W}x{H}','-framerate',str(FPS),'-i','pipe:0','-an','-c:v','libx264',
-         '-profile:v','main','-pix_fmt','yuv420p','-preset','medium','-crf','27',
-         '-g','140','-movflags','+faststart',str(out/'binomial-two-limits.mp4')]
-    with subprocess.Popen(cmd,stdin=subprocess.PIPE) as enc:
-        try:
-            label=None
-            for i in range(FPS*DUR):
-                state=stages(i/FPS)
-                if state!=label:
-                    bits=r.frame(state).tobytes()
-                    label=state
-                enc.stdin.write(bits)
-        finally:
-            enc.stdin.close()
-        if enc.wait()!=0: raise SystemExit('ffmpeg could not render a valid video')
+    with tempfile.TemporaryDirectory() as folder:
+        speech = Path(folder) / 'narration.wav'
+        render_narration(speech, out/'binomial-two-limits.ja.vtt')
+        cmd=['ffmpeg','-y','-hide_banner','-loglevel','error','-f','rawvideo','-pixel_format','rgb24',
+             '-video_size',f'{W}x{H}','-framerate',str(FPS),'-i','pipe:0',
+             '-i',str(speech),'-map','0:v:0','-map','1:a:0','-c:v','libx264',
+             '-profile:v','main','-pix_fmt','yuv420p','-preset','medium','-crf','30',
+             '-g','140','-c:a','aac','-b:a','32k','-ar','24000','-ac','1',
+             '-metadata:s:a:0','language=jpn','-movflags','+faststart',str(out/'binomial-two-limits.mp4')]
+        with subprocess.Popen(cmd,stdin=subprocess.PIPE) as enc:
+            try:
+                label=None
+                for i in range(FPS*DUR):
+                    state=stages(i/FPS)
+                    if state!=label:
+                        bits=r.frame(state).tobytes()
+                        label=state
+                    enc.stdin.write(bits)
+            finally:
+                enc.stdin.close()
+            if enc.wait()!=0: raise SystemExit('ffmpeg could not render a valid video')
 
 if __name__=='__main__':
     main()

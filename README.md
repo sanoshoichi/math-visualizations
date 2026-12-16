@@ -17,7 +17,7 @@
 
 ### 確率・分布と近似の解説動画
 
-日本語字幕を映像に含む短い動画です。元の動画・ポスターを作り直すには、Pillow、FFmpeg（libx264）、Noto Sans CJK を用意し、次を実行します。
+日本語の音声解説と字幕付きの短い動画です。動画・ポスター・字幕を作り直すには、Pillow、FFmpeg（libx264）、Noto Sans CJK、pyopenjtalk-plus を用意し、次を実行します。
 
     python scripts/render-binomial-video.py statistics/pre-1/probability/media
 
