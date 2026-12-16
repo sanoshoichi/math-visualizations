@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第7章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第7章　社会科学</h1><p class="lead">調査で母集団を捉え、回帰で条件をそろえ、経済データ固有の同時性・時間・個人差を扱う。最後に、複数の情報を一つの指数に要約すると何が見え、何が失われるかを確認する。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#sampling">調査の設計と誤差</a></li><li><a href="#regression-errors">重回帰：説明変数の重複と誤差構造</a></li><li><a href="#iv">同時方程式と操作変数</a></li><li><a href="#selection-breaks">構造変化・質的選択・切断</a></li><li><a href="#time-patterns">時系列：トレンド・季節性・自己相関</a></li><li><a href="#time-integration">単位根・共和分・ARCH</a></li><li><a href="#panel">パネルの固定効果と変量効果</a></li><li><a href="#indices">物価・景気・所得分布の指数</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第7章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第7章　社会科学</h1><p class="lead">調査で母集団を捉え、回帰で条件をそろえ、経済データ固有の同時性・時間・個人差を扱う。最後に、複数の情報を一つの指数に要約すると何が見え、何が失われるかを確認する。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#sampling">調査の設計と誤差</a></li><li><a href="#regression-errors">重回帰：説明変数どうしの相関と、誤差のばらつきや相関</a></li><li><a href="#iv">同時方程式と操作変数</a></li><li><a href="#selection-breaks">構造変化の検定・質的選択モデル・切断回帰</a></li><li><a href="#time-patterns">時系列：トレンド・季節性・自己相関</a></li><li><a href="#time-integration">単位根・共和分・ARCH</a></li><li><a href="#panel">パネルの固定効果と変量効果</a></li><li><a href="#indices">物価・景気・所得分布の指数</a></li></ol></details>
 <section id="sampling" data-topic="sampling"><h2>7.1　調査の設計と誤差</h2><p class="topic-keywords">標本誤差、非標本誤差、センサス、無作為抽出、系統抽出、二段階抽出、集落抽出</p>
 <p>市民の公共交通利用率を推定する。全員を調べるセンサスでも、未回答や質問の誤解による非標本誤差は残る。無作為抽出では、抽出し直すと結果が変わる分が標本誤差だ。ベルヌーイ指標を独立に <span class="inline-math" data-tex="n=400">n=400</span> 人分取り、利用率の推定値を <span class="inline-math" data-tex="\hat p=0.4">\hat p=0.4</span> とすると、標準誤差の推定値は <span class="inline-math" data-tex="\sqrt{\hat p(1-\hat p)/n}=\sqrt{0.4\times0.6/400}\approx0.0245">\sqrt{\hat p(1-\hat p)/n}=\sqrt{0.4\times0.6/400}\approx0.0245</span>。未回答者の偏りはこの数値に含まれない。</p><p>住民名簿で最初の位置を無作為に選び、その後は一定間隔で選ぶのが系統抽出だ。間隔10で選ぶとき、名簿側にも10人周期の並びがあると特定の層に偏った標本を取りやすい。地区をまず抽出し、選んだ地区の全員を調べるのが一段集落抽出、地区内で住民をさらに抽出するのが二段階抽出だ。</p><p>地区の選出確率が <span class="inline-math" data-tex="1/4">1/4</span>、選ばれた地区内で各人の条件付き選出確率が <span class="inline-math" data-tex="1/5">1/5</span> なら、最終包含確率は <span class="inline-math" data-tex="(1/4)(1/5)=1/20">(1/4)(1/5)=1/20</span>。その人は設計上、逆確率重み20で母集団総計に寄与する。同じ地区の人は似やすく、標準誤差には地区構造を反映する。</p>
 <details class="topic-film">
@@ -23,11 +23,11 @@
     </details>
 </section>
 
-<section id="regression-errors" data-topic="regression-errors"><h2>7.2　重回帰：説明変数の重複と誤差構造</h2><p class="topic-keywords">重回帰分析、多重共線性、一般化最小二乗法、系列相関、不均一分散、変数選択</p>
+<section id="regression-errors" data-topic="regression-errors"><h2>7.2　重回帰：説明変数どうしの相関と、誤差のばらつきや相関</h2><p class="topic-keywords">重回帰分析、多重共線性、一般化最小二乗法、系列相関、不均一分散、変数選択</p>
 <p>所得を教育年数と就業年数で説明する。重回帰の教育係数は「就業年数を固定した差」。二つの説明変数が似た方向にしか動かない多重共線性では、その差をデータから区別しにくい。ある変数を残りで回帰した決定係数を <span class="inline-math" data-tex="R_j^2">R_j^2</span> とすると、分散拡大係数は <span class="inline-math" data-tex="1/(1-R_j^2)">1/(1-R_j^2)</span>。<span class="inline-math" data-tex="R_j^2=0.9">R_j^2=0.9</span> なら <span class="inline-math" data-tex="1/0.1=10">1/0.1=10</span> である。</p><p>不均一分散では誤差分散が観測ごとに異なり、系列相関では近い時点の誤差が相関する。誤差の共分散行列を <span class="inline-math" data-tex="\Sigma">\Sigma</span>、設計行列を <span class="inline-math" data-tex="X">X</span>、応答を <span class="inline-math" data-tex="y">y</span> とすると、一般化最小二乗は残差 <span class="inline-math" data-tex="r=y-X\beta">r=y-X\beta</span> の <span class="inline-math" data-tex="r^\top\Sigma^{-1}r">r^\top\Sigma^{-1}r</span> を最小化する。<span class="inline-math" data-tex="\Sigma=\operatorname{diag}(1,4)">\Sigma=\operatorname{diag}(1,4)</span> のとき、観測値 <span class="inline-math" data-tex="2,6">2,6</span> の共通平均の推定は <span class="inline-math" data-tex="(2+6/4)/(1+1/4)=2.8">(2+6/4)/(1+1/4)=2.8</span>。小さい分散の観測を強く信頼する。</p><p>変数選択は目的で変える。予測なら検証データ上の誤差、説明なら理論・交絡・残差の診断を重視する。誤差の相関や不均一分散を理由に説明変数を機械的に落とさず、係数への影響と標準誤差への影響を分けて考える。</p>
 <details class="topic-film">
       <summary>解説動画（日本語音声）</summary>
-      <video controls playsinline preload="none" aria-label="重回帰：説明変数の重複と誤差構造の動画">
+      <video controls playsinline preload="none" aria-label="重回帰：説明変数どうしの相関と、誤差のばらつきや相関の動画">
         <source src="media/regression-errors.mp4" type="video/mp4">
       </video>
       <p class="film-file"><a href="media/regression-errors.mp4">MP4を開く</a></p>
@@ -47,11 +47,11 @@
     </details>
 </section>
 
-<section id="selection-breaks" data-topic="selection-breaks"><h2>7.4　構造変化・質的選択・切断</h2><p class="topic-keywords">構造変化検定、質的選択モデル、切断回帰モデル</p>
+<section id="selection-breaks" data-topic="selection-breaks"><h2>7.4　構造変化の検定・質的選択モデル・切断回帰</h2><p class="topic-keywords">構造変化検定、質的選択モデル、切断回帰モデル</p>
 <p>制度改正の前後で所得の回帰関係が変わったか調べる。前後で係数が共通という制約の下で回帰すると残差平方和が120、前後別の回帰の合計が80だったとする。各回帰は切片と傾きの <span class="inline-math" data-tex="k=2">k=2</span> 個、全標本は <span class="inline-math" data-tex="n=24">n=24</span>。固定された分割点、正規・独立・等分散誤差の下で、チャウ型の <span class="inline-math" data-tex="F">F</span> 値は <span class="inline-math" data-tex="\{(120-80)/2\}/\{80/(24-4)\}=20/4=5">\{(120-80)/2\}/\{80/(24-4)\}=20/4=5</span>。変化点を事後に選んだら、同じ基準をそのまま使わない。</p><p>就業の有無など応答が選択肢なら、質的選択モデルを使う。二値ロジットで線形予測子 <span class="inline-math" data-tex="\eta=\log 3">\eta=\log 3</span> のとき、選ぶ確率は <span class="inline-math" data-tex="e^\eta/(1+e^\eta)=3/(1+3)=3/4">e^\eta/(1+e^\eta)=3/(1+3)=3/4</span>。係数は確率差そのものではなく、他の条件を固定した対数オッズ差を表す。</p><p>給付対象者だけの所得を観測し、所得が基準 <span class="inline-math" data-tex="c">c</span> 未満の人の記録が存在しないなら左切断である。無条件の密度・分布関数を <span class="inline-math" data-tex="f,F">f,F</span> とすると、観測される値 <span class="inline-math" data-tex="y\ge c">y\ge c</span> の密度は <span class="inline-math" data-tex="f(y)/(1-F(c))">f(y)/(1-F(c))</span>（連続分布）。例えば <span class="inline-math" data-tex="F(c)=0.8">F(c)=0.8</span> なら、しきい値以上の密度は <span class="inline-math" data-tex="f(y)/0.2=5f(y)">f(y)/0.2=5f(y)</span> と再正規化する。全員は記録されるが値の一部がしきい値に丸められる打ち切りとは違う。</p>
 <details class="topic-film">
       <summary>解説動画（日本語音声）</summary>
-      <video controls playsinline preload="none" aria-label="構造変化・質的選択・切断の動画">
+      <video controls playsinline preload="none" aria-label="構造変化の検定・質的選択モデル・切断回帰の動画">
         <source src="media/selection-breaks.mp4" type="video/mp4">
       </video>
       <p class="film-file"><a href="media/selection-breaks.mp4">MP4を開く</a></p>

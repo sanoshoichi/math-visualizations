@@ -117,7 +117,7 @@
       <div class="equation" data-tex="\sum_g n_g d_g=\sum_g n_g\mu_g-\mu\sum_g n_g=0.">\sum_g n_g d_g=\sum_g n_g\mu_g-\mu\sum_g n_g=0.</div>
       <p><span class="inline-math" data-tex="B=\sum_g n_g d_gd_g^\top">B=\sum_g n_g d_gd_g^\top</span> の列はこの <span class="inline-math" data-tex="d_g">d_g</span> の一次結合です。したがって階数は <span class="inline-math" data-tex="p">p</span> 以下、かつ <span class="inline-math" data-tex="G-1">G-1</span> 以下。左右から可逆行列を掛けた <span class="inline-math" data-tex="H">H</span> でも同じです。</p>
     </details>
-    <h3>線形か、二次か、それとも境界からの余裕か</h3>
+    <h3>線形判別・二次判別・サポートベクターマシンの違い</h3>
     <p>各群を平均 <span class="inline-math" data-tex="\mu_g">\mu_g</span>、正定値共分散 <span class="inline-math" data-tex="\Sigma_g">\Sigma_g</span> の正規分布とします。行列式を <span class="inline-math" data-tex="|\Sigma_g|">|\Sigma_g|</span>、群の事前確率を <span class="inline-math" data-tex="\pi_g&gt;0">\pi_g&gt;0</span> とし、誤判別の損失が同じなら、観測 <span class="inline-math" data-tex="x">x</span> に対し事後確率が最大の群を選びます。正規密度と事前確率の積に対し、対数を取って <span class="inline-math" data-tex="-2">-2</span> 倍すると、共通項を除いて次の値が<strong>最小</strong>の群です。</p>
     <div class="equation" data-tex="\begin{aligned}r_g&amp;=x-\mu_g,\\D_g&amp;=r_g^\top\Sigma_g^{-1}r_g\\&amp;\quad+\log|\Sigma_g|-2\log\pi_g.\end{aligned}">\begin{aligned}r_g&amp;=x-\mu_g,\\D_g&amp;=r_g^\top\Sigma_g^{-1}r_g\\&amp;\quad+\log|\Sigma_g|-2\log\pi_g.\end{aligned}</div>
     <details>
@@ -228,7 +228,7 @@
     </details>
 </section>
   <section id="factor">
-    <h2>因子分析と構造方程式モデル｜相関が生じる仕組みを置く</h2>
+    <h2>因子分析と構造方程式モデル：相関が生じる仕組みを表す</h2>
     <p>2科目の相関 0.6 は、一つの共通の力で説明できるでしょうか。主成分は得点から作る量でした。因子分析では逆に、直接は測れない<strong>潜在因子</strong>が各得点に影響すると仮定します。</p>
     <h3>共通の部分と、変数ごとに残る部分</h3>
     <p>平均0、分散1の因子 <span class="inline-math" data-tex="F">F</span> と、互いに無相関で <span class="inline-math" data-tex="F">F</span> とも無相関な誤差 <span class="inline-math" data-tex="\varepsilon_1,\varepsilon_2">\varepsilon_1,\varepsilon_2</span> を考えます。標準化した得点について、次の因子負荷量を仮定します。</p>
@@ -318,7 +318,7 @@
   <section id="markov">
     <h2>マルコフ連鎖と確率過程｜次の状態と長期の割合</h2>
     <p>今日は晴れ。明後日が雨の確率と、長期にわたる雨の日の割合は同じでしょうか。毎日の状態 <span class="inline-math" data-tex="X_t">X_t</span> を「晴・雨」の2つとし、今日の状態が分かれば、それ以前の履歴は明日の確率を変えないと仮定します。これが<strong>マルコフ性</strong>です。</p>
-    <h3>2日先は途中の状態で分ける</h3>
+    <h3>2日後の状態の確率を、翌日の状態ごとに求めて足す</h3>
     <p>時刻によらない推移確率 <span class="inline-math" data-tex="P_{ij}=P(X_{t+1}=j\mid X_t=i)">P_{ij}=P(X_{t+1}=j\mid X_t=i)</span> を、行に今日、列に明日、どちらも晴・雨の順で並べます。各行の和は1です。</p>
     <div class="equation" data-tex="P=\begin{pmatrix}0.8&amp;0.2\\0.3&amp;0.7\end{pmatrix}.">P=\begin{pmatrix}0.8&amp;0.2\\0.3&amp;0.7\end{pmatrix}.</div>
     <p>明日が晴れなら 0.8 の後に 0.2、雨なら 0.2 の後に 0.7。この2通りが行列の積の第1行第2列です。</p>
@@ -394,7 +394,7 @@
     <p>観測値 <span class="inline-math" data-tex="x_1,\ldots,x_n">x_1,\ldots,x_n</span> の平均を引いた値を <span class="inline-math" data-tex="z_t">z_t</span> とし、<span class="inline-math" data-tex="i^2=-1">i^2=-1</span> とします。データから周波数の強さを測る<strong>ペリオドグラム</strong>（ピリオドグラム）の一つの規約は、</p>
     <div class="equation" data-tex="I(\omega)=\frac{1}{2\pi n}\left|\sum_{t=1}^n z_t e^{-it\omega}\right|^2.">I(\omega)=\frac{1}{2\pi n}\left|\sum_{t=1}^n z_t e^{-it\omega}\right|^2.</div>
     <p>例として <span class="inline-math" data-tex="z=(1,-1,1,-1)">z=(1,-1,1,-1)</span>。<span class="inline-math" data-tex="\omega=\pi">\omega=\pi</span> では <span class="inline-math" data-tex="e^{-it\pi}=(-1)^t">e^{-it\pi}=(-1)^t</span> なので、和は <span class="inline-math" data-tex="-1-1-1-1=-4">-1-1-1-1=-4</span>。<span class="inline-math" data-tex="I(\pi)=16/(8\pi)=2/\pi">I(\pi)=16/(8\pi)=2/\pi</span> と大きく、周期は2です。単一の標本では山の高さがばらつくので、隣接周波数を平均して推定することもあります。</p>
-    <h3>状態空間モデル：本当の値と観測誤差を分ける</h3>
+    <h3>状態空間モデル：観測できない状態と測定誤差を分ける</h3>
     <p>機器の真の温度 <span class="inline-math" data-tex="s_t">s_t</span> はゆっくり変わり、読み値 <span class="inline-math" data-tex="X_t">X_t</span> には測定誤差も入るとします。変化のショックを <span class="inline-math" data-tex="u_t">u_t</span>、測定誤差を <span class="inline-math" data-tex="v_t">v_t</span> とすると、</p>
     <div class="equation" data-tex="\begin{aligned}s_t&amp;=s_{t-1}+u_t &amp;&amp;\text{(状態)}\\ X_t&amp;=s_t+v_t &amp;&amp;\text{(観測)}.\end{aligned}">\begin{aligned}s_t&amp;=s_{t-1}+u_t &amp;&amp;\text{(状態)}\\ X_t&amp;=s_t+v_t &amp;&amp;\text{(観測)}.\end{aligned}</div>
     <p>独立な平均0の正規雑音と、それらと独立な正規初期状態を仮定します。カルマンフィルタでは、今回の観測前に予測した状態平均 <span class="inline-math" data-tex="m">m</span> と観測 <span class="inline-math" data-tex="X_t">X_t</span> を、予測誤差分散 <span class="inline-math" data-tex="P">P</span> と測定誤差分散 <span class="inline-math" data-tex="R">R</span> に応じて組み合わせます。観測に置く重みは <span class="inline-math" data-tex="P/(P+R)">P/(P+R)</span>。<span class="inline-math" data-tex="m=20">m=20</span>、<span class="inline-math" data-tex="X_t=25">X_t=25</span>、<span class="inline-math" data-tex="P=1">P=1</span>、<span class="inline-math" data-tex="R=4">R=4</span> なら、</p>

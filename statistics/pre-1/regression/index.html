@@ -38,7 +38,7 @@
     </select>
   </div>
 <section id="linear">
-    <h2>重回帰｜温度の効果を圧力と分ける</h2>
+    <h2>重回帰：温度と圧力の効果を分けて考える</h2>
     <p>部品を成形するとき、温度の高い日には圧力も高かったとします。温度と強度だけの散布図では、どちらの影響か区別できません。そこで<strong>圧力が同じとき、温度が1 ℃違うと平均強度は何 MPa 違うか</strong>を考えます。</p>
     <h3>二乗和から回帰係数を求める</h3>
     <p>実験 <span class="inline-math" data-tex="i">i</span> の温度を <span class="inline-math" data-tex="x_{i1}">x_{i1}</span>（℃）、圧力を <span class="inline-math" data-tex="x_{i2}">x_{i2}</span>（MPa）、強度を <span class="inline-math" data-tex="Y_i">Y_i</span>（MPa）とします。<strong>重回帰モデル</strong>では、平均を切片 <span class="inline-math" data-tex="\beta_0">\beta_0</span> と二つの傾きで表し、そこからのずれを誤差 <span class="inline-math" data-tex="\varepsilon_i">\varepsilon_i</span> とします。</p>
@@ -144,12 +144,12 @@
     <p><strong>一般化線形モデル（GLM）</strong>は、説明変数を与えたときの応答の分布（正規・二項・ポアソンなどの指数型分布族）、線形予測子 <span class="inline-math" data-tex="\eta_i=x_i^\top\beta">\eta_i=x_i^\top\beta</span>、条件付き平均 <span class="inline-math" data-tex="\mu_i=E[Y_i\mid x_i]">\mu_i=E[Y_i\mid x_i]</span> を予測子につなぐリンク関数 <span class="inline-math" data-tex="g">g</span> を指定します。<span class="inline-math" data-tex="x_i">x_i</span> は切片用の1を含む説明変数の列ベクトルです。</p>
     <div class="equation" data-tex="g(\mu_i)=\eta_i,\qquad \mu_i=g^{-1}(\eta_i).">g(\mu_i)=\eta_i,\qquad \mu_i=g^{-1}(\eta_i).</div>
     <p>通常は独立な観測の尤度を最大にして係数を推定します。正規分布に恒等リンク <span class="inline-math" data-tex="g(\mu)=\mu">g(\mu)=\mu</span>、共通分散を組み合わせれば先ほどの線形回帰です。誤差の共分散を扱う GLS とは目的が違います。</p>
-    <h3>質的回帰：二値の結果を確率に戻す</h3>
+    <h3>二値データの回帰：起こる確率を推定する</h3>
     <p>不良なら <span class="inline-math" data-tex="Y=1">Y=1</span>、良品なら0とするベルヌーイ分布では、条件付き平均は不良確率 <span class="inline-math" data-tex="q">q</span> です。<strong>ロジスティック回帰モデル</strong>は不良と良品の確率の比、すなわちオッズの自然対数を直線で表します。</p>
     <div class="equation" data-tex="\begin{aligned}\log\frac{q}{1-q}&amp;=\eta,\\ q&amp;=e^\eta(1-q),\\ q(1+e^\eta)&amp;=e^\eta,\\ q&amp;=\frac{e^\eta}{1+e^\eta}.\end{aligned}">\begin{aligned}\log\frac{q}{1-q}&amp;=\eta,\\ q&amp;=e^\eta(1-q),\\ q(1+e^\eta)&amp;=e^\eta,\\ q&amp;=\frac{e^\eta}{1+e^\eta}.\end{aligned}</div>
     <p>例えば説明変数を一つだけ1増やし、その係数が <span class="inline-math" data-tex="\log 3">\log 3</span> なら、<span class="inline-math" data-tex="\eta">\eta</span> は <span class="inline-math" data-tex="\log 3">\log 3</span> 増えます。新しいオッズは <span class="inline-math" data-tex="e^{\eta+\log 3}=3e^\eta">e^{\eta+\log 3}=3e^\eta</span> で、ちょうど3倍です。出発点が <span class="inline-math" data-tex="q=1/2">q=1/2</span> なら、オッズは1から3になり、確率は <span class="inline-math" data-tex="3/(1+3)=0.75">3/(1+3)=0.75</span> です。</p>
     <p><strong>プロビットモデル</strong>では、標準正規変数 <span class="inline-math" data-tex="Z">Z</span> が境界 <span class="inline-math" data-tex="\eta">\eta</span> 以下なら不良と考えます。標準正規分布の累積分布関数を <span class="inline-math" data-tex="\Phi">\Phi</span> とすると <span class="inline-math" data-tex="q=P(Z\le\eta)=\Phi(\eta)">q=P(Z\le\eta)=\Phi(\eta)</span>、リンクは <span class="inline-math" data-tex="g(q)=\Phi^{-1}(q)">g(q)=\Phi^{-1}(q)</span>。対称性から <span class="inline-math" data-tex="\eta=0">\eta=0</span> で確率は1/2ですが、<span class="inline-math" data-tex="\eta=1">\eta=1</span> では約0.841。ロジスティック回帰の <span class="inline-math" data-tex="e/(1+e)\simeq0.731">e/(1+e)\simeq0.731</span> とは異なります。</p>
-    <h3>件数：観測した時間をそろえる</h3>
+    <h3>件数の回帰：観測時間の違いを考慮する</h3>
     <p>1件ずつ独立に起こる故障を一定の率で数えるなら、<strong>ポアソン回帰モデル</strong>を考えます。観測時間を <span class="inline-math" data-tex="t_i&gt;0">t_i&gt;0</span>（時間）、1時間当たりの平均発生件数を <span class="inline-math" data-tex="\rho_i">\rho_i</span> とすると、件数の条件付き平均は <span class="inline-math" data-tex="\mu_i=t_i\rho_i">\mu_i=t_i\rho_i</span> です。</p>
     <div class="equation" data-tex="\begin{aligned}\log\rho_i&amp;=x_i^\top\beta,\\ \log\mu_i&amp;=\log t_i+x_i^\top\beta.\end{aligned}">\begin{aligned}\log\rho_i&amp;=x_i^\top\beta,\\ \log\mu_i&amp;=\log t_i+x_i^\top\beta.\end{aligned}</div>
     <p>既知の <span class="inline-math" data-tex="\log t_i">\log t_i</span> は係数を1に固定する<strong>オフセット</strong>です。毎時0.2件なら10時間で平均2件、20時間で4件。件数が2倍でも率は同じです。ポアソン分布では条件付き分散も <span class="inline-math" data-tex="\mu_i">\mu_i</span> なので、実際のばらつきが大きすぎないかも確認します。</p>
@@ -371,7 +371,7 @@
     <p>材料のロットによる日差が大きいなら、各日に全処理を1回ずつ、日内の順番は無作為に割り当てます。これが<strong>乱塊法</strong>（無作為化完全ブロック計画）です。処理と日の効果が加法的、つまり交互作用を無視できると考えます。</p>
     <p>3日間の（低温、高温）の値が <span class="inline-math" data-tex="(3,5),(7,10),(10,14)">(3,5),(7,10),(10,14)</span> なら、日ごとの高温－低温は2、3、4で平均3 MPa。共通の日差は引き算で消えます。日別の平均を引いた比較は、処理が二つの場合には対応のある比較になります。</p>
     <p>全処理を各日に入れられない場合は<strong>不完備ブロック計画</strong>を考えます。例えば3処理 A・B・C のうち1日に二つなら、AB・AC・BC の3日間に分けると、各処理は2回、各対は同じ日に1回ずつ現れます。これが釣合い型の例です。</p>
-    <h3>一部実施要因計画：8通りを4回で調べる代償</h3>
+    <h3>一部実施要因計画：8通りを4回で調べると区別できなくなる効果</h3>
     <p>温度 A・圧力 B に成形時間 C を加え、2水準を <span class="inline-math" data-tex="-1,+1">-1,+1</span> で符号化します。全組み合わせは <span class="inline-math" data-tex="2^3=8">2^3=8</span> 通り。そのうち <span class="inline-math" data-tex="C=AB">C=AB</span> を満たす4通りだけを使います。ここで <span class="inline-math" data-tex="AB">AB</span> は列 A と B の行ごとの積です。</p>
     <div class="table-wrap">
       <table>

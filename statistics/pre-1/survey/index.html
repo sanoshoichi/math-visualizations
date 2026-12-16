@@ -49,7 +49,7 @@
         <tfoot><tr><th scope="row">合計</th><td>1,000</td><td>80</td><td>32</td></tr></tfoot>
       </table>
     </div>
-    <h3>層別抽出では、母集団の人数比に戻す</h3>
+    <h3>層化抽出では、母集団の人数比で重み付けする</h3>
     <p>昼の人は母集団の20%なのに、標本の50%を占めます。単純に割った40%は、再来場率が低い昼の人を重く見すぎています。公演ごとの集団を<strong>層</strong>と呼びます。層 <span class="inline-math" data-tex="h">h</span> の人数を <span class="inline-math" data-tex="N_h">N_h</span>、標本数を <span class="inline-math" data-tex="n_h">n_h</span>、標本再来場率を <span class="inline-math" data-tex="\hat p_h">\hat p_h</span>、総人数を <span class="inline-math" data-tex="N">N</span> とします。層ごとの再来場者数を <span class="inline-math" data-tex="N_h\hat p_h">N_h\hat p_h</span> と推定して足し、総人数で割ります。</p>
     <div class="equation" data-tex="\begin{aligned}\hat p_{\mathrm{st}}&amp;=\frac{\sum_h N_h\hat p_h}{N}\\&amp;=\frac{200(8/40)+800(24/40)}{1000}\\&amp;=\frac{40+480}{1000}=0.52.\end{aligned}">\begin{aligned}\hat p_{\mathrm{st}}&amp;=\frac{\sum_h N_h\hat p_h}{N}\\&amp;=\frac{200(8/40)+800(24/40)}{1000}\\&amp;=\frac{40+480}{1000}=0.52.\end{aligned}</div>
     <p>1人に注目しても同じです。各層で重複なく単純無作為に抽出すると、その人が選ばれる確率は <span class="inline-math" data-tex="\pi_h=n_h/N_h">\pi_h=n_h/N_h</span>。逆数 <span class="inline-math" data-tex="1/\pi_h">1/\pi_h</span> が調査の<strong>重み</strong>です。昼の1人は5人、夜の1人は20人を代表するので、再来場者は <span class="inline-math" data-tex="8\times5+24\times20=520">8\times5+24\times20=520</span> 人と推定できます。</p>
@@ -290,7 +290,7 @@
       <p><span class="inline-math" data-tex="B">B</span> は、補い方を変えたために推定値がどれだけ揺れるかを表します。有限回の平均しか取れない分の <span class="inline-math" data-tex="B/M">B/M</span> をこれに足すので、<span class="inline-math" data-tex="W+B+B/M=W+(1+1/M)B">W+B+B/M=W+(1+1/M)B</span>。何回補っても、欠測自体による <span class="inline-math" data-tex="B">B</span> は残ります。</p>
       <p>例えば <span class="inline-math" data-tex="M=5,\ W=0.010,\ B=0.002">M=5,\ W=0.010,\ B=0.002</span> なら、<span class="inline-math" data-tex="0.010+1.2\times0.002=0.0124">0.010+1.2\times0.002=0.0124</span>。多重代入だけでMNARの問題が解決するわけではなく、無回答者の率をずらすなどの感度分析も必要です。</p>
     </details>
-    <h3>EMアルゴリズム：未知の人数を期待値にして更新する</h3>
+    <h3>EMアルゴリズム：不明な人数の期待値を求め、推定値を更新する</h3>
     <p>会員50人だけに注目します。各人の再来場を共通確率 <span class="inline-math" data-tex="p">p</span> の独立なベルヌーイ変数とし、会員内の回答は再来場と独立、回答の仕組みは <span class="inline-math" data-tex="p">p</span> と別に決まるとします。無回答10人中の再来場人数を <span class="inline-math" data-tex="Z">Z</span> とします。</p>
     <p>もし <span class="inline-math" data-tex="Z">Z</span> が分かれば、再来場は <span class="inline-math" data-tex="32+Z">32+Z</span> 人、非再来場は <span class="inline-math" data-tex="18-Z">18-Z</span> 人です。<span class="inline-math" data-tex="p">p</span> によらない項を省いた完全データの対数尤度は次の式です。</p>
     <div class="equation" data-tex="\begin{aligned}\ell_c(p)&amp;=(32+Z)\log p\\&amp;\quad+(18-Z)\log(1-p).\end{aligned}">\begin{aligned}\ell_c(p)&amp;=(32+Z)\log p\\&amp;\quad+(18-Z)\log(1-p).\end{aligned}</div>
@@ -349,7 +349,7 @@
       <p>通常の回帰では、切片を含む推定可能な係数を数えます。例えば3区分のカテゴリ変数を切片ありのモデルに加えるなら、基準以外の2係数が増えます。正規線形回帰で未知の共通分散も推定する場合は、独立な回帰係数が <span class="inline-math" data-tex="q">q</span> 個なら <span class="inline-math" data-tex="k=q+1">k=q+1</span>。誤差分散の不偏推定で使う残差自由度 <span class="inline-math" data-tex="n-q">n-q</span> とは別です。</p>
       <p>尤度を比較する応答、対象者、尤度に含めた定数の扱いを揃えます。欠測で対象者が変わったまま比べたり、異なる応答尺度の尤度を変数変換の補正なしで比べたりはできません。完全分離で有限の最尤推定値がない場合や、正則化で有効自由度が変わる場合にも、単純な係数の個数をそのまま代入できるとは限りません。</p>
     </details>
-    <h3>クロスバリデーション（交差検証）：未知の人を模擬する</h3>
+    <h3>交差検証：学習に使わなかったデータで予測を評価する</h3>
     <p>今回は確率の予測誤差を直接比べます。100人を20人ずつの5組に分け、1組を検証用に残し、他の80人で学習します。残す組を交代し、全員について本人を学習に使わなかった予測確率 <span class="inline-math" data-tex="\hat p_i^{(-)}">\hat p_i^{(-)}</span> を1つずつ得ます。これは5分割交差検証です。</p>
     <p>再来場なら1、そうでなければ0を正解とし、ブライアスコア（確率の二乗誤差の平均）を使います。例えば予測0.8で実際に再来場した人の損失は <span class="inline-math" data-tex="(1-0.8)^2=0.04">(1-0.8)^2=0.04</span> です。</p>
     <div class="equation" data-tex="\mathrm{CV}=\frac{1}{n}\sum_{i=1}^n(y_i-\hat p_i^{(-)})^2.">\mathrm{CV}=\frac{1}{n}\sum_{i=1}^n(y_i-\hat p_i^{(-)})^2.</div>

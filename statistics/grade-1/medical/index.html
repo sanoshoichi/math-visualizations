@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第9章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第9章　医薬生物学</h1><p class="lead">架空データを使って、研究の設計から効果の比較、生存時間、検査の評価までをたどる。医療上の判断ではなく統計の演習を目的とする。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">研究デザイン：何を起点に追うか</a></li><li><a href="#allocation">データ収集：抽出・割付・盲検化</a></li><li><a href="#effect-design">処置効果と標本サイズ設計</a></li><li><a href="#effect-measures">効果指標：差・比・オッズ・ハザード</a></li><li><a href="#categorical">カテゴリカルデータ：分割表からモデルへ</a></li><li><a href="#ranks-pairs">順位・ペア：分布形を決め打ちしない比較</a></li><li><a href="#confounding">交絡の調整：層別と標準化</a></li><li><a href="#survival">生存時間と繰り返し測定</a></li><li><a href="#diagnostics">検査性能：しきい値とROC</a></li></ol></details>
-<section id="design" data-topic="design"><h2>9.1　研究デザイン：何を起点に追うか</h2><p class="topic-keywords">介入研究、観察研究、コホート研究、ケース・コントロール研究（症例対照研究）、臨床試験</p>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第9章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第9章　医薬生物学</h1><p class="lead">架空データを使って、研究の設計から効果の比較、生存時間、検査の評価までをたどる。医療上の判断ではなく統計の演習を目的とする。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">研究デザイン：対象者をどう選び、何を調べるか</a></li><li><a href="#allocation">データ収集：抽出・割付・盲検化</a></li><li><a href="#effect-design">処置効果と標本サイズ設計</a></li><li><a href="#effect-measures">効果指標：差・比・オッズ・ハザード</a></li><li><a href="#categorical">カテゴリデータの分析：分割表と回帰モデル</a></li><li><a href="#ranks-pairs">分布の形を仮定しない検定：順位と対応のあるデータ</a></li><li><a href="#confounding">交絡の調整：層別と標準化</a></li><li><a href="#survival">生存時間と繰り返し測定</a></li><li><a href="#diagnostics">検査性能：しきい値とROC</a></li></ol></details>
+<section id="design" data-topic="design"><h2>9.1　研究デザイン：対象者をどう選び、何を調べるか</h2><p class="topic-keywords">介入研究、観察研究、コホート研究、ケース・コントロール研究（症例対照研究）、臨床試験</p>
 <p>研究者が処置を割り付けるのが介入研究で、臨床試験はその一種。観察研究では割付を行わない。コホート研究は対象集団で曝露の有無を区別し、転帰を比較する。過去の記録を用いる場合も、曝露から転帰への順序は保つ。</p><p>架空のコホートで、曝露あり100人中20人、なし100人中10人に事象が起きた。累積リスクはそれぞれ <span class="inline-math" data-tex="20/100=0.20">20/100=0.20</span>、<span class="inline-math" data-tex="10/100=0.10">10/100=0.10</span> で、リスク比は <span class="inline-math" data-tex="0.20/0.10=2">0.20/0.10=2</span>。症例対照研究では逆に転帰を起点に対象を選び、過去の曝露を比較する。たとえば症例30人中20人、対照60人中30人に曝露があれば、曝露オッズ比は <span class="inline-math" data-tex="(20/10)/(30/30)=2">(20/10)/(30/30)=2</span>。選んだ人数比は母集団の事象リスクではない。</p>
 <details class="topic-film">
       <summary>解説動画（日本語音声）</summary>
-      <video controls playsinline preload="none" aria-label="研究デザイン：何を起点に追うかの動画">
+      <video controls playsinline preload="none" aria-label="研究デザイン：対象者をどう選び、何を調べるかの動画">
         <source src="media/design.mp4" type="video/mp4">
       </video>
       <p class="film-file"><a href="media/design.mp4">MP4を開く</a></p>
@@ -59,11 +59,11 @@
     </details>
 </section>
 
-<section id="categorical" data-topic="categorical"><h2>9.5　カテゴリカルデータ：分割表からモデルへ</h2><p class="topic-keywords">カイ二乗検定、残差、標準化残差、順序カテゴリカルデータ、分割表の解析、フィッシャー検定、多重ロジスティック回帰分析、対数線形モデル</p>
+<section id="categorical" data-topic="categorical"><h2>9.5　カテゴリデータの分析：分割表と回帰モデル</h2><p class="topic-keywords">カイ二乗検定、残差、標準化残差、順序カテゴリカルデータ、分割表の解析、フィッシャー検定、多重ロジスティック回帰分析、対数線形モデル</p>
 <p>群Aの事象あり・なしを30・20、群Bを20・30とする。独立なら各セルの期待度数は行合計と列合計の積を総数で割った <span class="inline-math" data-tex="50\times50/100=25">50\times50/100=25</span>。観測度数 <span class="inline-math" data-tex="O">O</span> から期待度数 <span class="inline-math" data-tex="E">E</span> を引いた残差は群A・事象ありで <span class="inline-math" data-tex="30-25=5">30-25=5</span>、Pearson残差は <span class="inline-math" data-tex="(30-25)/\sqrt{25}=1">(30-25)/\sqrt{25}=1</span>。周辺合計の推定を考慮した調整済み標準化残差は行・列の比率を <span class="inline-math" data-tex="r=c=0.5">r=c=0.5</span> として <span class="inline-math" data-tex="5/\sqrt{25(1-r)(1-c)}=2">5/\sqrt{25(1-r)(1-c)}=2</span>。</p><p>独立性のカイ二乗統計量は <span class="inline-math" data-tex="\sum (O-E)^2/E=4\times25/25=4">\sum (O-E)^2/E=4\times25/25=4</span>（自由度1）。疎な表ではフィッシャー検定で、周辺合計を固定したときの超幾何分布を使う。順序カテゴリカルデータ（軽・中・重など）は順序を保ち、たとえば累積ロジットを考える。段階間の間隔が等しいとは仮定しない。</p><p>多重ロジスティック回帰は事象の確率を複数の説明変数で説明し、係数 <span class="inline-math" data-tex="0.4">0.4</span> の指数 <span class="inline-math" data-tex="e^{0.4}\approx1.49">e^{0.4}\approx1.49</span> は他の説明変数を固定したときのオッズ比。対数線形モデルはセルの期待度数の対数をモデル化し、2変数の交互作用がないモデルが独立に対応する。</p>
 <details class="topic-film">
       <summary>解説動画（日本語音声）</summary>
-      <video controls playsinline preload="none" aria-label="カテゴリカルデータ：分割表からモデルへの動画">
+      <video controls playsinline preload="none" aria-label="カテゴリデータの分析：分割表と回帰モデルの動画">
         <source src="media/categorical.mp4" type="video/mp4">
       </video>
       <p class="film-file"><a href="media/categorical.mp4">MP4を開く</a></p>
@@ -71,11 +71,11 @@
     </details>
 </section>
 
-<section id="ranks-pairs" data-topic="ranks-pairs"><h2>9.6　順位・ペア：分布形を決め打ちしない比較</h2><p class="topic-keywords">ウィルコクソン順位和検定（マン・ホイットニーU検定）、ウィルコクソン符号付き順位和検定、順位相関係数、マクネマー検定</p>
+<section id="ranks-pairs" data-topic="ranks-pairs"><h2>9.6　分布の形を仮定しない検定：順位と対応のあるデータ</h2><p class="topic-keywords">ウィルコクソン順位和検定（マン・ホイットニーU検定）、ウィルコクソン符号付き順位和検定、順位相関係数、マクネマー検定</p>
 <p>独立2群にはウィルコクソン順位和検定（マン・ホイットニーU検定）。同順位のない例でAが <span class="inline-math" data-tex="1,4,5">1,4,5</span>、Bが <span class="inline-math" data-tex="2,3,6">2,3,6</span> なら、Aの順位和は <span class="inline-math" data-tex="1+4+5=10">1+4+5=10</span>。AがBを上回る全組合せの数は <span class="inline-math" data-tex="U_A=10-3(3+1)/2=4">U_A=10-3(3+1)/2=4</span>。位置だけの差として読むには、たとえば両群の分布形が同じという仮定が要る。</p><p>対応のある数値は差 <span class="inline-math" data-tex="d_i">d_i</span> を取り、ウィルコクソン符号付き順位検定ではゼロの差を除いて絶対値を順位付けする。差が <span class="inline-math" data-tex="-1,+2,+4">-1,+2,+4</span> なら正の順位和は <span class="inline-math" data-tex="2+3=5">2+3=5</span>、負の順位和は1。標準的な位置の検定には差の分布の対称性を仮定する。順位相関係数（Spearman）は2変数の順位のPearson相関で、単調な関係を捉える。</p><p>対応のある二値データはマクネマー検定を使う。陰性→陽性が9、陽性→陰性が3なら一致ペアを除く12人に着目する。帰無仮説では片方向の件数は条件付きで <span class="inline-math" data-tex="\mathrm{Bin}(12,1/2)">\mathrm{Bin}(12,1/2)</span> となり、正確な両側p値は <span class="inline-math" data-tex="2(1+12+66+220)/4096\approx0.146">2(1+12+66+220)/4096\approx0.146</span>。</p>
 <details class="topic-film">
       <summary>解説動画（日本語音声）</summary>
-      <video controls playsinline preload="none" aria-label="順位・ペア：分布形を決め打ちしない比較の動画">
+      <video controls playsinline preload="none" aria-label="分布の形を仮定しない検定：順位と対応のあるデータの動画">
         <source src="media/ranks-pairs.mp4" type="video/mp4">
       </video>
       <p class="film-file"><a href="media/ranks-pairs.mp4">MP4を開く</a></p>

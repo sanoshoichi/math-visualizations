@@ -68,7 +68,7 @@
     <div class="equation" data-tex="\begin{aligned} E[\theta_j\mid\mu,x_j]&amp;=\frac{\kappa\mu+x_j}{\kappa+n_j}\\ &amp;=\frac{\kappa}{\kappa+n_j}\mu +\frac{n_j}{\kappa+n_j}\frac{x_j}{n_j}. \end{aligned}">\begin{aligned} E[\theta_j\mid\mu,x_j]&amp;=\frac{\kappa\mu+x_j}{\kappa+n_j}\\ &amp;=\frac{\kappa}{\kappa+n_j}\mu +\frac{n_j}{\kappa+n_j}\frac{x_j}{n_j}. \end{aligned}</div>
     <p>少人数ほど全体の中心に引き寄せられます。実際には <span class="inline-math" data-tex="\mu">\mu</span> も未知なので、この式を全クラスのデータで更新した <span class="inline-math" data-tex="\mu">\mu</span> の事後分布で平均します。こうして別のクラスのデータも予測に影響します。</p>
     <p>例えば <span class="inline-math" data-tex="\mu=0.5,\ \kappa=4">\mu=0.5,\ \kappa=4</span> にいったん固定します。同じ75%の合格率でも、3人／4人なら先ほどの <span class="inline-math" data-tex="5/8=0.625">5/8=0.625</span>、30人／40人なら <span class="inline-math" data-tex="(2+30)/(4+40)=32/44\approx0.727">(2+30)/(4+40)=32/44\approx0.727</span>。人数が増えると、事前の中心よりもそのクラスの実績に近づきます。</p>
-    <h3 id="mcmc">積分の代わりに、事後分布を巡る</h3>
+    <h3 id="mcmc">事後分布から標本を生成して積分を近似する</h3>
     <p>未知数が増えたら、事後分布が定常分布になるマルコフ連鎖を作り、訪れた値の平均で積分を近似できます。これが<strong>マルコフ連鎖モンテカルロ法（MCMC）</strong>です。目標分布に比例する関数を <span class="inline-math" data-tex="w">w</span> とします。正規化積分を計算しなくても比は求まります。</p>
     <p><strong>MH法（Metropolis–Hastingsアルゴリズム）</strong>では、現在の状態 <span class="inline-math" data-tex="s">s</span> から提案分布 <span class="inline-math" data-tex="q(t\mid s)">q(t\mid s)</span> に従って候補 <span class="inline-math" data-tex="t">t</span> を一つ出します。<span class="inline-math" data-tex="w(s)&gt;0">w(s)&gt;0</span> とし、次の確率で移ります。</p>
     <div class="equation" data-tex="\alpha(s,t)=\min\left\{1,\frac{w(t)q(s\mid t)}{w(s)q(t\mid s)}\right\}.">\alpha(s,t)=\min\left\{1,\frac{w(t)q(s\mid t)}{w(s)q(t\mid s)}\right\}.</div>
@@ -76,7 +76,7 @@
     <div class="equation" data-tex="\min\{w(s)q(t\mid s),\,w(t)q(s\mid t)\}">\min\{w(s)q(t\mid s),\,w(t)q(s\mid t)\}</div>
     <p>となり、<span class="inline-math" data-tex="s,t">s,t</span> を交換しても変わりません。この詳細釣り合いにより、目標分布から出発すれば1歩後も同じ分布です。</p>
     <details>
-      <summary>行きと帰りが同じなら、なぜ分布が変わらない？</summary>
+      <summary>詳細釣り合いを満たすと、なぜ分布が変わらないか</summary>
       <p>状態が有限の場合で確かめます。正規化した目標確率を <span class="inline-math" data-tex="\pi(s)=w(s)/\sum_u w(u)">\pi(s)=w(s)/\sum_u w(u)</span>、棄却してとどまる分も含む推移確率を <span class="inline-math" data-tex="P_{st}">P_{st}</span> とします。異なる2状態では <span class="inline-math" data-tex="P_{st}=q(t\mid s)\alpha(s,t)">P_{st}=q(t\mid s)\alpha(s,t)</span> です。</p>
       <p><span class="inline-math" data-tex="A=w(s)q(t\mid s)&gt;0">A=w(s)q(t\mid s)&gt;0</span>、<span class="inline-math" data-tex="B=w(t)q(s\mid t)">B=w(t)q(s\mid t)</span> と置くと、<span class="inline-math" data-tex="B\ge A">B\ge A</span> なら <span class="inline-math" data-tex="A\alpha=A">A\alpha=A</span>、<span class="inline-math" data-tex="B&lt;A">B&lt;A</span> なら <span class="inline-math" data-tex="A\alpha=A(B/A)=B">A\alpha=A(B/A)=B</span>。つまり両方向とも正規化前の流れは <span class="inline-math" data-tex="\min(A,B)">\min(A,B)</span>。提案のない方向があれば流れは両方とも0です。</p>
       <p>同じ状態同士なら等式は自明なので、どの組でも <span class="inline-math" data-tex="\pi(s)P_{st}=\pi(t)P_{ts}">\pi(s)P_{st}=\pi(t)P_{ts}</span>。行き先 <span class="inline-math" data-tex="t">t</span> を固定し、出発点 <span class="inline-math" data-tex="s">s</span> をすべて足します。</p>
@@ -133,7 +133,7 @@
     <p>長方形の中で、横座標が <span class="inline-math" data-tex="0.6">0.6</span> 以下の<strong>採択点</strong>に注目しましょう。その部分の三角形は底辺0.6、高さ1.2。採択領域全体は底辺1、高さ2です。</p>
     <div class="equation" data-tex="P(U\le0.6\mid\text{採択})=\frac{0.6\times1.2/2}{1\times2/2}=0.36.">P(U\le0.6\mid\text{採択})=\frac{0.6\times1.2/2}{1\times2/2}=0.36.</div>
     <p>これは逆関数法で使った <span class="inline-math" data-tex="F(0.6)=0.6^2">F(0.6)=0.6^2</span> と同じです。採択・棄却法では、もとの候補は一様でも、右に行くほど採択されやすくなります。</p>
-    <h3>モンテカルロ法：どれだけ回せばよいか</h3>
+    <h3>モンテカルロ法：試行回数を増やすと誤差はどう減るか</h3>
     <p>上の方法で独立に <span class="inline-math" data-tex="N">N</span> 個の値 <span class="inline-math" data-tex="X_1,\ldots,X_N">X_1,\ldots,X_N</span> を生成します。関数 <span class="inline-math" data-tex="h">h</span> の期待値を求めたいときは、各値を <span class="inline-math" data-tex="h">h</span> に入れて平均します。<span class="inline-math" data-tex="h(X)">h(X)</span> の分散を有限な <span class="inline-math" data-tex="\sigma_h^2">\sigma_h^2</span> とすると、独立性で共分散が消えるので</p>
     <div class="equation" data-tex="\begin{aligned} \widehat\mu_N &amp;=\frac1N\sum_{i=1}^N h(X_i),\\ \operatorname{Var}(\widehat\mu_N)&amp;=\frac{N\sigma_h^2}{N^2}=\frac{\sigma_h^2}{N}. \end{aligned}">\begin{aligned} \widehat\mu_N &amp;=\frac1N\sum_{i=1}^N h(X_i),\\ \operatorname{Var}(\widehat\mu_N)&amp;=\frac{N\sigma_h^2}{N^2}=\frac{\sigma_h^2}{N}. \end{aligned}</div>
     <p>平均の標準誤差は <span class="inline-math" data-tex="\sigma_h/\sqrt N">\sigma_h/\sqrt N</span>。通常は <span class="inline-math" data-tex="\sigma_h">\sigma_h</span> を生成値 <span class="inline-math" data-tex="h(X_i)">h(X_i)</span> の標本標準偏差で置き換えます。ここでは <span class="inline-math" data-tex="h(x)=x">h(x)=x</span> とし、真値から誤差の目安を計算しましょう。</p>
@@ -327,7 +327,7 @@
     <p>①により教材から合否への効果はすべて演習を経るので、この二つを組み合わせられます。以下では <span class="inline-math" data-tex="P(1\mid m,t)">P(1\mid m,t)</span> は <span class="inline-math" data-tex="P(Y=1\mid m,t)">P(Y=1\mid m,t)</span> の略です。内側の和では教材 <span class="inline-math" data-tex="t">t</span> を両方使い、外側の重みだけを指定した教材 <span class="inline-math" data-tex="x">x</span> に合わせます。</p>
     <div class="equation" data-tex="\begin{aligned} &amp;P(Y=1\mid\operatorname{do}(X=x))\\ &amp;=\sum_m P(m\mid x)\,r(m)\\ &amp;=\sum_m P(m\mid x)\underbrace{\sum_t P(1\mid m,t)P(t)}_{r(m)}. \end{aligned}">\begin{aligned} &amp;P(Y=1\mid\operatorname{do}(X=x))\\ &amp;=\sum_m P(m\mid x)\,r(m)\\ &amp;=\sum_m P(m\mid x)\underbrace{\sum_t P(1\mid m,t)P(t)}_{r(m)}. \end{aligned}</div>
     <details>
-      <summary>外側で指定した教材と、内側で平均する教材が違う理由</summary>
+      <summary>フロントドアの式で、割り当てる教材と平均に使う教材を区別する理由</summary>
       <p>上の図の通り、未観測の意欲 <span class="inline-math" data-tex="U">U</span> が教材には影響するものの、教材を決めた後の演習完了には直接影響しないとします。意欲の値を <span class="inline-math" data-tex="u">u</span> と書きます。</p>
       <p>教材を <span class="inline-math" data-tex="x">x</span> に指定すると <span class="inline-math" data-tex="U\to X">U\to X</span> が切れ、残る同時確率は <span class="inline-math" data-tex="P(u)P(m\mid x)P(y\mid m,u)">P(u)P(m\mid x)P(y\mid m,u)</span>。<span class="inline-math" data-tex="u,m">u,m</span> を足すと、</p>
       <div class="equation" data-tex="\begin{aligned}&amp;P(y\mid\operatorname{do}(X=x))\\&amp;=\sum_m P(m\mid x)\sum_u P(y\mid m,u)P(u).\end{aligned}">\begin{aligned}&amp;P(y\mid\operatorname{do}(X=x))\\&amp;=\sum_m P(m\mid x)\sum_u P(y\mid m,u)P(u).\end{aligned}</div>

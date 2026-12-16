@@ -39,9 +39,9 @@
     </select>
   </div>
 <section id="statistics">
-    <h2>統計量に何を残すか</h2>
+    <h2>統計量は母数についての情報をどれだけ残すか</h2>
     <p>コインを4回投げた結果が「表・表・裏・裏」の場合と「表・裏・表・裏」の場合を比べます。表の出やすさを知りたいとき、順番を捨てて表の回数だけを残してよいでしょうか。</p>
-    <h3>表の回数を知ったあとで、並び順が教えること</h3>
+    <h3>表の回数が分かれば、並び順にも母数の情報は残るか</h3>
     <p>各回は独立で、表の確率を共通の <span class="inline-math" data-tex="p">p</span> とします。第 <span class="inline-math" data-tex="i">i</span> 回の表を <span class="inline-math" data-tex="X_i=1">X_i=1</span>、裏を <span class="inline-math" data-tex="X_i=0">X_i=0</span> と表すと、<span class="inline-math" data-tex="n">n</span> 回の表の合計は <span class="inline-math" data-tex="K=\sum_{i=1}^n X_i">K=\sum_{i=1}^n X_i</span>。未知の母数を含まず、標本から計算できる量を<strong>統計量</strong>といいます。</p>
     <p><span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> として、<span class="inline-math" data-tex="K=2">K=2</span> のときに初めの並び <span class="inline-math" data-tex="1100">1100</span> が出ていた確率を計算します。分母は表の位置を4か所から2か所選ぶ6通りの合計です。</p>
     <div class="equation" data-tex="\begin{aligned}P(1100\mid K=2)&amp;=\frac{p^2(1-p)^2}{6p^2(1-p)^2}\\&amp;=\frac16.\end{aligned}">\begin{aligned}P(1100\mid K=2)&amp;=\frac{p^2(1-p)^2}{6p^2(1-p)^2}\\&amp;=\frac16.\end{aligned}</div>
@@ -84,7 +84,7 @@
     <p><strong>最尤法</strong>は観測値を固定し、それが出た確率や密度を母数の関数として最大化します。これが尤度 <span class="inline-math" data-tex="L">L</span> です。表が <span class="inline-math" data-tex="k">k</span> 回なら、<span class="inline-math" data-tex="p">p</span> によらない係数を除いた対数尤度 <span class="inline-math" data-tex="\ell=\log L">\ell=\log L</span> は自然対数を使って</p>
     <div class="equation" data-tex="\begin{aligned}\ell(p)&amp;=k\log p+(n-k)\log(1-p),\\\ell&#x27;(p)&amp;=\frac{k}{p}-\frac{n-k}{1-p}\\&amp;=\frac{k(1-p)-p(n-k)}{p(1-p)}\\&amp;=\frac{k-np}{p(1-p)}.\end{aligned}">\begin{aligned}\ell(p)&amp;=k\log p+(n-k)\log(1-p),\\\ell&#x27;(p)&amp;=\frac{k}{p}-\frac{n-k}{1-p}\\&amp;=\frac{k(1-p)-p(n-k)}{p(1-p)}\\&amp;=\frac{k-np}{p(1-p)}.\end{aligned}</div>
     <p><span class="inline-math" data-tex="0&lt;k&lt;n">0&lt;k&lt;n</span> なら、分母は区間内で正なので <span class="inline-math" data-tex="p=k/n">p=k/n</span> の前で増加し、後で減少します。したがって最尤推定値も <span class="inline-math" data-tex="0.7">0.7</span>。全て表なら <span class="inline-math" data-tex="[0,1]">[0,1]</span> での最大点は1ですが、母数の範囲が開区間 <span class="inline-math" data-tex="(0,1)">(0,1)</span> なら最大点は存在しません。</p>
-    <h3>正しさを平均とばらつきに分ける</h3>
+    <h3>平均二乗誤差を偏りと分散に分ける</h3>
     <p>真の <span class="inline-math" data-tex="\theta">\theta</span> を固定し標本を取り直すときの平均を <span class="inline-math" data-tex="m=E_\theta[\hat\theta]">m=E_\theta[\hat\theta]</span>、<strong>バイアス</strong>を <span class="inline-math" data-tex="b(\theta)=m-\theta">b(\theta)=m-\theta</span> とします。誤差を「推定量からその平均まで」と「平均から真値まで」に分け、二乗して平均します。</p>
     <div class="equation" data-tex="\begin{aligned}\hat\theta-\theta&amp;=(\hat\theta-m)+b(\theta),\\E_\theta[(\hat\theta-\theta)^2]&amp;=E_\theta[(\hat\theta-m)^2]\\&amp;\quad+2b(\theta)E_\theta[\hat\theta-m]\\&amp;\quad+b(\theta)^2.\end{aligned}">\begin{aligned}\hat\theta-\theta&amp;=(\hat\theta-m)+b(\theta),\\E_\theta[(\hat\theta-\theta)^2]&amp;=E_\theta[(\hat\theta-m)^2]\\&amp;\quad+2b(\theta)E_\theta[\hat\theta-m]\\&amp;\quad+b(\theta)^2.\end{aligned}</div>
     <p>中央の期待値は <span class="inline-math" data-tex="m-m=0">m-m=0</span>。これで平均二乗誤差（MSE）の<strong>バイアス・バリアンス分解</strong>が得られます。</p>
@@ -198,7 +198,7 @@
     <div class="equation" data-tex="\begin{aligned}-z&amp;\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le z\\\iff -z\frac{\sigma}{\sqrt n}&amp;\le\bar X-\mu\le z\frac{\sigma}{\sqrt n}\\\iff \bar X-z\frac{\sigma}{\sqrt n}&amp;\le\mu\le\bar X+z\frac{\sigma}{\sqrt n}.\end{aligned}">\begin{aligned}-z&amp;\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le z\\\iff -z\frac{\sigma}{\sqrt n}&amp;\le\bar X-\mu\le z\frac{\sigma}{\sqrt n}\\\iff \bar X-z\frac{\sigma}{\sqrt n}&amp;\le\mu\le\bar X+z\frac{\sigma}{\sqrt n}.\end{aligned}</div>
     <p><span class="inline-math" data-tex="n=25,\ \bar x=54,\ \sigma=10">n=25,\ \bar x=54,\ \sigma=10</span> なら標準誤差は <span class="inline-math" data-tex="10/\sqrt{25}=2">10/\sqrt{25}=2</span>。両側95%信頼区間は <span class="inline-math" data-tex="54\pm1.96\times2">54\pm1.96\times2</span>、すなわち <span class="inline-math" data-tex="[50.08,57.92]">[50.08,57.92]</span> で、50は外れます。</p>
     <p>下側だけを保証したいときは片側に5%を集めます。<span class="inline-math" data-tex="P(Z\le z_{0.95})=0.95">P(Z\le z_{0.95})=0.95</span> を <span class="inline-math" data-tex="\mu">\mu</span> について解けば、95%の下側信頼限界は <span class="inline-math" data-tex="54-1.645\times2=50.71">54-1.645\times2=50.71</span>。区間は <span class="inline-math" data-tex="[50.71,\infty)">[50.71,\infty)</span> です。逆向きの上側信頼限界は <span class="inline-math" data-tex="54+1.645\times2=57.29">54+1.645\times2=57.29</span> です。</p>
-    <h3>分散が未知なら、どの分布で割るか</h3>
+    <h3>母分散が未知のときの母平均の信頼区間：t分布を使う</h3>
     <p>不偏分散を <span class="inline-math" data-tex="S^2=\sum_i(X_i-\bar X)^2/(n-1)">S^2=\sum_i(X_i-\bar X)^2/(n-1)</span>、自由度を <span class="inline-math" data-tex="\nu=n-1">\nu=n-1</span> とします。添字 <span class="inline-math" data-tex="u">u</span> は以下も下側分位点です。正規標本なら</p>
     <div class="equation" data-tex="\begin{aligned}\frac{\bar X-\mu}{S/\sqrt n}&amp;\sim t_\nu,\\\frac{\nu S^2}{\sigma^2}&amp;\sim\chi^2_\nu.\end{aligned}">\begin{aligned}\frac{\bar X-\mu}{S/\sqrt n}&amp;\sim t_\nu,\\\frac{\nu S^2}{\sigma^2}&amp;\sim\chi^2_\nu.\end{aligned}</div>
     <p>母平均には先ほどの <span class="inline-math" data-tex="z">z</span> の代わりに <span class="inline-math" data-tex="t_{\nu,1-\alpha/2}">t_{\nu,1-\alpha/2}</span> を使い、<span class="inline-math" data-tex="\sigma">\sigma</span> を <span class="inline-math" data-tex="S">S</span> に替えます。同じ25個で <span class="inline-math" data-tex="s=10">s=10</span> なら <span class="inline-math" data-tex="54\pm2.064\times2">54\pm2.064\times2</span>、約 <span class="inline-math" data-tex="[49.87,58.13]">[49.87,58.13]</span>。未知の分散を推定した分だけ広がり、今度は50が入ります。</p>
@@ -217,7 +217,7 @@
       <div class="equation" data-tex="\begin{aligned}D&amp;=17.8416^2-4(13.8416)(4.9)\\&amp;\approx47.03,\\p_{\pm}&amp;=\frac{17.8416\pm\sqrt D}{2(13.8416)}.\end{aligned}">\begin{aligned}D&amp;=17.8416^2-4(13.8416)(4.9)\\&amp;\approx47.03,\\p_{\pm}&amp;=\frac{17.8416\pm\sqrt D}{2(13.8416)}.\end{aligned}</div>
       <p>区間は約 <span class="inline-math" data-tex="[0.397,0.892]">[0.397,0.892]</span> です。これも近似法です。小標本で被覆確率を少なくとも目標値にしたいときは、二項分布の両側の裾確率から求める正確区間も選べます。</p>
     </details>
-    <h3>2標本問題は「同じ対象か」を先に見る</h3>
+    <h3>2標本の比較：独立な2群と対応のある2群を区別する</h3>
     <p><strong>対応あり</strong>なら各組の差 <span class="inline-math" data-tex="D_i=X_i-Y_i">D_i=X_i-Y_i</span> を1標本として扱います。組同士が独立で差が同じ正規分布に従うときは、差の平均 <span class="inline-math" data-tex="\bar D">\bar D</span> と標準偏差 <span class="inline-math" data-tex="S_D">S_D</span> で <span class="inline-math" data-tex="\bar D\pm t_{n-1,1-\alpha/2}S_D/\sqrt n">\bar D\pm t_{n-1,1-\alpha/2}S_D/\sqrt n</span>。同じ対象の前後を独立とみなすと、差の分散に入る <span class="inline-math" data-tex="-2\operatorname{Cov}(X_i,Y_i)">-2\operatorname{Cov}(X_i,Y_i)</span> が抜けます。</p>
     <p><strong>独立な2群</strong>なら、各群の標本数を <span class="inline-math" data-tex="n_j">n_j</span>、不偏分散を <span class="inline-math" data-tex="S_j^2">S_j^2</span>、<span class="inline-math" data-tex="v_j=S_j^2/n_j">v_j=S_j^2/n_j</span> とします。平均との差の分散は各平均の分散の和です。正規2群で等分散を仮定しないウェルチ法では、標準誤差を <span class="inline-math" data-tex="\sqrt{v_1+v_2}">\sqrt{v_1+v_2}</span>、近似自由度を</p>
     <div class="equation" data-tex="\nu_W=\frac{(v_1+v_2)^2}{v_1^2/(n_1-1)+v_2^2/(n_2-1)}">\nu_W=\frac{(v_1+v_2)^2}{v_1^2/(n_1-1)+v_2^2/(n_2-1)}</div>
@@ -335,7 +335,7 @@
       <div class="equation" data-tex="P_2(N\ge5)=1-7e^{-2}\approx0.0527.">P_2(N\ge5)=1-7e^{-2}\approx0.0527.</div>
       <p>5%では棄却しません。「増えていないと証明された」という結論でもありません。観測時間が違えば、単位時間当たりの率に各観測時間を掛けて平均件数に直します。</p>
     </details>
-    <h3>最尤点と帰無仮説のずれを3通りに測る</h3>
+    <h3>尤度比・ワルド・スコア検定：帰無仮説からのずれの測り方</h3>
     <p>次に <span class="inline-math" data-tex="H_0:\theta=\theta_0">H_0:\theta=\theta_0</span> 対 <span class="inline-math" data-tex="H_1:\theta\ne\theta_0">H_1:\theta\ne\theta_0</span> の<strong>両側</strong>を考えます。最尤推定値を <span class="inline-math" data-tex="\hat\theta">\hat\theta</span>、対数尤度を <span class="inline-math" data-tex="\ell_n">\ell_n</span>、<a href="#asymptotic">スコアを <span class="inline-math" data-tex="U_n">U_n</span>、情報量を <span class="inline-math" data-tex="I_n">I_n</span></a> とします。1母数で正則条件が満たされるとき、次の統計量はいずれも帰無仮説の下で漸近的に自由度1のカイ二乗分布に従います。</p>
     <p><strong>尤度比検定</strong>は、帰無仮説での最大尤度を全体の最大尤度で割った比 <span class="inline-math" data-tex="\Lambda">\Lambda</span> が小さいと棄却します。対数を取って符号を反転し、大きいほど棄却しやすい形にします。</p>
     <div class="equation" data-tex="-2\log\Lambda=2\{\ell_n(\hat\theta)-\ell_n(\theta_0)\}.">-2\log\Lambda=2\{\ell_n(\hat\theta)-\ell_n(\theta_0)\}.</div>

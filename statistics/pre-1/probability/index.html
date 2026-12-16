@@ -73,7 +73,7 @@
     <label for="chapter-select">節に移動</label>
     <select id="chapter-select">
       <option value="">読みたい節へ</option>
-      <option value="data-basics">データと2級の前提</option>
+      <option value="data-basics">データの要約と基礎知識</option>
       <option value="probability">確率と分布の基本</option>
       <option value="box-cox">Box–Cox変換</option>
       <option value="convergence">収束とデルタ法</option>
@@ -164,7 +164,7 @@
       <p>条件を付ける前の約5%と、10人中2人と分かった後の20%は異なります。これは、当たりが2本のくじ10本から1本を引く超幾何分布でも求められます。</p>
     </details>
     <details>
-      <summary>確率・分布の参考図と導出を探す（共通教材）</summary>
+      <summary>確率・分布の図と計算例（本編）</summary>
       <p>下のリンクは共通教材「確率・分布」の該当箇所を開きます。分布名が分かっていれば<a href="../../probability/#guide">分布の一覧</a>からも引けます。</p>
       <ul>
         <li><a href="../../probability/#events">事象の計算</a>：独立と排反、包除原理、条件付き確率、ベイズの定理。</li>
@@ -244,7 +244,7 @@
   <section id="convergence">
     <h2>平均は近づく。では、誤差はどう縮むか</h2>
     <p>標本を大きくすると、平均はある値に落ち着きます。一方、誤差を拡大すると分布の形が見えてきます。この2つを別々の矢印で表します。</p>
-    <h3>「近づく」の3通りの意味</h3>
+    <h3>3種類の収束：ほとんど確実な収束・確率収束・分布収束</h3>
     <p>確率変数の列 <span class="inline-math" data-tex="Y_n">Y_n</span> と極限の候補 <span class="inline-math" data-tex="Y">Y</span> を考えます。初めの2つでは同じ確率空間で両者を比べます。</p>
     <ul>
       <li><strong>概収束</strong>：確率1で、一つの実現列を追うと <span class="inline-math" data-tex="Y_n">Y_n</span> が <span class="inline-math" data-tex="Y">Y</span> に収束します。すなわち <span class="inline-math" data-tex="P(\lim_n Y_n=Y)=1">P(\lim_n Y_n=Y)=1</span>。</li>
@@ -293,7 +293,7 @@
 </section>
 
   <section id="extreme">
-    <h2>長く待つ人数と、いちばん長い時間</h2>
+    <h2>長時間待つ人数と、最大の待ち時間</h2>
     <p>「3分を超える人は何人か」と「最長でも3分か」は、どちらも同じ10人の待ち時間から答えられます。人数には和、最長時間には最大値を使います。</p>
     <h3>件数は何で近似するか</h3>
     <p>独立な <span class="inline-math" data-tex="n">n</span> 人に共通の超過確率を <span class="inline-math" data-tex="p">p</span> とし、超過人数を <span class="inline-math" data-tex="K">K</span> とします。二項分布の平均は <span class="inline-math" data-tex="np">np</span>、分散は <span class="inline-math" data-tex="np(1-p)">np(1-p)</span>。<span class="inline-math" data-tex="p">p</span> が固定で <span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> なら、<span class="inline-math" data-tex="n">n</span> が大きいとき中心極限定理で正規近似できます。成功・失敗の期待件数が片方でも小さいと、左右の非対称さに注意が必要です。</p>
@@ -304,7 +304,7 @@
     <p>ポアソン分布で直接計算した値とも比べてみます。</p>
     <div class="equation" data-tex="1-\sum_{k=0}^{110}\frac{e^{-100}100^k}{k!}\approx0.1471.">1-\sum_{k=0}^{110}\frac{e^{-100}100^k}{k!}\approx0.1471.</div>
     <p>標準化では平均100を引き、分散100ではなく標準偏差10で割ります。</p>
-    <h3>最大値には「全員が以下」を使う</h3>
+    <h3>最大値がある値以下なら、全員の待ち時間もその値以下</h3>
     <p>独立で同じ累積分布関数 <span class="inline-math" data-tex="F">F</span> を持つ待ち時間 <span class="inline-math" data-tex="X_1,\ldots,X_n">X_1,\ldots,X_n</span> の最大を <span class="inline-math" data-tex="M_n">M_n</span>、最小を <span class="inline-math" data-tex="m_n">m_n</span> とします。最大が <span class="inline-math" data-tex="x">x</span> 以下なら全員が <span class="inline-math" data-tex="x">x</span> 以下、最小が <span class="inline-math" data-tex="x">x</span> を超えるなら全員が <span class="inline-math" data-tex="x">x</span> を超えています。独立性で確率を掛けると、</p>
     <div class="equation" data-tex="\begin{aligned}P(M_n\le x)&amp;=F(x)^n,\\P(m_n&gt;x)&amp;=\{1-F(x)\}^n.\end{aligned}">\begin{aligned}P(M_n\le x)&amp;=F(x)^n,\\P(m_n&gt;x)&amp;=\{1-F(x)\}^n.\end{aligned}</div>
     <p><a href="#probability">率1の指数分布の例</a>では <span class="inline-math" data-tex="F(3)=1-e^{-3}">F(3)=1-e^{-3}</span> です。10人の最大が3分以下の確率は <span class="inline-math" data-tex="(1-e^{-3})^{10}\approx0.6001">(1-e^{-3})^{10}\approx0.6001</span>。これは3分を超える人が0人の確率と一致します。</p>
@@ -329,7 +329,7 @@
     </details>
   <details class="topic-film">
       <summary>解説動画（日本語音声）</summary>
-      <video controls playsinline preload="none" aria-label="長く待つ人数と、いちばん長い時間の動画">
+      <video controls playsinline preload="none" aria-label="長時間待つ人数と、最大の待ち時間の動画">
         <source src="media/extreme.mp4" type="video/mp4">
       </video>
       <p class="film-file"><a href="media/extreme.mp4">MP4を開く</a></p>
