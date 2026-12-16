@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="../../course.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
+<link rel="stylesheet" href="../../../assets/site-tree.css">
 </head>
 <body>
 <main class="course-frame">
-<nav class="course-crumb" aria-label="上位の目次"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../#pre-1">統計学：準1級</a></nav>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../../grade-1/">1級</a><span aria-hidden="true">›</span><a href="../../grade-1/foundations/">基礎・補講</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">補講6</span></nav>
 
   <header class="course-intro">
-    <p class="eyebrow">統計検定準1級 · 第6章</p>
+    <p class="eyebrow">統計検定1級の基礎・補講 · 第6章</p>
     <h1>ベイズ・計算・因果推論</h1>
     <p class="lead">事前・事後分布、再標本化、因果図からの効果の識別。</p>
 
@@ -91,7 +92,15 @@
     <div class="equation" data-tex="\begin{aligned} u_{r+1}&amp;\sim \pi(u\mid v_r,D),\\ v_{r+1}&amp;\sim \pi(v\mid u_{r+1},D). \end{aligned}">\begin{aligned} u_{r+1}&amp;\sim \pi(u\mid v_r,D),\\ v_{r+1}&amp;\sim \pi(v\mid u_{r+1},D). \end{aligned}</div>
     <p>2行目には<strong>更新したばかりの値</strong>を使います。各更新は残した成分の周辺分布と正しい条件付き分布を組み合わせるため、目標の同時分布を保ちます。階層モデルなら <span class="inline-math" data-tex="\theta_j">\theta_j</span> は更新後のベータ分布から引き、直接引きにくい <span class="inline-math" data-tex="\mu">\mu</span> だけMH法で更新することもできます。</p>
     <p class="reading">定常分布が正しくても、一つの山から動けない連鎖は役に立ちません。到達可能性や非周期性などの収束条件を確認します。異なる初期値から複数の連鎖を走らせ、初期の過渡部分を除いて、軌跡の重なり、連鎖間と連鎖内のばらつきを比べる <span class="inline-math" data-tex="\widehat R">\widehat R</span> が1に近いか、自己相関を考慮した有効標本数が十分かを調べます。ただし、これらの診断だけでは収束を証明できません。</p>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="4人中3人が合格。次の1人の確率は？の動画">
+        <source src="media/bayes.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/bayes.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ教材を使った四人のうち、三人が合格しました。ただし、まだ四人分です。合格確率の事前分布を、中心が二分の一のベータ二、二とします。</li><li>事前の二、二に、合格三と不合格一を別々に足します。事後分布はベータ五、三。次の一人は事後平均、八分の五です。</li><li>中心が同じで、今度は四十人中三十人なら、予測は四十四分の三十二、約七十二点七パーセントです。人数が増えるほど、予測は観測した合格率に近づきます。</li></ol></details>
+    </details>
+</section>
   <section id="simulation">
     <h2>シミュレーション｜一様乱数から欲しい分布を作る</h2>
     <p>0から1までの値のうち、大きな値ほど出やすい乱数を作りましょう。目標の密度は <span class="inline-math" data-tex="0\le x\le1">0\le x\le1</span> で <span class="inline-math" data-tex="f(x)=2x">f(x)=2x</span>、範囲外では0です。この例は平均を手で計算できるので、乱数で近似したときの誤差も点検できます。</p>
@@ -135,7 +144,15 @@
       <summary>演習｜標準誤差を半分にするには、1万個を何個に増やす？</summary>
       <p>新しい個数を <span class="inline-math" data-tex="N">N</span> とすると誤差の比は <span class="inline-math" data-tex="\sqrt{10000/N}">\sqrt{10000/N}</span>。これを <span class="inline-math" data-tex="1/2">1/2</span> と置き、両辺を2乗すると <span class="inline-math" data-tex="10000/N=1/4">10000/N=1/4</span>。必要なのは<strong>4万個</strong>です。図の採択・棄却法なら提案数は平均8万回です。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="一様乱数から大きな値が出やすい分布への動画">
+        <source src="media/simulation.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/simulation.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一の範囲で、高さ二エックスの密度から乱数を作ります。左からエックスまでの面積は、三角形の底辺エックスと高さ二エックスを掛けて二で割るので、エックスの二乗です。</li><li>面積がゼロ点三六になる位置は、平方根を取ってゼロ点六。逆関数が使えないときは、長方形に点を打って、密度の直線より下の点だけ残せば、残った横座標が同じ密度になります。</li><li>この分布の真の平均は三分の二。乱数を一万個、独立に生成して平均すると、標準誤差は約ゼロ点ゼロゼロ二三六です。誤差を半分にするには、四万個が必要です。</li></ol></details>
+    </details>
+</section>
   <section id="resampling">
     <h2>再標本化｜手元の3個から平均の誤差を見積もる</h2>
     <p>今度は母分布が分かりません。独立に同じ母集団から抽出した3人の学習時間が1、2、3時間だったとします。平均は2時間。<strong>別の3人を選んだら平均はどれくらい動くか</strong>を、手元のデータだけで見積もります。</p>
@@ -185,7 +202,15 @@
       <p>これは名目95%の近似法です。標本が3個では端の情報が乏しく、実際の被覆率95%を保証しません。通常の復元抽出では観測最大値を超えられず、母分布の上端の推定などには不向きです。時系列では依存を壊さないよう、連続する観測をまとめて引く方法もあります。</p>
     </details>
     <p class="reading">再標本化で見積もったのは標本の選ばれ方によるばらつきです。そもそも新教材を選んだ人のほうが学習経験が豊富なら、どれほど精密に比較しても教材の効果とは限りません。</p>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="1、2、3時間から平均の標準誤差を見積もるの動画">
+        <source src="media/resampling.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/resampling.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新しく三人を調べたら、平均は二時間からどれだけ動くでしょうか。この分からない揺れを、手元の三人の学習時間だけから推定します。</li><li>ジャックナイフでは一人ずつ除きます。三つの平均の中心は二。中心からの差を二乗して足し、三分の二を掛けると、分散の推定値は三分の一です。</li><li>ブートストラップでは元へ戻しながら三回引きます。一回の値の分散は三分の二。独立な三回を平均したときの分散はその三分の一で、九分の二です。</li></ol></details>
+    </details>
+</section>
   <section id="causal">
     <h2>統計的因果推論｜新教材は合格率を何ポイント上げるか</h2>
     <p class="scope">2027年1月1日からの出題範囲表に加わる項目です。ここでは説明用の架空のデータを使います。</p>
@@ -331,10 +356,18 @@
       <p>2変数の正の同時確率は <span class="inline-math" data-tex="P(x)P(y\mid x)">P(x)P(y\mid x)</span> とも <span class="inline-math" data-tex="P(y)P(x\mid y)">P(y)P(x\mid y)</span> とも分解できます。データへの当てはまりだけでは、矢印が <span class="inline-math" data-tex="X\to Y">X\to Y</span> か <span class="inline-math" data-tex="Y\to X">Y\to X</span> かを区別できません。</p>
       <p>上の分解を因果的に読めるのは、式が介入時にも成り立ち、未調整の交絡がなく、交互作用のない線形モデルを仮定したからです。教材を無作為化しただけでは、演習時間と得点の交絡までは消えません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="教材を選んだ人の差と、教材そのものの差の動画">
+        <source src="media/causal.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/causal.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新教材を選んだ人の合格率は八十二パーセント、従来教材を選んだ人は四十八パーセントです。しかし新教材の利用者には、もともと経験者が多く含まれます。</li><li>経験だけが共通原因と仮定し、経験者と初学者を同じ重みで混ぜます。新教材は九十と五十の平均で七十、従来教材は八十と四十の平均で六十。差は十ポイントです。</li><li>未観測の意欲が教材選択と合否の両方に影響するなら、経験でそろえても十分ではありません。効果がすべて演習完了を経る、などの追加条件を確かめて初めてフロントドア調整が可能です。</li></ol></details>
+    </details>
+</section>
   <footer>
-    <nav class="lesson-next" aria-label="前後の章"><a href="../survey/">前へ：標本調査とデータ分析</a><a href="../../#pre-1">準1級の目次に戻る</a></nav>
-    <p><a href="../../#coverage">公式範囲との対応表</a></p>
+    <nav class="lesson-next" aria-label="前後の章"><a href="../survey/">前へ：標本調査とデータ分析</a><a href="../../grade-1/foundations/">基礎・補講の目次に戻る</a></nav>
+    <p><a href="../../grade-1/foundations/#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>
 </body>

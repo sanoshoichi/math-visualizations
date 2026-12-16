@@ -13,13 +13,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
   <link rel="stylesheet" href="../../statistics.css">
+<link rel="stylesheet" href="../../../assets/site-tree.css">
 </head>
 <body>
 <main class="course-frame">
-<nav class="course-crumb" aria-label="上位の目次"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../#pre-1">統計学：準1級</a></nav>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../../grade-1/">1級</a><span aria-hidden="true">›</span><a href="../../grade-1/foundations/">基礎・補講</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">補講3</span></nav>
 
   <header class="course-intro">
-    <p class="eyebrow">統計検定準1級 · 第3章</p>
+    <p class="eyebrow">統計検定1級の基礎・補講 · 第3章</p>
     <h1>回帰と実験計画</h1>
     <p class="lead">回帰式の読み方から、モデル診断、分散分析・実験計画へ。</p>
 
@@ -88,7 +89,15 @@
       <div class="equation" data-tex="u_{\rm LASSO}=\begin{cases}z-\lambda&amp;z&gt;\lambda,\\0&amp;|z|\le\lambda,\\z+\lambda&amp;z&lt;-\lambda.\end{cases}">u_{\rm LASSO}=\begin{cases}z-\lambda&amp;z&gt;\lambda,\\0&amp;|z|\le\lambda,\\z+\lambda&amp;z&lt;-\lambda.\end{cases}</div>
       <p><span class="inline-math" data-tex="z=0.6,\ \lambda=1">z=0.6,\ \lambda=1</span> ならリッジは <span class="inline-math" data-tex="0.6/2=0.3">0.6/2=0.3</span>、ラッソは0です。説明変数が複数で互いに直交しない場合、この1変数の式を各係数にそのまま使うことはできません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="重回帰：変数を増やせばよい？の動画">
+        <source src="media/linear.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/linear.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>温度の高い日に圧力も高ければ、温度だけの散布図では区別できません。重回帰では、圧力の項を同じ値にしたまま、温度を一度増やしたときの予測差を読みます。</li><li>実験十回で全平方和は百です。三つの係数の残差平方和は二十八、四つにすると二十七。決定係数は上がりますが、残差平方和を残った自由度で割って比較すると、四つの方が悪くなります。</li><li>精度の違いには、一般化最小二乗を使えます。分散が四倍の十四には、四分の一の重みを付けます。十に十四の四分の一を足し、重みの合計の一点二五で割ると、十点八です。</li></ol></details>
+    </details>
+</section>
   <section id="diagnostics">
     <h2>回帰診断｜外れ値と影響の大きい点</h2>
     <p>強度が予測から2 MPa 外れたとします。その点を除いて推定し直すと、ほかの部品の予測も大きく変わるでしょうか。<strong>残差分析</strong>では、縦のずれと、説明変数の位置を分けて調べます。</p>
@@ -120,7 +129,15 @@
       <summary>確認：残差が同じ2で、てこ比が1/5の点なら？</summary>
       <p><span class="inline-math" data-tex="r_i^2=2^2/[4(1-1/5)]=5/4">r_i^2=2^2/[4(1-1/5)]=5/4</span> なので <span class="inline-math" data-tex="D_i=(5/4)/3\times(1/4)=5/48">D_i=(5/4)/3\times(1/4)=5/48</span>。てこ比が1/2の点のほうが予測への影響は大きいと分かります。大きいだけで削除せず、入力ミスや特殊な実験条件がないかを調べ、両方の結果を比べます。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="回帰診断：残差とてこ比の動画">
+        <source src="media/diagnostics.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/diagnostics.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>残差は観測値と予測値の縦の差。てこ比は説明変数の位置から決まり、自分の観測値を一増やしたとき、自分の予測値がいくつ増えるかを表します。</li><li>てこ比が二分の一なら、観測値が予測値を強く引っ張ります。この点を抜いたときの、その位置での誤差は、元の残差二を、一引く二分の一で割った四です。</li><li>クックの距離は、一点を抜いたときの全位置の予測変化を測ります。この例では、同じ残差二でも、てこ比が二分の一の点の影響の方が大きいです。大きいだけで捨てず、測定条件も確認します。</li></ol></details>
+    </details>
+</section>
   <section id="glm">
     <h2>一般化線形モデル｜不良の有無と件数</h2>
     <p>部品の強度ではなく、基準を下回るかを予測します。直線をそのまま確率にすると負の値や1を超える値が出ます。そこで、直線で表す量を<strong>確率そのものから、確率の変換値へ</strong>替えます。</p>
@@ -140,7 +157,15 @@
       <summary>確認：不良確率が0.2のとき、オッズが3倍なら確率はいくつ？</summary>
       <p>元のオッズは <span class="inline-math" data-tex="0.2/0.8=1/4">0.2/0.8=1/4</span>。新しいオッズは <span class="inline-math" data-tex="3/4">3/4</span> なので、確率は <span class="inline-math" data-tex="(3/4)/(1+3/4)=3/7">(3/4)/(1+3/4)=3/7</span> です。確率を3倍した0.6ではありません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="一般化線形モデル：確率と件数を予測するの動画">
+        <source src="media/glm.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/glm.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>不良確率をそのまま直線にすると、ゼロより小さい値が出かねません。ロジスティック回帰では、確率をオッズに直し、その対数で直線を作ります。プロビットでは別の方法として、標準正規分布のしきい値を使います。</li><li>オッズが三倍になっても、確率は三倍にはなりません。不良確率〇点二のオッズは四分の一。三倍した四分の三を、一足す四分の三で割って確率に戻すと、七分の三です。</li><li>ポアソン回帰では、件数を観測時間と一時間あたりの率に分けます。観測時間が二倍になるだけで平均件数も二倍。同じ率と読めるよう、時間の対数をオフセットとして入れます。</li></ol></details>
+    </details>
+</section>
   <section id="survival">
     <h2>生存時間解析｜まだ壊れていない部品</h2>
     <p>故障の件数ではなく、最初の故障までの時間 <span class="inline-math" data-tex="T">T</span> を調べます。試験終了時に動いていた部品でも、少なくともそれまではもったと分かります。この<strong>右打ち切り</strong>を、故障としても、最初から存在しなかったものとしても扱いません。</p>
@@ -186,7 +211,15 @@
       <summary>確認：標準条件での生存率が0.8なら、高温条件では？</summary>
       <p><span class="inline-math" data-tex="0.8^2=0.64">0.8^2=0.64</span> です。それまでの故障確率は0.2から0.36に変わります。2倍なのは、その時点でまだ動いている部品の瞬間的な故障率です。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="生存時間：打ち切りを故障と区別するの動画">
+        <source src="media/survival.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/survival.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一時間の直前は五個あり、一個が故障します。生存率を五分の四にします。二時間で追跡をやめた一個は、そこで故障したわけではないので、曲線は下げません。</li><li>三時間の直前には三個が追跡中で、一個が故障。四時間では残る二個のうち一個が故障します。条件付きでその時刻を通過する割合を、五分の四に順に掛けます。</li><li>ハザードは、その時点まで動く部品の瞬間的な故障率です。この率が常に二倍なら、累積ハザードも二倍になり、生存率は二乗されます。〇点八なら〇点六四。累積故障確率が二倍という意味ではありません。</li></ol></details>
+    </details>
+</section>
   <section id="neural">
     <h2>ニューラルネットワーク｜直線1本では分けられないとき</h2>
     <p>二つのセンサーの信号を <span class="inline-math" data-tex="x_1,x_2\in\{0,1\}">x_1,x_2\in\{0,1\}</span> とします。片方だけが1なら警報、両方同じなら正常という排他的論理和（XOR）を考えます。元の2変数だけの<a href="#glm">ロジスティック回帰</a>で警報確率が1/2を超える範囲は、直線の片側です。</p>
@@ -235,7 +268,15 @@
       <summary>確認：中間層の ReLU を取り除くと何が起きる？</summary>
       <p>この例では <span class="inline-math" data-tex="(x_1-x_2)+(x_2-x_1)=0">(x_1-x_2)+(x_2-x_1)=0</span> なので常に <span class="inline-math" data-tex="q\simeq0.119">q\simeq0.119</span>。一般に一次式を一次式へ代入しても一次式です。非線形な変換を挟むことが、分け方の自由度を増やしています。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="ニューラルネット：直線1本では分けられないの動画">
+        <source src="media/neural.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/neural.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>片方のセンサーだけが一なら警報です。直線で分けられるとすると、警報の二点を結んだ中点は警報側。ところが正常な二点の中点も同じ場所で、矛盾します。</li><li>中間層で、一つ目から二つ目を引く計算と、逆順の引き算をします。リルーという関数で負の差をゼロにします。異なる入力では正の差一が残り、同じ入力ではどちらもゼロです。</li><li>和が一なら得点は二、和がゼロならマイナス二です。シグモイドに通すと、警報確率はそれぞれ約〇点八八一と〇点一一九。しきい値を二分の一にすれば正しく分かれます。</li></ol></details>
+    </details>
+</section>
   <section id="design">
     <h2>分散分析と実験計画法｜差が見える実験を組む</h2>
     <p>同じ設定で作っても部品の強度はばらつきます。設定を変えたときの差は、いつものばらつきに比べて大きいでしょうか。その問いに答えるには、実験前に<strong>何を変え、何をそろえ、どこで繰り返すか</strong>を決めておきます。</p>
@@ -349,10 +390,18 @@
       <summary>確認：A の主効果と区別できない交互作用は？</summary>
       <p><span class="inline-math" data-tex="BC=B(AB)=AB^2=A">BC=B(AB)=AB^2=A</span> なので BC です。A と BC を分けたいなら、例えば <span class="inline-math" data-tex="C=-AB">C=-AB</span> の残り4条件を追加します。同じ4条件を反復すれば誤差は見積もれますが、同じ列のままでは交絡は解けません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="実験計画：比べられる差をつくるの動画">
+        <source src="media/design.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/design.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>フィッシャーの三原則は、反復、無作為化、局所管理です。低温と高温の例では、水準間の平方和十三点五と、水準内の平方和四を、それぞれの自由度で割り、その比で差を評価します。</li><li>圧力を上げる効果が、温度によって変わるかを見ます。低温では二、高温では六。差の差は四メガパスカルです。交互作用があるかは、見えた差と反復から求めた誤差を比べて判断します。</li><li>成形時間の列を、温度と圧力の列の積と一致させると、全部で八通りのうち四通りで実験できます。ただし同じ列に対応する二つの係数は、四通りを反復しても分けられません。</li></ol></details>
+    </details>
+</section>
   <footer>
     <nav class="lesson-next" aria-label="前後の章"><a href="../inference/">前へ：推定と検定</a><a href="../multivariate/">次へ：多変量・時系列・確率過程</a></nav>
-    <p><a href="../../#coverage">公式範囲との対応表</a></p>
+    <p><a href="../../grade-1/foundations/#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>
 </body>

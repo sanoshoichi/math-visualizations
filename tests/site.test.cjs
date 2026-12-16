@@ -311,10 +311,13 @@ test('category geodesic figures show the second probability at the midpoint', ()
   }
 });
 
-test('home lists only fields and each lesson is at most two clicks away', () => {
+test('home lists only four fields and the sitemap; chapters have direct canonical parents', () => {
   const anchors = path => nodes(pages.get(path).window.document, 'a[href]');
   const target = a => relative(root, localPath(new URL(a.href)));
-  const home = anchors('index.html');
+  const rootLinks = anchors('index.html');
+  const utility = rootLinks.filter(a => a.classList.contains('map-link'));
+  assert.deepEqual(utility.map(target), ['sitemap/index.html']);
+  const home = rootLinks.filter(a => !utility.includes(a));
   assert.deepEqual(home.map(a => [a.textContent.trim(), target(a)]), [
     ['微分幾何学', 'differential-geometry/index.html'],
     ['相対性理論', 'relativity/index.html'],
@@ -323,10 +326,14 @@ test('home lists only fields and each lesson is at most two clicks away', () => 
   ]);
   const fields = home.map(target);
   for (const [name, dom] of pages) {
-    if (name === archive || name === 'index.html' || fields.includes(name) ||
+    if (name === archive || ['index.html','sitemap/index.html'].includes(name) || fields.includes(name) ||
         dom.window.document.querySelector('[http-equiv=refresh]')) continue;
     const field = name.split('/')[0] + '/index.html';
-    assert.ok(fields.includes(field) && anchors(field).some(a => target(a) === name), name);
+    const parent = name === 'statistics/probability/index.html' ||
+      name.startsWith('statistics/grade-1/') && name !== 'statistics/grade-1/index.html'
+      ? 'statistics/grade-1/index.html'
+      : name.startsWith('statistics/pre-1/') ? 'statistics/grade-1/foundations/index.html' : field;
+    assert.ok(fields.includes(field) && anchors(parent).some(a => target(a) === name), name);
   }
 });
 
@@ -497,13 +504,13 @@ test('statistics: chapter links expose derivations, distribution entries and exe
       assert.ok(get(window, '#'+hash).open);
       assert.equal(picker.value, chapter);
     }
-    assert.equal(window.document.querySelectorAll('#guide details').length, 21);
-    assert.equal(window.document.querySelectorAll('#problems details').length, 3);
+    assert.equal(window.document.querySelectorAll('#guide > details[id]').length, 21);
+    assert.equal(window.document.querySelectorAll('#problems > details[id]').length, 3);
     assert.equal(window.document.querySelectorAll('.math-error').length, 0);
   }));
 
-test('statistics hub reaches six pre-1 chapters and maps all 39 syllabus rows to a lesson section', () => {
-  const {document} = pages.get('statistics/index.html').window;
+test('Grade 1 foundations reach six supplementary chapters and map all 39 groundwork rows', () => {
+  const {document} = pages.get('statistics/grade-1/foundations/index.html').window;
   const cards = [...document.querySelectorAll('[data-course]')];
   assert.deepEqual(cards.map(a => a.dataset.course),
     ['probability','inference','regression','multivariate','survey','computation']);
@@ -515,7 +522,7 @@ test('statistics hub reaches six pre-1 chapters and maps all 39 syllabus rows to
     assert.deepEqual(values, anchors.map(s=>s.id), path);
     assert.ok(anchors.length >= 4, path);
     assert.ok(lesson.querySelectorAll('[data-tex]').length >= 12, path);
-    assert.ok(lesson.querySelector('a[href="../../#coverage"]'));
+    assert.ok(lesson.querySelector('a[href="../../grade-1/foundations/#coverage"]'));
   }
   const syllabus = [...document.querySelectorAll('[data-syllabus]')];
   const officialRows = [
@@ -564,10 +571,14 @@ test('each chapter has one return path to its field and no competing cross-topic
     const field = path.split('/')[0] + '/index.html';
     assert.ok(crumb, path);
     const up = [...crumb.querySelectorAll('a')].map(a => new URL(a.href));
-    assert.deepEqual(up.map(url => relative(root, localPath(url))),
-      path === field ? ['index.html'] : ['index.html', field], path);
-    if (path.startsWith('statistics/pre-1/')) {
-      assert.equal(up[1].hash, '#pre-1', path);
+    const grade1 = path === 'statistics/probability/index.html' ||
+      /^statistics\/grade-1\/[^/]+\/index\.html$/.test(path);
+    const pre1 = path.startsWith('statistics/pre-1/');
+    const parentPath = path === field ? ['index.html'] :
+      ['index.html', field, ...((grade1 || pre1) ? ['statistics/grade-1/index.html'] : []),
+        ...(pre1 ? ['statistics/grade-1/foundations/index.html'] : [])];
+    assert.deepEqual(up.map(url => relative(root, localPath(url))), parentPath, path);
+    if (pre1) {
       assert.equal(document.querySelectorAll('.course-intro .short-route').length, 0, path);
       assert.equal(document.querySelectorAll('#chapter-select').length, 1, path);
     }

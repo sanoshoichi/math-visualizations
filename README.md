@@ -22,3 +22,9 @@
     python scripts/render-binomial-video.py statistics/pre-1/probability/media
 
 Noto Sans CJK の場所が既定と異なる場合は `--fonts` を指定してください。チャプター本文に文字版があります。
+
+### 統計学の音声付き解説動画
+
+統計検定1級の本編9章と基礎・補講6章に、日本語合成音声付きの短い解説を収録しています。動画はMP4（H.264/AAC）でサイト内に置き、開いただけでは先読みや自動再生をしません。各動画の横から文字版も開けます。
+
+内容と読み上げ原稿は `statistics/grade-1/video-scripts.json` にあります。FFmpeg、Noto Sans CJK（Regular/Bold）、Pillow、SciPy、pyopenjtalk-plus を用意した上で、`python scripts/render-grade1-videos.py` を実行すると不足分を再生成できます。例：`python scripts/render-grade1-videos.py --one probability/normal --force`。

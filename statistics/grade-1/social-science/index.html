@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第7章 社会科学｜統計検定1級 · 数学の可視化</title>
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../assets/math-layout.css">
+<link rel="stylesheet" href="../../../assets/site-tree.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+</head>
+<body><main>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第7章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第7章　社会科学</h1><p class="lead">調査で母集団を捉え、回帰で条件をそろえ、経済データ固有の同時性・時間・個人差を扱う。最後に、複数の情報を一つの指数に要約すると何が見え、何が失われるかを確認する。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#sampling">調査の設計と誤差</a></li><li><a href="#regression-errors">重回帰：説明変数の重複と誤差構造</a></li><li><a href="#iv">同時方程式と操作変数</a></li><li><a href="#selection-breaks">構造変化・質的選択・切断</a></li><li><a href="#time-patterns">時系列：トレンド・季節性・自己相関</a></li><li><a href="#time-integration">単位根・共和分・ARCH</a></li><li><a href="#panel">パネルの固定効果と変量効果</a></li><li><a href="#indices">物価・景気・所得分布の指数</a></li></ol></details>
+<section id="sampling" data-topic="sampling"><h2>7.1　調査の設計と誤差</h2><p class="topic-keywords">標本誤差、非標本誤差、センサス、無作為抽出、系統抽出、二段階抽出、集落抽出</p>
+<p>市民の公共交通利用率を推定する。全員を調べるセンサスでも、未回答や質問の誤解による非標本誤差は残る。無作為抽出では、抽出し直すと結果が変わる分が標本誤差だ。ベルヌーイ指標を独立に <span class="inline-math" data-tex="n=400">n=400</span> 人分取り、利用率の推定値を <span class="inline-math" data-tex="\hat p=0.4">\hat p=0.4</span> とすると、標準誤差の推定値は <span class="inline-math" data-tex="\sqrt{\hat p(1-\hat p)/n}=\sqrt{0.4\times0.6/400}\approx0.0245">\sqrt{\hat p(1-\hat p)/n}=\sqrt{0.4\times0.6/400}\approx0.0245</span>。未回答者の偏りはこの数値に含まれない。</p><p>住民名簿で最初の位置を無作為に選び、その後は一定間隔で選ぶのが系統抽出だ。間隔10で選ぶとき、名簿側にも10人周期の並びがあると特定の層に偏った標本を取りやすい。地区をまず抽出し、選んだ地区の全員を調べるのが一段集落抽出、地区内で住民をさらに抽出するのが二段階抽出だ。</p><p>地区の選出確率が <span class="inline-math" data-tex="1/4">1/4</span>、選ばれた地区内で各人の条件付き選出確率が <span class="inline-math" data-tex="1/5">1/5</span> なら、最終包含確率は <span class="inline-math" data-tex="(1/4)(1/5)=1/20">(1/4)(1/5)=1/20</span>。その人は設計上、逆確率重み20で母集団総計に寄与する。同じ地区の人は似やすく、標準誤差には地区構造を反映する。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="調査の設計と誤差の動画">
+        <source src="media/sampling.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/sampling.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>人数を増やすと標本誤差は小さくなります。しかし、旅行中の人が答えにくい、といった調査の偏りは別です。全員を対象にしても消えません。</li><li>独立に四百人を抽出した例では、〇点四かける〇点六を四百で割り、平方根を取ります。これが取り直すたびに変わる利用率の、ばらつきの目安です。</li><li>二段階抽出では、先に地区が当たり、次にその地区で本人が当たる必要があります。確率は掛け算、母集団総計を推定するときの重みは、その逆数の二十です。</li></ol></details>
+    </details>
+</section>
+
+<section id="regression-errors" data-topic="regression-errors"><h2>7.2　重回帰：説明変数の重複と誤差構造</h2><p class="topic-keywords">重回帰分析、多重共線性、一般化最小二乗法、系列相関、不均一分散、変数選択</p>
+<p>所得を教育年数と就業年数で説明する。重回帰の教育係数は「就業年数を固定した差」。二つの説明変数が似た方向にしか動かない多重共線性では、その差をデータから区別しにくい。ある変数を残りで回帰した決定係数を <span class="inline-math" data-tex="R_j^2">R_j^2</span> とすると、分散拡大係数は <span class="inline-math" data-tex="1/(1-R_j^2)">1/(1-R_j^2)</span>。<span class="inline-math" data-tex="R_j^2=0.9">R_j^2=0.9</span> なら <span class="inline-math" data-tex="1/0.1=10">1/0.1=10</span> である。</p><p>不均一分散では誤差分散が観測ごとに異なり、系列相関では近い時点の誤差が相関する。誤差の共分散行列を <span class="inline-math" data-tex="\Sigma">\Sigma</span>、設計行列を <span class="inline-math" data-tex="X">X</span>、応答を <span class="inline-math" data-tex="y">y</span> とすると、一般化最小二乗は残差 <span class="inline-math" data-tex="r=y-X\beta">r=y-X\beta</span> の <span class="inline-math" data-tex="r^\top\Sigma^{-1}r">r^\top\Sigma^{-1}r</span> を最小化する。<span class="inline-math" data-tex="\Sigma=\operatorname{diag}(1,4)">\Sigma=\operatorname{diag}(1,4)</span> のとき、観測値 <span class="inline-math" data-tex="2,6">2,6</span> の共通平均の推定は <span class="inline-math" data-tex="(2+6/4)/(1+1/4)=2.8">(2+6/4)/(1+1/4)=2.8</span>。小さい分散の観測を強く信頼する。</p><p>変数選択は目的で変える。予測なら検証データ上の誤差、説明なら理論・交絡・残差の診断を重視する。誤差の相関や不均一分散を理由に説明変数を機械的に落とさず、係数への影響と標準誤差への影響を分けて考える。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="重回帰：説明変数の重複と誤差構造の動画">
+        <source src="media/regression-errors.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/regression-errors.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>重回帰で一つの係数は、他の説明変数を固定した差です。固定したまま動く事例が少なければ、その係数を精密には推定できません。</li><li>他の説明変数で一つの変数の変動を九割説明できる場合、独自の変動は一割です。分散拡大係数はその逆数の十になります。</li><li>誤差のばらつきが観測によって違うなら、分散の逆数で重みを付けます。この例では二に四倍の重みがかかり、推定値は二点八です。</li></ol></details>
+    </details>
+</section>
+
+<section id="iv" data-topic="iv"><h2>7.3　同時方程式と操作変数</h2><p class="topic-keywords">外生変数、内生変数、同時方程式モデル、連立方程式モデル、操作変数法、二段階最小二乗法</p>
+<p>需要 <span class="inline-math" data-tex="Q=a-bP+u">Q=a-bP+u</span> と供給 <span class="inline-math" data-tex="Q=c+dP+e">Q=c+dP+e</span> が同時に価格 <span class="inline-math" data-tex="P">P</span> と数量 <span class="inline-math" data-tex="Q">Q</span> を決める。需要ショック <span class="inline-math" data-tex="u">u</span> が増えると均衡価格にも反映され、ふつう <span class="inline-math" data-tex="\operatorname{Cov}(P,u)\ne0">\operatorname{Cov}(P,u)\ne0</span> になる。この需要式に対し価格は内生変数であり、数量を価格だけで回帰しても需要の傾きとは限らない。こちらが連立方程式モデルの識別問題だ。</p><p>供給だけを動かす費用 <span class="inline-math" data-tex="Z">Z</span> に価格との関連があり、需要ショックと無相関で、価格以外を通じて需要を動かさないと仮定する。この外生的な変動を操作変数とする。傾きを <span class="inline-math" data-tex="\beta=-b">\beta=-b</span> と置いて両辺と <span class="inline-math" data-tex="Z">Z</span> の共分散を取れば、<span class="inline-math" data-tex="\operatorname{Cov}(Z,Q)=\beta\operatorname{Cov}(Z,P)">\operatorname{Cov}(Z,Q)=\beta\operatorname{Cov}(Z,P)</span>。標本の共分散が順に <span class="inline-math" data-tex="-6,3">-6,3</span> なら、傾きの推定値は <span class="inline-math" data-tex="-6/3=-2">-6/3=-2</span>。</p><p>二段階最小二乗では、一段目で価格を操作変数と外生な統制変数に回帰し、二段目で数量をその予測価格と同じ統制変数に回帰する。係数はこの二段階で得られるが、標準誤差には通常の二段目だけの回帰出力を使わない。関連が弱い操作変数や、需要にも直接効く変数には注意する。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="同時方程式と操作変数の動画">
+        <source src="media/iv.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/iv.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>需要が予想以上に増えると、数量だけでなく均衡価格も変わります。価格が需要の誤差と関係するので、単なる回帰では需要曲線を識別できません。</li><li>費用が価格を動かす一方、価格を通さず需要に影響しないと仮定します。この条件のもとで、費用を操作変数として使います。</li><li>操作変数と需要の誤差の共分散はゼロです。そこで、数量との共分散を価格との共分散で割ると、マイナス二という傾きを得ます。</li></ol></details>
+    </details>
+</section>
+
+<section id="selection-breaks" data-topic="selection-breaks"><h2>7.4　構造変化・質的選択・切断</h2><p class="topic-keywords">構造変化検定、質的選択モデル、切断回帰モデル</p>
+<p>制度改正の前後で所得の回帰関係が変わったか調べる。前後で係数が共通という制約の下で回帰すると残差平方和が120、前後別の回帰の合計が80だったとする。各回帰は切片と傾きの <span class="inline-math" data-tex="k=2">k=2</span> 個、全標本は <span class="inline-math" data-tex="n=24">n=24</span>。固定された分割点、正規・独立・等分散誤差の下で、チャウ型の <span class="inline-math" data-tex="F">F</span> 値は <span class="inline-math" data-tex="\{(120-80)/2\}/\{80/(24-4)\}=20/4=5">\{(120-80)/2\}/\{80/(24-4)\}=20/4=5</span>。変化点を事後に選んだら、同じ基準をそのまま使わない。</p><p>就業の有無など応答が選択肢なら、質的選択モデルを使う。二値ロジットで線形予測子 <span class="inline-math" data-tex="\eta=\log 3">\eta=\log 3</span> のとき、選ぶ確率は <span class="inline-math" data-tex="e^\eta/(1+e^\eta)=3/(1+3)=3/4">e^\eta/(1+e^\eta)=3/(1+3)=3/4</span>。係数は確率差そのものではなく、他の条件を固定した対数オッズ差を表す。</p><p>給付対象者だけの所得を観測し、所得が基準 <span class="inline-math" data-tex="c">c</span> 未満の人の記録が存在しないなら左切断である。無条件の密度・分布関数を <span class="inline-math" data-tex="f,F">f,F</span> とすると、観測される値 <span class="inline-math" data-tex="y\ge c">y\ge c</span> の密度は <span class="inline-math" data-tex="f(y)/(1-F(c))">f(y)/(1-F(c))</span>（連続分布）。例えば <span class="inline-math" data-tex="F(c)=0.8">F(c)=0.8</span> なら、しきい値以上の密度は <span class="inline-math" data-tex="f(y)/0.2=5f(y)">f(y)/0.2=5f(y)</span> と再正規化する。全員は記録されるが値の一部がしきい値に丸められる打ち切りとは違う。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="構造変化・質的選択・切断の動画">
+        <source src="media/selection-breaks.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/selection-breaks.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>モデルを増やせば、残差平方和は普通、小さくなります。構造変化検定では、その減少を、増やした係数の数と誤差の大きさに照らして評価します。</li><li>質的選択モデルでは、就業の有無を連続量のように扱いません。オッズが三対一なら、四つのうち三つに相当するので、確率は四分の三です。</li><li>切断では、基準外の人がデータにいません。観測される範囲の確率が〇点二なら、その範囲で密度の積分が一になるよう、〇点二で割ります。</li></ol></details>
+    </details>
+</section>
+
+<section id="time-patterns" data-topic="time-patterns"><h2>7.5　時系列：トレンド・季節性・自己相関</h2><p class="topic-keywords">トレンド、季節調整、自己相関、自己回帰、移動平均、指数平滑化法</p>
+<p>月の売上を長期方向（トレンド）、毎年繰り返す季節成分、残りに分ける。加法的な分解で、十二月に季節要因で毎年20増えると見積もり、当月売上が120なら、季節調整値は <span class="inline-math" data-tex="120-20=100">120-20=100</span>。夏も冬も同じ季節幅を前提にしてよいかは別に検証する。</p><p>自己相関は時系列をずらした自分自身との相関。自己回帰は過去の値、移動平均モデル（MA）は過去の誤差を使う。平均ゼロの誤差を <span class="inline-math" data-tex="e_t">e_t</span> とすると、AR(1) <span class="inline-math" data-tex="Y_t=0.6Y_{t-1}+e_t">Y_t=0.6Y_{t-1}+e_t</span> で現在値10の1期先予測は <span class="inline-math" data-tex="0.6\times10=6">0.6\times10=6</span>。MA(1) <span class="inline-math" data-tex="Y_t=e_t+0.6e_{t-1}">Y_t=e_t+0.6e_{t-1}</span> では、直近誤差の推定が2なら <span class="inline-math" data-tex="0.6\times2=1.2">0.6\times2=1.2</span>。MAモデルを観測値の単純な移動平均と混同しない。</p><p>指数平滑化は <span class="inline-math" data-tex="S_t=\alpha Y_t+(1-\alpha)S_{t-1}">S_t=\alpha Y_t+(1-\alpha)S_{t-1}</span> と水準を更新する。前回100、新観測110、重み <span class="inline-math" data-tex="\alpha=0.3">\alpha=0.3</span> なら <span class="inline-math" data-tex="S_t=33+70=103">S_t=33+70=103</span>。過去の観測の重みが更新のたびに <span class="inline-math" data-tex="0.7">0.7</span> 倍となる。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="時系列：トレンド・季節性・自己相関の動画">
+        <source src="media/time-patterns.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/time-patterns.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>年末に毎年同じ分だけ売上が増えると仮定します。十二月の季節要因を引いてから、他の月と水準を比べます。</li><li>自己回帰の例は、今の十に〇点六を掛けて、次を六と予測します。移動平均モデルでは、今の観測そのものではなく、直近の予測誤差を使います。</li><li>新しい値へ一度で飛びつかず、前の水準も残します。重み〇点三で、新観測に三割、前の水準に七割かけると、百三です。</li></ol></details>
+    </details>
+</section>
+
+<section id="time-integration" data-topic="time-integration"><h2>7.6　単位根・共和分・ARCH</h2><p class="topic-keywords">単位根、共和分、ARCHモデル</p>
+<p>ランダムウォーク <span class="inline-math" data-tex="X_t=X_{t-1}+u_t">X_t=X_{t-1}+u_t</span> には単位根がある。独立で分散1のショック <span class="inline-math" data-tex="u_t">u_t</span> と <span class="inline-math" data-tex="X_0=0">X_0=0</span> の下では、<span class="inline-math" data-tex="X_t=\sum_{j=1}^t u_j">X_t=\sum_{j=1}^t u_j</span> だから分散は <span class="inline-math" data-tex="t">t</span>。一方、差分 <span class="inline-math" data-tex="\Delta X_t=X_t-X_{t-1}=u_t">\Delta X_t=X_t-X_{t-1}=u_t</span> の分散は1に戻る。単位根がある系列どうしの見かけの高い決定係数に注意する。</p><p><span class="inline-math" data-tex="Z_t=2X_t+v_t">Z_t=2X_t+v_t</span> で <span class="inline-math" data-tex="v_t">v_t</span> が定常、<span class="inline-math" data-tex="X_t">X_t</span> が上のランダムウォークなら、<span class="inline-math" data-tex="Z_t-2X_t=v_t">Z_t-2X_t=v_t</span> は定常である。各系列が1階の和分過程で、このような定常になる線形結合があるとき共和分という。相関が高いというだけでは成立しない。</p><p>平均の予測と変動の予測を分ける。ARCH(1)では直近の誤差を <span class="inline-math" data-tex="e_{t-1}">e_{t-1}</span> として条件付き分散を <span class="inline-math" data-tex="h_t=1+0.5e_{t-1}^{2}">h_t=1+0.5e_{t-1}^{2}</span> とモデル化する。直近誤差が <span class="inline-math" data-tex="-4">-4</span> なら <span class="inline-math" data-tex="h_t=1+0.5\times16=9">h_t=1+0.5\times16=9</span>、条件付き標準偏差3。ショックの符号でなく大きさに反応する。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="単位根・共和分・ARCHの動画">
+        <source src="media/time-integration.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/time-integration.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ランダムウォークは過去のショックを全部足したものです。各ショックの分散が一なら、十期の時点で分散は十。差分を取ると、直近のショックだけになります。</li><li>二つの系列はどちらも漂っていても、その差が一定の性質を持つ場合があります。この例では、ゼットからエックスの二倍を引くと、共通する漂いが消えます。</li><li>エーアールシーエイチは、誤差の二乗で次のばらつきを予測します。大きく外れた直後は、誤差が正でも負でも、大きな変動を予測します。</li></ol></details>
+    </details>
+</section>
+
+<section id="panel" data-topic="panel"><h2>7.7　パネルの固定効果と変量効果</h2><p class="topic-keywords">固定効果モデル、変量効果モデル、ハウスマン検定</p>
+<p>同じ人 <span class="inline-math" data-tex="i">i</span> を複数時点 <span class="inline-math" data-tex="t">t</span> で観測し、<span class="inline-math" data-tex="Y_{it}=\alpha_i+\beta X_{it}+u_{it}">Y_{it}=\alpha_i+\beta X_{it}+u_{it}</span> とする。個人固定効果 <span class="inline-math" data-tex="\alpha_i">\alpha_i</span> は時点間で同じ。二時点の差を取ると <span class="inline-math" data-tex="\Delta Y_i=\beta\Delta X_i+\Delta u_i">\Delta Y_i=\beta\Delta X_i+\Delta u_i</span> となり、変わらない個人差が消える。二人の <span class="inline-math" data-tex="(\Delta X,\Delta Y)">(\Delta X,\Delta Y)</span> が <span class="inline-math" data-tex="(1,2),(2,3)">(1,2),(2,3)</span> なら、切片なしの差分回帰の傾きは <span class="inline-math" data-tex="(1\times2+2\times3)/(1^2+2^2)=8/5">(1\times2+2\times3)/(1^2+2^2)=8/5</span>。</p><p>変量効果モデルは <span class="inline-math" data-tex="\alpha_i">\alpha_i</span> を誤差成分として扱う。説明変数と個人効果が無相関という条件の下で、個人内の変化と個人間の差を両方使える。説明変数と個人効果が相関すると、一般に変量効果推定は一致しない。固定効果でも時変の交絡は消えず、まったく変化しない説明変数の係数は単独には識別できない。</p><p>ハウスマン検定は、両推定が一致するという帰無仮説を、推定値の差に対し検討する。例として固定効果1.6、変量効果1.2、差の推定分散0.04なら、検定統計量は <span class="inline-math" data-tex="(1.6-1.2)^2/0.04=4">(1.6-1.2)^2/0.04=4</span>（標準条件では漸近的に自由度1のカイ二乗）。棄却しないことは外生性の証明ではない。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="パネルの固定効果と変量効果の動画">
+        <source src="media/panel.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/panel.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>身近な例として、収入と労働時間を考えます。同じ人の前後差なら、前にも後にも同じだけ効く個人差は引き算で消えます。</li><li>個人の固有の事情と労働時間に相関がなければ、個人の間の違いも情報になります。この条件が崩れると、変量効果の推定値は偏りを持ち得ます。</li><li>固定効果と変量効果で得た傾きの差を、その差のばらつきに照らして評価します。例では〇点四の二乗を、推定された分散〇点〇四で割ります。</li></ol></details>
+    </details>
+</section>
+
+<section id="indices" data-topic="indices"><h2>7.8　物価・景気・所得分布の指数</h2><p class="topic-keywords">総合指数、景気判断指数、ラスパイレス指数、パーシェ指数、フィッシャー指数、ジニ係数、ローレンツ曲線</p>
+<p>二品目の基準時価格が <span class="inline-math" data-tex="(2,1)">(2,1)</span>、当期価格が <span class="inline-math" data-tex="(3,1)">(3,1)</span>、基準時数量が <span class="inline-math" data-tex="(10,10)">(10,10)</span>、当期数量が <span class="inline-math" data-tex="(5,15)">(5,15)</span> とする。ラスパイレス物価指数は買い物かごを基準時に固定し、<span class="inline-math" data-tex="100(3\times10+1\times10)/(2\times10+1\times10)=133.33">100(3\times10+1\times10)/(2\times10+1\times10)=133.33</span>。パーシェ指数はかごを当期に固定し、<span class="inline-math" data-tex="100(3\times5+1\times15)/(2\times5+1\times15)=120">100(3\times5+1\times15)/(2\times5+1\times15)=120</span>。フィッシャー指数は幾何平均 <span class="inline-math" data-tex="\sqrt{133.33\ldots\times120}\approx126.49">\sqrt{133.33\ldots\times120}\approx126.49</span>。</p><p>総合指数は複数の指標を目的に沿ってまとめる。景気判断指数の一つの例として、改善の広がりを見るディフュージョン・インデックスでは、判定対象の10系列のうち6系列が改善し、残り4系列が悪化なら <span class="inline-math" data-tex="6/10=60\%">6/10=60\%</span>。景気変化の大きさが60％という意味ではない。</p><p>所得を低い順に並べ、累積人口比率と累積所得比率を結んだ図がローレンツ曲線。二人の所得が1と3なら、曲線は <span class="inline-math" data-tex="(0,0),(0.5,0.25),(1,1)">(0,0),(0.5,0.25),(1,1)</span> を結ぶ。下の面積 <span class="inline-math" data-tex="A=(0+0.25)0.5/2+(0.25+1)0.5/2=0.375">A=(0+0.25)0.5/2+(0.25+1)0.5/2=0.375</span> より、ジニ係数は <span class="inline-math" data-tex="1-2A=0.25">1-2A=0.25</span>。物価指数と違い、所得全体を同じ割合で増やしても変わらない。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="物価・景気・所得分布の指数の動画">
+        <source src="media/indices.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/indices.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>基準時の数量を固定するとラスパイレス。当期の数量を固定するとパーシェです。フィッシャーでは、二つを掛けた値の平方根を取ります。</li><li>改善した系列の割合は六割です。改善の幅を足しているわけではないので、景気自体が六割上向いたという読み方はできません。</li><li>人口を所得の小さい順に並べます。最初の一人が持つ所得は全体の四分の一。累積点を結ぶと、完全平等の斜め線と離れている分を面積で測れます。</li></ol></details>
+    </details>
+</section>
+<nav class="tree-steps" aria-label="学習順"><a href="../applied-common/">共通編に戻る</a><a href="../">1級の目次</a></nav>
+</main></body>
+</html>

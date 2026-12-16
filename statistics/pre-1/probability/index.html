@@ -25,13 +25,14 @@
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
+<link rel="stylesheet" href="../../../assets/site-tree.css">
 </head>
 <body>
 <main class="course-frame">
-<nav class="course-crumb" aria-label="上位の目次"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../#pre-1">統計学：準1級</a></nav>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../../grade-1/">1級</a><span aria-hidden="true">›</span><a href="../../grade-1/foundations/">基礎・補講</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">補講1</span></nav>
 
   <header class="course-intro">
-    <p class="eyebrow">統計検定準1級 · 第1章</p>
+    <p class="eyebrow">統計検定1級の基礎・補講 · 第1章</p>
     <h1>確率・分布と近似</h1>
     <p class="lead">データの要約から、変数変換・極限定理・非心分布まで。</p>
 
@@ -137,7 +138,15 @@
       <p>点推定値だけでは不確かさは分かりません。たとえば回帰の係数が2.0、標準誤差が0.5、残差自由度が8なら、係数が0という仮説の統計量は <span class="inline-math" data-tex="t=(2.0-0)/0.5=4">t=(2.0-0)/0.5=4</span>。自由度8のt表を使い、両側5%なら上側2.5%点 <span class="inline-math" data-tex="t_{0.975,8}\approx2.306">t_{0.975,8}\approx2.306</span> と絶対値を比較します。95%区間は <span class="inline-math" data-tex="2.0\pm2.306\cdot0.5\approx[0.85,3.15]">2.0\pm2.306\cdot0.5\approx[0.85,3.15]</span>。両側・片側と、表が上側確率か累積確率かを見分けてください。</p>
       <p>この検定を解釈するには、観測の独立性やモデルの妥当性も確認します。残差の図は<a href="../regression/#diagnostics">回帰診断</a>、母平均・母比率・差の区間は<a href="../inference/#intervals">区間推定</a>で扱います。詳しい前提は<a href="https://www.toukei-kentei.jp/hubfs/files/grade_range/grade2_hani_20181214.pdf">統計検定2級の出題範囲表</a>へ。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="待ち時間をどう要約するかの動画">
+        <source src="media/data-basics.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/data-basics.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>五人の待ち時間を短い順に並べます。中央の三番目は二分。合計十五分を五で割った平均は三分です。九分の人が平均を押し上げています。</li><li>平均三分からのずれを二乗して足すと四十六。この五人の分散は五で割ります。独立な標本で母分散を不偏に推定するなら、平均を標本から決めた分だけ分母を一つ減らします。</li><li>人数を増やしても、待ち切れず帰った人は集計に戻りません。混雑時だけ新方式を使った場合も、混雑と方式の影響を分ける設計が必要です。</li></ol></details>
+    </details>
+</section>
 
   <section id="probability">
     <h2>時間・件数・条件付き確率を区別する</h2>
@@ -174,7 +183,15 @@
       <div class="equation" data-tex="\begin{aligned}V[D]&amp;=E[(X-Y)^2]\\&amp;=E[X^2]-2E[XY]+E[Y^2]\\&amp;=4-2\cdot3+9=7.\end{aligned}">\begin{aligned}V[D]&amp;=E[(X-Y)^2]\\&amp;=E[X^2]-2E[XY]+E[Y^2]\\&amp;=4-2\cdot3+9=7.\end{aligned}</div>
       <p>したがって <span class="inline-math" data-tex="D\sim N(0,7)">D\sim N(0,7)</span>。第2引数は分散です。正の相関があると共通に動く部分が差で打ち消されます。個々の分布が正規というだけでは、差が正規とは限りません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="時間・件数・条件付き確率を区別するの動画">
+        <source src="media/probability.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/probability.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>率一の指数分布では、三分を超える確率は三分から右の密度を積分した面積です。値はネイピア数のマイナス三乗で、約四・九八パーセントです。</li><li>十人が独立に待つと仮定します。三分を超える二人の選び方は四十五通り。一通りの確率は超過確率の二乗と、その余事象の確率の八乗の積です。</li><li>超過した二人の組は四十五通り。そのうち最初の人を含む組は、もう一人の選び方だけなので九通りです。条件を加えると約五パーセントから二十パーセントになります。</li></ol></details>
+    </details>
+</section>
 
   <section id="box-cox">
     <h2>Box–Cox変換で「差」と「比」をつなぐ</h2>
@@ -214,7 +231,15 @@
       <summary>演習　平方根の目盛りで4を観測した。元は何分？</summary>
       <p><span class="inline-math" data-tex="\lambda=1/2">\lambda=1/2</span> なので <span class="inline-math" data-tex="4=2(\sqrt{x}-1)">4=2(\sqrt{x}-1)</span>。両辺を2で割り、1を足すと <span class="inline-math" data-tex="\sqrt{x}=3">\sqrt{x}=3</span>。よって9分です。なお平均を戻すときは注意が必要です。1分と9分の変換値0と4の平均は2。これを戻すと4分で、元の平均5分にはなりません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="Box–Cox変換で「差」と「比」をつなぐの動画">
+        <source src="media/box-cox.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/box-cox.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一分から三分に延びる場合と、三分から九分に延びる場合を比べます。差なら二分と六分で違いますが、倍率はどちらも三です。</li><li>ラムダを二分の一にすると、平方根を取って一を引き、二倍します。三分の点は約一・四六、九分の点は四。左右の幅は元より近づきます。</li><li>ラムダがゼロの極限は自然対数です。対数の差は比の対数になり、左右ともログ三です。変換後の平均を元に戻しても、元の算術平均とは限りません。</li></ol></details>
+    </details>
+</section>
 
   <section id="convergence">
     <h2>平均は近づく。では、誤差はどう縮むか</h2>
@@ -257,7 +282,15 @@
       <summary>演習　母平均が2分、母標準偏差が2分、100人なら？</summary>
       <p>平均の標準誤差は <span class="inline-math" data-tex="2/\sqrt{100}=0.2">2/\sqrt{100}=0.2</span> 分。平均の対数の標準誤差は近似的に <span class="inline-math" data-tex="(1/2)\times0.2=0.1">(1/2)\times0.2=0.1</span> です。ここでの対象は <span class="inline-math" data-tex="\log\bar X_n">\log\bar X_n</span> であって、各人の対数を平均した量ではありません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="平均は近づく。では、誤差はどう縮むかの動画">
+        <source src="media/convergence.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/convergence.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>独立に同じ分布から集めると、誤差そのものはゼロに近づきます。母分散が有限で正なら、誤差を標準誤差で割った分布は標準正規分布に近づきます。</li><li>平均は個々の待ち時間よりも散らばりません。この例では二を百の平方根で割り、〇・二分です。大標本では、母標準偏差を標本からの推定値に置き換えられます。</li><li>デルタ法では変換曲線の接線で、誤差が何倍になるか見ます。平均二分では対数の傾きが二分の一なので、〇・二の半分、〇・一です。</li></ol></details>
+    </details>
+</section>
 
   <section id="extreme">
     <h2>長く待つ人数と、いちばん長い時間</h2>
@@ -294,7 +327,15 @@
       <summary>演習　率1の指数分布で、10人中少なくとも1人が3分を超える確率は？</summary>
       <p>最大が3分以下の事象の補集合なので <span class="inline-math" data-tex="1-0.6001\approx0.3999">1-0.6001\approx0.3999</span>。<span class="inline-math" data-tex="10e^{-3}\approx0.498">10e^{-3}\approx0.498</span> は超える<strong>人数の期待値</strong>で、少なくとも1人いる確率ではありません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="長く待つ人数と、いちばん長い時間の動画">
+        <source src="media/extreme.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/extreme.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均が百のポアソン分布を正規近似します。連続修正で百十一件の左端は百十・五。平均との差を標準偏差十で割った一・〇五より右を取ると、およそ十四・七パーセントです。</li><li>独立な十人の最長待ち時間が三分以下なら、ひとりも三分を超えていません。一人が三分以下の確率を十回掛けると、約六割です。</li><li>その境界を超える期待人数が一になるようにすると、境界は人数の自然対数です。最大値からこの境界を引いた分布は、正規分布ではなくガンベル分布に近づきます。</li></ol></details>
+    </details>
+</section>
 
   <section id="noncentral">
     <h2>非心分布で、差を見つけられる確率を求める</h2>
@@ -322,10 +363,18 @@
       <summary>演習　上の例で検定統計量を二乗したら、自由度と非心度は？</summary>
       <p><span class="inline-math" data-tex="T^2=(Z+2)^2/(U/24)">T^2=(Z+2)^2/(U/24)</span>。分子は1項の二乗なので、非心F分布の自由度は <span class="inline-math" data-tex="(1,24)">(1,24)</span>、非心度は <span class="inline-math" data-tex="2^2=4">2^2=4</span>。ずれが <span class="inline-math" data-tex="-2">-2</span> でも同じ分布です。二乗すると両側の大きなずれを拾うため、先ほどの片側の棄却条件とは異なります。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="非心分布で、差を見つけられる確率を求めるの動画">
+        <source src="media/noncentral.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/noncentral.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二十五人の標本で、母平均が十を上回るか調べます。差がないとして、自由度二十四のティー分布の上側五パーセント点、一・七一一を境界にします。</li><li>実際の平均が十・八なら、ずれ〇・八を標準誤差〇・四で割って、非心度は二です。この二を標準正規変数に加えてから、標本標準偏差に対応する分母で割ります。</li><li>検出力は、差がある場合の非心ティー分布で求めます。境界を超える確率は約六十二パーセントです。ティーを二乗すると、非心度四の非心エフ分布になり、ずれの符号は消えます。</li></ol></details>
+    </details>
+</section>
   <footer>
     <nav class="lesson-next" aria-label="前後の章"><a href="../inference/">次へ：推定と検定</a></nav>
-    <p><a href="../../#coverage">公式範囲との対応表</a></p>
+    <p><a href="../../grade-1/foundations/#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>
 </body>

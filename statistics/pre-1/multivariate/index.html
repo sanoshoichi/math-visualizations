@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="../../course.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
+<link rel="stylesheet" href="../../../assets/site-tree.css">
 </head>
 <body>
 <main class="course-frame">
-<nav class="course-crumb" aria-label="上位の目次"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../#pre-1">統計学：準1級</a></nav>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../../grade-1/">1級</a><span aria-hidden="true">›</span><a href="../../grade-1/foundations/">基礎・補講</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">補講4</span></nav>
 
   <header class="course-intro">
-    <p class="eyebrow">統計検定準1級 · 第4章</p>
+    <p class="eyebrow">統計検定1級の基礎・補講 · 第4章</p>
     <h1>多変量・時系列・確率過程</h1>
     <p class="lead">変数が多いデータを整理し、時間や状態に沿う変化を見る。</p>
 
@@ -86,7 +87,15 @@
       <summary>確認：得点が (2, 1) の人と (1, 2) の人を第1軸だけで区別できる？</summary>
       <p>できません。どちらも <span class="inline-math" data-tex="3/\sqrt2">3/\sqrt2</span> です。第2軸は <span class="inline-math" data-tex="1/\sqrt2">1/\sqrt2</span> と <span class="inline-math" data-tex="-1/\sqrt2">-1/\sqrt2</span>。得意科目で分けたいなら、分散が小さい軸こそ役に立ちます。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="2人を1本の軸に映すの動画">
+        <source src="media/pca.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/pca.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>数学が一、物理が二の人と、数学が二、物理が一の人を考えます。右上がりの合計の軸に映すと、両方とも座標一点五、一点五に重なります。</li><li>軸に沿って原点から測ったスコアは、合計の三をルート二で割った値です。もう一方の軸なら、数学と物理のどちらが得意かを区別できます。</li><li>相関が零点六なら、一に零点六を足して第1軸の分散は一点六。差の軸は引いて零点四です。合計二のうち一点六なので、八割の分散を残せます。</li></ol></details>
+    </details>
+</section>
   <section id="discrimination">
     <h2>判別分析｜群を分ける軸と、予測の評価</h2>
     <p>すでに群の分かるデータから、新しい観測の所属を予測します。主成分分析と違い、全体のばらつきではなく、<strong>群内のばらつきに比べて群の中心が離れる方向</strong>を探せます。</p>
@@ -151,7 +160,15 @@
       <summary>確認：しきい値を 0.8 に上げると、ROC上の点とAUCはどうなる？</summary>
       <p>陽性と予測するのは 0.9 の1例。偽陽性率は <span class="inline-math" data-tex="0/2=0">0/2=0</span>、真陽性率は <span class="inline-math" data-tex="1/2">1/2</span> です。順位は変わらず、AUCは <span class="inline-math" data-tex="3/4">3/4</span> のままです。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="線形判別の境界を計算するの動画">
+        <source src="media/discrimination.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/discrimination.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの群を同じ分散の正規分布とします。事前確率も等しいとき、新しい点で密度がより高い群を選びます。今回は中心からの距離を比較すれば十分です。</li><li>両群までの距離の二乗が等しいところを探します。右辺を展開すると両辺でエックスの二乗が消え、四エックスが四。境は一です。群の分散が異なれば、二乗が残り得ます。</li><li>実際に陽性のスコアが零点九と零点六、陰性のスコアが零点七と零点一。零点五以上を陽性にすると、陽性を二件とも拾い、陰性も一件拾います。しきい値を動かしたこの二つの率が、アールオーシー曲線です。</li></ol></details>
+    </details>
+</section>
   <section id="clustering">
     <h2>クラスター分析｜正解ラベルなしで群を作る</h2>
     <p>直線上の4点 A、B、C、D が順に 0、2、5、11 にあります。どこに切れ目を置けばよいでしょう。2点の距離を座標の差の絶対値とし、各組を並べます。たとえば B と D の距離は <span class="inline-math" data-tex="|2-11|=9">|2-11|=9</span> です。</p>
@@ -201,7 +218,15 @@
       <summary>確認：最長距離法の樹形図を高さ4で切ったら何群？</summary>
       <p>3群です。AB と C の結合距離は5で、C と D の距離6よりは小さいものの、切る高さ4を超えます。残るのは AB、C、D です。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="同じ4点でも、切れ目は変わるの動画">
+        <source src="media/clustering.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/clustering.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>直線上の四点をそれぞれ別の群とします。最も近い零と二を結合します。次に、その二点の群と五の距離をどう定義するかで結果が変わります。</li><li>零から五の距離は五、二から五の距離は三。最短距離法なら三でくっつきます。最長距離法なら五なので、樹形図を高さ四で切ると別の群に残ります。</li><li>ケーミーンズは最初に群数を決めます。中心が零と十一なら境は五点五。手前の三点の平均は三分の七です。中心を置き直しても今回は所属が変わらず、終了します。</li></ol></details>
+    </details>
+</section>
   <section id="factor">
     <h2>因子分析と構造方程式モデル｜相関が生じる仕組みを置く</h2>
     <p>2科目の相関 0.6 は、一つの共通の力で説明できるでしょうか。主成分は得点から作る量でした。因子分析では逆に、直接は測れない<strong>潜在因子</strong>が各得点に影響すると仮定します。</p>
@@ -245,7 +270,15 @@
       <summary>確認：因子の例で、X₁ と X₂ が相関していても F を固定すると独立になり得る？</summary>
       <p>はい。たとえば <span class="inline-math" data-tex="F,\varepsilon_1,\varepsilon_2">F,\varepsilon_1,\varepsilon_2</span> が独立な正規変数なら、<span class="inline-math" data-tex="F">F</span> を固定した後は別々の独立な誤差だけが残ります。単なる無相関だけから、一般に独立とは言えません。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="相関を作る共通の原因をモデル化するの動画">
+        <source src="media/factor.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/factor.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>分散一の因子が数学に零点八、物理に零点七五の強さで効くとします。互いにも因子にも誤差が無相関なら、共通部分の積だけが残り、科目間の相関は零点六です。</li><li>数学の得点の分散一のうち、因子が説明する分散は零点八の二乗。残りは一引く零点六四で、零点三六です。ただし、相関一つから因子の荷重二つは一意に決まりません。</li><li>パス図では式を代入して、同じ経路に並ぶ係数を掛けます。復習経由は零点三、直接は零点二、足すと零点五。因果として読めるかは研究設計と仮定次第です。</li></ol></details>
+    </details>
+</section>
   <section id="other-multivariate">
     <h2>その他の多変量解析｜入力と知りたい量で選ぶ</h2>
     <p>手元にあるのは距離、2組の測定値、度数表、それともカテゴリでしょうか。どの関係を残すかで、同じ「点を配置する」問題でも解き方が違います。</p>
@@ -273,7 +306,15 @@
       <summary>確認：A組だけ人数が倍になって (16, 4) になると、行間距離は同じ？</summary>
       <p>行プロフィールは同じですが、全体の列比率が <span class="inline-math" data-tex="18/30=0.6">18/30=0.6</span> と <span class="inline-math" data-tex="12/30=0.4">12/30=0.4</span> に変わります。距離の二乗は <span class="inline-math" data-tex="0.36/0.6+0.36/0.4=1.5">0.36/0.6+0.36/0.4=1.5</span> に変わります。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="入力と目的で手法を選ぶの動画">
+        <source src="media/other-multivariate.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/other-multivariate.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとビーが二、ビーとシーが三、エーとシーが五。点を零、二、五に置くと距離がすべて一致します。多次元尺度法の地図では距離が大事で、左右を反転させても情報は同じです。</li><li>正準相関分析は、二組の測定値をそれぞれ要約して相関を強くする方法です。独立で分散一の二科目を足した値が実技なら、一科目だけの相関はルート二分の一。両方を足せば同じ量なので相関一です。</li><li>八対二と二対八の二群は、割合の差が各列で零点六です。全体の列比率が半々なら、零点六の二乗を零点五で割って二列分足し、一点四四。対応分析はこうしたプロフィールの違いを可視化します。</li></ol></details>
+    </details>
+</section>
   <section id="markov">
     <h2>マルコフ連鎖と確率過程｜次の状態と長期の割合</h2>
     <p>今日は晴れ。明後日が雨の確率と、長期にわたる雨の日の割合は同じでしょうか。毎日の状態 <span class="inline-math" data-tex="X_t">X_t</span> を「晴・雨」の2つとし、今日の状態が分かれば、それ以前の履歴は明日の確率を変えないと仮定します。これが<strong>マルコフ性</strong>です。</p>
@@ -305,7 +346,15 @@
     <p><strong>標準ブラウン運動</strong> <span class="inline-math" data-tex="B_t">B_t</span> は連続な経路をもち、<span class="inline-math" data-tex="B_{t+h}-B_t\sim N(0,h)">B_{t+h}-B_t\sim N(0,h)</span>。<span class="inline-math" data-tex="0\le s\le t">0\le s\le t</span> なら、<span class="inline-math" data-tex="B_t=B_s+(B_t-B_s)">B_t=B_s+(B_t-B_s)</span> の後半が <span class="inline-math" data-tex="B_s">B_s</span> と独立なので、</p>
     <div class="equation" data-tex="\operatorname{Cov}(B_s,B_t)=\operatorname{Var}(B_s)+0=s.">\operatorname{Cov}(B_s,B_t)=\operatorname{Var}(B_s)+0=s.</div>
     <p>時刻2と5での値の共分散は2。<strong>増分が独立でも、累積した値は独立とは限りません。</strong> この区別が、次の時系列で差を取る理由になります。</p>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="明後日の雨と長期の雨は違うの動画">
+        <source src="media/markov.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/markov.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今日は晴れです。明日が晴れで明後日が雨になる枝は、零点八かける零点二。明日も明後日も雨の枝は、零点二かける零点七。足して三割です。</li><li>毎日の雨の確率をアールと置きます。翌日も同じなら、晴れから雨に変わる分と雨が続く分を足して同じ値。整理すると零点五掛けるアールが零点二なので、四割です。</li><li>最初が晴れなら、雨の確率は零、二割、三割と定常の四割に近づきます。ただし、晴れと雨が必ず交互なら、定常分布があっても毎日の確率は零と一を行き来し、収束しません。</li></ol></details>
+    </details>
+</section>
   <section id="time-series">
     <h2>時系列解析｜水準と変化のどちらを予測するか</h2>
     <p>昨日の値が高ければ今日も高いとき、影響は少しずつ薄れるのか、それとも残り続けるのか。等間隔で観測した系列 <span class="inline-math" data-tex="X_t">X_t</span> を考えます。</p>
@@ -373,10 +422,18 @@
       <summary>確認：残差が (1, 1, −1, −1) なら、DW比は正確にいくつ？</summary>
       <p>隣り合う差は 0、−2、0。分子は <span class="inline-math" data-tex="0^2+(-2)^2+0^2=4">0^2+(-2)^2+0^2=4</span>、分母は <span class="inline-math" data-tex="1+1+1+1=4">1+1+1+1=4</span> なので、<span class="inline-math" data-tex="D=1">D=1</span>。4点しかないので、両端を無視した近似より定義で計算するのが確実です。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="昨日を知れば、一昨日は要らない？の動画">
+        <source src="media/time-series.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>昨日の値が半分残る自己回帰を考えます。一日離れた相関は零点五、二日離れた相関は零点五を二度掛けて零点二五です。</li><li>今日と一昨日に共通する、昨日からの線形な影響を両方から取り除きます。残差の共分散は零点二五引く零点五の二乗で、ゼロ。昨日を知れば、一昨日は線形予測を改善しません。</li><li>明日のショックの平均はゼロです。係数が半分のモデルなら八の半分で四、ランダムウォークなら八のまま。ランダムウォークの階差はショックだけなので、エーアールアイエムエーではゼロ、一、ゼロです。</li></ol></details>
+    </details>
+</section>
   <footer>
     <nav class="lesson-next" aria-label="前後の章"><a href="../regression/">前へ：回帰と実験計画</a><a href="../survey/">次へ：標本調査とデータ分析</a></nav>
-    <p><a href="../../#coverage">公式範囲との対応表</a></p>
+    <p><a href="../../grade-1/foundations/#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>
 </body>

@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="../../course.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
+<link rel="stylesheet" href="../../../assets/site-tree.css">
 </head>
 <body>
 <main class="course-frame">
-<nav class="course-crumb" aria-label="上位の目次"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../#pre-1">統計学：準1級</a></nav>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../../grade-1/">1級</a><span aria-hidden="true">›</span><a href="../../grade-1/foundations/">基礎・補講</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">補講5</span></nav>
 
   <header class="course-intro">
-    <p class="eyebrow">統計検定準1級 · 第5章</p>
+    <p class="eyebrow">統計検定1級の基礎・補講 · 第5章</p>
     <h1>標本調査とデータ分析</h1>
     <p class="lead">標本の取り方、カテゴリの関係、欠測、モデル比較。</p>
 
@@ -115,7 +116,15 @@
       <summary>解答：2通りの比を比べる</summary>
       <p>比例配分は <span class="inline-math" data-tex="200:800=1:4">200:800=1:4</span> で昼16人・夜64人。ネイマン配分は <span class="inline-math" data-tex="(200\times4):(800\times1)=1:1">(200\times4):(800\times1)=1:1</span> で昼40人・夜40人です。後者でも母平均を求めるときの層の重みは0.2と0.8です。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="80人で1,000人を代表するにはの動画">
+        <source src="media/sampling.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/sampling.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>音楽ホールの再来場率を調べます。昼と夜から四十人ずつ選ぶと、再来場率は昼が二十パーセント、夜は六十パーセントでした。</li><li>三十二人を八十人で割ると四十パーセントですが、これは昼と夜を半分ずつ混ぜた値です。名簿では夜の人が八割いるので、夜に八割の重みを置きます。</li><li>昼の二十パーセントに零点二を掛け、夜の六十パーセントに零点八を掛けて足すと、五十二パーセントです。昼の回答一人を五人、夜の一人を二十人と数えても同じになります。</li></ol></details>
+    </details>
+</section>
 
   <section id="contingency">
     <h2>分割表の解析｜案内が届いた人ほど再来場するか</h2>
@@ -176,7 +185,15 @@
       <summary>解答：向きが変わる量と変わらない量</summary>
       <p>オッズ比は <span class="inline-math" data-tex="1/16">1/16</span>、ファイ係数は <span class="inline-math" data-tex="-0.60">-0.60</span>。表の並べ替えで個々の表の確率は変わらず、両側の <span class="inline-math" data-tex="p">p</span> 値は約0.0230のままです。次は、会員かどうかを揃えると関連そのものが消える場合を見ます。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="同じ分割表から、何を比べるかの動画">
+        <source src="media/contingency.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/contingency.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありの十人中八人が再来場しました。案内なしでは十人中二人です。再来場率の比は八割割る二割で、四倍です。</li><li>オッズは、起きた人数を起きなかった人数で割ります。案内ありで八割る二、案内なしで二割る八。その比は十六です。確率の比とは分母が違います。</li><li>行と列の合計から、独立なら各セルに五人が入ります。四セルのずれはプラスまたはマイナス三人。二乗して五で割り、四セル分を足すと七点二です。少数例ではフィッシャーの正確検定でも照合できます。</li></ol></details>
+    </details>
+</section>
   <section id="loglinear">
     <h2>分割表のモデル｜会員どうしで比べても差があるか</h2>
     <p>案内を受け取った人に会員が多かったら、再来場率の差をどう読みますか。今度は100人の別の架空データで、案内 <span class="inline-math" data-tex="A">A</span>、再来場 <span class="inline-math" data-tex="B">B</span>、会員資格 <span class="inline-math" data-tex="C">C</span> の3変数を同時に見ます。</p>
@@ -229,7 +246,15 @@
       <summary>解答：除いた交互作用を数える</summary>
       <p>2値なので、各主効果・交互作用に自由な係数は1個ずつです。独立ポアソンで飽和モデルは8個、条件付き独立モデルは定数1、主効果3、2因子交互作用2の計6個。差は <span class="inline-math" data-tex="8-6=2">8-6=2</span> で、外した <span class="inline-math" data-tex="AB,ABC">AB,ABC</span> に対応します。総数を固定した場合も両方から1を引くので差は同じです。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="会員資格をそろえると差が消えるの動画">
+        <source src="media/loglinear.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/loglinear.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありとなしの再来場率を全体で比べると、六十八パーセントと三十二パーセントです。ところが会員に限ると、どちらも八十パーセントです。非会員もどちらも二十パーセントです。</li><li>差を生んだのは会員の混ざり方です。案内ありでは会員が八割、案内なしでは二割。その差の零点六に、会員と非会員の再来場率の差、零点六を掛けると、全体の差は零点三六です。</li><li>モデルで案内と再来場の交互作用を、資格ごとにゼロと考えます。対数オッズ比がゼロ、オッズ比は一です。資格をそろえたときに独立という意味で、全体での独立とは別です。</li></ol></details>
+    </details>
+</section>
 
   <section id="missing">
     <h2>不完全データ｜回答者だけで再来場率を出してよいか</h2>
@@ -283,7 +308,15 @@
       <summary>解答：無回答の多い層では更新が小さい</summary>
       <p>観測済みの再来場は2人、無回答は40人なので <span class="inline-math" data-tex="p_1=(2+40\times0.5)/50=0.44">p_1=(2+40\times0.5)/50=0.44</span>。固定点は <span class="inline-math" data-tex="50p=2+40p">50p=2+40p</span> より0.2です。差は毎回 <span class="inline-math" data-tex="40/50=0.8">40/50=0.8</span> 倍にしか縮まず、会員より収束が遅くなります。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="無回答を0人として扱わないの動画">
+        <source src="media/missing.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/missing.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>百人に質問して、回答した五十人のうち三十四人が再来場しました。無回答が半数あるので、回答者の六十八パーセントを全員の率だとは決められません。</li><li>会員内の率は八割、非会員内は二割です。同じ資格内なら回答と再来場は独立と仮定します。無回答の会員十人から八人、非会員四十人から八人を見込み、三十四人に足すと百人中五十人です。</li><li>会員だけで計算するなら、最初は再来場率五割と仮に置き、無回答十人のうち五人を期待します。観測の三十二人に加え、五十人で割ると零点七四です。期待人数を作り直して更新すると、零点八に近づきます。</li></ol></details>
+    </details>
+</section>
   <section id="selection">
     <h2>モデル選択｜変数を1つ増やす価値はあるか</h2>
     <p>次の来場者が再来場する確率を予測します。説明変数に案内の有無だけを使うか、会員資格も加えるか。変数を加えても、新しい係数を0にすれば元のモデルに戻れます。したがって、訓練データの最大尤度だけなら複雑な方が不利になることはありません。未知の人への予測でも有利かをどう判定するのでしょうか。</p>
@@ -329,10 +362,18 @@
       <summary>解答：罰則の増分と比べる</summary>
       <p><span class="inline-math" data-tex="-2\hat\ell">-2\hat\ell</span> の変化は <span class="inline-math" data-tex="-2\times2.5=-5">-2\times2.5=-5</span>。AICの差は <span class="inline-math" data-tex="-5+2=-3">-5+2=-3</span>、BICの差は <span class="inline-math" data-tex="-5+\log100\approx-0.39">-5+\log100\approx-0.39</span>。いずれも負なので、両規準とも係数を増やしたモデルを選びます。</p>
     </details>
-  </section>
+  <details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="情報量規準と交差検証でモデルを比べるの動画">
+        <source src="media/selection.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/selection.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ百人について、会員資格も使うモデルと、案内だけを使うモデルを比べます。係数が一つ増えて、最大対数尤度は一点五改善しました。マイナス二倍すると、規準での当てはまり項は三だけ下がります。</li><li>エーアイシーでは係数一つに二の罰則を足すので、会員資格を加えるほうが有利です。ビーアイシーの罰則は百の自然対数、約四点六一なので、この例では加えないほうが有利です。</li><li>百人を五組に分け、八十人でモデルを作って残り二十人で確かめます。残す組を交代すると、全員について自分を学習に使わない予測が得られます。この例の平均二乗誤差は、会員資格なしで零点一九、ありで零点一八です。</li></ol></details>
+    </details>
+</section>
   <footer>
     <nav class="lesson-next" aria-label="前後の章"><a href="../multivariate/">前へ：多変量・時系列・確率過程</a><a href="../computation/">次へ：ベイズ・計算・因果推論</a></nav>
-    <p><a href="../../#coverage">公式範囲との対応表</a></p>
+    <p><a href="../../grade-1/foundations/#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>
 </body>

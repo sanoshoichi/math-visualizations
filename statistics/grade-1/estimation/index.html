@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第2章 推定｜統計検定1級 · 数学の可視化</title>
+<link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../assets/math-layout.css">
+<link rel="stylesheet" href="../../../assets/site-tree.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+</head>
+<body><main>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第2章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第2章　推定</h1><p class="lead">標本の情報を要約し、未知のパラメータと推定の不確かさを求めます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#statistics">十分統計量・順序統計量</a></li><li><a href="#likelihood">尤度・スコア・最尤推定</a></li><li><a href="#estimators">モーメント法・最小二乗法・BLUE</a></li><li><a href="#properties">不偏性・一致性・相対効率</a></li><li><a href="#model-evaluation">KL情報量・AIC・交差検証</a></li><li><a href="#information">情報量・クラメール–ラオ・漸近正規性</a></li><li><a href="#confidence">信頼区間と被覆確率</a></li></ol></details>
+<section id="statistics" data-topic="statistics"><h2>2.1　十分統計量・順序統計量</h2><p class="topic-keywords">母集団、無作為標本、統計量、十分性、ネイマンの分解定理、順序統計量</p>
+<p>母集団を分布 <span class="inline-math" data-tex="P_\theta">P_\theta</span> で表し、そこから独立に同じ分布で得られた観測を <span class="inline-math" data-tex="X_1,\ldots,X_n">X_1,\ldots,X_n</span> とする。未知の <span class="inline-math" data-tex="\theta">\theta</span> を使わず、標本から計算する量が統計量である。十分統計量 <span class="inline-math" data-tex="S">S</span> は、<span class="inline-math" data-tex="S">S</span> を知った後の標本の条件付き分布が <span class="inline-math" data-tex="\theta">\theta</span> に依存しないような要約である。</p>
+<p>独立なベルヌーイ標本では、各 <span class="inline-math" data-tex="X_i">X_i</span> は成功なら1、失敗なら0。成功数 <span class="inline-math" data-tex="S=\sum_i X_i">S=\sum_i X_i</span> が同じなら、同時確率 <span class="inline-math" data-tex="p^S(1-p)^{n-S}">p^S(1-p)^{n-S}</span> は並びによらない。例えば <span class="inline-math" data-tex="n=3,S=1">n=3,S=1</span> では各並びの条件付き確率は <span class="inline-math" data-tex="p(1-p)^2/[3p(1-p)^2]=1/3">p(1-p)^2/[3p(1-p)^2]=1/3</span> となる（<span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span>）。一般に密度・質量が <span class="inline-math" data-tex="g_\theta(S(x))h(x)">g_\theta(S(x))h(x)</span> と分かれれば、<span class="inline-math" data-tex="S">S</span> は十分である。これがネイマンの分解定理（因子分解定理）の使い方。</p>
+<p>順序統計量 <span class="inline-math" data-tex="X_{(j)}">X_{(j)}</span> は小さい方から <span class="inline-math" data-tex="j">j</span> 番目の値である。最大値 <span class="inline-math" data-tex="X_{(n)}">X_{(n)}</span> が <span class="inline-math" data-tex="x">x</span> 以下とは、すべての標本が <span class="inline-math" data-tex="x">x</span> 以下であること。各観測の分布関数を <span class="inline-math" data-tex="F">F</span> とすると <span class="inline-math" data-tex="P(X_{(n)}\le x)=F(x)^n">P(X_{(n)}\le x)=F(x)^n</span>。例えば一様分布 <span class="inline-math" data-tex="U(0,1)">U(0,1)</span> から3個取ったとき、最大値が0.8以下である確率は <span class="inline-math" data-tex="0.8^3=0.512">0.8^3=0.512</span>。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="十分統計量・順序統計量の動画">
+        <source src="media/statistics.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/statistics.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>三回コインを投げ、一回だけ表が出たとしましょう。表が出た位置は、三通りあります。</li><li>三通りとも元の確率は同じで、条件を付けると三分の一ずつ。表が出る確率は式から消えます。これが十分性の見方です。</li><li>次は標本を並べ替えて見る例です。最大値が〇・八以下なら、三個とも〇・八以下です。独立なので、〇・八を三回掛ければ求まります。</li></ol></details>
+    </details>
+</section>
+
+<section id="likelihood" data-topic="likelihood"><h2>2.2　尤度・スコア・最尤推定</h2><p class="topic-keywords">尤度、対数尤度、スコア、有効スコア、最尤推定</p>
+<p>尤度は観測を固定してパラメータを動かしたときの質量や密度。ベルヌーイ分布で5回中3回成功なら、成功確率 <span class="inline-math" data-tex="p">p</span> に関する尤度は <span class="inline-math" data-tex="L(p)\propto p^3(1-p)^2">L(p)\propto p^3(1-p)^2</span> となる。<span class="inline-math" data-tex="p">p</span> に関する確率分布ではない。対数を取ると積が和になり、最大にする点は変わらない。</p>
+<p>定数を除いた対数尤度は <span class="inline-math" data-tex="\ell(p)=3\log p+2\log(1-p)">\ell(p)=3\log p+2\log(1-p)</span>。その導関数（スコア）<span class="inline-math" data-tex="U_p=3/p-2/(1-p)">U_p=3/p-2/(1-p)</span> を0と置くと <span class="inline-math" data-tex="3(1-p)=2p">3(1-p)=2p</span>、つまり <span class="inline-math" data-tex="\hat p=3/5">\hat p=3/5</span>。二階導関数 <span class="inline-math" data-tex="-3/p^2-2/(1-p)^2">-3/p^2-2/(1-p)^2</span> は内部で負なので最大点。全成功・全失敗では内部に解がなく、<span class="inline-math" data-tex="p=1,0">p=1,0</span> が許される場合に端点で最大となる。</p>
+<p>興味のあるパラメータ <span class="inline-math" data-tex="\theta">\theta</span> のほかに邪魔なパラメータ <span class="inline-math" data-tex="\eta">\eta</span> があるときは、スコア同士の一次相関を取り除くことがある。情報行列の成分を <span class="inline-math" data-tex="I_{ab}=E[U_aU_b]">I_{ab}=E[U_aU_b]</span> と置くと、<span class="inline-math" data-tex="U_\theta-I_{\theta\eta}I_{\eta\eta}^{-1}U_\eta">U_\theta-I_{\theta\eta}I_{\eta\eta}^{-1}U_\eta</span> が有効スコア。例えば <span class="inline-math" data-tex="I_{\theta\eta}=2,I_{\eta\eta}=4">I_{\theta\eta}=2,I_{\eta\eta}=4</span> なら <span class="inline-math" data-tex="U_\eta/2">U_\eta/2</span> を引き、期待積は <span class="inline-math" data-tex="2-(1/2)4=0">2-(1/2)4=0</span> となる。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="尤度・スコア・最尤推定の動画">
+        <source src="media/likelihood.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/likelihood.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>五回試して三回成功しました。最尤推定では、データを固定して、成功確率の候補を比べます。</li><li>成功の三回は、ピーで割った三。失敗の二回は、一引くピーで割った二にマイナスを付けます。この差が対数尤度の傾きです。</li><li>傾きが零ならピーは〇・六。この例では上に凸なので最大です。ただし全部が成功なら傾きが零にはならず、端点を確かめます。</li></ol></details>
+    </details>
+</section>
+
+<section id="estimators" data-topic="estimators"><h2>2.3　モーメント法・最小二乗法・BLUE</h2><p class="topic-keywords">モーメント法、最小二乗推定、線形推定、BLUE、頑健な推定</p>
+<p>モーメント法は母集団のモーメントに、その標本版を合わせる。率 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> の指数分布では <span class="inline-math" data-tex="E[X]=1/\lambda">E[X]=1/\lambda</span>。観測 <span class="inline-math" data-tex="1,2,3">1,2,3</span> の平均は <span class="inline-math" data-tex="(1+2+3)/3=2">(1+2+3)/3=2</span> だから、<span class="inline-math" data-tex="1/\hat\lambda=2">1/\hat\lambda=2</span> を解いて <span class="inline-math" data-tex="\hat\lambda=1/2">\hat\lambda=1/2</span>。一方、外れ値を重く見たくない場面では平均の代わりに中央値を使うなど、目的に応じて推定の基準を選ぶ。</p>
+<p>最小二乗法では、予測値と観測値との差の二乗和を最小にする。定数 <span class="inline-math" data-tex="a">a</span> で同じ3点を予測すると、二乗和は <span class="inline-math" data-tex="(1-a)^2+(2-a)^2+(3-a)^2=3(a-2)^2+2">(1-a)^2+(2-a)^2+(3-a)^2=3(a-2)^2+2</span>。最小は <span class="inline-math" data-tex="a=2">a=2</span>。回帰では定数の代わりに説明変数によって予測を変える。</p>
+<p>BLUE は「全ての線形不偏推定量の中で分散が最小」。独立、同じ平均・分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> の2観測なら、<span class="inline-math" data-tex="wX_1+(1-w)X_2">wX_1+(1-w)X_2</span> は不偏で、分散は <span class="inline-math" data-tex="\sigma^2[w^2+(1-w)^2]=\sigma^2[2(w-1/2)^2+1/2]">\sigma^2[w^2+(1-w)^2]=\sigma^2[2(w-1/2)^2+1/2]</span>。等しい重み <span class="inline-math" data-tex="w=1/2">w=1/2</span> が最小。独立・等分散という前提を変えると結論も変わりうる。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="モーメント法・最小二乗法・BLUEの動画">
+        <source src="media/estimators.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/estimators.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>指数分布の平均は率の逆数です。標本平均が二なら、率の逆数を二に合わせて、率を二分の一と見積もります。</li><li>三つの観測を一つの定数で表すなら、予測のずれを二乗して足します。この合計を最小にする定数も、この例では二です。</li><li>独立でばらつきの等しい二つの観測では、片方に重みを寄せるより、半分ずつにすると分散が小さくなります。</li></ol></details>
+    </details>
+</section>
+
+<section id="properties" data-topic="properties"><h2>2.4　不偏性・一致性・相対効率</h2><p class="topic-keywords">不偏性、一致性、十分性、有効性、相対効率、平均二乗誤差</p>
+<p>推定量 <span class="inline-math" data-tex="\hat\theta">\hat\theta</span> が不偏とは <span class="inline-math" data-tex="E_\theta[\hat\theta]=\theta">E_\theta[\hat\theta]=\theta</span>、一致とは標本数 <span class="inline-math" data-tex="n">n</span> を増やすと <span class="inline-math" data-tex="\hat\theta_n">\hat\theta_n</span> が <span class="inline-math" data-tex="\theta">\theta</span> に確率収束すること。独立ベルヌーイ標本の平均 <span class="inline-math" data-tex="\hat p=S/n">\hat p=S/n</span> は期待値が <span class="inline-math" data-tex="p">p</span>。分散が <span class="inline-math" data-tex="p(1-p)/n">p(1-p)/n</span> なので、チェビシェフの不等式で <span class="inline-math" data-tex="P(|\hat p-p|\ge\epsilon)\le p(1-p)/(n\epsilon^2)\to0">P(|\hat p-p|\ge\epsilon)\le p(1-p)/(n\epsilon^2)\to0</span> と示せる。</p>
+<p>不偏でも一致とは限らない。最初の観測 <span class="inline-math" data-tex="X_1">X_1</span> だけを使う推定量は不偏だが、<span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> なら全標本数を増やしても <span class="inline-math" data-tex="0">0</span> か <span class="inline-math" data-tex="1">1</span> のまま。一方、例えば <span class="inline-math" data-tex="(S+1)/(n+2)">(S+1)/(n+2)</span> は一般には不偏でないが、<span class="inline-math" data-tex="(S+1)/(n+2)-S/n=(1-2S/n)/(n+2)\to0">(S+1)/(n+2)-S/n=(1-2S/n)/(n+2)\to0</span> なので一致する。</p>
+<p>有効性は、例えば不偏推定量が適用可能なクラメール–ラオ下限に達すること。相対効率の比は向きを宣言して使う。例えば「<span class="inline-math" data-tex="\hat p">\hat p</span> の <span class="inline-math" data-tex="X_1">X_1</span> に対する相対効率」を <span class="inline-math" data-tex="\operatorname{Var}(X_1)/\operatorname{Var}(\hat p)">\operatorname{Var}(X_1)/\operatorname{Var}(\hat p)</span> とすると <span class="inline-math" data-tex="n">n</span>。バイアスがある量を比べるなら、分散だけでなく <span class="inline-math" data-tex="\operatorname{MSE}=\operatorname{Var}+(\operatorname{bias})^2">\operatorname{MSE}=\operatorname{Var}+(\operatorname{bias})^2</span> も見る。十分性は情報を落とさない要約の性質で、不偏性や一致性とは別物である。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="不偏性・一致性・相対効率の動画">
+        <source src="media/properties.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/properties.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>不偏は、一回の推定が当たるという意味ではありません。同じ実験を繰り返したとき、推定値の平均が真値になることです。</li><li>最初の観測だけなら、何回分データを集めてもばらつきは変わりません。標本平均なら分散が標本数に反比例し、真値に集まります。</li><li>不偏同士なら分散で比較できます。偏りもある場合は、分散に偏りの二乗を足した平均二乗誤差が一つの目安です。</li></ol></details>
+    </details>
+</section>
+
+<section id="model-evaluation" data-topic="model-evaluation"><h2>2.5　KL情報量・AIC・交差検証</h2><p class="topic-keywords">カルバック・ライブラー情報量、AIC、交差検証</p>
+<p>真の離散分布を <span class="inline-math" data-tex="P">P</span>、予測分布を <span class="inline-math" data-tex="Q">Q</span> とすると、KL情報量は <span class="inline-math" data-tex="D(P\Vert Q)=\sum_x P(x)\log[P(x)/Q(x)]">D(P\Vert Q)=\sum_x P(x)\log[P(x)/Q(x)]</span>。真の分布の下で見た対数予測損失の超過分であり、左右の分布を交換して同じ値になるとは限らない。例えば <span class="inline-math" data-tex="P">P</span> は表確率0.5、<span class="inline-math" data-tex="Q">Q</span> は0.25のコインなら、<span class="inline-math" data-tex="D=\frac12\log 2+\frac12\log(2/3)=\frac12\log(4/3)\approx0.144">D=\frac12\log 2+\frac12\log(2/3)=\frac12\log(4/3)\approx0.144</span>。</p>
+<p>同じデータに当てはめたモデルの予測を比べるため、AIC は <span class="inline-math" data-tex="-2\ell(\hat\theta)+2k">-2\ell(\hat\theta)+2k</span> で適合とモデルの自由パラメータ数 <span class="inline-math" data-tex="k">k</span> を両方見る。例えば対数尤度が <span class="inline-math" data-tex="-50,-48">-50,-48</span>、<span class="inline-math" data-tex="k">k</span> が <span class="inline-math" data-tex="1,4">1,4</span> なら、AIC は <span class="inline-math" data-tex="100+2=102,\,96+8=104">100+2=102,\,96+8=104</span>。訓練データへの適合が良いモデルが、AIC でも選ばれるとは限らない。</p>
+<p>交差検証はデータを折に分け、各折を学習に使わずに予測する。例えば三つの検証折が同じ大きさで平均損失 <span class="inline-math" data-tex="0.4,0.6,0.5">0.4,0.6,0.5</span> なら、交差検証損失は <span class="inline-math" data-tex="(0.4+0.6+0.5)/3=0.5">(0.4+0.6+0.5)/3=0.5</span>。標準化や変数選択は各折の学習部分だけでやり直し、時系列では将来のデータを使って過去を予測しない分割を選ぶ。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="KL情報量・AIC・交差検証の動画">
+        <source src="media/model-evaluation.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/model-evaluation.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>真のコインの確率と違う確率で予測すると、平均的な対数損失が増えます。その増えたぶんが、ケーエル情報量です。</li><li>当てはまりが良くなっても、不要なパラメータが増えるなら、エーアイシーは悪化することがあります。ここでは小さい方の百二を選びます。</li><li>各グループを順に取り置きして、残りだけで学習します。取り置いたグループでの損失を集めると、未見データでの成績を見積もれます。</li></ol></details>
+    </details>
+</section>
+
+<section id="information" data-topic="information"><h2>2.6　情報量・クラメール–ラオ・漸近正規性</h2><p class="topic-keywords">フィッシャー情報量、クラメール・ラオ不等式、最尤推定量の漸近正規性、デルタ法</p>
+<p>スコアを <span class="inline-math" data-tex="U_\theta=\partial_\theta\log f_\theta(X)">U_\theta=\partial_\theta\log f_\theta(X)</span> とし、正則条件（パラメータに依存しない台と、微分・積分交換など）の下で <span class="inline-math" data-tex="E_\theta[U_\theta]=0">E_\theta[U_\theta]=0</span>。情報量は <span class="inline-math" data-tex="I(\theta)=E_\theta[U_\theta^2]">I(\theta)=E_\theta[U_\theta^2]</span>。<span class="inline-math" data-tex="E_\theta[\hat\theta]=\theta+b(\theta)">E_\theta[\hat\theta]=\theta+b(\theta)</span> を微分すると <span class="inline-math" data-tex="\operatorname{Cov}(\hat\theta,U_\theta)=1+b&#x27;(\theta)">\operatorname{Cov}(\hat\theta,U_\theta)=1+b&#x27;(\theta)</span>。コーシー–シュワルツ不等式で <span class="inline-math" data-tex="(1+b&#x27;(\theta))^2\le\operatorname{Var}(\hat\theta)I(\theta)">(1+b&#x27;(\theta))^2\le\operatorname{Var}(\hat\theta)I(\theta)</span>。不偏なら下限は <span class="inline-math" data-tex="1/I(\theta)">1/I(\theta)</span>。</p>
+<p>ベルヌーイ1回のスコアは成功なら <span class="inline-math" data-tex="1/p">1/p</span>、失敗なら <span class="inline-math" data-tex="-1/(1-p)">-1/(1-p)</span>。したがって情報量は <span class="inline-math" data-tex="p/p^2+(1-p)/(1-p)^2=1/[p(1-p)]">p/p^2+(1-p)/(1-p)^2=1/[p(1-p)]</span>。独立な <span class="inline-math" data-tex="n">n</span> 回で <span class="inline-math" data-tex="I_n=n/[p(1-p)]">I_n=n/[p(1-p)]</span> となり、標本平均の分散 <span class="inline-math" data-tex="p(1-p)/n">p(1-p)/n</span> は下限に一致する。</p>
+<p>正則な最尤推定では、真値を <span class="inline-math" data-tex="\theta_0">\theta_0</span> とすると <span class="inline-math" data-tex="\sqrt n(\hat\theta_n-\theta_0)">\sqrt n(\hat\theta_n-\theta_0)</span> は漸近的に <span class="inline-math" data-tex="N(0,I_1(\theta_0)^{-1})">N(0,I_1(\theta_0)^{-1})</span> に従う。デルタ法は一次展開 <span class="inline-math" data-tex="g(\hat\theta_n)-g(\theta_0)\approx g&#x27;(\theta_0)(\hat\theta_n-\theta_0)">g(\hat\theta_n)-g(\theta_0)\approx g&#x27;(\theta_0)(\hat\theta_n-\theta_0)</span> を使う。例えばベルヌーイの <span class="inline-math" data-tex="p=1/4">p=1/4</span> で <span class="inline-math" data-tex="g(p)=p^2">g(p)=p^2</span> なら、<span class="inline-math" data-tex="g&#x27;(p)=1/2">g&#x27;(p)=1/2</span> なので <span class="inline-math" data-tex="\hat p^2">\hat p^2</span> の近似分散は <span class="inline-math" data-tex="(1/2)^2(3/16)/n=3/(64n)">(1/2)^2(3/16)/n=3/(64n)</span>。導関数が0なら一階の近似は退化し、そのまま有用な標準誤差にはならない。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="情報量・クラメール–ラオ・漸近正規性の動画">
+        <source src="media/information.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/information.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>対数尤度の傾きの二乗平均が、フィッシャー情報量です。仮定の下で、情報量の逆数は、不偏推定量の分散の下限になります。</li><li>独立なベルヌーイ試行では情報量が足し算になります。その逆数は標本平均の分散と同じなので、この場合、下限までばらつきを減らせています。</li><li>推定値を二乗するとき、真値の近くで変換を直線に置き換えます。元のばらつきの幅を傾きで伸び縮みさせるので、分散には傾きの二乗が掛かります。</li></ol></details>
+    </details>
+</section>
+
+<section id="confidence" data-topic="confidence"><h2>2.7　信頼区間と被覆確率</h2><p class="topic-keywords">信頼係数、信頼区間、被覆確率、ピボット</p>
+<p>信頼区間は観測を取り直すたびに変わる。95%信頼区間というのは、同じ手順を繰り返したときに作った区間が固定された真のパラメータを含む割合が95%となること（厳密な構成の場合）。一度出た区間に対する、パラメータの事後確率ではない。</p>
+<p>独立に <span class="inline-math" data-tex="N(\mu,\sigma^2)">N(\mu,\sigma^2)</span> に従う <span class="inline-math" data-tex="n">n</span> 個の観測で <span class="inline-math" data-tex="\sigma">\sigma</span> が既知なら、<span class="inline-math" data-tex="Z=(\bar X-\mu)/(\sigma/\sqrt n)\sim N(0,1)">Z=(\bar X-\mu)/(\sigma/\sqrt n)\sim N(0,1)</span>。標準正規の両端を2.5%ずつ除き、<span class="inline-math" data-tex="P(-1.96\le Z\le1.96)\approx0.95">P(-1.96\le Z\le1.96)\approx0.95</span> とする。分母を掛けて <span class="inline-math" data-tex="\mu">\mu</span> について解けば <span class="inline-math" data-tex="[\bar X-1.96\sigma/\sqrt n,\bar X+1.96\sigma/\sqrt n]">[\bar X-1.96\sigma/\sqrt n,\bar X+1.96\sigma/\sqrt n]</span>。</p>
+<p>例えば <span class="inline-math" data-tex="\bar X=10,\sigma=4,n=16">\bar X=10,\sigma=4,n=16</span> なら標準誤差は <span class="inline-math" data-tex="4/4=1">4/4=1</span>。区間は <span class="inline-math" data-tex="[8.04,11.96]">[8.04,11.96]</span>。<span class="inline-math" data-tex="\sigma">\sigma</span> が未知の正規標本では、不偏分散の平方根 <span class="inline-math" data-tex="s">s</span> と自由度 <span class="inline-math" data-tex="n-1">n-1</span> の <span class="inline-math" data-tex="t">t</span> 分布を使う。近似区間では実際の被覆確率が名目上の95%とずれることがある。</p>
+<details class="topic-film">
+      <summary>解説動画（日本語音声）</summary>
+      <video controls playsinline preload="none" aria-label="信頼区間と被覆確率の動画">
+        <source src="media/confidence.mp4" type="video/mp4">
+      </video>
+      <p class="film-file"><a href="media/confidence.mp4">MP4を開く</a></p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>九十五パーセントというのは、一つの区間に真値がいる確率ではなく、区間を作る手順が真値を捕まえる割合です。</li><li>標本平均から真値を引いて標準誤差で割ると、標準正規になります。その中央九十五パーセントは、ほぼプラスマイナス一・九六です。</li><li>この不等式を真の平均について解くと、観測した平均の上下に一・九六ずつ足し引きします。これが今回の区間です。</li></ol></details>
+    </details>
+</section>
+<nav class="tree-steps" aria-label="学習順"><a href="../../probability/">前の章：確率と分布</a><a class="tree-next" href="../testing/">次の章：検定 →</a><a href="../">1級の目次</a></nav>
+</main></body>
+</html>
