@@ -12,16 +12,18 @@
   <link rel="stylesheet" href="../../course.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../model-labs.css">
+  <script defer src="../../model-labs.js"></script>
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 </head>
 <body>
 <main class="course-frame">
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../../grade-1/">1級</a><span aria-hidden="true">›</span><a href="../../grade-1/foundations/">基礎・補講</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">補講4</span></nav>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../../grade-1/">1級</a><span aria-hidden="true">›</span><a href="../../grade-1/foundations/">基礎・補講</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">多変量・時系列・確率過程</span></nav>
 
   <header class="course-intro">
     <p class="eyebrow">統計検定1級の基礎・補講 · 第4章</p>
     <h1>多変量・時系列・確率過程</h1>
-    <p class="lead">変数が多いデータを整理し、時間や状態に沿う変化を見る。</p>
+    <p class="lead">科目の得点を一つにまとめる、違う群を見分ける、明後日の状態を予測する。どの情報を残したいかを決め、計算と図を結び付けます。</p><p class="scope">白紙で試すなら、最初に「どんなデータから、何を残すのか」を答えてください。固有値や図の面積の値は、仮定と入口の式から計算します。</p>
 
   </header>
   <div class="chapter-bar">
@@ -68,14 +70,33 @@
         <text x="77" y="49">A (1, 2)</text><text x="205" y="140">B (2, 1)</text>
         <text x="170" y="103">H (1.5, 1.5)</text><text x="241" y="26">第1軸</text>
       </svg>
-      <figcaption>右上がりの実線が第1軸。黄の破線 AB は第2軸に平行で、H はその中点です。A と B の各座標を平均すると、どちらも <span class="inline-math" data-tex="(1+2)/2=1.5">(1+2)/2=1.5</span>。第1軸に残るのは原点から H までの長さ <span class="inline-math" data-tex="3/\sqrt2">3/\sqrt2</span> だけ。A と B が H のどちら側にいたかは消えます。</figcaption>
+      <figcaption>右上がりの実線が第1軸。黄の破線 AB は第2軸に平行で、H はその中点です。横軸・縦軸の得点はともに標準偏差単位です。A と B の各座標を平均すると、H の両座標は <span class="inline-math" data-tex="(1+2)/2=1.5">(1+2)/2=1.5</span>。どちらも第1軸の座標は <span class="inline-math" data-tex="(1+2)/\sqrt2=3/\sqrt2">(1+2)/\sqrt2=3/\sqrt2</span>。この例ではその符号が正なので、原点から H までの長さにも等しくなります。A と B が H のどちら側にいたかは消えます。</figcaption>
     </figure>
-    <p>H の座標とスコアは別物です。第1軸の単位ベクトルにスコアを掛けると、H の位置を2科目の座標で表せます。</p>
+    <p>H の座標とスコアは別物です。第1軸の単位ベクトルを <span class="inline-math" data-tex="v_1=(1,1)^\top/\sqrt2">v_1=(1,1)^\top/\sqrt2</span>、観測の列ベクトルを <span class="inline-math" data-tex="x">x</span> とします。1次元のスコアが <span class="inline-math" data-tex="v_1^\top x">v_1^\top x</span>、元の2次元へ戻した射影は <span class="inline-math" data-tex="H=(v_1^\top x)v_1">H=(v_1^\top x)v_1</span> です。Aの値を入れると、</p>
     <div class="equation" data-tex="H=\frac{3}{\sqrt2}\frac{(1,1)}{\sqrt2}=(1.5,1.5).">H=\frac{3}{\sqrt2}\frac{(1,1)}{\sqrt2}=(1.5,1.5).</div>
     <h3>寄与率と主成分負荷量</h3>
     <p>第1軸では <span class="inline-math" data-tex="2a_1a_2=1">2a_1a_2=1</span>、第2軸では <span class="inline-math" data-tex="2a_1a_2=-1">2a_1a_2=-1</span>。上の分散の式に入れると、合計と差を <span class="inline-math" data-tex="\sqrt2">\sqrt2</span> で割った値の分散は <span class="inline-math" data-tex="1+0.6=1.6">1+0.6=1.6</span> と <span class="inline-math" data-tex="1-0.6=0.4">1-0.6=0.4</span>。<strong>寄与率</strong>は分散の取り分なので、第1軸は <span class="inline-math" data-tex="1.6/(1.6+0.4)=0.8">1.6/(1.6+0.4)=0.8</span>、第2軸までの<strong>累積寄与率</strong>は <span class="inline-math" data-tex="0.8+0.2=1">0.8+0.2=1</span> です。</p>
-    <p>ここでの<strong>主成分負荷量</strong>は元変数と主成分の相関です。数学と第1軸の共分散は <span class="inline-math" data-tex="(1+0.6)/\sqrt2">(1+0.6)/\sqrt2</span>。両者の標準偏差で割ると、軸の係数 <span class="inline-math" data-tex="1/\sqrt2">1/\sqrt2</span> とは違う値になります。</p>
+    <p>ここでの<strong>主成分負荷量</strong>は元変数と主成分の相関です。数学と第1軸の共分散は <span class="inline-math" data-tex="\operatorname{Cov}(X_1,(X_1+X_2)/\sqrt2)">\operatorname{Cov}(X_1,(X_1+X_2)/\sqrt2)</span> です。分子を展開し、<span class="inline-math" data-tex="\operatorname{Var}(X_1)=1">\operatorname{Var}(X_1)=1</span> と <span class="inline-math" data-tex="\operatorname{Cov}(X_1,X_2)=0.6">\operatorname{Cov}(X_1,X_2)=0.6</span> を入れると <span class="inline-math" data-tex="(1+0.6)/\sqrt2">(1+0.6)/\sqrt2</span>。両者の標準偏差で割ると、軸の係数 <span class="inline-math" data-tex="1/\sqrt2">1/\sqrt2</span> とは違う値になります。</p>
     <div class="equation" data-tex="\operatorname{Corr}(X_1,Z_1)=\frac{1.6/\sqrt2}{1\cdot\sqrt{1.6}}=\sqrt{0.8}.">\operatorname{Corr}(X_1,Z_1)=\frac{1.6/\sqrt2}{1\cdot\sqrt{1.6}}=\sqrt{0.8}.</div>
+    <details id="pca-loading-formula"><summary>導出：固有ベクトルの係数を、元の変数との相関に直す</summary>
+      <p>平均0の変数を並べた列を <span class="inline-math" data-tex="X">X</span>、その共分散行列を <span class="inline-math" data-tex="S">S</span> とします。第 <span class="inline-math" data-tex="k">k</span> 固有ベクトルを <span class="inline-math" data-tex="v_k">v_k</span>、第 <span class="inline-math" data-tex="j">j</span> 成分を <span class="inline-math" data-tex="v_{kj}">v_{kj}</span>、固有値を <span class="inline-math" data-tex="\lambda_k&gt;0">\lambda_k&gt;0</span> とします。スコアは <span class="inline-math" data-tex="Z_k=v_k^\top X">Z_k=v_k^\top X</span> です。第 <span class="inline-math" data-tex="j">j</span> 変数 <span class="inline-math" data-tex="X_j">X_j</span> の標準偏差を <span class="inline-math" data-tex="\sigma_j&gt;0">\sigma_j&gt;0</span> とします。</p>
+      <div class="equation" data-tex="\begin{aligned}
+      \operatorname{Cov}(X_j,Z_k)
+       &amp;=\sum_i S_{ji}v_{ki}\\
+       &amp;=(Sv_k)_j=\lambda_kv_{kj},\\
+      \operatorname{Corr}(X_j,Z_k)
+       &amp;=\frac{\lambda_kv_{kj}}{\sigma_j\sqrt{\lambda_k}}
+         =\frac{\sqrt{\lambda_k}v_{kj}}{\sigma_j}.
+      \end{aligned}">\begin{aligned}
+      \operatorname{Cov}(X_j,Z_k)
+       &amp;=\sum_i S_{ji}v_{ki}\\
+       &amp;=(Sv_k)_j=\lambda_kv_{kj},\\
+      \operatorname{Corr}(X_j,Z_k)
+       &amp;=\frac{\lambda_kv_{kj}}{\sigma_j\sqrt{\lambda_k}}
+         =\frac{\sqrt{\lambda_k}v_{kj}}{\sigma_j}.
+      \end{aligned}</div>
+      <p>最後の分母では、スコアの分散が <span class="inline-math" data-tex="\lambda_k">\lambda_k</span> であることを使いました。数学と第1軸なら <span class="inline-math" data-tex="\sigma_1=1,v_{11}=1/\sqrt2,\lambda_1=1.6">\sigma_1=1,v_{11}=1/\sqrt2,\lambda_1=1.6</span> なので <span class="inline-math" data-tex="\sqrt{1.6}/\sqrt2=\sqrt{0.8}">\sqrt{1.6}/\sqrt2=\sqrt{0.8}</span>。式に入れる係数 <span class="inline-math" data-tex="1/\sqrt2">1/\sqrt2</span> と、相関 <span class="inline-math" data-tex="\sqrt{0.8}">\sqrt{0.8}</span> は別です。</p>
+    </details>
     <details>
       <summary>主成分の導出と固有値問題</summary>
       <p>共分散行列 <span class="inline-math" data-tex="S">S</span> の正規直交固有ベクトルを <span class="inline-math" data-tex="v_j">v_j</span>、対応する固有値を大きい順に <span class="inline-math" data-tex="\lambda_j">\lambda_j</span> とします。<span class="inline-math" data-tex="a=\sum_j c_jv_j">a=\sum_j c_jv_j</span>、<span class="inline-math" data-tex="\sum_j c_j^2=1">\sum_j c_j^2=1</span> と表します。得点を中心化しておけば <span class="inline-math" data-tex="S=E[XX^\top]">S=E[XX^\top]</span> なので、<span class="inline-math" data-tex="\operatorname{Var}(a^\top X)=E[a^\top XX^\top a]=a^\top Sa">\operatorname{Var}(a^\top X)=E[a^\top XX^\top a]=a^\top Sa</span> です。まず右側のベクトルに行列を掛け、次に左側との内積を取ります。</p>
@@ -89,19 +110,20 @@
       <p>できません。どちらも <span class="inline-math" data-tex="3/\sqrt2">3/\sqrt2</span> です。第2軸は <span class="inline-math" data-tex="1/\sqrt2">1/\sqrt2</span> と <span class="inline-math" data-tex="-1/\sqrt2">-1/\sqrt2</span>。得意科目で分けたいなら、分散が小さい軸こそ役に立ちます。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="2人を1本の軸に映すの動画">
         <source src="media/pca.mp4" type="video/mp4">
+        <track kind="captions" src="media/pca.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/pca.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>数学が一、物理が二の人と、数学が二、物理が一の人を考えます。右上がりの合計の軸に映すと、両方とも座標一点五、一点五に重なります。</li><li>軸に沿って原点から測ったスコアは、合計の三をルート二で割った値です。もう一方の軸なら、数学と物理のどちらが得意かを区別できます。</li><li>相関が零点六なら、一に零点六を足して第1軸の分散は一点六。差の軸は引いて零点四です。合計二のうち一点六なので、八割の分散を残せます。</li></ol></details>
+      <p class="film-file"><a href="media/pca.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>数学が一で物理が二の人と、数学が二で物理が一の人です。右上がりの、合計を表す向きに点を落とすと、二人とも同じ位置に重なります。</li><li>軸に沿って原点から測ると、二人のスコアはどちらも、合計の三をルート二で割った値です。差の向きに投影すると符号が逆になり、どちらの科目が得意かが見えます。</li><li>標準化した二変量の相関がゼロ点六なら、合計の軸の分散は一点六、差の軸はゼロ点四です。足して二なので、第一主成分を残せば、ばらつきの八割を残せます。</li></ol></details>
     </details>
 </section>
   <section id="discrimination">
     <h2>判別分析と分類の評価</h2>
     <p>すでに群の分かるデータから、新しい観測の所属を予測します。主成分分析と違い、全体のばらつきではなく、<strong>群内のばらつきに比べて群の中心が離れる方向</strong>を探せます。</p>
     <h3>フィッシャーの線形判別と正準判別</h3>
-    <p>2群の平均の差を <span class="inline-math" data-tex="d=\mu_1-\mu_0">d=\mu_1-\mu_0</span>、正定値の群内共分散行列を <span class="inline-math" data-tex="W">W</span> とします。方向 <span class="inline-math" data-tex="a\ne0">a\ne0</span> に投影した平均差は <span class="inline-math" data-tex="a^\top d">a^\top d</span>、群内分散は <span class="inline-math" data-tex="a^\top Wa">a^\top Wa</span>。平均差の二乗と群内分散の比を最大にします。</p>
+    <p>群0・群1の平均ベクトルを <span class="inline-math" data-tex="\mu_0,\mu_1">\mu_0,\mu_1</span>、その差を <span class="inline-math" data-tex="d=\mu_1-\mu_0">d=\mu_1-\mu_0</span>、正定値の群内共分散行列を <span class="inline-math" data-tex="W">W</span> とします。方向 <span class="inline-math" data-tex="a\ne0">a\ne0</span> に投影した平均差は <span class="inline-math" data-tex="a^\top d">a^\top d</span>、群内分散は <span class="inline-math" data-tex="a^\top Wa">a^\top Wa</span>。平均差の二乗と群内分散の比を最大にします。</p>
     <div class="equation" data-tex="J(a)=\frac{(a^\top d)^2}{a^\top Wa}.">J(a)=\frac{(a^\top d)^2}{a^\top Wa}.</div>
     <p><span class="inline-math" data-tex="d\ne0">d\ne0</span> とします。分母をベクトルの長さの二乗にするため、<span class="inline-math" data-tex="W">W</span> の対称な正定値平方根 <span class="inline-math" data-tex="W^{1/2}">W^{1/2}</span> を使います。固有ベクトルは保ち、固有値だけを正の平方根にした行列です。ここで  <span class="inline-math" data-tex="u=W^{1/2}a">u=W^{1/2}a</span>、<span class="inline-math" data-tex="v=W^{-1/2}d">v=W^{-1/2}d</span> と置きます。<span class="inline-math" data-tex="W^{1/2}">W^{1/2}</span> と <span class="inline-math" data-tex="W^{-1/2}">W^{-1/2}</span> は互いに逆なので、</p>
     <div class="equation" data-tex="\begin{aligned}u^\top v&amp;=a^\top W^{1/2}W^{-1/2}d=a^\top d,\\u^\top u&amp;=a^\top Wa,\quad v^\top v=d^\top W^{-1}d.\end{aligned}">\begin{aligned}u^\top v&amp;=a^\top W^{1/2}W^{-1/2}d=a^\top d,\\u^\top u&amp;=a^\top Wa,\quad v^\top v=d^\top W^{-1}d.\end{aligned}</div>
@@ -129,45 +151,69 @@
       <div class="equation" data-tex="\begin{aligned}Q_g&amp;=(x-\mu_g)^\top K(x-\mu_g)\\&amp;=x^\top Kx-2x^\top K\mu_g+\mu_g^\top K\mu_g.\end{aligned}">\begin{aligned}Q_g&amp;=(x-\mu_g)^\top K(x-\mu_g)\\&amp;=x^\top Kx-2x^\top K\mu_g+\mu_g^\top K\mu_g.\end{aligned}</div>
       <p>群同士で引き算すると、<span class="inline-math" data-tex="x^\top Kx">x^\top Kx</span> と対数行列式が消え、<span class="inline-math" data-tex="x">x</span> の一次式だけが残ります。</p>
     </details>
-    <p>共分散が共通なら差を取ると <span class="inline-math" data-tex="x">x</span> の二次項が消え、線形判別（LDA）です。平均0と2、分散1、等事前確率なら <span class="inline-math" data-tex="x^2=(x-2)^2">x^2=(x-2)^2</span>、つまり <span class="inline-math" data-tex="4x=4">4x=4</span> が境界。群ごとに共分散を変えると一般に二次項が残り、<strong>2次判別（QDA）</strong>になります。</p>
-    <p><strong>SVM</strong>は分布を仮定せず、両群それぞれで境界に最も近い点と境界の間に広い余裕（マージン）を取ります。ラベル <span class="inline-math" data-tex="y_i=\pm1">y_i=\pm1</span>、境界 <span class="inline-math" data-tex="w^\top x+b=0">w^\top x+b=0</span> とし、分離可能なら <span class="inline-math" data-tex="y_i(w^\top x_i+b)\ge1">y_i(w^\top x_i+b)\ge1</span> の下で <span class="inline-math" data-tex="\|w\|^2">\|w\|^2</span> を最小化します。両側の支持面の幅が <span class="inline-math" data-tex="2/\|w\|">2/\|w\|</span> だからです。ソフトマージンでは違反を許し、罰則係数 <span class="inline-math" data-tex="C">C</span> が大きいほど違反を重く扱います。</p>
+    <p>共分散が共通なら差を取ると <span class="inline-math" data-tex="x">x</span> の二次項が消え、線形判別（LDA）です。平均0と2、分散1、等事前確率なら、両群について同じ判別値になる <span class="inline-math" data-tex="x^2=(x-2)^2=x^2-4x+4">x^2=(x-2)^2=x^2-4x+4</span> を解きます。両辺から <span class="inline-math" data-tex="x^2">x^2</span> を引くと <span class="inline-math" data-tex="4x=4">4x=4</span>、境界は <span class="inline-math" data-tex="x=1">x=1</span>。群ごとに共分散を変えると一般に二次項が残り、<strong>2次判別（QDA）</strong>になります。</p>
+    <details id="qda-two-boundaries"><summary>具体例：分散が違うだけで、判別の境界が二つになる</summary>
+      <p>両群の平均は0、事前確率と誤判別の損失は等しいとし、群0の分散は1、群1の分散は4とします。1次元の観測値を <span class="inline-math" data-tex="x">x</span> とすると、上の判別値 <span class="inline-math" data-tex="D_g">D_g</span> の共通項を除いて、</p>
+      <div class="equation" data-tex="\begin{aligned}
+      D_0(x)&amp;=x^2/1+\log1=x^2,\\
+      D_1(x)&amp;=x^2/4+\log4.
+      \end{aligned}">\begin{aligned}
+      D_0(x)&amp;=x^2/1+\log1=x^2,\\
+      D_1(x)&amp;=x^2/4+\log4.
+      \end{aligned}</div>
+      <p>小さい方を選ぶので、境界は <span class="inline-math" data-tex="x^2=x^2/4+\log4">x^2=x^2/4+\log4</span>。両辺から <span class="inline-math" data-tex="x^2/4">x^2/4</span> を引くと <span class="inline-math" data-tex="(3/4)x^2=\log4">(3/4)x^2=\log4</span>、<span class="inline-math" data-tex="x=\pm\sqrt{4\log4/3}\approx\pm1.36">x=\pm\sqrt{4\log4/3}\approx\pm1.36</span> です。例えば <span class="inline-math" data-tex="x=0">x=0</span> なら <span class="inline-math" data-tex="D_0=0&lt;D_1=\log4">D_0=0&lt;D_1=\log4</span> で群0、<span class="inline-math" data-tex="x=2">x=2</span> なら <span class="inline-math" data-tex="D_0=4&gt;D_1=1+\log4">D_0=4&gt;D_1=1+\log4</span> で群1。広い群が両端に残ります。</p>
+    </details>
+    <p><strong>SVM</strong>は分布を仮定せず、両群それぞれで境界に最も近い点と境界の間に広い余裕（マージン）を取ります。観測 <span class="inline-math" data-tex="i">i</span> のラベルを <span class="inline-math" data-tex="y_i\in\{-1,+1\}">y_i\in\{-1,+1\}</span>、測定値を列ベクトル <span class="inline-math" data-tex="x_i">x_i</span> とします。境界に垂直なベクトルを <span class="inline-math" data-tex="w\ne0">w\ne0</span>、切片を <span class="inline-math" data-tex="b">b</span> として、境界 <span class="inline-math" data-tex="w^\top x+b=0">w^\top x+b=0</span> とし、分離可能なら <span class="inline-math" data-tex="y_i(w^\top x_i+b)\ge1">y_i(w^\top x_i+b)\ge1</span> の下で <span class="inline-math" data-tex="\|w\|^2">\|w\|^2</span> を最小化します。両側の支持面の幅が <span class="inline-math" data-tex="2/\|w\|">2/\|w\|</span> だからです。ソフトマージンでは違反を許し、罰則係数 <span class="inline-math" data-tex="C">C</span> が大きいほど違反を重く扱います。</p>
     <p>境界に垂直な単位ベクトル <span class="inline-math" data-tex="w/\|w\|">w/\|w\|</span> に沿って距離 <span class="inline-math" data-tex="h">h</span> 進むと、スコアは <span class="inline-math" data-tex="w^\top(hw/\|w\|)=h\|w\|">w^\top(hw/\|w\|)=h\|w\|</span> だけ増えます。支持面のスコアは <span class="inline-math" data-tex="-1">-1</span> と <span class="inline-math" data-tex="+1">+1</span>。差が2なので <span class="inline-math" data-tex="h=2/\|w\|">h=2/\|w\|</span> です。</p>
     <h3>混同行列・ROC曲線・AUC</h3>
-    <p>判別用のスコアが実際の陽性では 0.9、0.6、陰性では 0.7、0.1 でした。0.5以上を陽性と判定します。</p>
-    <table>
+    <p>判別スコアは大きいほど陽性らしいとします。実際の陽性は0.9と0.6、実際の陰性は0.7と0.1でした。まずスコアが0.5以上を陽性と判定します。表の初期値はこの判定の結果です。図でしきい値を変えると、表も一緒に変わります。</p>
+    <div class="table-wrap"><table data-roc-table>
       <caption>混同行列：行が真の群、列が予測</caption>
       <thead><tr><th scope="col">実際</th><th scope="col">陽性と予測</th><th scope="col">陰性と予測</th></tr></thead>
       <tbody>
-        <tr><th scope="row">陽性</th><td>2（TP）</td><td>0（FN）</td></tr>
-        <tr><th scope="row">陰性</th><td>1（FP）</td><td>1（TN）</td></tr>
+        <tr><th scope="row">陽性</th><td data-roc-count="tp">2（TP）</td><td data-roc-count="fn">0（FN）</td></tr>
+        <tr><th scope="row">陰性</th><td data-roc-count="fp">1（FP）</td><td data-roc-count="tn">1（TN）</td></tr>
       </tbody>
-    </table>
-    <p>真陽性率（感度）は <span class="inline-math" data-tex="\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})=2/2">\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})=2/2</span>。偽陽性率（1−特異度）は <span class="inline-math" data-tex="\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})=1/2">\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})=1/2</span>。しきい値を高い方から下げ、陽性を拾うごとに上へ、陰性を拾うごとに右へ進むのが<strong>ROC曲線</strong>です。</p>
-    <figure class="snapshot">
+    </table></div>
+    <p>真陽性率（感度）は実際の陽性のうち陽性と判定した割合 <span class="inline-math" data-tex="\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})">\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})</span>。偽陽性率（1−特異度）は実際の陰性のうち誤って陽性と判定した割合 <span class="inline-math" data-tex="\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})">\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})</span> です。しきい値を下げ、真の陽性を新しく拾うごとに上へ、真の陰性を新しく拾うごとに右へ進むのが<strong>ROC曲線</strong>です。</p>
+    <figure class="snapshot model-lab" id="roc-threshold" data-model-lab="roc">
+      <strong>しきい値を上げると、どの点に移る？</strong>
+      <p id="roc-help">判定は「スコアがしきい値以上なら陽性」です。0.5から0.8に上げると、新しく陰性扱いになるのはどの点でしょう。</p>
+      <div class="model-lab-control" data-control hidden>
+        <label for="roc-input">しきい値</label>
+        <input type="range" id="roc-input" min="0" max="1" step="0.1" value="0.5" aria-describedby="roc-help" aria-valuetext="しきい値 0.5">
+      </div>
       <svg viewBox="0 -6 322 214" role="img" aria-label="ROC曲線。原点から上、右、上、右へ半目盛りずつ進む。しきい値0.5で偽陽性率0.5、真陽性率1。">
         <path d="M45 164V94H149V24H253V164Z" fill="var(--green)" fill-opacity=".23"/>
         <path d="M45 164L253 24M45 94H253M149 24V164" stroke="var(--muted)" stroke-dasharray="3 4" fill="none"/>
         <path d="M45 24V164H253" stroke="var(--muted)" fill="none"/>
         <path d="M45 164V94H149V24H253" fill="none" stroke="var(--blue)" stroke-width="3"/>
-        <circle cx="149" cy="24" r="4.5" fill="var(--gold)"/>
+        <circle cx="149" cy="24" r="5.5" fill="var(--gold)" stroke="var(--paper)" stroke-width="1.5" data-roc-point/>
         <g text-anchor="end"><text x="36" y="168">0</text><text x="36" y="99">0.5</text><text x="36" y="28">1</text></g>
         <g text-anchor="middle"><text x="45" y="182">0</text><text x="149" y="182">0.5</text><text x="253" y="182">1</text><text x="149" y="202">偽陽性率</text></g>
-        <text x="9" y="13">真陽性率</text><text x="138" y="13">● しきい値 0.5</text>
+        <text x="9" y="13">真陽性率</text><text x="138" y="13" data-roc-threshold>● しきい値 0.5</text>
       </svg>
-      <figcaption>青線は 0.9 → 0.7 → 0.6 → 0.1 の順に各例を陽性側に入れた結果。各群2例なので1歩は 1/2。斜めの破線は無作為判別の基準、緑の面積がAUCです。</figcaption>
+      <figcaption>青線は 0.9 → 0.7 → 0.6 → 0.1 の順に各例を陽性側に入れた結果。各群2例なので1歩は1/2です。斜めの破線は無作為判別の基準、塗られた面積がAUC、丸が現在のしきい値での位置です。</figcaption>
+      <ul class="model-lab-results" aria-live="polite" aria-atomic="true">
+        <li data-roc-selected>陽性と判定：真の陽性 0.9・0.6、真の陰性 0.7</li>
+        <li data-roc-tpr>真陽性率：2 ÷ (2 + 0) = 1</li>
+        <li data-roc-fpr>偽陽性率：1 ÷ (1 + 1) = 0.5</li>
+      </ul>
     </figure>
-    <p>曲線の下の面積<strong>AUC</strong>は左半分と右半分を足し、<span class="inline-math" data-tex="(1/2)(1/2)+(1/2)\cdot1=3/4">(1/2)(1/2)+(1/2)\cdot1=3/4</span>。陽性と陰性から1例ずつ選ぶ4組のうち、陽性のスコアが高いのが3組という読み方もできます。同点は半分と数えます。</p>
+    <p>曲線の下の面積<strong>AUC</strong>は、幅1/2・高さ1/2の左の長方形と、幅1/2・高さ1の右の長方形を足し、<span class="inline-math" data-tex="(1/2)(1/2)+(1/2)\cdot1=3/4">(1/2)(1/2)+(1/2)\cdot1=3/4</span>。陽性と陰性から1例ずつ選ぶ4組のうち、陽性のスコアが高いのが3組という読み方もできます。同点は半分と数えます。</p>
+    <p>4組を実際に並べると、陽性0.9は陰性0.7・0.1の両方より大きく、陽性0.6は0.1より大きいが0.7より小さいので、<span class="inline-math" data-tex=" (2+1)/4=3/4 "> (2+1)/4=3/4 </span>。ここでは大小を比べるだけなので、現在選んでいる1つのしきい値は式に入りません。</p>
     <details class="review">
       <summary>確認：しきい値を 0.8 に上げると、ROC上の点とAUCはどうなる？</summary>
-      <p>陽性と予測するのは 0.9 の1例。偽陽性率は <span class="inline-math" data-tex="0/2=0">0/2=0</span>、真陽性率は <span class="inline-math" data-tex="1/2">1/2</span> です。順位は変わらず、AUCは <span class="inline-math" data-tex="3/4">3/4</span> のままです。</p>
+      <p>陽性と予測するのは 0.9 の1例。偽陽性率は <span class="inline-math" data-tex="0/2=0">0/2=0</span>、真陽性率は <span class="inline-math" data-tex="1/2">1/2</span> です。点が動いても全スコアの順位は変わらないので、AUCは <span class="inline-math" data-tex="3/4">3/4</span> のままです。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="線形判別の境界を計算するの動画">
         <source src="media/discrimination.mp4" type="video/mp4">
+        <track kind="captions" src="media/discrimination.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/discrimination.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの群を同じ分散の正規分布とします。事前確率も等しいとき、新しい点で密度がより高い群を選びます。今回は中心からの距離を比較すれば十分です。</li><li>両群までの距離の二乗が等しいところを探します。右辺を展開すると両辺でエックスの二乗が消え、四エックスが四。境は一です。群の分散が異なれば、二乗が残り得ます。</li><li>実際に陽性のスコアが零点九と零点六、陰性のスコアが零点七と零点一。零点五以上を陽性にすると、陽性を二件とも拾い、陰性も一件拾います。しきい値を動かしたこの二つの率が、アールオーシー曲線です。</li></ol></details>
+      <p class="film-file"><a href="media/discrimination.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの群は分散が同じで、観測する前にどちらの群かも同じ確率とします。このときは、それぞれの中心までの距離を比べ、近い群に分類できます。</li><li>中心がゼロと二なら、境界は両方から同じ距離です。二つの距離を二乗して等しいと置くと、両辺にあるエックスの二乗が消えて、境界は一になります。</li><li>スコアがゼロ点五以上なら陽性とします。実際の陽性二人は二人とも拾えますが、陰性の二人のうち一人も陽性と呼ぶことになります。しきい値を変えたときの二つの割合を並べたのが、アール・オー・シー曲線です。</li></ol></details>
     </details>
 </section>
   <section id="clustering">
@@ -193,6 +239,15 @@
     </ul>
     <details>
       <summary>ウォード法：群内平方和の増分</summary>
+      <p>群 <span class="inline-math" data-tex="G_1,G_2">G_1,G_2</span> の個数を <span class="inline-math" data-tex="n_1,n_2">n_1,n_2</span>、中心を <span class="inline-math" data-tex="m_1,m_2">m_1,m_2</span>、統合後の中心を <span class="inline-math" data-tex="m=(n_1m_1+n_2m_2)/(n_1+n_2)">m=(n_1m_1+n_2m_2)/(n_1+n_2)</span> とします。群 <span class="inline-math" data-tex="G_g">G_g</span> に元からいた点 <span class="inline-math" data-tex="x">x</span> のずれは <span class="inline-math" data-tex="x-m=(x-m_g)+(m_g-m)">x-m=(x-m_g)+(m_g-m)</span>。各群で <span class="inline-math" data-tex="\sum_{x\in G_g}(x-m_g)=0">\sum_{x\in G_g}(x-m_g)=0</span> なので、二乗して足したときの交差項が消えます。併合によって増えた平方和を <span class="inline-math" data-tex="\Delta W">\Delta W</span> とします。</p>
+      <div class="equation" data-tex="\begin{aligned}
+      \Delta W&amp;=n_1(m_1-m)^2+n_2(m_2-m)^2\\
+      &amp;=\frac{n_1 n_2}{n_1+n_2}(m_1-m_2)^2 .
+      \end{aligned}">\begin{aligned}
+      \Delta W&amp;=n_1(m_1-m)^2+n_2(m_2-m)^2\\
+      &amp;=\frac{n_1 n_2}{n_1+n_2}(m_1-m_2)^2 .
+      \end{aligned}</div>
+      <p>2行目は <span class="inline-math" data-tex="m_1-m=n_2(m_1-m_2)/(n_1+n_2)">m_1-m=n_2(m_1-m_2)/(n_1+n_2)</span> と <span class="inline-math" data-tex="m_2-m=-n_1(m_1-m_2)/(n_1+n_2)">m_2-m=-n_1(m_1-m_2)/(n_1+n_2)</span> を入れてまとめたものです。以下では、同じ値を各点のずれから直接計算します。</p>
       <p>併合前は AB の平均が1、C の平均が5。各点のずれの二乗を足すと、</p>
       <div class="equation" data-tex="(0-1)^2+(2-1)^2+(5-5)^2=2.">(0-1)^2+(2-1)^2+(5-5)^2=2.</div>
       <p>併合後は平均が <span class="inline-math" data-tex="(0+2+5)/3=7/3">(0+2+5)/3=7/3</span> です。</p>
@@ -209,23 +264,35 @@
         <g text-anchor="end"><text x="32" y="33">6</text><text x="32" y="77">4</text><text x="32" y="100">3</text><text x="32" y="121">2</text><text x="32" y="165">0</text></g>
         <g text-anchor="middle"><text x="66" y="183">A</text><text x="132" y="183">B</text><text x="198" y="183">C</text><text x="264" y="183">D</text></g>
       </svg>
-      <figcaption>最短距離法のデンドログラム（樹形図）。高さ2、3で ABC がまとまり、最後に <span class="inline-math" data-tex="\min(11,9,6)=6">\min(11,9,6)=6</span> で D が加わります。高さ4の破線と交わる枝は2本なので、ABC と D の2群です。横の間隔は距離を表しません。</figcaption>
+      <figcaption>最短距離法のデンドログラム（樹形図）。高さ <span class="inline-math" data-tex="|0-2|=2">|0-2|=2</span> でAとB、次は <span class="inline-math" data-tex="\min(|0-5|,|2-5|)=3">\min(|0-5|,|2-5|)=3</span> でCが加わり、最後に <span class="inline-math" data-tex="\min(11,9,6)=6">\min(11,9,6)=6</span> で D が加わります。高さ4の破線と交わる枝は2本なので、ABC と D の2群です。横の間隔は距離を表しません。</figcaption>
     </figure>
     <h3>K-means法</h3>
-    <p>各点から所属群の平均までの<strong>ユークリッド距離の二乗和</strong>を小さくします。<span class="inline-math" data-tex="K=2">K=2</span>、初期中心を 0 と 11 にすると、境は中点 5.5。近い方へ割り当てて、平均で中心を更新します。</p>
+    <p>各点から所属群の平均までの<strong>ユークリッド距離の二乗和</strong>を小さくします。点の所属が同じなら、中心を群平均にするのが二乗和を最小にする方法です。<span class="inline-math" data-tex="K=2">K=2</span>、初期中心を 0 と 11 にすると、境は中点 5.5。近い方へ割り当てて、平均で中心を更新します。</p>
     <div class="equation" data-tex="m_1=(0+2+5)/3=7/3,\qquad m_2=11.">m_1=(0+2+5)/3=7/3,\qquad m_2=11.</div>
-    <p>新しい境は <span class="inline-math" data-tex="(7/3+11)/2=20/3">(7/3+11)/2=20/3</span>。所属が変わらないので終了です。初期値で解が変わり得るため複数回試します。多変量では単位の大きな変数が距離を支配しないかも確認します。</p>
+    <p>所属を固定したまま中心を更新すると、二乗和は <span class="inline-math" data-tex="0^2+2^2+5^2=29">0^2+2^2+5^2=29</span> から <span class="inline-math" data-tex="(0-7/3)^2+(2-7/3)^2+(5-7/3)^2=38/3">(0-7/3)^2+(2-7/3)^2+(5-7/3)^2=38/3</span> に下がります。新しい境は <span class="inline-math" data-tex="(7/3+11)/2=20/3">(7/3+11)/2=20/3</span>。所属が変わらないので終了です。初期値で解が変わり得るため複数回試します。多変量では単位の大きな変数が距離を支配しないかも確認します。</p>
+    <details id="cluster-average-derivation"><summary>導出：点の所属が決まると、なぜ平均が中心になる？</summary>
+      <p>一つの群の点を <span class="inline-math" data-tex="x_1,\ldots,x_n">x_1,\ldots,x_n</span>、その平均を <span class="inline-math" data-tex="m">m</span>、候補の中心を <span class="inline-math" data-tex="c">c</span> とします。各点のずれは <span class="inline-math" data-tex="x_i-c=(x_i-m)+(m-c)">x_i-c=(x_i-m)+(m-c)</span>。二乗して足すと交差項は <span class="inline-math" data-tex="2(m-c)\sum_i(x_i-m)=0">2(m-c)\sum_i(x_i-m)=0</span> なので、</p>
+      <div class="equation" data-tex="\begin{aligned}
+&amp;\sum_i(x_i-c)^2\\
+&amp;=\sum_i(x_i-m)^2+n(m-c)^2 .
+\end{aligned}">\begin{aligned}
+&amp;\sum_i(x_i-c)^2\\
+&amp;=\sum_i(x_i-m)^2+n(m-c)^2 .
+\end{aligned}</div>
+      <p>前の項は <span class="inline-math" data-tex="c">c</span> を動かしても変わらず、後の項は <span class="inline-math" data-tex="c=m">c=m</span> のときだけ0。例えばA・B・Cでは <span class="inline-math" data-tex="m=7/3">m=7/3</span>、初期中心 <span class="inline-math" data-tex="c=0">c=0</span> から平均へ動かしたときの減少分は <span class="inline-math" data-tex="3(7/3-0)^2=49/3">3(7/3-0)^2=49/3</span> で、<span class="inline-math" data-tex="29-49/3=38/3">29-49/3=38/3</span> です。</p>
+    </details>
     <details class="review">
       <summary>確認：最長距離法の樹形図を高さ4で切ったら何群？</summary>
       <p>3群です。AB と C の結合距離は5で、C と D の距離6よりは小さいものの、切る高さ4を超えます。残るのは AB、C、D です。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="同じ4点でも、切れ目は変わるの動画">
         <source src="media/clustering.mp4" type="video/mp4">
+        <track kind="captions" src="media/clustering.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/clustering.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>直線上の四点をそれぞれ別の群とします。最も近い零と二を結合します。次に、その二点の群と五の距離をどう定義するかで結果が変わります。</li><li>零から五の距離は五、二から五の距離は三。最短距離法なら三でくっつきます。最長距離法なら五なので、樹形図を高さ四で切ると別の群に残ります。</li><li>ケーミーンズは最初に群数を決めます。中心が零と十一なら境は五点五。手前の三点の平均は三分の七です。中心を置き直しても今回は所属が変わらず、終了します。</li></ol></details>
+      <p class="film-file"><a href="media/clustering.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>直線上の四つの点から、まずいちばん近いゼロと二をまとめます。次に、この二点の群と五の点との距離をどう定義するかで、結合する順番が変わります。</li><li>ゼロから五の距離は五、二から五は三です。いちばん近い点同士なら三、遠い点同士なら五、二つを平均するなら四です。樹形図のどの高さで結び付くかが違います。</li><li>ケーミーンズでは、先に群の数を決めます。中心がゼロと十一なら、境目は五点五です。左の三つ、ゼロ、二、五の平均は三分の七。ここに中心を移し、所属をもう一度確かめます。</li></ol></details>
     </details>
 </section>
   <section id="factor">
@@ -236,7 +303,9 @@
     <div class="equation" data-tex="\begin{aligned}X_1&amp;=0.8F+\varepsilon_1,\\ X_2&amp;=0.75F+\varepsilon_2.\end{aligned}">\begin{aligned}X_1&amp;=0.8F+\varepsilon_1,\\ X_2&amp;=0.75F+\varepsilon_2.\end{aligned}</div>
     <div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(X_1,X_2)&amp;=0.8\cdot0.75\operatorname{Var}(F)\\&amp;\quad+0.8\operatorname{Cov}(F,\varepsilon_2)\\&amp;\quad+0.75\operatorname{Cov}(\varepsilon_1,F)\\&amp;\quad+\operatorname{Cov}(\varepsilon_1,\varepsilon_2).\end{aligned}">\begin{aligned}\operatorname{Cov}(X_1,X_2)&amp;=0.8\cdot0.75\operatorname{Var}(F)\\&amp;\quad+0.8\operatorname{Cov}(F,\varepsilon_2)\\&amp;\quad+0.75\operatorname{Cov}(\varepsilon_1,F)\\&amp;\quad+\operatorname{Cov}(\varepsilon_1,\varepsilon_2).\end{aligned}</div>
     <p>共分散を展開すると、誤差が入る項はすべて0。残る <span class="inline-math" data-tex="0.8\cdot0.75\operatorname{Var}(F)=0.6">0.8\cdot0.75\operatorname{Var}(F)=0.6</span> が相関です。<span class="inline-math" data-tex="X_1">X_1</span> のうち共通因子で説明できる分散（<strong>共通性</strong>）は <span class="inline-math" data-tex="0.8^2=0.64">0.8^2=0.64</span>、固有の分散（<strong>独自性</strong>）は <span class="inline-math" data-tex="1-0.64=0.36">1-0.64=0.36</span> です。相関0.6だけでは2つの負荷量を一意に決められません。</p>
-    <p>分散1で互いに無相関な因子が複数なら、共通性は負荷量の二乗和です。たとえば <span class="inline-math" data-tex="(0.6,0.8)">(0.6,0.8)</span> の二乗和は1。<strong>因子の回転</strong>で軸を変え、解釈しやすい負荷量にします。直交回転（バリマックスなど）は長さを保つので共通性は不変。斜交回転では因子間相関も考慮します。</p>
+    <p>例えば二つの負荷量を両方 <span class="inline-math" data-tex="\sqrt{0.6}">\sqrt{0.6}</span> にしても、共通部分の積は <span class="inline-math" data-tex="\sqrt{0.6}\sqrt{0.6}=0.6">\sqrt{0.6}\sqrt{0.6}=0.6</span>。両方の独自分散を <span class="inline-math" data-tex="1-0.6=0.4">1-0.6=0.4</span> にすれば、各得点の分散も1のままです。観測した分散・共分散が同じでも、最初の負荷量 <span class="inline-math" data-tex="0.8,0.75">0.8,0.75</span> とは異なります。</p>
+    <p>分散1で互いに無相関な因子が複数なら、共通性は負荷量の二乗和です。たとえば <span class="inline-math" data-tex="(0.6,0.8)">(0.6,0.8)</span> の二乗和は1。<strong>因子の回転</strong>で軸を変え、解釈しやすい負荷量にします。直交回転（バリマックスなど）は長さを保つので共通性は不変。斜交回転では因子間相関も考慮します。例えば因子間相関が0.5なら、上と同じ負荷でも共通部分の分散は <span class="inline-math" data-tex="0.6^2+0.8^2+2(0.6)(0.8)(0.5)=1.48">0.6^2+0.8^2+2(0.6)(0.8)(0.5)=1.48</span>。これは標準化済みの観測の分散1を超えるので、同じ負荷・独自性の組をそのまま持ち越せないことも分かります。</p>
+    <p>直交回転で何が保たれるかも式にできます。回転行列を <span class="inline-math" data-tex="Q">Q</span>、回す前の共通因子の列を <span class="inline-math" data-tex="F">F</span>、負荷行列を <span class="inline-math" data-tex="\Lambda">\Lambda</span> とします。<span class="inline-math" data-tex="QQ^\top=I">QQ^\top=I</span> なので <span class="inline-math" data-tex="\Lambda F=(\Lambda Q)(Q^\top F)">\Lambda F=(\Lambda Q)(Q^\top F)</span>。回転後の負荷を <span class="inline-math" data-tex="\Lambda Q">\Lambda Q</span>、因子を <span class="inline-math" data-tex="Q^\top F">Q^\top F</span> に組で替えれば、観測に足す共通部分そのものは変わりません。</p>
     <h3>パス図と構造方程式</h3>
     <p>構造方程式モデル（SEM）では、変数同士の関係も式にします。たとえば授業時間 <span class="inline-math" data-tex="X">X</span> から試験得点 <span class="inline-math" data-tex="Y">Y</span> へ、復習時間 <span class="inline-math" data-tex="M">M</span> を経由する道と、直接の道を置きます。各変数は平均を引いた値、<span class="inline-math" data-tex="u,v">u,v</span> は誤差とします。</p>
     <figure class="snapshot">
@@ -256,45 +325,57 @@
     <div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(X,Y)&amp;=\beta\operatorname{Var}(X)+\operatorname{Cov}(X,e),\\\operatorname{Cov}(Z,Y)&amp;=\beta\operatorname{Cov}(Z,X)+\operatorname{Cov}(Z,e).\end{aligned}">\begin{aligned}\operatorname{Cov}(X,Y)&amp;=\beta\operatorname{Var}(X)+\operatorname{Cov}(X,e),\\\operatorname{Cov}(Z,Y)&amp;=\beta\operatorname{Cov}(Z,X)+\operatorname{Cov}(Z,e).\end{aligned}</div>
     <p>1行目を <span class="inline-math" data-tex="\operatorname{Var}(X)">\operatorname{Var}(X)</span> で割ると、単回帰の傾きに誤差との相関が残ります。2行目では仮定から最後の項が0です。</p>
     <div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(Z,Y)&amp;=\beta\operatorname{Cov}(Z,X)+0,\\ \beta&amp;=\frac{\operatorname{Cov}(Z,Y)}{\operatorname{Cov}(Z,X)}.\end{aligned}">\begin{aligned}\operatorname{Cov}(Z,Y)&amp;=\beta\operatorname{Cov}(Z,X)+0,\\ \beta&amp;=\frac{\operatorname{Cov}(Z,Y)}{\operatorname{Cov}(Z,X)}.\end{aligned}</div>
-    <p>共分散が分子0.3、分母0.6なら <span class="inline-math" data-tex="\beta=0.5">\beta=0.5</span>。分母が0なら決まらず、0に近いと推定が不安定です。除外制約（ほかの経路がないこと）には研究設計上の根拠が必要です。</p>
+    <p><span class="inline-math" data-tex="\operatorname{Cov}(Z,Y)=0.3">\operatorname{Cov}(Z,Y)=0.3</span>、<span class="inline-math" data-tex="\operatorname{Cov}(Z,X)=0.6">\operatorname{Cov}(Z,X)=0.6</span> なら <span class="inline-math" data-tex="\beta=0.3/0.6=0.5">\beta=0.3/0.6=0.5</span>。分母が0なら決まらず、0に近いと推定が不安定です。除外制約（ほかの経路がないこと）には研究設計上の根拠が必要です。</p>
     <h3>多変量正規分布のグラフィカルモデル</h3>
-    <p>正則な共分散行列 <span class="inline-math" data-tex="\Sigma">\Sigma</span> をもつ多変量正規分布では、逆行列 <span class="inline-math" data-tex="K=\Sigma^{-1}">K=\Sigma^{-1}</span>（精度行列）で無向グラフを描けます。ほかの全変数を固定したときの偏相関は <span class="inline-math" data-tex="-K_{ij}/\sqrt{K_{ii}K_{jj}}">-K_{ij}/\sqrt{K_{ii}K_{jj}}</span>。異なる <span class="inline-math" data-tex="i,j">i,j</span> で <span class="inline-math" data-tex="K_{ij}=0">K_{ij}=0</span> なら、その2変数は条件付き独立なので辺を引きません。これは因果の矢印とは別です。</p>
+    <p>正則な共分散行列 <span class="inline-math" data-tex="\Sigma">\Sigma</span> をもつ多変量正規分布では、逆行列 <span class="inline-math" data-tex="K=\Sigma^{-1}">K=\Sigma^{-1}</span>（精度行列）で無向グラフを描けます。ほかの全変数を固定したときの偏相関は <span class="inline-math" data-tex="-K_{ij}/\sqrt{K_{ii}K_{jj}}">-K_{ij}/\sqrt{K_{ii}K_{jj}}</span>。異なる <span class="inline-math" data-tex="i,j">i,j</span> で <span class="inline-math" data-tex="K_{ij}=0">K_{ij}=0</span> なら、その2変数は条件付き独立なので辺を引きません。辺がないことが意味するのは、残りの変数で条件づけたときの独立です。因果の向きを示す矢印とは別です。</p>
     <details>
       <summary>精度行列の非対角成分と条件付き独立</summary>
       <p>2変数だけを残して他を固定します。正規密度の指数のうち、固定した値との積は残した変数の一次式にしかなりません。したがって条件付き分布の二次項は、<span class="inline-math" data-tex="K">K</span> から残した2行・2列を抜き出した行列で決まります。</p>
       <div class="equation" data-tex="\begin{gathered}K_*=\begin{pmatrix}a&amp;b\\ b&amp;c\end{pmatrix},\\ a=K_{ii},\ b=K_{ij},\ c=K_{jj}.\end{gathered}">\begin{gathered}K_*=\begin{pmatrix}a&amp;b\\ b&amp;c\end{pmatrix},\\ a=K_{ii},\ b=K_{ij},\ c=K_{jj}.\end{gathered}</div>
       <p><span class="inline-math" data-tex="K">K</span> は正定値なので <span class="inline-math" data-tex="a,c&gt;0">a,c&gt;0</span> かつ <span class="inline-math" data-tex="D=ac-b^2&gt;0">D=ac-b^2&gt;0</span>。条件付き共分散行列はこの逆行列です。</p>
       <div class="equation" data-tex="K_*^{-1}=\frac1D\begin{pmatrix}c&amp;-b\\-b&amp;a\end{pmatrix}.">K_*^{-1}=\frac1D\begin{pmatrix}c&amp;-b\\-b&amp;a\end{pmatrix}.</div>
-      <p>右上を対角成分の積の平方根で割ると、<span class="inline-math" data-tex="(-b/D)/\sqrt{ac/D^2}=-b/\sqrt{ac}">(-b/D)/\sqrt{ac/D^2}=-b/\sqrt{ac}</span>。<span class="inline-math" data-tex="b=0">b=0</span> なら二次式の交差項が消え、密度も2変数それぞれの関数の積に分かれます。</p>
+      <p>右上を対角成分の積の平方根で割ると、<span class="inline-math" data-tex="(-b/D)/\sqrt{ac/D^2}=-b/\sqrt{ac}">(-b/D)/\sqrt{ac/D^2}=-b/\sqrt{ac}</span>。<span class="inline-math" data-tex="b=0">b=0</span> なら二次式の交差項が消え、密度も2変数それぞれの関数の積に分かれます。例えば <span class="inline-math" data-tex="a=c=2,b=1">a=c=2,b=1</span> なら逆行列の右上は <span class="inline-math" data-tex="-1/3">-1/3</span>、対角はともに <span class="inline-math" data-tex="2/3">2/3</span>。偏相関は <span class="inline-math" data-tex="(-1/3)/(2/3)=-1/2">(-1/3)/(2/3)=-1/2</span> で辺が残ります。</p>
     </details>
     <details class="review">
       <summary>確認：因子の例で、X₁ と X₂ が相関していても F を固定すると独立になり得る？</summary>
       <p>はい。たとえば <span class="inline-math" data-tex="F,\varepsilon_1,\varepsilon_2">F,\varepsilon_1,\varepsilon_2</span> が独立な正規変数なら、<span class="inline-math" data-tex="F">F</span> を固定した後は別々の独立な誤差だけが残ります。単なる無相関だけから、一般に独立とは言えません。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="相関を作る共通の原因をモデル化するの動画">
         <source src="media/factor.mp4" type="video/mp4">
+        <track kind="captions" src="media/factor.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/factor.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>分散一の因子が数学に零点八、物理に零点七五の強さで効くとします。互いにも因子にも誤差が無相関なら、共通部分の積だけが残り、科目間の相関は零点六です。</li><li>数学の得点の分散一のうち、因子が説明する分散は零点八の二乗。残りは一引く零点六四で、零点三六です。ただし、相関一つから因子の荷重二つは一意に決まりません。</li><li>パス図では式を代入して、同じ経路に並ぶ係数を掛けます。復習経由は零点三、直接は零点二、足すと零点五。因果として読めるかは研究設計と仮定次第です。</li></ol></details>
+      <p class="film-file"><a href="media/factor.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>分散一の共通因子を考えます。負荷が数学でゼロ点八、物理でゼロ点七五。因子と誤差、項目ごとの誤差同士が無相関なら、共通部分の積だけが残り、相関はゼロ点六です。</li><li>標準化した数学の分散一のうち、共通因子が説明するのは、負荷ゼロ点八の二乗で、ゼロ点六四。残りのゼロ点三六は独自性です。ただし相関一つだけでは、二つの負荷は一通りに決まりません。</li><li>授業から復習に向かう矢印と、復習から得点に向かう矢印を順にたどります。係数を掛けて間接の値はゼロ点三、直接の値はゼロ点二です。実際の因果関係かどうかは、設計と仮定も確かめます。</li></ol></details>
     </details>
 </section>
   <section id="other-multivariate">
     <h2>多次元尺度構成法・正準相関分析・対応分析・数量化法</h2>
     <p>手元にあるのは距離、2組の測定値、度数表、それともカテゴリでしょうか。どの関係を残すかで、同じ「点を配置する」問題でも解き方が違います。</p>
+    <div class="table-wrap"><table>
+      <caption>手法を選ぶとき、手元にあるデータと残したい関係を先に確認する。</caption>
+      <thead><tr><th scope="col">手元にあるもの</th><th scope="col">残したい関係</th><th scope="col">候補</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">対象の組ごとの非類似度</th><td>対象間の距離や順位</td><td>MDS</td></tr>
+        <tr><th scope="row">同じ対象で測った2組の量</th><td>2組の要約どうしの相関</td><td>正準相関分析</td></tr>
+        <tr><th scope="row">2種類のカテゴリの度数表</th><td>行・列の構成比の違い</td><td>対応分析</td></tr>
+        <tr><th scope="row">人ごとのカテゴリ回答など</th><td>予測・判別や、回答パターンの要約</td><td>数量化法（目的に応じて類を選ぶ）</td></tr>
+      </tbody>
+    </table></div>
     <h3>多次元尺度構成法（MDS）</h3>
     <p>対象 <span class="inline-math" data-tex="i,j">i,j</span> の非類似度 <span class="inline-math" data-tex="d_{ij}">d_{ij}</span> に対して、低次元の座標 <span class="inline-math" data-tex="z_i,z_j">z_i,z_j</span> の距離を近づけます。距離そのものを合わせる計量的な方法では、たとえば次の誤差を小さくします。</p>
     <div class="equation" data-tex="\sum_{i\lt j}\bigl(d_{ij}-\|z_i-z_j\|\bigr)^2.">\sum_{i\lt j}\bigl(d_{ij}-\|z_i-z_j\|\bigr)^2.</div>
-    <p>AB、BC、AC が 2、3、5 なら、直線上の 0、2、5 で誤差0。0、−2、−5でも同じです。軸の向きや原点より、点同士の位置関係を読みます。非計量的な方法では非類似度の順位に注目します。</p>
+    <p>AB、BC、AC が 2、3、5 なら、直線上の配置を <span class="inline-math" data-tex="z_A=0,z_B=2,z_C=5">z_A=0,z_B=2,z_C=5</span> にしてみます。距離は順に <span class="inline-math" data-tex="|0-2|=2">|0-2|=2</span>、<span class="inline-math" data-tex="|2-5|=3">|2-5|=3</span>、<span class="inline-math" data-tex="|0-5|=5">|0-5|=5</span>。元の非類似度と一致するので、式の各項が0です。0、−2、−5でも距離は同じです。軸の向きや原点より、点同士の位置関係を読みます。非計量的な方法では非類似度の順位に注目します。</p>
     <h3>正準相関分析</h3>
     <p>同じ人の筆記成績の組 <span class="inline-math" data-tex="X">X</span> と実技成績の組 <span class="inline-math" data-tex="Y">Y</span> があるとします。各組を一つの数値に要約し、<span class="inline-math" data-tex="\operatorname{Corr}(a^\top X,b^\top Y)">\operatorname{Corr}(a^\top X,b^\top Y)</span> が最大になる重み <span class="inline-math" data-tex="a,b">a,b</span> を求めます。両方の要約値の分散を1に固定すれば、最大化するのは共分散 <span class="inline-math" data-tex="a^\top\operatorname{Cov}(X,Y)b">a^\top\operatorname{Cov}(X,Y)b</span> です。</p>
     <p>たとえば独立で分散1の <span class="inline-math" data-tex="X_1,X_2">X_1,X_2</span> と、実技が1項目だけの <span class="inline-math" data-tex="Y=X_1+X_2">Y=X_1+X_2</span> なら、各科目単独の相関は <span class="inline-math" data-tex="1/\sqrt2">1/\sqrt2</span>。合計すれば <span class="inline-math" data-tex="Y">Y</span> 自身になり相関1です。群を分ける正準判別とは目的が異なります。</p>
     <p>この例では独立性から <span class="inline-math" data-tex="\operatorname{Cov}(X_1,X_2)=0">\operatorname{Cov}(X_1,X_2)=0</span> なので、<span class="inline-math" data-tex="\operatorname{Var}(Y)=1+1=2">\operatorname{Var}(Y)=1+1=2</span>。<span class="inline-math" data-tex="\operatorname{Cov}(X_1,Y)=1+0=1">\operatorname{Cov}(X_1,Y)=1+0=1</span> を標準偏差の積 <span class="inline-math" data-tex="1\cdot\sqrt2">1\cdot\sqrt2</span> で割ったのが <span class="inline-math" data-tex="1/\sqrt2">1/\sqrt2</span> です。</p>
+    <p>両組の要約の分散を1にする条件も、ここで数値にできます。筆記の要約を <span class="inline-math" data-tex="U=(X_1+X_2)/\sqrt2">U=(X_1+X_2)/\sqrt2</span>、実技の要約を <span class="inline-math" data-tex="V=Y/\sqrt2">V=Y/\sqrt2</span> とすれば、どちらの分散も <span class="inline-math" data-tex="2/2=1">2/2=1</span> です。この例では <span class="inline-math" data-tex="Y=X_1+X_2">Y=X_1+X_2</span> なので <span class="inline-math" data-tex="U=V">U=V</span>、<span class="inline-math" data-tex="\operatorname{Cov}(U,V)=\operatorname{Var}(U)=1">\operatorname{Cov}(U,V)=\operatorname{Var}(U)=1</span>。相関は1を超えないので、ここで最大値まで届きます。</p>
     <h3>対応分析</h3>
     <p>書籍と動画を選んだ人数が、A組で (8, 2)、B組で (2, 8) でした。行ごとに割った構成比（行プロフィール）は (0.8, 0.2) と (0.2, 0.8)。全体の列比率は各 <span class="inline-math" data-tex="10/20=0.5">10/20=0.5</span> です。</p>
-    <p>各列の比率を重みに使うカイ二乗距離の二乗は、</p>
-    <div class="equation" data-tex="\frac{(0.8-0.2)^2}{0.5}+\frac{(0.2-0.8)^2}{0.5}=1.44.">\frac{(0.8-0.2)^2}{0.5}+\frac{(0.2-0.8)^2}{0.5}=1.44.</div>
+    <p>比較する行をA・Bとします。列 <span class="inline-math" data-tex="j">j</span> について行内の構成比を <span class="inline-math" data-tex="p_{Aj},p_{Bj}">p_{Aj},p_{Bj}</span>、全表での列の比率を <span class="inline-math" data-tex="c_j&gt;0">c_j&gt;0</span> とします。カイ二乗距離では、行内構成比の差の二乗を、列の比率で割ってから足します。</p>
+    <div class="equation" data-tex="\begin{aligned}d^2(A,B)&amp;=\sum_j\frac{(p_{Aj}-p_{Bj})^2}{c_j}\\&amp;=\frac{(0.8-0.2)^2}{0.5}+\frac{(0.2-0.8)^2}{0.5}\\&amp;=1.44.\end{aligned}">\begin{aligned}d^2(A,B)&amp;=\sum_j\frac{(p_{Aj}-p_{Bj})^2}{c_j}\\&amp;=\frac{(0.8-0.2)^2}{0.5}+\frac{(0.2-0.8)^2}{0.5}\\&amp;=1.44.\end{aligned}</div>
     <p>このような行同士、列同士の違いを少数の軸に表します。行と列が独立なら各行の構成比は同じで、行間距離は0です。図で行の点と列の点が近いだけで、関連の強さを断定しません。</p>
     <h3>数量化法</h3>
     <ul>
@@ -308,12 +389,13 @@
       <p>行プロフィールは同じですが、全体の列比率が <span class="inline-math" data-tex="18/30=0.6">18/30=0.6</span> と <span class="inline-math" data-tex="12/30=0.4">12/30=0.4</span> に変わります。距離の二乗は <span class="inline-math" data-tex="0.36/0.6+0.36/0.4=1.5">0.36/0.6+0.36/0.4=1.5</span> に変わります。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="入力と目的で手法を選ぶの動画">
         <source src="media/other-multivariate.mp4" type="video/mp4">
+        <track kind="captions" src="media/other-multivariate.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/other-multivariate.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとビーが二、ビーとシーが三、エーとシーが五。点を零、二、五に置くと距離がすべて一致します。多次元尺度法の地図では距離が大事で、左右を反転させても情報は同じです。</li><li>正準相関分析は、二組の測定値をそれぞれ要約して相関を強くする方法です。独立で分散一の二科目を足した値が実技なら、一科目だけの相関はルート二分の一。両方を足せば同じ量なので相関一です。</li><li>八対二と二対八の二群は、割合の差が各列で零点六です。全体の列比率が半々なら、零点六の二乗を零点五で割って二列分足し、一点四四。対応分析はこうしたプロフィールの違いを可視化します。</li></ol></details>
+      <p class="film-file"><a href="media/other-multivariate.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとビーは二、ビーとシーは三、エーとシーは五だけ離れているとします。ゼロ、二、五に置けば、三つの距離を再現できます。地図を左右反転しても、距離は変わりません。</li><li>独立で分散一の二科目を足すと実技になるとします。一科目だけを使うと相関は、ルート二分の一です。両方を足せば、実技と同じ量になるので相関は一です。</li><li>度数表で、二つの群の回答の形を比べるときには、対応分析が使えます。これに対して、カテゴリを使って決まった結果を予測したいなら、目的が違うので数量化法などを考えます。</li></ol></details>
     </details>
 </section>
   <section id="markov">
@@ -323,12 +405,21 @@
     <h3>多段階の推移確率</h3>
     <p>時刻によらない推移確率 <span class="inline-math" data-tex="P_{ij}=P(X_{t+1}=j\mid X_t=i)">P_{ij}=P(X_{t+1}=j\mid X_t=i)</span> を、行に今日、列に明日、どちらも晴・雨の順で並べます。各行の和は1です。</p>
     <div class="equation" data-tex="P=\begin{pmatrix}0.8&amp;0.2\\0.3&amp;0.7\end{pmatrix}.">P=\begin{pmatrix}0.8&amp;0.2\\0.3&amp;0.7\end{pmatrix}.</div>
-    <p>明日が晴れなら 0.8 の後に 0.2、雨なら 0.2 の後に 0.7。この2通りが行列の積の第1行第2列です。</p>
+    <p>明日が晴れなら 0.8 の後に 0.2、雨なら 0.2 の後に 0.7。この2通りが行列の積の第1行第2列です。この補講では行・列の番号を1から数えるので、晴が1、雨が2です。</p>
     <div class="equation" data-tex="\begin{aligned}(P^2)_{12}&amp;=P_{11}P_{12}+P_{12}P_{22}\\&amp;=0.8\cdot0.2+0.2\cdot0.7\\&amp;=0.30.\end{aligned}">\begin{aligned}(P^2)_{12}&amp;=P_{11}P_{12}+P_{12}P_{22}\\&amp;=0.8\cdot0.2+0.2\cdot0.7\\&amp;=0.30.\end{aligned}</div>
     <h3>定常分布</h3>
     <p>雨の割合を <span class="inline-math" data-tex="r">r</span>、行ベクトルを <span class="inline-math" data-tex="\pi=(1-r,r)">\pi=(1-r,r)</span> とします。<span class="inline-math" data-tex="\pi P=\pi">\pi P=\pi</span> の雨の成分を解きます。</p>
     <div class="equation" data-tex="\begin{aligned}r&amp;=0.2(1-r)+0.7r\\&amp;=0.2+0.5r,\\ 0.5r&amp;=0.2,\qquad r=0.4.\end{aligned}">\begin{aligned}r&amp;=0.2(1-r)+0.7r\\&amp;=0.2+0.5r,\\ 0.5r&amp;=0.2,\qquad r=0.4.\end{aligned}</div>
-    <p>定常分布は <span class="inline-math" data-tex="(0.6,0.4)">(0.6,0.4)</span>。実際、<span class="inline-math" data-tex="t">t</span> 日後の雨の確率を <span class="inline-math" data-tex="r_t">r_t</span> として同じ式から定常値を引けば <span class="inline-math" data-tex="r_{t+1}-0.4=0.5(r_t-0.4)">r_{t+1}-0.4=0.5(r_t-0.4)</span>。ずれが毎日半分になるので、晴れからでも雨からでも近づきます。</p>
+    <p>定常分布は <span class="inline-math" data-tex="(0.6,0.4)">(0.6,0.4)</span>。初日からこの割合で晴・雨を選ぶと、どの日も雨の確率は0.4です。一方、初日が確実に晴れと分かっているとき、出発点は雨の確率0です。実際、<span class="inline-math" data-tex="t">t</span> 日後の雨の確率を <span class="inline-math" data-tex="r_t">r_t</span> として同じ式から定常値を引けば <span class="inline-math" data-tex="r_{t+1}-0.4=0.5(r_t-0.4)">r_{t+1}-0.4=0.5(r_t-0.4)</span>。ずれが毎日半分になるので、晴れからでも雨からでも近づきます。</p>
+    <p>定常分布を使って翌日の晴れ・雨を両方計算すると、次のとおり元の確率に戻ります。左の0.6・0.4が今日の状態の重み、掛ける0.8・0.3などが今日の各状態から明日への遷移確率です。</p>
+    <div class="equation" data-tex="\begin{aligned}
+    (\pi P)_{\text{晴}}&amp;=0.6(0.8)+0.4(0.3)=0.6,\\
+    (\pi P)_{\text{雨}}&amp;=0.6(0.2)+0.4(0.7)=0.4.
+    \end{aligned}">\begin{aligned}
+    (\pi P)_{\text{晴}}&amp;=0.6(0.8)+0.4(0.3)=0.6,\\
+    (\pi P)_{\text{雨}}&amp;=0.6(0.2)+0.4(0.7)=0.4.
+    \end{aligned}</div>
+    <p>翌日の確率が定常値に等しいことと、毎日同じ天気であることは別です。状態は移っても、その分布が変わらないという意味です。</p>
     <p>実際に晴れから始めると <span class="inline-math" data-tex="r_0=0">r_0=0</span>。ずれを <span class="inline-math" data-tex="t">t</span> 回半分にするので、</p>
     <div class="equation" data-tex="\begin{aligned}r_t-0.4&amp;=0.5^t(0-0.4),\\r_2&amp;=0.4(1-0.5^2)=0.30.\end{aligned}">\begin{aligned}r_t-0.4&amp;=0.5^t(0-0.4),\\r_2&amp;=0.4(1-0.5^2)=0.30.\end{aligned}</div>
     <p>途中の天気で分けた計算と一致します。<span class="inline-math" data-tex="t">t</span> を大きくすれば、初日の情報を含む <span class="inline-math" data-tex="0.5^t">0.5^t</span> は0に近づきます。</p>
@@ -345,16 +436,17 @@
     <p>時刻ごとに確率変数を並べたものが確率過程です。次の3例はいずれも0から始まり、重ならない時間区間での増分は独立です。変わるのは、時間の刻みと増分の分布です。</p>
     <p><strong>ランダムウォーク</strong>では毎回独立に等確率で <span class="inline-math" data-tex="U_i=+1,-1">U_i=+1,-1</span> のいずれかを進みます。<span class="inline-math" data-tex="n">n</span> 歩後の <span class="inline-math" data-tex="S_n=\sum_{i=1}^n U_i">S_n=\sum_{i=1}^n U_i</span> は、平均0、分散は独立性から <span class="inline-math" data-tex="n\cdot1=n">n\cdot1=n</span>。4歩で原点に戻るには右に2回なので、確率は <span class="inline-math" data-tex="\binom42/2^4=3/8">\binom42/2^4=3/8</span> です。</p>
     <p><strong>ポアソン過程</strong>では率 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> の到着を時刻 <span class="inline-math" data-tex="t">t</span> まで数えます。長さ <span class="inline-math" data-tex="h&gt;0">h&gt;0</span> の区間での増分は平均も分散も <span class="inline-math" data-tex="\lambda h">\lambda h</span> のポアソン分布。毎分2件なら、次の30秒で0件の確率は <span class="inline-math" data-tex="e^{-2\cdot0.5}=e^{-1}">e^{-2\cdot0.5}=e^{-1}</span>。これは次の到着まで30秒を超えて待つ確率でもあります。</p>
-    <p><strong>標準ブラウン運動</strong> <span class="inline-math" data-tex="B_t">B_t</span> は連続な経路をもち、<span class="inline-math" data-tex="B_{t+h}-B_t\sim N(0,h)">B_{t+h}-B_t\sim N(0,h)</span>。<span class="inline-math" data-tex="0\le s\le t">0\le s\le t</span> なら、<span class="inline-math" data-tex="B_t=B_s+(B_t-B_s)">B_t=B_s+(B_t-B_s)</span> の後半が <span class="inline-math" data-tex="B_s">B_s</span> と独立なので、</p>
+    <p><strong>標準ブラウン運動</strong> <span class="inline-math" data-tex="B_t">B_t</span> は連続な経路をもち、<span class="inline-math" data-tex="B_0=0">B_0=0</span>、<span class="inline-math" data-tex="B_{t+h}-B_t\sim N(0,h)">B_{t+h}-B_t\sim N(0,h)</span>。<span class="inline-math" data-tex="0\le s\le t">0\le s\le t</span> なら、<span class="inline-math" data-tex="B_t=B_s+(B_t-B_s)">B_t=B_s+(B_t-B_s)</span> の後半が <span class="inline-math" data-tex="B_s">B_s</span> と独立なので、</p>
     <div class="equation" data-tex="\operatorname{Cov}(B_s,B_t)=\operatorname{Var}(B_s)+0=s.">\operatorname{Cov}(B_s,B_t)=\operatorname{Var}(B_s)+0=s.</div>
     <p>時刻2と5での値の共分散は2。<strong>増分が独立でも、累積した値は独立とは限りません。</strong> この区別が、次の時系列で差を取る理由になります。</p>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="明後日の雨と長期の雨は違うの動画">
         <source src="media/markov.mp4" type="video/mp4">
+        <track kind="captions" src="media/markov.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/markov.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今日は晴れです。明日が晴れで明後日が雨になる枝は、零点八かける零点二。明日も明後日も雨の枝は、零点二かける零点七。足して三割です。</li><li>毎日の雨の確率をアールと置きます。翌日も同じなら、晴れから雨に変わる分と雨が続く分を足して同じ値。整理すると零点五掛けるアールが零点二なので、四割です。</li><li>最初が晴れなら、雨の確率は零、二割、三割と定常の四割に近づきます。ただし、晴れと雨が必ず交互なら、定常分布があっても毎日の確率は零と一を行き来し、収束しません。</li></ol></details>
+      <p class="film-file"><a href="media/markov.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今日が晴れで、二日後に雨になる経路を二つに分けます。明日が晴れなら、ゼロ点八掛けるゼロ点二。明日が雨なら、ゼロ点二掛けるゼロ点七。二つを足すと三割です。</li><li>雨の割合をアールとします。翌日の雨は、晴れから雨に変わる分と、雨が続く分です。合計が翌日も同じなら、式を整理して、雨の割合は四割になります。</li><li>最初が晴れなら、翌日の雨は二割、その次は三割。四割との差が半分ずつ縮みます。ただし、晴れと雨が必ず交互に来る場合など、定常分布があってもそこへ近づかない例もあります。</li></ol></details>
     </details>
 </section>
   <section id="time-series">
@@ -365,7 +457,7 @@
     <p><strong>弱定常</strong>とは平均が一定で分散が有限、自己共分散 <span class="inline-math" data-tex="\gamma_k=\operatorname{Cov}(X_t,X_{t-k})">\gamma_k=\operatorname{Cov}(X_t,X_{t-k})</span> が時点 <span class="inline-math" data-tex="t">t</span> でなくラグ（時間差）<span class="inline-math" data-tex="k">k</span> だけで決まること。<span class="inline-math" data-tex="k=0">k=0</span> とすれば分散も一定です。</p>
     <p>ランダムウォーク <span class="inline-math" data-tex="X_t=X_{t-1}+\varepsilon_t">X_t=X_{t-1}+\varepsilon_t</span> は、初期値0、独立な平均0、分散 <span class="inline-math" data-tex="\sigma^2&gt;0">\sigma^2&gt;0</span> の増分なら <span class="inline-math" data-tex="\operatorname{Var}(X_t)=t\sigma^2">\operatorname{Var}(X_t)=t\sigma^2</span>。水準は非定常ですが、1階の階差 <span class="inline-math" data-tex="\Delta X_t=X_t-X_{t-1}=\varepsilon_t">\Delta X_t=X_t-X_{t-1}=\varepsilon_t</span> は定常です。</p>
     <h3>自己相関と偏自己相関</h3>
-    <p>今度は過去の影響が半分ずつ残る、定常な自己回帰モデル AR(1) を考えます。ショック <span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> は過去と独立、平均0、分散3とします。</p>
+    <p>今度は過去の影響が半分ずつ残る、定常な自己回帰モデル AR(1) を考えます。ショック <span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> は過去と独立、平均0、分散3とします。定常状態を考えるので、時点 <span class="inline-math" data-tex="t">t</span> が違っても平均と分散は同じです。係数の絶対値が1未満なので、有限時点から始めるときも初期値の影響は減衰しますが、初日から定常とは限りません。</p>
     <div class="equation" data-tex="X_t=0.5X_{t-1}+\varepsilon_t.">X_t=0.5X_{t-1}+\varepsilon_t.</div>
     <p>両辺の分散を取ると共分散項は0。<span class="inline-math" data-tex="\gamma_0=0.25\gamma_0+3">\gamma_0=0.25\gamma_0+3</span> より <span class="inline-math" data-tex="\gamma_0=3/0.75=4">\gamma_0=3/0.75=4</span>。さらに <span class="inline-math" data-tex="k\ge1">k\ge1</span> で両辺と <span class="inline-math" data-tex="X_{t-k}">X_{t-k}</span> の共分散を取れば、</p>
     <div class="equation" data-tex="\begin{aligned}\gamma_k&amp;=\operatorname{Cov}(0.5X_{t-1}+\varepsilon_t,X_{t-k})\\&amp;=0.5\gamma_{k-1}+0.\end{aligned}">\begin{aligned}\gamma_k&amp;=\operatorname{Cov}(0.5X_{t-1}+\varepsilon_t,X_{t-k})\\&amp;=0.5\gamma_{k-1}+0.\end{aligned}</div>
@@ -379,7 +471,7 @@
       <p>今日、昨日、一昨日の値をそれぞれ平均0・分散1に標準化して <span class="inline-math" data-tex="A,B,C">A,B,C</span> とします。昨日と隣り合う2組の共分散はどちらも <span class="inline-math" data-tex="r=\rho_1">r=\rho_1</span> です。昨日から今日を予測する傾きは <span class="inline-math" data-tex="\operatorname{Cov}(A,B)/\operatorname{Var}(B)=r">\operatorname{Cov}(A,B)/\operatorname{Var}(B)=r</span>。一昨日を予測しても同じです。</p>
       <p>そこで <span class="inline-math" data-tex="U=A-rB">U=A-rB</span>、<span class="inline-math" data-tex="V=C-rB">V=C-rB</span> という残差を作ります。</p>
       <div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(U,V)&amp;=\rho_2-r\cdot r\\&amp;\quad-r\cdot r+r^2\cdot1\\&amp;=\rho_2-r^2,\\\operatorname{Var}(U)&amp;=1-2r\cdot r+r^2\\&amp;=1-r^2.\end{aligned}">\begin{aligned}\operatorname{Cov}(U,V)&amp;=\rho_2-r\cdot r\\&amp;\quad-r\cdot r+r^2\cdot1\\&amp;=\rho_2-r^2,\\\operatorname{Var}(U)&amp;=1-2r\cdot r+r^2\\&amp;=1-r^2.\end{aligned}</div>
-      <p><span class="inline-math" data-tex="V">V</span> の分散も同じです。<span class="inline-math" data-tex="|r|&lt;1">|r|&lt;1</span> なので標準偏差の積は <span class="inline-math" data-tex="1-r^2&gt;0">1-r^2&gt;0</span>。これで共分散を割ったのが上の式です。</p>
+      <p><span class="inline-math" data-tex="V">V</span> の分散も同じです。この計算ができるのは <span class="inline-math" data-tex="|r|&lt;1">|r|&lt;1</span> の場合です。そのとき標準偏差の積は <span class="inline-math" data-tex="1-r^2&gt;0">1-r^2&gt;0</span>。これで共分散を割ったのが上の式です。</p>
     </details>
     <h3>ARIMAモデルの次数</h3>
     <p>ARIMA<span class="inline-math" data-tex="(p,d,q)">(p,d,q)</span> は <span class="inline-math" data-tex="d">d</span> 回階差を取った系列 <span class="inline-math" data-tex="Y_t=\Delta^dX_t">Y_t=\Delta^dX_t</span> に、過去の値を <span class="inline-math" data-tex="p">p</span> 期使う自己回帰（AR）と過去のショックを <span class="inline-math" data-tex="q">q</span> 期使う移動平均（MA）を合わせます。<span class="inline-math" data-tex="c">c</span> は定数、<span class="inline-math" data-tex="\phi_i,\theta_j">\phi_i,\theta_j</span> は係数、<span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> は平均0で分散一定、時点間で無相関な白色雑音です。</p>
@@ -389,30 +481,63 @@
       <summary>確認：ランダムウォークと上の AR(1) はそれぞれ ARIMA の何型？</summary>
       <p>前者は1回の階差で白色雑音になるので (0, 1, 0)。後者は階差不要、直前の値が1つ入るので (1, 0, 0) です。今日が8なら、明日の条件付き平均は前者で8、後者で <span class="inline-math" data-tex="0.5\cdot8=4">0.5\cdot8=4</span> です。</p>
     </details>
+    <figure class="snapshot" id="forecast-after-eight">
+      <strong>同じ「今日8」から、予測はどこへ行く？</strong>
+      <svg viewBox="0 0 320 172" role="img" aria-label="横軸は何期先か、縦軸は予測の平均。ランダムウォークは8のまま。AR(1)は8から4、2、1、0.5へ下がる。線は予測の平均で、実現値ではない。">
+        <path d="M44 23V130H295" stroke="var(--muted)" fill="none"/>
+        <path d="M44 34H276M44 82H276" stroke="var(--line)" stroke-dasharray="3 4" fill="none"/>
+        <path d="M55 34H269" stroke="var(--green)" stroke-width="2.4" fill="none" stroke-dasharray="6 3"/>
+        <path d="M55 34L108.5 82L162 106L215.5 118L269 124" stroke="var(--blue)" stroke-width="2.4" fill="none"/>
+        <g fill="var(--blue)">
+          <circle cx="55" cy="34" r="3"/><circle cx="108.5" cy="82" r="3"/><circle cx="162" cy="106" r="3"/><circle cx="215.5" cy="118" r="3"/><circle cx="269" cy="124" r="3"/>
+        </g>
+        <g text-anchor="end"><text x="35" y="38">8</text><text x="35" y="86">4</text><text x="35" y="134">0</text></g>
+        <g text-anchor="middle"><text x="55" y="148">0</text><text x="108.5" y="148">1</text><text x="162" y="148">2</text><text x="215.5" y="148">3</text><text x="269" y="148">4</text></g>
+        <text x="8" y="15">平均</text><text x="130" y="27">ランダムウォーク</text>
+        <text x="150" y="79">AR(1)</text><text x="119" y="167">何期先か</text>
+      </svg>
+      <figcaption>点は予測の平均、横軸は先の期数 <span class="inline-math" data-tex="h">h</span>。実際の観測値がこの線をたどるわけではありません。破線はランダムウォークで常に8。実線はAR(1)で <span class="inline-math" data-tex="8(0.5)^h">8(0.5)^h</span>、例えば <span class="inline-math" data-tex="h=2">h=2</span> の点は <span class="inline-math" data-tex="8(0.5)^2=2">8(0.5)^2=2</span> です。どちらも将来のショックの平均0を入れて計算しています。</figcaption>
+    </figure>
     <h3>スペクトラムとペリオドグラム</h3>
     <p>自己共分散が絶対総和可能なとき、ラグごとの共分散を周波数ごとにまとめたものがスペクトル密度です。角周波数 <span class="inline-math" data-tex="\omega">\omega</span> は1観測間隔あたりのラジアン。<span class="inline-math" data-tex="-\pi\le\omega\le\pi">-\pi\le\omega\le\pi</span> とすると、</p>
     <div class="equation" data-tex="f(\omega)=\frac{\gamma_0+2\sum_{k=1}^\infty\gamma_k\cos(k\omega)}{2\pi}.">f(\omega)=\frac{\gamma_0+2\sum_{k=1}^\infty\gamma_k\cos(k\omega)}{2\pi}.</div>
     <p>全区間で積分すると、余弦項の積分は0なので分散 <span class="inline-math" data-tex="\gamma_0">\gamma_0</span> が残ります。<span class="inline-math" data-tex="\omega\ne0">\omega\ne0</span> の山は約 <span class="inline-math" data-tex="2\pi/|\omega|">2\pi/|\omega|</span> 期ごとの変動を表します。</p>
+    <p>ここで級数と積分を交換できるのは、<span class="inline-math" data-tex="|\cos(k\omega)|\le1">|\cos(k\omega)|\le1</span> なので各項の絶対値を <span class="inline-math" data-tex="2|\gamma_k|">2|\gamma_k|</span> で抑えられ、その和が有限という仮定があるからです。各項を先に積分することで、分散以外の項が0になる理由を追えます。</p>
     <p>正の整数 <span class="inline-math" data-tex="k">k</span> なら <span class="inline-math" data-tex="\int_{-\pi}^{\pi}\cos(k\omega)\,d\omega=[\sin(k\omega)/k]_{-\pi}^{\pi}=0">\int_{-\pi}^{\pi}\cos(k\omega)\,d\omega=[\sin(k\omega)/k]_{-\pi}^{\pi}=0</span>。定数項の積分だけが <span class="inline-math" data-tex="2\pi\cdot\gamma_0/(2\pi)=\gamma_0">2\pi\cdot\gamma_0/(2\pi)=\gamma_0</span> になります。</p>
-    <p>観測値 <span class="inline-math" data-tex="x_1,\ldots,x_n">x_1,\ldots,x_n</span> の平均を引いた値を <span class="inline-math" data-tex="z_t">z_t</span> とし、<span class="inline-math" data-tex="i^2=-1">i^2=-1</span> とします。データから周波数の強さを測る<strong>ペリオドグラム</strong>（ピリオドグラム）の一つの規約は、</p>
+    <p>観測値 <span class="inline-math" data-tex="x_1,\ldots,x_n">x_1,\ldots,x_n</span> の平均を引いた値を <span class="inline-math" data-tex="z_t">z_t</span> とし、<span class="inline-math" data-tex="i^2=-1">i^2=-1</span> とします。データから周波数の強さを測る<strong>ペリオドグラム</strong>（ピリオドグラム）を <span class="inline-math" data-tex="I(\omega)">I(\omega)</span> と書き、ここでは次の正規化を使います。</p>
     <div class="equation" data-tex="I(\omega)=\frac{1}{2\pi n}\left|\sum_{t=1}^n z_t e^{-it\omega}\right|^2.">I(\omega)=\frac{1}{2\pi n}\left|\sum_{t=1}^n z_t e^{-it\omega}\right|^2.</div>
     <p>例として <span class="inline-math" data-tex="z=(1,-1,1,-1)">z=(1,-1,1,-1)</span>。<span class="inline-math" data-tex="\omega=\pi">\omega=\pi</span> では <span class="inline-math" data-tex="e^{-it\pi}=(-1)^t">e^{-it\pi}=(-1)^t</span> なので、和は <span class="inline-math" data-tex="-1-1-1-1=-4">-1-1-1-1=-4</span>。<span class="inline-math" data-tex="I(\pi)=16/(8\pi)=2/\pi">I(\pi)=16/(8\pi)=2/\pi</span> と大きく、周期は2です。単一の標本では山の高さがばらつくので、隣接周波数を平均して推定することもあります。</p>
     <h3>状態空間モデルとカルマンフィルタ</h3>
     <p>機器の真の温度 <span class="inline-math" data-tex="s_t">s_t</span> はゆっくり変わり、読み値 <span class="inline-math" data-tex="X_t">X_t</span> には測定誤差も入るとします。変化のショックを <span class="inline-math" data-tex="u_t">u_t</span>、測定誤差を <span class="inline-math" data-tex="v_t">v_t</span> とすると、</p>
     <div class="equation" data-tex="\begin{aligned}s_t&amp;=s_{t-1}+u_t &amp;&amp;\text{(状態)}\\ X_t&amp;=s_t+v_t &amp;&amp;\text{(観測)}.\end{aligned}">\begin{aligned}s_t&amp;=s_{t-1}+u_t &amp;&amp;\text{(状態)}\\ X_t&amp;=s_t+v_t &amp;&amp;\text{(観測)}.\end{aligned}</div>
-    <p>独立な平均0の正規雑音と、それらと独立な正規初期状態を仮定します。カルマンフィルタでは、今回の観測前に予測した状態平均 <span class="inline-math" data-tex="m">m</span> と観測 <span class="inline-math" data-tex="X_t">X_t</span> を、予測誤差分散 <span class="inline-math" data-tex="P">P</span> と測定誤差分散 <span class="inline-math" data-tex="R">R</span> に応じて組み合わせます。観測に置く重みは <span class="inline-math" data-tex="P/(P+R)">P/(P+R)</span>。<span class="inline-math" data-tex="m=20">m=20</span>、<span class="inline-math" data-tex="X_t=25">X_t=25</span>、<span class="inline-math" data-tex="P=1">P=1</span>、<span class="inline-math" data-tex="R=4">R=4</span> なら、</p>
+    <p>独立な平均0の正規雑音と、それらと独立な正規初期状態を仮定します。カルマンフィルタでは、今回の観測前に予測した状態平均 <span class="inline-math" data-tex="m">m</span> と観測 <span class="inline-math" data-tex="X_t">X_t</span> を、予測誤差分散 <span class="inline-math" data-tex="P">P</span> と測定誤差分散 <span class="inline-math" data-tex="R">R</span> に応じて組み合わせます。観測値・状態の単位が℃なら、どちらの分散も ℃²、重みには単位がありません。観測に置く重みは <span class="inline-math" data-tex="P/(P+R)">P/(P+R)</span>。<span class="inline-math" data-tex="m=20">m=20</span>、<span class="inline-math" data-tex="X_t=25">X_t=25</span>、<span class="inline-math" data-tex="P=1">P=1</span>、<span class="inline-math" data-tex="R=4">R=4</span> なら、</p>
     <div class="equation" data-tex="20+\frac{1}{1+4}(25-20)=21.">20+\frac{1}{1+4}(25-20)=21.</div>
     <p>測定が不正確なので、読み値の25まで動かさず、予測からのずれの1/5だけ修正します。</p>
-    <details>
+    <details id="kalman-gain-calculation">
       <summary>カルマンゲインの導出</summary>
       <p>観測前の情報を固定し、重み <span class="inline-math" data-tex="w">w</span> で <span class="inline-math" data-tex="\widehat s_t=m+w(X_t-m)">\widehat s_t=m+w(X_t-m)</span> と補正します。<span class="inline-math" data-tex="X_t=s_t+v_t">X_t=s_t+v_t</span> を入れると</p>
       <div class="equation" data-tex="\widehat s_t-s_t=(1-w)(m-s_t)+wv_t.">\widehat s_t-s_t=(1-w)(m-s_t)+wv_t.</div>
       <p>予測誤差 <span class="inline-math" data-tex="m-s_t">m-s_t</span> と測定誤差 <span class="inline-math" data-tex="v_t">v_t</span> はともに平均0で独立。分散はそれぞれ <span class="inline-math" data-tex="P,R">P,R</span> なので、平均二乗誤差 <span class="inline-math" data-tex="L">L</span> とその微分は</p>
       <div class="equation" data-tex="\begin{aligned}L(w)&amp;=(1-w)^2P+w^2R,\\L&#x27;(w)&amp;=-2(1-w)P+2wR\\&amp;=2\{(P+R)w-P\}.\end{aligned}">\begin{aligned}L(w)&amp;=(1-w)^2P+w^2R,\\L&#x27;(w)&amp;=-2(1-w)P+2wR\\&amp;=2\{(P+R)w-P\}.\end{aligned}</div>
       <p><span class="inline-math" data-tex="P+R&gt;0">P+R&gt;0</span> なら傾きが負から正に変わる <span class="inline-math" data-tex="w=P/(P+R)">w=P/(P+R)</span> が最小点です。<span class="inline-math" data-tex="R">R</span> だけを大きくすると、観測への重みは小さくなります。</p>
+      <p>最小のときに残る分散も計算できます。更新後の誤差分散を <span class="inline-math" data-tex="P_{\mathrm{post}}">P_{\mathrm{post}}</span> とし、<span class="inline-math" data-tex="w=P/(P+R)">w=P/(P+R)</span> を二乗誤差に代入します。</p>
+      <div class="equation" data-tex="\begin{aligned}
+      P_{\mathrm{post}}
+       &amp;=\left(\frac{R}{P+R}\right)^2 P
+        +\left(\frac{P}{P+R}\right)^2 R\\
+       &amp;=\frac{PR(R+P)}{(P+R)^2}
+        =\frac{PR}{P+R}.
+      \end{aligned}">\begin{aligned}
+      P_{\mathrm{post}}
+       &amp;=\left(\frac{R}{P+R}\right)^2 P
+        +\left(\frac{P}{P+R}\right)^2 R\\
+       &amp;=\frac{PR(R+P)}{(P+R)^2}
+        =\frac{PR}{P+R}.
+      \end{aligned}</div>
+      <p>例では <span class="inline-math" data-tex="P=1,R=4">P=1,R=4</span> なので <span class="inline-math" data-tex="P_{\mathrm{post}}=4/5=0.8">P_{\mathrm{post}}=4/5=0.8</span> ℃²。さらに次期を予測するときは、独立な状態変化の雑音の分散をこの0.8に足します。<strong>今回の観測で減った不確実さ</strong>と、<strong>次期までの変化で増える不確実さ</strong>を分けています。</p>
     </details>
     <h3>残差の系列相関とダービン–ワトソン比</h3>
-    <p>時系列順の回帰残差を <span class="inline-math" data-tex="e_t">e_t</span> とします。隣り合う残差が同じ向きなら差は小さく、逆向きなら大きくなります。これを測るのが<strong>ダービン・ワトソン比（DW比）</strong>です。</p>
+    <p>時系列順の <span class="inline-math" data-tex="n">n</span> 個の回帰残差を <span class="inline-math" data-tex="e_1,\ldots,e_n">e_1,\ldots,e_n</span> とします。隣り合う残差が同じ向きなら差は小さく、逆向きなら大きくなります。これを測るのが<strong>ダービン・ワトソン比（DW比）</strong>です。</p>
     <div class="equation" data-tex="D=\frac{\sum_{t=2}^n(e_t-e_{t-1})^2}{\sum_{t=1}^n e_t^2}.">D=\frac{\sum_{t=2}^n(e_t-e_{t-1})^2}{\sum_{t=1}^n e_t^2}.</div>
     <p>残差がすべて0の場合は定義できません。分子を展開し、両端の二乗が全体に比べ小さいとみなすと、ラグ1の標本自己相関 <span class="inline-math" data-tex="\hat\rho_1">\hat\rho_1</span> を使い <span class="inline-math" data-tex="D\approx2(1-\hat\rho_1)">D\approx2(1-\hat\rho_1)</span>。2より小さければ正、大きければ負の系列相関を疑います。これは一律の棄却基準ではなく、目的変数のラグを説明変数に含む回帰にも通常のDW検定をそのまま使えません。</p>
     <details>
@@ -424,18 +549,20 @@
     <details class="review">
       <summary>確認：残差が (1, 1, −1, −1) なら、DW比は正確にいくつ？</summary>
       <p>隣り合う差は 0、−2、0。分子は <span class="inline-math" data-tex="0^2+(-2)^2+0^2=4">0^2+(-2)^2+0^2=4</span>、分母は <span class="inline-math" data-tex="1+1+1+1=4">1+1+1+1=4</span> なので、<span class="inline-math" data-tex="D=1">D=1</span>。4点しかないので、両端を無視した近似より定義で計算するのが確実です。</p>
+      <p>近似も照合できます。この例は <span class="inline-math" data-tex="S=4">S=4</span>、隣同士の積の和 <span class="inline-math" data-tex="T=1-1+1=1">T=1-1+1=1</span> なので <span class="inline-math" data-tex="2(1-T/S)=2(1-1/4)=1.5">2(1-T/S)=2(1-1/4)=1.5</span>。有限標本での補正は <span class="inline-math" data-tex="(e_1^2+e_n^2)/S=(1+1)/4=0.5">(e_1^2+e_n^2)/S=(1+1)/4=0.5</span>。引き戻して <span class="inline-math" data-tex="1.5-0.5=1">1.5-0.5=1</span> となります。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="昨日を知れば、一昨日は要らない？の動画">
         <source src="media/time-series.mp4" type="video/mp4">
+        <track kind="captions" src="media/time-series.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>昨日の値が半分残る自己回帰を考えます。一日離れた相関は零点五、二日離れた相関は零点五を二度掛けて零点二五です。</li><li>今日と一昨日に共通する、昨日からの線形な影響を両方から取り除きます。残差の共分散は零点二五引く零点五の二乗で、ゼロ。昨日を知れば、一昨日は線形予測を改善しません。</li><li>明日のショックの平均はゼロです。係数が半分のモデルなら八の半分で四、ランダムウォークなら八のまま。ランダムウォークの階差はショックだけなので、エーアールアイエムエーではゼロ、一、ゼロです。</li></ol></details>
+      <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一つ前の値が半分残る定常な自己回帰を考えます。一期離れた自己相関はゼロ点五、二期離れているなら、半分を二回掛けてゼロ点二五です。</li><li>今と二期前の両方にある、一期前からの線形の影響を除きます。残差の共分散は、ゼロ点二五からゼロ点五の二乗を引いてゼロ。間の値を知っていれば、二期前の値は線形予測を改善しません。</li><li>今の値が八なら、係数が半分の自己回帰で次の予測は四です。ランダムウォークなら、次のショックの平均はゼロなので、予測は八のままです。</li></ol></details>
     </details>
 </section>
   <footer>
-    <nav class="lesson-next" aria-label="前後の章"><a href="../regression/">前へ：回帰と実験計画</a><a href="../survey/">次へ：標本調査とデータ分析</a></nav>
+    <nav class="lesson-next" aria-label="学習順"><a href="../survey/">次へ：標本調査とデータ分析</a></nav>
     <p><a href="../../grade-1/foundations/#coverage">公式範囲との対応表</a></p>
   </footer>
 </main>

@@ -1,0 +1,42 @@
+.section-question {
+  margin-block: .9rem 1.2rem;
+  border-inline-start: .22rem solid var(--green);
+  padding: .4rem .7rem;
+  background: var(--wash);
+}
+.specialty-figure {
+  width: min(100%, 32rem);
+  margin: 1.2rem auto;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+}
+.specialty-figure svg:not(.katex svg) { margin: 0; }
+.specialty-figure svg:not(.katex svg) text { font-size: 14px; }
+.specialty-figure figcaption { margin: .55rem 0 0; }
+.specialty-figure :is(.plot-primary, .plot-secondary, .plot-muted, .plot-axis, .plot-cross) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.specialty-figure .plot-primary { stroke: var(--blue); stroke-width: 2.2; }
+.specialty-figure .plot-secondary { stroke: var(--red); stroke-width: 1.9; stroke-dasharray: 5 3; }
+.specialty-figure .plot-muted { stroke: var(--muted); stroke-width: 1; }
+.specialty-figure .plot-axis { stroke: var(--ink); stroke-width: 1; }
+.specialty-figure .plot-cross { stroke: var(--red); stroke-width: 1.9; }
+.specialty-figure .plot-ellipse { fill: var(--wash); stroke: var(--muted); }
+.specialty-figure .plot-dot { fill: var(--blue); }
+.specialty-table { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
+.specialty-table caption { text-align: left; color: var(--muted); padding-block-end: .35rem; }
+.specialty-table .inline-math { white-space: nowrap; }
+.specialty-list { padding-inline-start: 1.2rem; }
+.specialty-list li { margin-block: .45rem; }
+.specialty-check > summary { color: var(--blue); }
+.specialty-sources { margin-block: 1.25rem; font-size: .91rem; }
+.specialty-table:focus-visible, .specialty-check summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (max-width: 440px) {
+  .specialty-figure { padding: .35rem; }
+  .specialty-figure svg:not(.katex svg) text { font-size: 15px; }
+}

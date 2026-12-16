@@ -7,120 +7,589 @@
 <link rel="stylesheet" href="../../../assets/lesson.css">
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+<link rel="stylesheet" href="../specialty.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第9章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第9章　医薬生物学</h1><p class="lead">架空データを使って、研究の設計から効果の比較、生存時間、検査の評価までをたどる。医療上の判断ではなく統計の演習を目的とする。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">研究デザイン：介入研究と観察研究</a></li><li><a href="#allocation">無作為抽出・無作為割付・盲検化</a></li><li><a href="#effect-design">処置効果・代替評価項目・標本サイズ</a></li><li><a href="#effect-measures">効果指標：リスク差・リスク比・オッズ比・ハザード比</a></li><li><a href="#categorical">カテゴリデータの解析</a></li><li><a href="#ranks-pairs">ノンパラメトリック検定と対応のあるデータ</a></li><li><a href="#confounding">層別解析と標準化</a></li><li><a href="#survival">生存時間解析と繰り返し測定</a></li><li><a href="#diagnostics">検査の感度・特異度とROC曲線</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第9章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第9章　医薬生物学</h1><p class="lead">同じ架空データでも、対象をどう集め、何を分母にするかで答えは変わります。研究の設計から効果の比較、生存時間、検査の評価までを、表と小さな計算でつなぎます。医療判断ではなく統計の演習です。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">研究デザイン：介入研究と観察研究</a></li><li><a href="#allocation">無作為抽出・無作為割付・盲検化</a></li><li><a href="#effect-design">処置効果・代替評価項目・標本サイズ</a></li><li><a href="#effect-measures">効果指標：リスク差・リスク比・オッズ比・ハザード比</a></li><li><a href="#categorical">カテゴリデータの解析</a></li><li><a href="#ranks-pairs">ノンパラメトリック検定と対応のあるデータ</a></li><li><a href="#confounding">層別解析と標準化</a></li><li><a href="#survival">生存時間解析と繰り返し測定</a></li><li><a href="#diagnostics">検査の感度・特異度とROC曲線</a></li></ol></details>
 <section id="design" data-topic="design"><h2>9.1　研究デザイン：介入研究と観察研究</h2><p class="topic-keywords">介入研究、観察研究、コホート研究、ケース・コントロール研究（症例対照研究）、臨床試験</p>
-<p>研究者が処置を割り付けるのが介入研究で、臨床試験はその一種。観察研究では割付を行わない。コホート研究は対象集団で曝露の有無を区別し、転帰を比較する。過去の記録を用いる場合も、曝露から転帰への順序は保つ。</p><p>架空のコホートで、曝露あり100人中20人、なし100人中10人に事象が起きた。累積リスクはそれぞれ <span class="inline-math" data-tex="20/100=0.20">20/100=0.20</span>、<span class="inline-math" data-tex="10/100=0.10">10/100=0.10</span> で、リスク比は <span class="inline-math" data-tex="0.20/0.10=2">0.20/0.10=2</span>。症例対照研究では逆に転帰を起点に対象を選び、過去の曝露を比較する。たとえば症例30人中20人、対照60人中30人に曝露があれば、曝露オッズ比は <span class="inline-math" data-tex="(20/10)/(30/30)=2">(20/10)/(30/30)=2</span>。選んだ人数比は母集団の事象リスクではない。</p>
+<p class="section-question">曝露の有無から人を追った研究と、事象が起きた人を先に集めた研究では、同じ指標を計算できるでしょうか。</p>
+<h3>介入研究とコホート研究</h3>
+<p>処置を研究者が割り付けるのが介入研究で、臨床試験はその一種です。観察研究では研究者が曝露を決めません。コホート研究は母集団や対象者を先に定め、曝露の有無ごとに転帰（追跡中に起きた結果）を比較します。過去の記録を使う後ろ向きコホートでも、基準時点の曝露から、その後の転帰へという順序は同じです。</p>
+<div class="specialty-table" tabindex="0"><table><caption>架空のコホート：各群100人を同じ期間追跡</caption><thead><tr><th scope="col">曝露</th><th scope="col">事象あり</th><th scope="col">事象なし</th><th scope="col">計</th></tr></thead><tbody><tr><th scope="row">A：あり</th><td>20</td><td>80</td><td>100</td></tr><tr><th scope="row">B：なし</th><td>10</td><td>90</td><td>100</td></tr></tbody></table></div>
+<p>群を <span class="inline-math" data-tex="g\in\{A,B\}">g\in\{A,B\}</span> とし、追跡を始めた人数を <span class="inline-math" data-tex="N_g">N_g</span>、同じ追跡期間中の事象数を <span class="inline-math" data-tex="D_g">D_g</span> と書きます。全員の転帰が確認できたこのコホートでは、累積リスクは <span class="inline-math" data-tex="p_g=D_g/N_g">p_g=D_g/N_g</span> です。B群のリスクが正なら、A群をB群と比べるリスク比は <span class="inline-math" data-tex="p_A/p_B">p_A/p_B</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ p_A&amp;=D_A/N_A=20/100=0.20,\\
+ p_B&amp;=D_B/N_B=10/100=0.10,\\
+ \mathrm{RR}&amp;=p_A/p_B=0.20/0.10=2.
+ \end{aligned}">\begin{aligned}
+ p_A&amp;=D_A/N_A=20/100=0.20,\\
+ p_B&amp;=D_B/N_B=10/100=0.10,\\
+ \mathrm{RR}&amp;=p_A/p_B=0.20/0.10=2.
+ \end{aligned}</div>
+<p>もともとの曝露が無作為に決まっていなければ、この差が曝露の因果効果とはまだ言えません。</p>
+<h3>症例対照研究の標本とオッズ比</h3>
+<p>症例対照研究は事象を経験した人（症例）とそうでない人（対照）を先に選び、曝露の割合を比べます。上の表から、説明用に症例全員と非症例のちょうど半数ずつを選んだとします。非症例の選択は曝露によらず行い、この例では各曝露群で同じ半分になったものとします。</p>
+<div class="specialty-table" tabindex="0"><table><caption>上のコホートから転帰に基づいて選んだ架空の標本</caption><thead><tr><th scope="col">曝露</th><th scope="col">症例</th><th scope="col">対照</th></tr></thead><tbody><tr><th scope="row">あり</th><td>20</td><td>40</td></tr><tr><th scope="row">なし</th><td>10</td><td>45</td></tr></tbody></table></div>
+<p>標本内で曝露Aの症例割合を計算すると、分母はその標本に入った曝露Aの全員なので、<span class="inline-math" data-tex="20/(20+40)=20/60=1/3">20/(20+40)=20/60=1/3</span> です。元の20%とは異なり、対照を何人選ぶかで変わるため、母集団のリスクとは読めません。</p>
+<p>一方、オッズは <span class="inline-math" data-tex="p/(1-p)">p/(1-p)</span>、つまり「該当する人数／該当しない人数」です。症例の中での曝露オッズを求めると <span class="inline-math" data-tex="20/10">20/10</span>、対照の中での曝露オッズは <span class="inline-math" data-tex="40/45">40/45</span>。症例側を分子とする曝露オッズ比は、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \mathrm{OR}
+ &amp;=\frac{\text{症例の曝露オッズ}}
+         {\text{対照の曝露オッズ}}\\
+ &amp;=\frac{20/10}{40/45}\\
+ &amp;=\frac{20}{10}\frac{45}{40}
+ =\frac{20}{10}\frac{90}{80}=2.25.
+ \end{aligned}">\begin{aligned}
+ \mathrm{OR}
+ &amp;=\frac{\text{症例の曝露オッズ}}
+         {\text{対照の曝露オッズ}}\\
+ &amp;=\frac{20/10}{40/45}\\
+ &amp;=\frac{20}{10}\frac{45}{40}
+ =\frac{20}{10}\frac{90}{80}=2.25.
+ \end{aligned}</div>
+<p>対照の人数を両曝露群で同じ比率 <span class="inline-math" data-tex="1/2">1/2</span> にすると、対照の曝露オッズ <span class="inline-math" data-tex="(80/2)/(90/2)=80/90">(80/2)/(90/2)=80/90</span> の中で <span class="inline-math" data-tex="1/2">1/2</span> が消えます。また、元のコホートで群A・Bの<strong>転帰</strong>オッズを比べても、<span class="inline-math" data-tex="(20/80)/(10/90)=20\cdot90/(80\cdot10)=2.25">(20/80)/(10/90)=20\cdot90/(80\cdot10)=2.25</span> です。比を分数から積へ直すと同じ四つの数が残ります。等しい比率は説明例の設定で、実際に元の集団の関連を反映するかは症例・対照の選び方に依存します。リスク比の2とは別です。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="研究デザイン：対象者をどう選び、何を調べるかの動画">
         <source src="media/design.mp4" type="video/mp4">
+        <track kind="captions" src="media/design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>臨床試験のように研究者が処置を決めるのが介入研究です。観察研究では、研究者は曝露を割り付けません。</li><li>曝露のある百人で二十件、ない百人で十件なら、リスクは二割と一割、その比は二です。</li><li>症例対照研究では転帰をもとに対象を選びます。症例と対照の人数比から、母集団の発生リスクは直接求められません。</li></ol></details>
+      <p class="film-file"><a href="media/design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>研究者が、誰にどの処置を行うか決めるなら、介入研究です。観察研究では、要因にさらされたかどうかを記録しますが、研究者がそれを割り付けるわけではありません。</li><li>コホート研究では、要因にさらされた人と、そうでない人を追い、その後に何が起きたか比べます。この例のリスクは、百人中二十件と百人中十件。比は二です。</li><li>症例対照研究では反対に、事象が起きた人と起きなかった人を先に選び、過去の曝露を比べます。この選び方では、二つのグループの人数比から、母集団のリスクは直接求められません。</li></ol></details>
     </details>
 </section>
 
 <section id="allocation" data-topic="allocation"><h2>9.2　無作為抽出・無作為割付・盲検化</h2>
     <p class="topic-keywords">基本の説明：<a href="../applied-common/#research-design">無作為抽出と無作為割付の違い</a>。</p><p class="topic-keywords">無作為抽出、無作為割り付け、盲検化、ダブルブラインド（二重盲検）、プラセボ対照</p>
-<p>臨床試験では、どんな人が研究に参加したかと、参加者をどう群に分けたかを区別して確かめる。割付前に次の群が分からないようにすることと、割付後の盲検化は別である。</p><p>4人中2人を処置群へ等確率で割り付けると、割付は <span class="inline-math" data-tex="\binom{4}{2}=6">\binom{4}{2}=6</span> 通り。特定の1人が処置群となるのは同伴者3通りなので、確率は <span class="inline-math" data-tex="3/6=1/2">3/6=1/2</span>。ただし小標本では背景が偶然偏ることはある。ダブルブラインドでは、たとえば参加者と評価者が割付を知らない。外見が同じプラセボ対照では期待や評価の影響を揃えやすくなる。</p>
+<p class="section-question">「選んだ人が集団を代表するか」「群を公平に比べられるか」「評価に先入観が入るか」は別々の問題です。</p>
+<h3>抽出・割付の無作為化</h3>
+<ul class="specialty-list">
+  <li><strong>無作為抽出：</strong>誰を集団から研究に入れるかを無作為に決めます。参加を拒んだ人が偏れば、抽出後の代表性に影響し得ます。</li>
+  <li><strong>無作為割付：</strong>参加者をどの群に入れるかを無作為に決めます。背景因子と処置の系統的な結び付きを防ぎますが、小標本では偶然の偏りが残ります。</li>
+</ul>
+<p><span class="inline-math" data-tex="n">n</span> 人のうち <span class="inline-math" data-tex="r">r</span> 人を順序を区別せず処置群に入れると、割付は <span class="inline-math" data-tex="\binom nr=n!/\{r!(n-r)!\}">\binom nr=n!/\{r!(n-r)!\}</span> 通りです。どの組も等確率なら、指定した1人を含む割付の数は <span class="inline-math" data-tex="\binom{n-1}{r-1}">\binom{n-1}{r-1}</span> 通り。残りの <span class="inline-math" data-tex="n-1">n-1</span> 人から <span class="inline-math" data-tex="r-1">r-1</span> 人を選ぶためです。<span class="inline-math" data-tex="n=4,r=2">n=4,r=2</span> の場合は、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;\text{全ての割付}=\binom42=\frac{4\cdot3}{2\cdot1}=6,\\
+ &amp;\text{その人を含む割付}=\binom31=3,\\
+ &amp;P(\text{その人が処置群})=3/6=1/2.
+ \end{aligned}">\begin{aligned}
+ &amp;\text{全ての割付}=\binom42=\frac{4\cdot3}{2\cdot1}=6,\\
+ &amp;\text{その人を含む割付}=\binom31=3,\\
+ &amp;P(\text{その人が処置群})=3/6=1/2.
+ \end{aligned}</div>
+<p>この計算の分母は可能な<strong>割付</strong>の数であり、対象集団からの抽出の数ではありません。</p>
+<h3>割付の隠蔽・盲検化・対照</h3>
+<p><strong>割付の隠蔽</strong>では、登録を決める時点で次の割付先を見えなくし、群を見越した登録を防ぎます。<strong>盲検化</strong>では割付後に、参加者・処置者・評価者などのうち誰が割付を知らないかを定め、期待による行動や評価の違いを抑えます。「二重盲検」だけで済ませず、隠した相手を明記します。外見などが同じプラセボ対照は、設定が適切な場合に期待や評価の条件をそろえる一つの方法です。</p>
+<details class="specialty-check"><summary>確認：希望者だけを集め、その後で無作為に割り付けたら？</summary><p>無作為割付はしていますが、無作為抽出はしていません。参加者内の群比較と、結果が希望者以外にも当てはまるかを分けます。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="データ収集：抽出・割付・盲検化の動画">
         <source src="media/allocation.mp4" type="video/mp4">
+        <track kind="captions" src="media/allocation.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/allocation.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>抽出は研究への入口を、割付は入った後の群を決めます。別々の無作為化です。</li><li>四人のうち二人を処置群にします。ある一人の相方は三通りです。全六通りのうち三通りなので、割り付く確率は二分の一です。</li><li>観察や評価の偏りを減らすため、参加者や評価者にどちらの群か知らせない設計があります。誰を盲検化したかを明記します。</li></ol></details>
+      <p class="film-file"><a href="media/allocation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>抽出は、研究に誰を入れるかを決めます。割付は、入った人をどの群に分けるかを決めます。どちらも無作為に行えますが、決めていることが違います。</li><li>四人のうち、二人を処置群に入れます。組み合わせは全部で六通り。そのうち、着目した一人が含まれるのは、もう一人の選び方が三通り。ですから処置群に入る確率は、二分の一です。</li><li>どちらの群か知っていると、報告や評価が変わることがあります。そこで、参加者や評価者に割付を知らせない設計を使います。誰に知らせなかったのかも確認します。</li></ol></details>
     </details>
 </section>
 
 <section id="effect-design" data-topic="effect-design"><h2>9.3　処置効果・代替評価項目・標本サイズ</h2><p class="topic-keywords">効果の大きさ、サロゲートエンドポイント、サンプルサイズ設計</p>
-<p>何を測り、どの程度の差なら意味があるかを先に決める。代替（サロゲート）エンドポイントは本当に知りたい転帰の代わりに測る指標。両者が相関するだけでは、処置によって代替指標が変わったときに本来の転帰も改善するとは限らない。</p><p>独立な2群が等人数、個人の標準偏差が <span class="inline-math" data-tex="\sigma=10">\sigma=10</span>、検出したい平均差が <span class="inline-math" data-tex="\Delta=5">\Delta=5</span> とする。各群 <span class="inline-math" data-tex="n">n</span> 人なら平均差の標準誤差は <span class="inline-math" data-tex="\sqrt{\sigma^2/n+\sigma^2/n}=\sigma\sqrt{2/n}">\sqrt{\sigma^2/n+\sigma^2/n}=\sigma\sqrt{2/n}</span>。正規近似で両側5%、検出力80%とすると、信号対標準誤差が少なくとも <span class="inline-math" data-tex="1.96+0.84">1.96+0.84</span> となる目安を使い、<span class="inline-math" data-tex="n\approx 2(10/5)^2(1.96+0.84)^2=62.72">n\approx 2(10/5)^2(1.96+0.84)^2=62.72</span>。切り上げて各群63人。脱落や群内相関がある場合は別に調整する。</p>
+<p class="section-question">差が「有意だったか」の前に、どの差を、何人で検出したいかを決めます。</p>
+<h3>評価項目と検出したい差</h3>
+<p>事前に、測る変数と時点、比較の対象、意味があると考える差を定めます。代替（サロゲート）エンドポイントは、本来知りたい転帰の代わりに測る指標です。同じ集団で代替指標と転帰が相関していても、処置による代替指標の変化が本来の転帰の変化を正しく反映するとは限りません。</p>
+<h3>標本サイズ式：有意水準と検出力の境界</h3>
+<p>個人の応答が正規分布に従い、観測は各群の中でも群間でも独立とします。群A・Bはどちらも <span class="inline-math" data-tex="n">n</span> 人で、個人の既知の標準偏差 <span class="inline-math" data-tex="\sigma=10">\sigma=10</span> を共有します。群の母平均を <span class="inline-math" data-tex="\mu_A,\mu_B">\mu_A,\mu_B</span>、差を <span class="inline-math" data-tex="\Delta=\mu_A-\mu_B">\Delta=\mu_A-\mu_B</span> とし、検出したい差を <span class="inline-math" data-tex="+5">+5</span> に置きます。標本平均を <span class="inline-math" data-tex="\bar Y_A,\bar Y_B">\bar Y_A,\bar Y_B</span>、その差を <span class="inline-math" data-tex="D=\bar Y_A-\bar Y_B">D=\bar Y_A-\bar Y_B</span> とします。</p>
+<p>群平均は各 <span class="inline-math" data-tex="n">n</span> 人の和を <span class="inline-math" data-tex="n">n</span> で割るため、どちらも分散は <span class="inline-math" data-tex="n\sigma^2/n^2=\sigma^2/n">n\sigma^2/n^2=\sigma^2/n</span>。群間の共分散は0なので、引き算でも分散は足します。<span class="inline-math" data-tex="D">D</span> の標準誤差を <span class="inline-math" data-tex="s">s</span> と書けば、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \operatorname{Var}(D)
+ &amp;=\operatorname{Var}(\bar Y_A)+\operatorname{Var}(\bar Y_B)\\
+ &amp;=\sigma^2/n+\sigma^2/n=2\sigma^2/n,\\
+ s&amp;=\sqrt{\operatorname{Var}(D)}=\sigma\sqrt{2/n}.
+ \end{aligned}">\begin{aligned}
+ \operatorname{Var}(D)
+ &amp;=\operatorname{Var}(\bar Y_A)+\operatorname{Var}(\bar Y_B)\\
+ &amp;=\sigma^2/n+\sigma^2/n=2\sigma^2/n,\\
+ s&amp;=\sqrt{\operatorname{Var}(D)}=\sigma\sqrt{2/n}.
+ \end{aligned}</div>
+<p>差が0という帰無仮説の下で <span class="inline-math" data-tex="Z=D/s">Z=D/s</span> は標準正規分布です。その累積分布関数を <span class="inline-math" data-tex="\Phi">\Phi</span>、<span class="inline-math" data-tex="u">u</span> 分位点を <span class="inline-math" data-tex="z_u">z_u</span>（<span class="inline-math" data-tex="\Phi(z_u)=u">\Phi(z_u)=u</span>）とします。両側有意水準 <span class="inline-math" data-tex="\alpha=0.05">\alpha=0.05</span> の上側境界は <span class="inline-math" data-tex="c=z_{1-\alpha/2}=z_{0.975}\simeq1.96">c=z_{1-\alpha/2}=z_{0.975}\simeq1.96</span>、下側は対称な <span class="inline-math" data-tex="-c">-c</span> です。</p>
+<p>真の差が <span class="inline-math" data-tex="\Delta=5">\Delta=5</span> の場合の確率を <span class="inline-math" data-tex="P_\Delta">P_\Delta</span> と書きます。このとき <span class="inline-math" data-tex="W=(D-\Delta)/s">W=(D-\Delta)/s</span> が標準正規分布で、<span class="inline-math" data-tex="Z=W+\Delta/s">Z=W+\Delta/s</span>。上側で棄却する確率は、<span class="inline-math" data-tex="Z&gt;c">Z&gt;c</span> の両辺から <span class="inline-math" data-tex="\Delta/s">\Delta/s</span> を引いて、</p>
+<div class="equation" data-tex="\begin{aligned}
+ P_\Delta(Z&gt;c)&amp;=P_\Delta(W&gt;c-\Delta/s)\\
+ &amp;=1-\Phi(c-\Delta/s).
+ \end{aligned}">\begin{aligned}
+ P_\Delta(Z&gt;c)&amp;=P_\Delta(W&gt;c-\Delta/s)\\
+ &amp;=1-\Phi(c-\Delta/s).
+ \end{aligned}</div>
+<p>正の差を想定すると左の裾は小さいので、まず上側だけを目標0.80に合わせます。すると <span class="inline-math" data-tex="\Phi(c-\Delta/s)\simeq1-0.80=0.20">\Phi(c-\Delta/s)\simeq1-0.80=0.20</span>。標準正規の対称性から <span class="inline-math" data-tex="z_{0.20}=-z_{0.80}">z_{0.20}=-z_{0.80}</span> なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+ c-\Delta/s&amp;\simeq-z_{0.80},\\
+ \Delta/s&amp;\simeq c+z_{0.80}\simeq1.96+0.84.
+ \end{aligned}">\begin{aligned}
+ c-\Delta/s&amp;\simeq-z_{0.80},\\
+ \Delta/s&amp;\simeq c+z_{0.80}\simeq1.96+0.84.
+ \end{aligned}</div>
+<p>左辺へ <span class="inline-math" data-tex="s=\sigma\sqrt{2/n}">s=\sigma\sqrt{2/n}</span> を入れます。<span class="inline-math" data-tex="\Delta\sqrt n/(\sigma\sqrt2)\simeq c+z_{0.80}">\Delta\sqrt n/(\sigma\sqrt2)\simeq c+z_{0.80}</span> なので、両辺を二乗して <span class="inline-math" data-tex="n">n</span> を解きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ n&amp;\simeq2(\sigma/\Delta)^2(c+z_{0.80})^2\\
+  &amp;\simeq2(10/5)^2(1.96+0.84)^2\\
+  &amp;=2\cdot4\cdot7.84=62.72.
+ \end{aligned}">\begin{aligned}
+ n&amp;\simeq2(\sigma/\Delta)^2(c+z_{0.80})^2\\
+  &amp;\simeq2(10/5)^2(1.96+0.84)^2\\
+  &amp;=2\cdot4\cdot7.84=62.72.
+ \end{aligned}</div>
+<p>整数へ切り上げて各群63人です。標準偏差を推定する場合、脱落・不均等割付・群内相関がある場合は、同じ式の丸写しではなく設計に合わせて見直します。</p>
+<details class="specialty-check"><summary>62人と63人を両側の検出力で確かめる</summary>
+<p><span class="inline-math" data-tex="\eta_n=\Delta/(\sigma\sqrt{2/n})">\eta_n=\Delta/(\sigma\sqrt{2/n})</span> と書くと、<span class="inline-math" data-tex="Z=W+\eta_n">Z=W+\eta_n</span>。右の裾では <span class="inline-math" data-tex="W&gt;c-\eta_n">W&gt;c-\eta_n</span>、左の裾では <span class="inline-math" data-tex="W&lt;-c-\eta_n">W&lt;-c-\eta_n</span> です。重ならないため足し、検出力 <span class="inline-math" data-tex="\mathcal P(n)">\mathcal P(n)</span> は</p>
+<div class="equation" data-tex="\begin{aligned}
+ \mathcal P(n)&amp;=1-\Phi(c-\eta_n)\\
+ &amp;\quad+\Phi(-c-\eta_n).
+ \end{aligned}">\begin{aligned}
+ \mathcal P(n)&amp;=1-\Phi(c-\eta_n)\\
+ &amp;\quad+\Phi(-c-\eta_n).
+ \end{aligned}</div>
+<p><span class="inline-math" data-tex="c\simeq1.9600">c\simeq1.9600</span> とし、<span class="inline-math" data-tex="\Delta=5,\sigma=10">\Delta=5,\sigma=10</span> を固定します。たとえば <span class="inline-math" data-tex="n=63">n=63</span> なら <span class="inline-math" data-tex="\eta_{63}=5/(10\sqrt{2/63})\simeq2.8062">\eta_{63}=5/(10\sqrt{2/63})\simeq2.8062</span>、右の裾の境界は約 <span class="inline-math" data-tex="-0.8463">-0.8463</span>、左は約 <span class="inline-math" data-tex="-4.7662">-4.7662</span> です。同じ式で62人も計算すると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;\eta_{62}\simeq2.7839,\\
+ &amp;\mathcal P(62)\\
+ &amp;\quad\simeq1-\Phi(-0.8239)\\
+ &amp;\qquad+\Phi(-4.7438)\\
+ &amp;\quad\simeq0.7950,\\[.25em]
+ &amp;\mathcal P(63)\\
+ &amp;\quad\simeq1-\Phi(-0.8463)\\
+ &amp;\qquad+\Phi(-4.7662)\\
+ &amp;\quad\simeq0.8013.
+ \end{aligned}">\begin{aligned}
+ &amp;\eta_{62}\simeq2.7839,\\
+ &amp;\mathcal P(62)\\
+ &amp;\quad\simeq1-\Phi(-0.8239)\\
+ &amp;\qquad+\Phi(-4.7438)\\
+ &amp;\quad\simeq0.7950,\\[.25em]
+ &amp;\mathcal P(63)\\
+ &amp;\quad\simeq1-\Phi(-0.8463)\\
+ &amp;\qquad+\Phi(-4.7662)\\
+ &amp;\quad\simeq0.8013.
+ \end{aligned}</div>
+<p>62人では目標の80%に届かず、63人で超えることが、両側を数えても確かめられます。</p>
+</details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="処置効果と標本サイズ設計の動画">
         <source src="media/effect-design.mp4" type="video/mp4">
+        <track kind="captions" src="media/effect-design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/effect-design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>測定しやすい代替指標と、本当に知りたい結果は区別します。効果は、何の尺度でいくつ違うかまで決めます。</li><li>各群エヌ人で個人の標準偏差が十なら、独立な二群の平均の分散を足し、平方根を取ります。</li><li>差の五を標準誤差で割った値が、およそ一・九六と〇・八四の和になるように人数を逆算します。例では各群六十三人です。</li></ol></details>
+      <p class="film-file"><a href="media/effect-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>人数を計算する前に、何の差を測り、どの大きさなら意味があるかを決めます。測りやすい代替指標と、本当に知りたい結果が一致するとは限りません。</li><li>各群の人数を同じとします。各人の標準偏差が十なら、各群の平均の分散は、十の二乗を人数で割った値です。二つの群が独立なので、平均差でも分散は足し算。最後に平方根を取ります。</li><li>平均差が五だとします。両側五パーセントで、検出力を八割にするには、差を標準誤差で割った値がおよそ二点八になるようにします。人数を逆算すると、この例では各群六十三人です。</li></ol></details>
     </details>
 </section>
 
 <section id="effect-measures" data-topic="effect-measures"><h2>9.4　効果指標：リスク差・リスク比・オッズ比・ハザード比</h2><p class="topic-keywords">変化量、変化率、リスク比、リスク差、相対リスク、オッズ、オッズ比、対数オッズ比、ハザード、ハザード比</p>
-<p>架空の指標が80から60になった場合、変化量は <span class="inline-math" data-tex="60-80=-20">60-80=-20</span>、相対変化率は <span class="inline-math" data-tex="(60-80)/80=-0.25">(60-80)/80=-0.25</span>。事象の確率が群Aで <span class="inline-math" data-tex="p_A=0.20">p_A=0.20</span>、群Bで <span class="inline-math" data-tex="p_B=0.10">p_B=0.10</span> なら、リスク差は <span class="inline-math" data-tex="0.20-0.10=0.10">0.20-0.10=0.10</span>（10パーセントポイント）、リスク比（相対リスク）は <span class="inline-math" data-tex="0.20/0.10=2">0.20/0.10=2</span>。</p><p>オッズは <span class="inline-math" data-tex="p/(1-p)">p/(1-p)</span> なので、オッズ比は <span class="inline-math" data-tex="(0.20/0.80)/(0.10/0.90)=2.25">(0.20/0.80)/(0.10/0.90)=2.25</span>、対数オッズ比は <span class="inline-math" data-tex="\log(2.25)\approx0.811">\log(2.25)\approx0.811</span>。リスク比と値が違う。ハザード <span class="inline-math" data-tex="h(t)">h(t)</span> は時点 <span class="inline-math" data-tex="t">t</span> まで事象なく残った対象における瞬間的な発生率で、単位は時間の逆数。群のハザードが <span class="inline-math" data-tex="0.02">0.02</span> 対 <span class="inline-math" data-tex="0.01">0.01</span>（日あたり）なら、ハザード比は2だが、一定期間の累積リスク比を意味しない。</p>
+<p class="section-question">「20減った」「リスクの比が2」「ハザード比が2」は何を比べているのでしょうか。</p>
+<h3>絶対変化と相対変化・リスクとオッズ</h3>
+<p>指標の元の値を <span class="inline-math" data-tex="v_0">v_0</span>、変化後の値を <span class="inline-math" data-tex="v_1">v_1</span> とすると、変化量は <span class="inline-math" data-tex="v_1-v_0">v_1-v_0</span>、元の値 <span class="inline-math" data-tex="v_0\ne0">v_0\ne0</span> に対する変化率は <span class="inline-math" data-tex="{(v_1-v_0)}/v_0">{(v_1-v_0)}/v_0</span>。80から60への変化なら、</p>
+<div class="equation" data-tex="\begin{aligned}
+ v_1-v_0&amp;=60-80=-20,\\
+ \frac{v_1-v_0}{v_0}&amp;=\frac{60-80}{80}=-0.25.
+ \end{aligned}">\begin{aligned}
+ v_1-v_0&amp;=60-80=-20,\\
+ \frac{v_1-v_0}{v_0}&amp;=\frac{60-80}{80}=-0.25.
+ \end{aligned}</div>
+<p>つまり元の値に対して25%減です。同じ追跡期間での事象確率を <a href="#design">コホートの例</a>に戻して、A群で <span class="inline-math" data-tex="p_A=0.20">p_A=0.20</span>、B群で <span class="inline-math" data-tex="p_B=0.10">p_B=0.10</span> とします。ここではAからBを引き、比ではAを分子に固定します。</p>
+<div class="specialty-table" tabindex="0"><table><caption>同じ2群で分母を変えると、意味も値も変わる</caption><thead><tr><th scope="col">指標</th><th scope="col">一般式</th><th scope="col">この例の代入</th></tr></thead><tbody>
+<tr><th scope="row">リスク差</th><td><span class="inline-math" data-tex="p_A-p_B">p_A-p_B</span></td><td><span class="inline-math" data-tex="0.20-0.10=0.10">0.20-0.10=0.10</span>（10ポイント）</td></tr>
+<tr><th scope="row">リスク比</th><td><span class="inline-math" data-tex="p_A/p_B">p_A/p_B</span></td><td><span class="inline-math" data-tex="0.20/0.10=2">0.20/0.10=2</span></td></tr>
+<tr><th scope="row">オッズ比</th><td><span class="inline-math" data-tex="\dfrac{p_A/(1-p_A)}{p_B/(1-p_B)}">\dfrac{p_A/(1-p_A)}{p_B/(1-p_B)}</span></td><td><span class="inline-math" data-tex="\frac{0.20/0.80}{0.10/0.90}=2.25">\frac{0.20/0.80}{0.10/0.90}=2.25</span></td></tr>
+</tbody></table></div>
+<p>オッズの分母は「起きなかった」確率です。対数オッズ比はオッズ比の自然対数なので、<span class="inline-math" data-tex="\log(\mathrm{OR})=\log(2.25)\simeq0.811">\log(\mathrm{OR})=\log(2.25)\simeq0.811</span> です。表のオッズ比の分数を整理すると、確率の比 <span class="inline-math" data-tex="\mathrm{RR}=p_A/p_B">\mathrm{RR}=p_A/p_B</span> に、非発生確率の比 <span class="inline-math" data-tex="{(1-p_B)}/{(1-p_A)}">{(1-p_B)}/{(1-p_A)}</span> が掛かった形です。両群とも事象がまれならこの係数は1に近づきますが、ここでは <span class="inline-math" data-tex="(1-0.10)/(1-0.20)=0.90/0.80=1.125">(1-0.10)/(1-0.20)=0.90/0.80=1.125</span> なので、<span class="inline-math" data-tex="\mathrm{OR}=2\cdot1.125=2.25">\mathrm{OR}=2\cdot1.125=2.25</span> になります。</p>
+<h3>ハザード比は累積リスク比ではない</h3>
+<p>事象時刻を <span class="inline-math" data-tex="T">T</span>（日）、時点 <span class="inline-math" data-tex="t">t</span> から測る短い長さを <span class="inline-math" data-tex="u&gt;0">u&gt;0</span> とします。時点 <span class="inline-math" data-tex="t">t</span> の生存確率を <span class="inline-math" data-tex="S(t)=P(T&gt;t)&gt;0">S(t)=P(T&gt;t)&gt;0</span> とすると、ハザードは <span class="inline-math" data-tex="t">t</span> まで事象のない対象に絞って、直後の発生確率を区間の長さで割った極限です。事象 <span class="inline-math" data-tex="t&lt;T\le t+u">t&lt;T\le t+u</span> は条件 <span class="inline-math" data-tex="T&gt;t">T&gt;t</span> に含まれるので、条件付き確率の分子は <span class="inline-math" data-tex="S(t)-S(t+u)">S(t)-S(t+u)</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ h(t)&amp;=\lim_{u\downarrow0}
+   \frac{P(t&lt;T\le t+u\mid T&gt;t)}{u}\\
+ &amp;=\lim_{u\downarrow0}\frac{S(t)-S(t+u)}{u S(t)}\\
+ &amp;=-\frac{S&#x27;(t)}{S(t)}.
+ \end{aligned}">\begin{aligned}
+ h(t)&amp;=\lim_{u\downarrow0}
+   \frac{P(t&lt;T\le t+u\mid T&gt;t)}{u}\\
+ &amp;=\lim_{u\downarrow0}\frac{S(t)-S(t+u)}{u S(t)}\\
+ &amp;=-\frac{S'(t)}{S(t)}.
+ \end{aligned}</div>
+<p><span class="inline-math" data-tex="S">S</span> が微分できる時点で、最後は差商の極限です。単位は日あたりで、ハザード自体は確率ではありません。ハザードが定数 <span class="inline-math" data-tex="\lambda">\lambda</span> で、開始時点には全員まだ事象がない（<span class="inline-math" data-tex="S(0)=1">S(0)=1</span>）なら、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \frac{\mathrm d}{\mathrm dt}\log S(t)&amp;=-\lambda,\\
+ \log S(t)-\log S(0)&amp;=-\lambda t,\\
+ S(t)&amp;=e^{-\lambda t}.
+ \end{aligned}">\begin{aligned}
+ \frac{\mathrm d}{\mathrm dt}\log S(t)&amp;=-\lambda,\\
+ \log S(t)-\log S(0)&amp;=-\lambda t,\\
+ S(t)&amp;=e^{-\lambda t}.
+ \end{aligned}</div>
+<p>A・B群のハザードをそれぞれ <span class="inline-math" data-tex="h_A(t)=0.02,h_B(t)=0.01">h_A(t)=0.02,h_B(t)=0.01</span> とすると、同時点のハザード比 <span class="inline-math" data-tex="h_A(t)/h_B(t)=0.02/0.01=2">h_A(t)/h_B(t)=0.02/0.01=2</span> は一定です。一方、時点 <span class="inline-math" data-tex="t&gt;0">t&gt;0</span> までに起きた確率は、群ごとに <span class="inline-math" data-tex="1-S_A(t),1-S_B(t)">1-S_A(t),1-S_B(t)</span>。比を取ると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \mathrm{RR}(t)
+ &amp;=\frac{1-S_A(t)}{1-S_B(t)}\\
+ &amp;=\frac{1-e^{-0.02t}}{1-e^{-0.01t}}\\
+ &amp;=\frac{1-(e^{-0.01t})^2}{1-e^{-0.01t}}\\
+ &amp;=1+e^{-0.01t}.
+ \end{aligned}">\begin{aligned}
+ \mathrm{RR}(t)
+ &amp;=\frac{1-S_A(t)}{1-S_B(t)}\\
+ &amp;=\frac{1-e^{-0.02t}}{1-e^{-0.01t}}\\
+ &amp;=\frac{1-(e^{-0.01t})^2}{1-e^{-0.01t}}\\
+ &amp;=1+e^{-0.01t}.
+ \end{aligned}</div>
+<p>最後は分子を <span class="inline-math" data-tex="1-x^2=(1-x)(1+x)">1-x^2=(1-x)(1+x)</span> と分け、<span class="inline-math" data-tex="x=e^{-0.01t}&lt;1">x=e^{-0.01t}&lt;1</span> なので <span class="inline-math" data-tex="1-x">1-x</span> を約分しました。<span class="inline-math" data-tex="t=50">t=50</span> 日では <span class="inline-math" data-tex="\mathrm{RR}(50)=1+e^{-0.01\cdot50}=1+e^{-0.5}\simeq1.607">\mathrm{RR}(50)=1+e^{-0.01\cdot50}=1+e^{-0.5}\simeq1.607</span>。ハザード比2とは違います。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="効果指標：差・比・オッズ・ハザードの動画">
         <source src="media/effect-measures.mp4" type="video/mp4">
+        <track kind="captions" src="media/effect-measures.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/effect-measures.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>差はマイナス二十です。これを元の八十で割ると、マイナス二十五パーセントです。</li><li>オッズの分母は起きなかった確率です。したがって、リスクの比とオッズの比は一般には一致しません。</li><li>ハザードの比は、まだ事象が起きていない対象どうしで比べた瞬間的な率の比です。全期間の累積リスクの比とは別です。</li></ol></details>
+      <p class="film-file"><a href="media/effect-measures.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>八十から六十に下がると、値の差はマイナス二十です。元の八十を基準に割合で表すと、マイナス二十五パーセント。差と変化率では、単位が違います。</li><li>同じ期間に、エー群の二割とビー群の一割で起きたなら、リスクの比は二です。オッズは、起きた割合を、起きなかった割合で割ったもの。そのオッズ同士を比べると、二点二五です。</li><li>ハザードは、その時点まで事象が起きなかった人に絞って、その直後に起きる速さを表します。ハザード比と期間全体のリスク比は、見ている時間も分母も違います。</li></ol></details>
     </details>
 </section>
 
 <section id="categorical" data-topic="categorical"><h2>9.5　カテゴリデータの解析</h2>
     <p class="topic-keywords">基本の説明：<a href="../methods/#contingency">分割表の検定</a>。</p><p class="topic-keywords">カイ二乗検定、残差、標準化残差、順序カテゴリカルデータ、分割表の解析、フィッシャー検定、多重ロジスティック回帰分析、対数線形モデル</p>
-<p>群Aの事象あり・なしを30・20、群Bを20・30とする。独立なら各セルの期待度数は行合計と列合計の積を総数で割った <span class="inline-math" data-tex="50\times50/100=25">50\times50/100=25</span>。観測度数 <span class="inline-math" data-tex="O">O</span> から期待度数 <span class="inline-math" data-tex="E">E</span> を引いた残差は群A・事象ありで <span class="inline-math" data-tex="30-25=5">30-25=5</span>、Pearson残差は <span class="inline-math" data-tex="(30-25)/\sqrt{25}=1">(30-25)/\sqrt{25}=1</span>。周辺合計の推定を考慮した調整済み標準化残差は行・列の比率を <span class="inline-math" data-tex="r=c=0.5">r=c=0.5</span> として <span class="inline-math" data-tex="5/\sqrt{25(1-r)(1-c)}=2">5/\sqrt{25(1-r)(1-c)}=2</span>。</p><p>独立性のカイ二乗統計量は <span class="inline-math" data-tex="\sum (O-E)^2/E=4\times25/25=4">\sum (O-E)^2/E=4\times25/25=4</span>（自由度1）。疎な表ではフィッシャー検定で、周辺合計を固定したときの超幾何分布を使う。順序カテゴリカルデータ（軽・中・重など）は順序を保ち、たとえば累積ロジットを考える。段階間の間隔が等しいとは仮定しない。</p><p>多重ロジスティック回帰は事象の確率を複数の説明変数で説明し、係数 <span class="inline-math" data-tex="0.4">0.4</span> の指数 <span class="inline-math" data-tex="e^{0.4}\approx1.49">e^{0.4}\approx1.49</span> は他の説明変数を固定したときのオッズ比。対数線形モデルはセルの期待度数の対数をモデル化し、2変数の交互作用がないモデルが独立に対応する。</p>
+<p class="section-question">群と事象の有無に関係があるかを、独立なら出る度数と比較して調べます。</p>
+<h3>期待度数・残差・自由度</h3>
+<div class="specialty-table" tabindex="0"><table><caption>群と事象の有無：別の架空データ</caption><thead><tr><th scope="col">群</th><th scope="col">事象あり</th><th scope="col">事象なし</th><th scope="col">計</th></tr></thead><tbody><tr><th scope="row">A</th><td>30</td><td>20</td><td>50</td></tr><tr><th scope="row">B</th><td>20</td><td>30</td><td>50</td></tr><tr><th scope="row">計</th><td>50</td><td>50</td><td>100</td></tr></tbody></table></div>
+<p>行 <span class="inline-math" data-tex="i">i</span> と列 <span class="inline-math" data-tex="j">j</span> の観測度数を <span class="inline-math" data-tex="O_{ij}">O_{ij}</span>、行の合計を <span class="inline-math" data-tex="R_i">R_i</span>、列の合計を <span class="inline-math" data-tex="C_j">C_j</span>、総数を <span class="inline-math" data-tex="N">N</span> とします。独立ならどの群でも列 <span class="inline-math" data-tex="j">j</span> の割合は全体と同じ <span class="inline-math" data-tex="C_j/N">C_j/N</span>。したがって期待度数 <span class="inline-math" data-tex="E_{ij}=R_i(C_j/N)">E_{ij}=R_i(C_j/N)</span> です。左上セルには <span class="inline-math" data-tex="R_i=50,C_j=50,N=100">R_i=50,C_j=50,N=100</span> を使います。</p>
+<div class="equation" data-tex="E_{ij}=50(50/100)=25.">E_{ij}=50(50/100)=25.</div>
+<p>観測度数との差 <span class="inline-math" data-tex="O_{ij}-E_{ij}">O_{ij}-E_{ij}</span> は左上で <span class="inline-math" data-tex="30-25=5">30-25=5</span>。Pearson残差を <span class="inline-math" data-tex="r_{ij}">r_{ij}</span> とし、行・列の全体に占める割合を <span class="inline-math" data-tex="a_i=R_i/N,b_j=C_j/N">a_i=R_i/N,b_j=C_j/N</span> として、周辺合計の推定を考慮した調整済み残差を <span class="inline-math" data-tex="r_{ij,\rm adj}">r_{ij,\rm adj}</span> と書きます。左上では両方の割合が <span class="inline-math" data-tex="50/100=0.5">50/100=0.5</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ r_{ij}&amp;=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}}}
+       =\frac{30-25}{\sqrt{25}}=1,\\
+ r_{ij,\rm adj}
+ &amp;=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}(1-a_i)(1-b_j)}}\\
+ &amp;=\frac{5}{\sqrt{25(1-0.5)(1-0.5)}}\\
+ &amp;=\frac{5}{2.5}=2.
+ \end{aligned}">\begin{aligned}
+ r_{ij}&amp;=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}}}
+       =\frac{30-25}{\sqrt{25}}=1,\\
+ r_{ij,\rm adj}
+ &amp;=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}(1-a_i)(1-b_j)}}\\
+ &amp;=\frac{5}{\sqrt{25(1-0.5)(1-0.5)}}\\
+ &amp;=\frac{5}{2.5}=2.
+ \end{aligned}</div>
+<p>カイ二乗統計量は前者の二乗和です。この表は周辺合計がすべて50なので4セルとも期待度数は25。観測度数の並びは30、20、20、30だから、残差の並びは <span class="inline-math" data-tex="+5,-5,-5,+5">+5,-5,-5,+5</span> になります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ X^2&amp;=\sum_{i,j}r_{ij}^2
+     =\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\\
+ &amp;=\frac{5^2+(-5)^2+(-5)^2+5^2}{25}\\
+ &amp;=\frac{100}{25}=4.
+ \end{aligned}">\begin{aligned}
+ X^2&amp;=\sum_{i,j}r_{ij}^2
+     =\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\\
+ &amp;=\frac{5^2+(-5)^2+(-5)^2+5^2}{25}\\
+ &amp;=\frac{100}{25}=4.
+ \end{aligned}</div>
+<p>周辺合計を決めると、左上を一つ決めれば残り三つは引き算で決まるので自由度は1です。独立な対象の標本で期待度数が十分なとき、<span class="inline-math" data-tex="X^2">X^2</span> の帰無分布を自由度1のカイ二乗分布で近似します。</p>
+<h3>フィッシャーの正確検定とカテゴリのモデル化</h3>
+<p>フィッシャーの正確検定は独立の下で周辺合計を固定します。総数 <span class="inline-math" data-tex="N">N</span> のうち事象ありが <span class="inline-math" data-tex="C_1">C_1</span> 人、そこからA群 <span class="inline-math" data-tex="R_1">R_1</span> 人を選ぶとします。A群で事象ありが <span class="inline-math" data-tex="K=k">K=k</span> 人なら、その中から <span class="inline-math" data-tex="k">k</span> 人、事象なしの <span class="inline-math" data-tex="N-C_1">N-C_1</span> 人から <span class="inline-math" data-tex="R_1-k">R_1-k</span> 人を選びます。周辺合計の条件の下では各割付が等確率なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+ P(K=k)
+ &amp;=\frac{\binom{C_1}{k}\binom{N-C_1}{R_1-k}}{\binom N{R_1}}\\
+ &amp;=\frac{\binom{50}{k}\binom{50}{50-k}}{\binom{100}{50}}.
+ \end{aligned}">\begin{aligned}
+ P(K=k)
+ &amp;=\frac{\binom{C_1}{k}\binom{N-C_1}{R_1-k}}{\binom N{R_1}}\\
+ &amp;=\frac{\binom{50}{k}\binom{50}{50-k}}{\binom{100}{50}}.
+ \end{aligned}</div>
+<p>この両側検定では、観測値 <span class="inline-math" data-tex="k_{\rm obs}=30">k_{\rm obs}=30</span> の確率質量以下の表を全部足します。この式で <span class="inline-math" data-tex="k">k</span> を <span class="inline-math" data-tex="50-k">50-k</span> に替えると二つの二項係数が入れ替わるだけなので、中心の25を境に対称です。右半分では隣り合う質量の比は <span class="inline-math" data-tex="[(50-k)/(k+1)]^2">[(50-k)/(k+1)]^2</span>（二つの二項係数がともにこの一次の比で変化する）で、25から右へ進むと1未満です。したがって中心から遠いほど質量が小さく、<span class="inline-math" data-tex="k\le20">k\le20</span> と <span class="inline-math" data-tex="k\ge30">k\ge30</span> が対象です。2つの裾が等しいので、</p>
+<div class="equation" data-tex="\begin{aligned}
+ p_{\rm exact}&amp;=\sum_{k:\,P(K=k)\le P(K=30)}P(K=k)\\
+ &amp;=2\sum_{k=0}^{20}
+       \frac{\binom{50}{k}\binom{50}{50-k}}{\binom{100}{50}}
+   \simeq0.0713.
+ \end{aligned}">\begin{aligned}
+ p_{\rm exact}&amp;=\sum_{k:\,P(K=k)\le P(K=30)}P(K=k)\\
+ &amp;=2\sum_{k=0}^{20}
+       \frac{\binom{50}{k}\binom{50}{50-k}}{\binom{100}{50}}
+   \simeq0.0713.
+ \end{aligned}</div>
+<p>この値は確率です。上のカイ二乗統計量4とは、求めた量が違います。</p>
+<ul class="specialty-list">
+  <li><strong>多重ロジスティック回帰：</strong>群の指標を <span class="inline-math" data-tex="x">x</span>（Aで1、Bで0）、別の説明変数を <span class="inline-math" data-tex="z">z</span>、事象ありの確率を <span class="inline-math" data-tex="p(x,z)">p(x,z)</span> とし、<span class="inline-math" data-tex="\operatorname{logit}p(x,z)=\log\{p(x,z)/(1-p(x,z))\}=\beta_0+\beta_xx+\beta_zz">\operatorname{logit}p(x,z)=\log\{p(x,z)/(1-p(x,z))\}=\beta_0+\beta_xx+\beta_zz</span> とします。<span class="inline-math" data-tex="z">z</span> を固定したまま <span class="inline-math" data-tex="x=1">x=1</span> と <span class="inline-math" data-tex="x=0">x=0</span> を入れて差を取ると <span class="inline-math" data-tex="\beta_0,\beta_zz">\beta_0,\beta_zz</span> は消え、対数オッズ比は <span class="inline-math" data-tex="\beta_x(1-0)=\beta_x">\beta_x(1-0)=\beta_x</span>。<span class="inline-math" data-tex="\beta_x=0.4">\beta_x=0.4</span> ならオッズ比は <span class="inline-math" data-tex="\exp(\beta_x)=e^{0.4}\simeq1.49">\exp(\beta_x)=e^{0.4}\simeq1.49</span>。</li>
+  <li><strong>順序ロジット：</strong>軽・中・重のような応答 <span class="inline-math" data-tex="Y">Y</span> では、境界 <span class="inline-math" data-tex="k">k</span> までの累積確率 <span class="inline-math" data-tex="q_k=P(Y\le k)">q_k=P(Y\le k)</span> を使って <span class="inline-math" data-tex="\log\{q_k/(1-q_k)\}">\log\{q_k/(1-q_k)\}</span> をモデル化します。たとえば中が境界なら、分子に「軽・中」の確率、分母に「重」の確率が入ります。段階の間隔が等しいとは置きません。</li>
+  <li><strong>対数線形モデル：</strong>セルの期待度数 <span class="inline-math" data-tex="m_{ij}">m_{ij}</span> の対数に行効果 <span class="inline-math" data-tex="u_i">u_i</span> と列効果 <span class="inline-math" data-tex="v_j">v_j</span>、切片 <span class="inline-math" data-tex="\alpha">\alpha</span> を足すモデルです。<span class="inline-math" data-tex="\log m_{ij}=\alpha+u_i+v_j">\log m_{ij}=\alpha+u_i+v_j</span> なら、指数を取って <span class="inline-math" data-tex="m_{ij}=e^\alpha e^{u_i}e^{v_j}">m_{ij}=e^\alpha e^{u_i}e^{v_j}</span>。全セルの和は <span class="inline-math" data-tex="e^\alpha(\sum_i e^{u_i})(\sum_j e^{v_j})">e^\alpha(\sum_i e^{u_i})(\sum_j e^{v_j})</span> なので、各セルをその和で割った確率は「行だけの確率」と「列だけの確率」の積になります。</li>
+</ul>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="カテゴリデータの分析：分割表と回帰モデルの動画">
         <source src="media/categorical.mp4" type="video/mp4">
+        <track kind="captions" src="media/categorical.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/categorical.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>行の合計と列の合計を掛け、全体の百で割ると、独立のもとでの期待度数は二十五です。観測は三十なので残差は五です。</li><li>五の二乗を二十五で割ると各セル一で、四セル合計は四です。小さい度数なら周辺合計を固定するフィッシャー検定を考えます。</li><li>ロジスティック回帰は目的変数の確率を、対数線形モデルは表全体のセルの期待度数を扱います。順序データでは段階の順を生かします。</li></ol></details>
+      <p class="film-file"><a href="media/categorical.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>もし行と列が独立なら、この行で事象が起きる割合も、全体と同じと見込みます。行の合計と列の合計を掛け、全体の百で割ると期待度数は二十五。実際が三十なので、差はプラス五です。</li><li>五の二乗を、期待した二十五で割ります。一マス当たり一なので、同じずれの四マスを足した値は四です。期待度数が小さいときは、周辺の合計を固定するフィッシャー検定も考えます。</li><li>ロジスティック回帰は、一人ごとの事象確率に注目します。対数線形モデルは、表の各マスに何人入ると見込むかを扱います。順序があるデータなら、その順番を生かす方法もあります。</li></ol></details>
     </details>
 </section>
 
 <section id="ranks-pairs" data-topic="ranks-pairs"><h2>9.6　ノンパラメトリック検定と対応のあるデータ</h2>
     <p class="topic-keywords">基本の説明：<a href="../methods/#rank-tests">符号・順位の検定</a>。</p><p class="topic-keywords">ウィルコクソン順位和検定（マン・ホイットニーU検定）、ウィルコクソン符号付き順位和検定、順位相関係数、マクネマー検定</p>
-<p>独立2群にはウィルコクソン順位和検定（マン・ホイットニーU検定）。同順位のない例でAが <span class="inline-math" data-tex="1,4,5">1,4,5</span>、Bが <span class="inline-math" data-tex="2,3,6">2,3,6</span> なら、Aの順位和は <span class="inline-math" data-tex="1+4+5=10">1+4+5=10</span>。AがBを上回る全組合せの数は <span class="inline-math" data-tex="U_A=10-3(3+1)/2=4">U_A=10-3(3+1)/2=4</span>。位置だけの差として読むには、たとえば両群の分布形が同じという仮定が要る。</p><p>対応のある数値は差 <span class="inline-math" data-tex="d_i">d_i</span> を取り、ウィルコクソン符号付き順位検定ではゼロの差を除いて絶対値を順位付けする。差が <span class="inline-math" data-tex="-1,+2,+4">-1,+2,+4</span> なら正の順位和は <span class="inline-math" data-tex="2+3=5">2+3=5</span>、負の順位和は1。標準的な位置の検定には差の分布の対称性を仮定する。順位相関係数（Spearman）は2変数の順位のPearson相関で、単調な関係を捉える。</p><p>対応のある二値データはマクネマー検定を使う。陰性→陽性が9、陽性→陰性が3なら一致ペアを除く12人に着目する。帰無仮説では片方向の件数は条件付きで <span class="inline-math" data-tex="\mathrm{Bin}(12,1/2)">\mathrm{Bin}(12,1/2)</span> となり、正確な両側p値は <span class="inline-math" data-tex="2(1+12+66+220)/4096\approx0.146">2(1+12+66+220)/4096\approx0.146</span>。</p>
+<p class="section-question">同じ「順位を使う」検定でも、別々の人の2群と、同じ人の前後では、どこから順位を作るかが違います。</p>
+<h3>独立2群の順位和とマン・ホイットニーのU</h3>
+<p>一方の群がもう一方より大きい値を取りやすいか比べます。同順位がない場合、A群の人数を <span class="inline-math" data-tex="n_A">n_A</span>、全員を混ぜたときのA群の順位和を <span class="inline-math" data-tex="R_A">R_A</span> とします。Aの各順位から1を引くと、各Aの値より小さい全人数です。その合計 <span class="inline-math" data-tex="R_A-n_A">R_A-n_A</span> から、Aの中だけの比較 <span class="inline-math" data-tex="0+1+\cdots+(n_A-1)=n_A(n_A-1)/2">0+1+\cdots+(n_A-1)=n_A(n_A-1)/2</span> を引くと、AがBを上回る組数 <span class="inline-math" data-tex="U_A">U_A</span> になります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ U_A&amp;=(R_A-n_A)-\frac{n_A(n_A-1)}2\\
+    &amp;=R_A-\frac{n_A(n_A+1)}2.
+ \end{aligned}">\begin{aligned}
+ U_A&amp;=(R_A-n_A)-\frac{n_A(n_A-1)}2\\
+    &amp;=R_A-\frac{n_A(n_A+1)}2.
+ \end{aligned}</div>
+<p>Aの値を <span class="inline-math" data-tex="1,4,5">1,4,5</span>、Bを <span class="inline-math" data-tex="2,3,6">2,3,6</span> とします。混ぜたAの順位は1、4、5で、<span class="inline-math" data-tex="R_A=1+4+5=10">R_A=1+4+5=10</span>、<span class="inline-math" data-tex="n_A=3">n_A=3</span>。一般式に入れると <span class="inline-math" data-tex="U_A=10-3(3+1)/2=10-6=4">U_A=10-3(3+1)/2=10-6=4</span> です。直接数えても、Aの1はBの誰も上回らず、Aの4と5はそれぞれBの2と3を上回るので、<span class="inline-math" data-tex="0+2+2=4">0+2+2=4</span>。典型的な帰無仮説は両群の分布が同じことです。位置だけの違いと読むには、分布の形が同じで位置だけがずれるなどの仮定が要ります。</p>
+<h3>対応のある数値・二値データ</h3>
+<p>同じ対象 <span class="inline-math" data-tex="i">i</span> の前後の数値なら、まず差 <span class="inline-math" data-tex="d_i=\text{後}_i-\text{前}_i">d_i=\text{後}_i-\text{前}_i</span> を取ります。符号付き順位検定ではゼロ差を除き、絶対値の順位を <span class="inline-math" data-tex="r_i">r_i</span> とします。正の側は <span class="inline-math" data-tex="W_+=\sum_{d_i&gt;0}r_i">W_+=\sum_{d_i&gt;0}r_i</span>、負の側は順位の絶対値を足して <span class="inline-math" data-tex="W_-=\sum_{d_i&lt;0}r_i">W_-=\sum_{d_i&lt;0}r_i</span> です。差が <span class="inline-math" data-tex="(-1,+2,+4)">(-1,+2,+4)</span> なら絶対順位は <span class="inline-math" data-tex="(1,2,3)">(1,2,3)</span>。正の差の2項は <span class="inline-math" data-tex="W_+=2+3=5">W_+=2+3=5</span>、負の差の1項は <span class="inline-math" data-tex="W_-=1">W_-=1</span> です。標準的な位置の検定は対象間の独立と、帰無仮説の下で差が0の周りで対称であることを使います。順位相関のSpearman係数は別の用途で、二変数それぞれの順位にPearson相関を取って単調な関係を測ります。</p>
+<p>同じ対象の二値判定の前後ならマクネマー検定です。陰性から陽性に変わった9組と、陽性から陰性に変わった3組に絞るので、不一致の総数は <span class="inline-math" data-tex="m=9+3=12">m=9+3=12</span>。片方の向きに変わった人数を <span class="inline-math" data-tex="M">M</span> とします。独立な対象で、両方向に変わる確率が等しいという帰無仮説なら、不一致の中の片方向の確率は1/2で、<span class="inline-math" data-tex="M\sim\operatorname{Bin}(m,1/2)">M\sim\operatorname{Bin}(m,1/2)</span>。二項分布の式は次のように簡単になります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ P(M=k)&amp;=\binom mk(1/2)^k(1/2)^{m-k}\\
+ &amp;=\frac{\binom mk}{2^m}.
+ \end{aligned}">\begin{aligned}
+ P(M=k)&amp;=\binom mk(1/2)^k(1/2)^{m-k}\\
+ &amp;=\frac{\binom mk}{2^m}.
+ \end{aligned}</div>
+<p>小さい側の件数3以下と、対称な9以上を両側に足します。不一致総数 <span class="inline-math" data-tex="m=12">m=12</span> を元の質量関数に入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(M\le3)+P(M\ge9)\\
+ &amp;\quad=2\sum_{k=0}^3\frac{\binom{12}{k}}{2^{12}}\\
+ &amp;\quad=2\cdot\frac{1+12+66+220}{4096}\\
+ &amp;\quad\simeq0.146.
+ \end{aligned}">\begin{aligned}
+ &amp;P(M\le3)+P(M\ge9)\\
+ &amp;\quad=2\sum_{k=0}^3\frac{\binom{12}{k}}{2^{12}}\\
+ &amp;\quad=2\cdot\frac{1+12+66+220}{4096}\\
+ &amp;\quad\simeq0.146.
+ \end{aligned}</div>
+<details class="specialty-check"><summary>確認：前後とも陽性が100組増えたら、このp値は？</summary><p>不一致の9対3とその合計12が変わらないので、この条件付きp値は変わりません。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="分布の形を仮定しない検定：順位と対応のあるデータの動画">
         <source src="media/ranks-pairs.mp4" type="video/mp4">
+        <track kind="captions" src="media/ranks-pairs.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/ranks-pairs.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>A群の順位が一、四、五なら、和は十です。最小の順位和である六を引くと、Aの値がBを上回る組合せは四つです。</li><li>同じ対象の前後なら、まず差を取ります。差の絶対値を順位にし、元の符号ごとに順位を足します。</li><li>陰性から陽性が九組、逆向きが三組です。マクネマー検定では変わった十二組だけを使い、向きが半々という仮説を検定します。</li></ol></details>
+      <p class="film-file"><a href="media/ranks-pairs.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>独立な二つの群を混ぜて、小さい順に順位を付けます。エー群の順位が一、四、五なら、合計は十です。取り得る最小の合計である六を引くと、エーの値がビーを上回る組み合わせは四つです。</li><li>同じ人の前後を比べるなら、まず一人ずつ差を取ります。差の大きさに順位をつけ、最後に元の符号を戻します。符号付き順位和検定が使うのは、この順位です。</li><li>陽性と陰性で結果が変わったのは、十二組。陰性から陽性が九組、逆が三組です。マクネマー検定では、変わらなかった組は分母に入れず、この十二組で向きが半々かを調べます。</li></ol></details>
     </details>
 </section>
 
 <section id="confounding" data-topic="confounding"><h2>9.7　層別解析と標準化</h2><p class="topic-keywords">交絡、層別解析、直接標準化、間接標準化、SMR（標準化死亡比）</p>
-<p>架空の年齢2層で、A群の発生は若年 <span class="inline-math" data-tex="1/10">1/10</span>、高年 <span class="inline-math" data-tex="36/90">36/90</span>、B群は若年 <span class="inline-math" data-tex="9/90">9/90</span>、高年 <span class="inline-math" data-tex="4/10">4/10</span> とする。粗発生率はAが37%、Bが13%だが、各層ではともに10%、40%で群差はない。年齢が曝露と転帰の両方に関連すると、このように両群の構成が違うだけで粗い比較がずれる。層別解析では層ごとに比較し、差そのものが層で変わる効果修飾も調べる。</p><p>直接標準化では、両群に同じ仮想人口の重みを置く。若年・高年を半々とすると両群とも <span class="inline-math" data-tex="0.5(0.10)+0.5(0.40)=0.25">0.5(0.10)+0.5(0.40)=0.25</span>。間接標準化では参照集団の年齢別率を対象集団の人数に掛けて期待件数を求める。参照率が10%、40%、対象人数が10、90なら期待件数は <span class="inline-math" data-tex="0.1(10)+0.4(90)=37">0.1(10)+0.4(90)=37</span>。死亡の観測が40ならSMRは <span class="inline-math" data-tex="40/37\approx1.08">40/37\approx1.08</span>（100基準の表示なら108）。</p>
+<p class="section-question">年齢の構成だけが違う2群で、群全体の発生割合が違って見える理由を分解します。</p>
+<h3>層別リスクと直接標準化</h3>
+<div class="specialty-table" tabindex="0"><table><caption>架空の年齢2層：各セルは事象数／人数</caption><thead><tr><th scope="col">群</th><th scope="col">若年</th><th scope="col">高年</th><th scope="col">全体</th></tr></thead><tbody><tr><th scope="row">A</th><td>1／10</td><td>36／90</td><td>37／100</td></tr><tr><th scope="row">B</th><td>9／90</td><td>4／10</td><td>13／100</td></tr></tbody></table></div>
+<p>群を <span class="inline-math" data-tex="g=A,B">g=A,B</span>、年齢層を <span class="inline-math" data-tex="j=1,2">j=1,2</span>（順に若年・高年）とし、人数を <span class="inline-math" data-tex="n_{gj}">n_{gj}</span>、事象数を <span class="inline-math" data-tex="D_{gj}">D_{gj}</span>、層内リスクを <span class="inline-math" data-tex="p_{gj}=D_{gj}/n_{gj}">p_{gj}=D_{gj}/n_{gj}</span> と書きます。たとえばA群は若年 <span class="inline-math" data-tex="1/10=0.10">1/10=0.10</span>、高年 <span class="inline-math" data-tex="36/90=0.40">36/90=0.40</span>。B群も若年 <span class="inline-math" data-tex="9/90=0.10">9/90=0.10</span>、高年 <span class="inline-math" data-tex="4/10=0.40">4/10=0.40</span> です。</p>
+<p>群全体の粗リスクは、層内リスクに、その群での層の割合 <span class="inline-math" data-tex="w_{gj}=n_{gj}/\sum_j n_{gj}">w_{gj}=n_{gj}/\sum_j n_{gj}</span> を掛けて足します。A群の若年・高年の割合は <span class="inline-math" data-tex="10/100=0.10">10/100=0.10</span> と <span class="inline-math" data-tex="90/100=0.90">90/100=0.90</span>、B群はその逆です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ p_{g,\mathrm{crude}}&amp;=\sum_j w_{gj}p_{gj},\\
+ p_{A,\mathrm{crude}}&amp;=0.1(0.10)+0.9(0.40)\\
+ &amp;=0.37,\\
+ p_{B,\mathrm{crude}}&amp;=0.9(0.10)+0.1(0.40)\\
+ &amp;=0.13.
+ \end{aligned}">\begin{aligned}
+ p_{g,\mathrm{crude}}&amp;=\sum_j w_{gj}p_{gj},\\
+ p_{A,\mathrm{crude}}&amp;=0.1(0.10)+0.9(0.40)\\
+ &amp;=0.37,\\
+ p_{B,\mathrm{crude}}&amp;=0.9(0.10)+0.1(0.40)\\
+ &amp;=0.13.
+ \end{aligned}</div>
+<p>曝露より前に決まる年齢が曝露と転帰の両方に関わると、年齢構成の違いで粗い比較がずれる（交絡する）ことがあります。直接標準化では、群別の重み <span class="inline-math" data-tex="w_{gj}">w_{gj}</span> を両群共通の基準人口の割合 <span class="inline-math" data-tex="w_j">w_j</span> に替えます。若年・高年を半々にするなら <span class="inline-math" data-tex="w_1=w_2=0.5">w_1=w_2=0.5</span> なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+ p_{g,\mathrm{std}}&amp;=\sum_j w_jp_{gj}\\
+ &amp;=0.5\cdot0.10+0.5\cdot0.40\\
+ &amp;=0.25 \quad (g=A,B).
+ \end{aligned}">\begin{aligned}
+ p_{g,\mathrm{std}}&amp;=\sum_j w_jp_{gj}\\
+ &amp;=0.5\cdot0.10+0.5\cdot0.40\\
+ &amp;=0.25 \quad (g=A,B).
+ \end{aligned}</div>
+<p>別の共通重みなら標準化後の割合も変わりますが、この例では層内のリスクが両群で同じなので、差は常に0です。層によって効果の大きさ自体が違う場合（効果修飾）は、一つの平均値だけでなく層別の結果も読みます。</p>
+<h3>間接標準化とSMR</h3>
+<p>間接標準化では、参照集団の層別率を <span class="inline-math" data-tex="r_j">r_j</span>、対象集団の層内人数を <span class="inline-math" data-tex="N_j">N_j</span> とし、参照と同じ率なら予想される件数 <span class="inline-math" data-tex="E=\sum_j N_j r_j">E=\sum_j N_j r_j</span> を求めます。別の死亡統計で、参照の同じ期間の死亡割合が若年10%、高年40%、対象集団は若年10人・高年90人、観測死亡数は <span class="inline-math" data-tex="O=40">O=40</span> 人とします。標準化死亡比は観測死亡数を期待死亡数で割ったものです。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;E=\sum_j N_j r_j\\
+ &amp;\quad=10(0.10)+90(0.40)\\
+ &amp;\quad=1+36=37,\\
+ &amp;{\rm SMR}=O/E=40/37\simeq1.081.
+ \end{aligned}">\begin{aligned}
+ &amp;E=\sum_j N_j r_j\\
+ &amp;\quad=10(0.10)+90(0.40)\\
+ &amp;\quad=1+36=37,\\
+ &amp;{\rm SMR}=O/E=40/37\simeq1.081.
+ \end{aligned}</div>
+<p>比の1は期待件数どおりを表します。基準を100にして表すなら <span class="inline-math" data-tex="100\cdot40/37\simeq108">100\cdot40/37\simeq108</span> です。参照率が同じでも対象集団ごとに層の人数が異なるため、別々の集団のSMRをそのまま比べるときは注意が要ります。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="交絡の調整：層別と標準化の動画">
         <source src="media/confounding.mp4" type="video/mp4">
+        <track kind="captions" src="media/confounding.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/confounding.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>どちらの群も若い層では一割、高い層では四割です。A群に高い年齢層が多いため、群全体の率だけでは違って見えます。</li><li>若い層と高い層を半々に揃えます。一割と四割を平均すると、どちらの群も二十五パーセントです。</li><li>参照集団の年齢別率を対象集団の人数に当てはめて、期待件数を作ります。実際の死亡数を期待件数で割るのが標準化死亡比です。</li></ol></details>
+      <p class="film-file"><a href="media/confounding.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>若い層では、どちらの群も一割。年齢の高い層は、どちらも四割です。でも、エー群のほうに年齢の高い人が多いので、群全体の率だけでは差があるように見えます。</li><li>年齢構成を両群で同じにして比べます。二つの年齢層を半分ずつにそろえると、一割と四割の平均で、どちらの群も二十五パーセントです。</li><li>間接標準化では、参照集団の年齢別の死亡率を、対象集団の各年齢層の人数に当てはめます。期待した三十七件で実際の四十件を割ると、標準化死亡比は約一点ゼロ八です。</li></ol></details>
     </details>
 </section>
 
 <section id="survival" data-topic="survival"><h2>9.8　生存時間解析と繰り返し測定</h2><p class="topic-keywords">生存時間解析、繰り返し測定データの解析、カプラン・マイヤー法、打ち切りデータ、LOCF（最終観察値繰り越し）、比例ハザード</p>
-<p>5人を追跡し、時刻1に1件の事象、時刻2に1人の右打ち切り、時刻3に1件の事象が起きたとする。右打ち切りからは、その時刻までは事象が起きていないことが分かる。カプラン・マイヤー法は事象時点直前のリスク集合 <span class="inline-math" data-tex="n_i">n_i</span> と事象数 <span class="inline-math" data-tex="d_i">d_i</span> から <span class="inline-math" data-tex="\widehat S(t)=\prod_{t_i\le t}(1-d_i/n_i)">\widehat S(t)=\prod_{t_i\le t}(1-d_i/n_i)</span> を作る。時刻1では <span class="inline-math" data-tex="4/5">4/5</span>、時刻2では減らず、時刻3ではリスク集合が3人なので <span class="inline-math" data-tex="(4/5)(2/3)=8/15">(4/5)(2/3)=8/15</span>。標準的な推定には打ち切りが事象時刻の情報を偏らせない仮定が要る。</p><p>比例ハザードモデルでは <span class="inline-math" data-tex="h(t\mid x)=h_0(t)e^{\beta x}">h(t\mid x)=h_0(t)e^{\beta x}</span> と置く。基準ハザード <span class="inline-math" data-tex="h_0(t)">h_0(t)</span> は時間で変わっても、<span class="inline-math" data-tex="x=1">x=1</span> と <span class="inline-math" data-tex="x=0">x=0</span> の比は時間によらず <span class="inline-math" data-tex="e^\beta">e^\beta</span>。一方、同じ対象の繰り返し測定は互いに相関しやすいので、たとえば混合効果モデルで個人差を表す。欠測を直前値で埋めるLOCFは、最後の観測値がその後も変わらないとみなす単一代入であり、推定の偏りや不確実性の過小評価につながり得る。</p>
+<p class="section-question">5人のうち途中で観測できなくなった1人を、事象が起きた人として数える必要はあるでしょうか。</p>
+<h3>右打ち切りとカプラン・マイヤーの積</h3>
+<p>事象時刻を <span class="inline-math" data-tex="T">T</span>、時点 <span class="inline-math" data-tex="t">t</span> を過ぎても事象がない確率を <span class="inline-math" data-tex="S(t)=P(T&gt;t)">S(t)=P(T&gt;t)</span> とします。右打ち切りなら打ち切り時刻までは無事象だと分かり、それより後は不明です。事象時点を小さい方から <span class="inline-math" data-tex="t_i">t_i</span>、その直前にまだ観測中で事象のない人数を <span class="inline-math" data-tex="n_i">n_i</span>、その時点で事象が起きた人数を <span class="inline-math" data-tex="d_i">d_i</span> とします。表の5人の例では時刻3に事象が起きた後も、残り2人を時刻4まで追跡し、追加の事象はありません。</p>
+<p>事象時点 <span class="inline-math" data-tex="t_i">t_i</span> 直前を <span class="inline-math" data-tex="t_i^-">t_i^-</span> と書くと、<span class="inline-math" data-tex="T&gt;t_i">T&gt;t_i</span> であるには直前にも事象が起きていない必要があります。条件付き確率の積に分けると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(T&gt;t_i)\\
+ &amp;\quad=P(T\ge t_i)\,P(T&gt;t_i\mid T\ge t_i).
+ \end{aligned}">\begin{aligned}
+ &amp;P(T&gt;t_i)\\
+ &amp;\quad=P(T\ge t_i)\,P(T&gt;t_i\mid T\ge t_i).
+ \end{aligned}</div>
+<p>右の後半を、時点 <span class="inline-math" data-tex="t_i">t_i</span> に観測中で事象のなかった <span class="inline-math" data-tex="n_i">n_i</span> 人のうち、そこで事象が起きなかった割合 <span class="inline-math" data-tex="(n_i-d_i)/n_i=1-d_i/n_i">(n_i-d_i)/n_i=1-d_i/n_i</span> で推定します。この掛け算を事象時点ごとに使えば、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \widehat S(t_i)&amp;=\widehat S(t_i^-)\left(1-\frac{d_i}{n_i}\right),\\
+ \widehat S(t)&amp;=\prod_{t_i\le t}\left(1-\frac{d_i}{n_i}\right).
+ \end{aligned}">\begin{aligned}
+ \widehat S(t_i)&amp;=\widehat S(t_i^-)\left(1-\frac{d_i}{n_i}\right),\\
+ \widehat S(t)&amp;=\prod_{t_i\le t}\left(1-\frac{d_i}{n_i}\right).
+ \end{aligned}</div>
+<p>時刻1では <span class="inline-math" data-tex="n_i=5,d_i=1">n_i=5,d_i=1</span> なので初期値1に <span class="inline-math" data-tex="1-1/5">1-1/5</span> を掛けます。時刻2の打ち切りでは事象がないので掛ける因子は増えません。ただし時刻3を迎える人数は、元の5人から事象1人と打ち切り1人を除いた <span class="inline-math" data-tex="5-1-1=3">5-1-1=3</span> 人です。そこで前の生存推定値 <span class="inline-math" data-tex="4/5">4/5</span> に <span class="inline-math" data-tex="1-1/3">1-1/3</span> を掛けます。</p>
+<div class="specialty-table" tabindex="0"><table><caption>5人の追跡：時刻2は打ち切りのみ</caption><thead><tr><th scope="col">時刻</th><th scope="col">直前の人数</th><th scope="col">何が起きたか</th><th scope="col">直後の推定値</th></tr></thead><tbody><tr><th scope="row">1</th><td>5</td><td>事象1件</td><td><span class="inline-math" data-tex="1\cdot(1-1/5)=4/5">1\cdot(1-1/5)=4/5</span></td></tr><tr><th scope="row">2</th><td>4</td><td>打ち切り1件</td><td><span class="inline-math" data-tex="4/5">4/5</span>（変化なし）</td></tr><tr><th scope="row">3</th><td>3</td><td>事象1件</td><td><span class="inline-math" data-tex="(4/5)(1-1/3)=8/15">(4/5)(1-1/3)=8/15</span></td></tr></tbody></table></div>
+<figure class="specialty-figure">
+  <svg viewBox="0 0 380 267" role="img" aria-labelledby="medical-km-title medical-km-desc">
+    <title id="medical-km-title">事象で下がり、打ち切りでは下がらないカプラン・マイヤー曲線</title>
+    <desc id="medical-km-desc">推定生存確率は時刻0で1、時刻1で4/5へ低下する。時刻2の打ち切りは十字記号で、値は4/5のまま。時刻3で8/15へ低下する。</desc>
+    <path class="plot-axis" d="M62 204H354M62 204V42M58 54h8M58 84h8M58 124h8M62 204v6M130 204v6M198 204v6M266 204v6M334 204v6"/>
+    <path class="plot-muted" stroke-dasharray="2 4" d="M62 84H130M62 124H266"/>
+    <path class="plot-primary" d="M62 54H130V84H266V124H334"/>
+    <path class="plot-cross" d="M191 84H205M198 77V91"/>
+    <text x="46" y="208" text-anchor="end">0</text><text x="46" y="58" text-anchor="end">1</text><text x="46" y="88" text-anchor="end">4/5</text><text x="46" y="128" text-anchor="end">8/15</text>
+    <text x="62" y="228" text-anchor="middle">0</text><text x="130" y="228" text-anchor="middle">1</text><text x="198" y="228" text-anchor="middle">2</text><text x="266" y="228" text-anchor="middle">3</text><text x="334" y="228" text-anchor="middle">4</text>
+    <text x="19" y="24">推定生存確率</text><text x="311" y="250">時刻</text>
+    <text x="166" y="68">＋：打ち切り</text><text x="272" y="151">事象で低下</text>
+  </svg>
+  <figcaption>時刻2の打ち切りで曲線は下がりません。次の時刻3の分母にはその人を入れず、<span class="inline-math" data-tex="n_i=5-1-1=3">n_i=5-1-1=3</span>で、事象は1件。<span class="inline-math" data-tex="(4/5)\cdot(1-1/3)=8/15">(4/5)\cdot(1-1/3)=8/15</span> になります。</figcaption>
+</figure>
+<p>打ち切られた人のその後のリスクが、観測を続けた人と系統的に違うなら、残っている人の割合から全体を推定すると偏り得ます。標準的なカプラン・マイヤー推定では、打ち切りが事象時刻の情報を偏らせないこと（独立打ち切り、または適切に層別したうえでの独立）を仮定します。</p>
+<h3>比例ハザードモデルと繰り返し測定</h3>
+<p>群を表す説明変数を <span class="inline-math" data-tex="x=0,1">x=0,1</span>、その係数を <span class="inline-math" data-tex="\beta">\beta</span> とし、比例ハザードモデルを <span class="inline-math" data-tex="h(t\mid x)=h_0(t)e^{\beta x}">h(t\mid x)=h_0(t)e^{\beta x}</span> とします。基準群は <span class="inline-math" data-tex="x=0">x=0</span> なので <span class="inline-math" data-tex="h(t\mid0)=h_0(t)e^{\beta\cdot0}=h_0(t)">h(t\mid0)=h_0(t)e^{\beta\cdot0}=h_0(t)</span>。同じ時点で <span class="inline-math" data-tex="h_0(t)&gt;0">h_0(t)&gt;0</span> のとき、両群の比ではこの時点の基準ハザードが約分されます。</p>
+<div class="equation" data-tex="\frac{h(t\mid1)}{h(t\mid0)}
+ =\frac{h_0(t)e^{\beta\cdot1}}{h_0(t)e^{\beta\cdot0}}
+ =e^\beta.">\frac{h(t\mid1)}{h(t\mid0)}
+ =\frac{h_0(t)e^{\beta\cdot1}}{h_0(t)e^{\beta\cdot0}}
+ =e^\beta.</div>
+<p>時刻によらず比が一定という意味で「比例」です。固定した期間の累積リスク比とは別です。</p>
+<p>一方、繰り返し測定は同じ人を何度も測ります。人 <span class="inline-math" data-tex="i">i</span> の時点 <span class="inline-math" data-tex="t">t</span> の値を <span class="inline-math" data-tex="Y_{it}=\beta_0+\beta_1t+b_i+\varepsilon_{it}">Y_{it}=\beta_0+\beta_1t+b_i+\varepsilon_{it}</span> とします。<span class="inline-math" data-tex="\beta_0+\beta_1t">\beta_0+\beta_1t</span> は固定した平均の動き、<span class="inline-math" data-tex="b_i">b_i</span> は同じ人の観測に共通するずれ、<span class="inline-math" data-tex="\varepsilon_{it}">\varepsilon_{it}</span> は測定ごとの誤差です。誤差が互いに独立で <span class="inline-math" data-tex="b_i">b_i</span> とも独立なら、同じ人の異なる二時点 <span class="inline-math" data-tex="t,s">t,s</span> の共分散では固定した部分を除いて、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;\operatorname{Cov}(Y_{it},Y_{is})\\
+ &amp;\quad=\operatorname{Cov}
+   (b_i+\varepsilon_{it},b_i+\varepsilon_{is})\\
+ &amp;\quad=\operatorname{Var}(b_i)+0+0+0
+ =\operatorname{Var}(b_i).
+ \end{aligned}">\begin{aligned}
+ &amp;\operatorname{Cov}(Y_{it},Y_{is})\\
+ &amp;\quad=\operatorname{Cov}
+   (b_i+\varepsilon_{it},b_i+\varepsilon_{is})\\
+ &amp;\quad=\operatorname{Var}(b_i)+0+0+0
+ =\operatorname{Var}(b_i).
+ \end{aligned}</div>
+<p>誤差を含む3つの共分散が0でも、共通のずれで観測どうしが関連します。欠測に直前値を入れるLOCFは、観測が <span class="inline-math" data-tex="10,8,\ ?">10,8,\ ?</span> なら最後を8と決めます。実際には6か10かもしれず、埋めた値を実測と同じ扱いにすると変化や不確実性を誤って評価し得ます。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="生存時間と繰り返し測定の動画">
         <source src="media/survival.mp4" type="video/mp4">
+        <track kind="captions" src="media/survival.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/survival.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>最初の事象時点では、直前の五人のうち一人に事象が起きました。残る割合は五分の四です。</li><li>打ち切りは事象とは数えません。次の事象時点には三人いるので、五分の四に三分の二を掛けます。</li><li>比例ハザードは群間の瞬間的な率の比を一定とするモデルです。繰り返し測定では対象内の相関があり、欠測を前回値で埋めれば解決するわけではありません。</li></ol></details>
+      <p class="film-file"><a href="media/survival.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>最初に、事象が起きる直前の五人を見ます。そのうち一人に事象が起きたので、残った割合は五分の四。この時点で、生存率の推定値が一段下がります。</li><li>次に一人の観測が終わりますが、事象が起きたとは数えません。その場では曲線は下がらず、次に事象を数えるときの分母だけが、三人になります。前の五分の四に、次の三分の二を掛けます。</li><li>比例ハザードモデルでは、群の間のハザードの比が時間を通じて同じだと仮定します。一方、同じ人を繰り返し測るデータでは、観測同士の相関があります。欠測値を前回の値で埋めるだけでは、その問題は解決しません。</li></ol></details>
     </details>
 </section>
 
 <section id="diagnostics" data-topic="diagnostics"><h2>9.9　検査の感度・特異度とROC曲線</h2><p class="topic-keywords">検査の感度・特異度、ROC曲線</p>
-<p>真の状態が陽性の50人中40人、陰性の50人中10人が検査陽性なら、感度は <span class="inline-math" data-tex="40/50=0.8">40/50=0.8</span>、特異度は <span class="inline-math" data-tex="(50-10)/50=0.8">(50-10)/50=0.8</span>。感度の分母は真の陽性、特異度の分母は真の陰性であり、検査陽性者のうち真陽性の割合（陽性的中率）とは異なる。</p><p>判定しきい値ごとに横軸 <span class="inline-math" data-tex="1-\text{特異度}">1-\text{特異度}</span>（偽陽性率）、縦軸 <span class="inline-math" data-tex="\text{感度}">\text{感度}</span> を描くのがROC曲線。上の例は <span class="inline-math" data-tex="(0.2,0.8)">(0.2,0.8)</span>。しきい値を下げると、たとえば真陽性45人、偽陽性20人なら <span class="inline-math" data-tex="(0.4,0.9)">(0.4,0.9)</span> へ動く。AUCは無作為に選んだ真陽性者のスコアが真陰性者より高い確率（同点は半分）と解釈できる。</p>
+<p class="section-question">検査のしきい値を下げると、見逃しと誤判定はそれぞれどう変わるでしょうか。</p>
+<h3>感度・特異度と条件付き確率の向き</h3>
+<p>真の状態を <span class="inline-math" data-tex="D">D</span>、検査の判定を <span class="inline-math" data-tex="A">A</span>（陽性を1、陰性を0）とします。感度 <span class="inline-math" data-tex="\mathrm{Se}=P(A=1\mid D=1)">\mathrm{Se}=P(A=1\mid D=1)</span> の分母は真の陽性、特異度 <span class="inline-math" data-tex="\mathrm{Sp}=P(A=0\mid D=0)">\mathrm{Sp}=P(A=0\mid D=0)</span> の分母は真の陰性です。架空データでは真の陽性・陰性が各50人で、検査陽性はそのうち順に40人・10人です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;\mathrm{Se}=P(A=1\mid D=1)\\
+ &amp;\quad=40/50=0.8,\\
+ &amp;\mathrm{Sp}=P(A=0\mid D=0)\\
+ &amp;\quad=(50-10)/50=0.8,\\
+ &amp;\text{偽陽性率}=1-\mathrm{Sp}=10/50=0.2.
+ \end{aligned}">\begin{aligned}
+ &amp;\mathrm{Se}=P(A=1\mid D=1)\\
+ &amp;\quad=40/50=0.8,\\
+ &amp;\mathrm{Sp}=P(A=0\mid D=0)\\
+ &amp;\quad=(50-10)/50=0.8,\\
+ &amp;\text{偽陽性率}=1-\mathrm{Sp}=10/50=0.2.
+ \end{aligned}</div>
+<p>陽性的中率（PPV）は逆向きの <span class="inline-math" data-tex="P(D=1\mid A=1)">P(D=1\mid A=1)</span>、つまり「検査陽性の中の真の陽性」です。真の陽性割合を <span class="inline-math" data-tex="\pi=P(D=1)">\pi=P(D=1)</span> とすると、全体に対する真陽性の割合は <span class="inline-math" data-tex="\pi\,\mathrm{Se}">\pi\,\mathrm{Se}</span>、偽陽性の割合は <span class="inline-math" data-tex="(1-\pi)(1-\mathrm{Sp})">(1-\pi)(1-\mathrm{Sp})</span>。ベイズの式で、両方を足して検査陽性全体を分母にします。</p>
+<div class="equation" data-tex="\mathrm{PPV}=\frac{\pi\,\mathrm{Se}}
+  {\pi\,\mathrm{Se}+(1-\pi)(1-\mathrm{Sp})}.">\mathrm{PPV}=\frac{\pi\,\mathrm{Se}}
+  {\pi\,\mathrm{Se}+(1-\pi)(1-\mathrm{Sp})}.</div>
+<p>最初の例では検査で陽性の50人中40人なので、<span class="inline-math" data-tex="\mathrm{PPV}=40/(40+10)=0.8">\mathrm{PPV}=40/(40+10)=0.8</span> と感度に一致します。真の陽性が全体の10%（<span class="inline-math" data-tex="\pi=0.10">\pi=0.10</span>）の別集団で感度・特異度が同じと仮定すると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \mathrm{PPV}
+ &amp;=\frac{0.10(0.8)}{0.10(0.8)+0.90(1-0.8)}\\
+ &amp;=\frac{0.08}{0.08+0.18}\simeq0.308.
+ \end{aligned}">\begin{aligned}
+ \mathrm{PPV}
+ &amp;=\frac{0.10(0.8)}{0.10(0.8)+0.90(1-0.8)}\\
+ &amp;=\frac{0.08}{0.08+0.18}\simeq0.308.
+ \end{aligned}</div>
+<p>全体を1,000人に換算すると、分子の <span class="inline-math" data-tex="0.08\times1000=80">0.08\times1000=80</span> 人が真陽性、追加で分母に入る <span class="inline-math" data-tex="0.18\times1000=180">0.18\times1000=180</span> 人が偽陽性です。感度は同じでも、陽性判定の内訳が変わります。</p>
+<h3>ROC曲線：しきい値ごとの偽陽性率と感度</h3>
+<p>高いスコアほど陽性とする判定で、しきい値 <span class="inline-math" data-tex="c">c</span> だけを変えます。真の陽性・陰性の総数をそれぞれ <span class="inline-math" data-tex="N_+,N_-">N_+,N_-</span>、しきい値 <span class="inline-math" data-tex="c">c</span> で検査陽性となる真の陽性・陰性の人数を <span class="inline-math" data-tex="T(c),F(c)">T(c),F(c)</span> とします。ROCの横座標は <span class="inline-math" data-tex="x=F(c)/N_-">x=F(c)/N_-</span>（偽陽性率）、縦座標は <span class="inline-math" data-tex="y=T(c)/N_+">y=T(c)/N_+</span>（感度）です。この例では <span class="inline-math" data-tex="N_+=N_-=50">N_+=N_-=50</span> を変えず、陽性と判定する人数だけを替えます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;(x,y)_{\rm base}\\
+ &amp;\quad=(10/50,40/50)=(0.2,0.8),\\
+ &amp;(x,y)_{\rm lower}\\
+ &amp;\quad=(20/50,45/50)=(0.4,0.9).
+ \end{aligned}">\begin{aligned}
+ &amp;(x,y)_{\rm base}\\
+ &amp;\quad=(10/50,40/50)=(0.2,0.8),\\
+ &amp;(x,y)_{\rm lower}\\
+ &amp;\quad=(20/50,45/50)=(0.4,0.9).
+ \end{aligned}</div>
+<p>しきい値を下げると、見逃しは <span class="inline-math" data-tex="50-40=10">50-40=10</span> 人から <span class="inline-math" data-tex="50-45=5">50-45=5</span> 人へ減り、偽陽性は10人から20人に増えます。</p>
+<figure class="specialty-figure">
+  <svg viewBox="0 0 380 292" role="img" aria-labelledby="medical-roc-title medical-roc-desc">
+    <title id="medical-roc-title">同じ対象のしきい値を下げたときのROC点の移動</title>
+    <desc id="medical-roc-desc">横軸は偽陽性率、縦軸は感度。基準しきい値で (0.2,0.8)、しきい値を下げると (0.4,0.9) へ右上に動く。</desc>
+    <path class="plot-axis" d="M64 220H266M64 220V20M102 216v8M140 216v8M254 216v8M60 68h8M60 49h8M60 30h8"/>
+    <path class="plot-muted" stroke-dasharray="2 4" d="M64 68H102V220M64 49H140V220"/>
+    <path class="plot-primary" d="M106 66L135 51M128 49L135 51L132 58"/>
+    <circle class="plot-dot" cx="102" cy="68" r="4"/><circle class="plot-dot" cx="140" cy="49" r="4"/>
+    <text x="64" y="241" text-anchor="middle">0</text><text x="102" y="241" text-anchor="middle">0.2</text><text x="140" y="241" text-anchor="middle">0.4</text><text x="254" y="241" text-anchor="middle">1</text>
+    <text x="44" y="72" text-anchor="end">0.8</text><text x="44" y="53" text-anchor="end">0.9</text><text x="44" y="34" text-anchor="end">1</text>
+    <text x="10" y="15">感度</text><text x="116" y="93">基準のしきい値</text><text x="154" y="48">しきい値を下げる</text>
+    <text x="265" y="264" text-anchor="end">偽陽性率（1−特異度）</text>
+  </svg>
+  <figcaption>横位置は「真の陰性のうち検査陽性」、縦位置は「真の陽性のうち検査陽性」。基準 <span class="inline-math" data-tex="(10/50,40/50)">(10/50,40/50)</span> から <span class="inline-math" data-tex="(20/50,45/50)">(20/50,45/50)</span> へ。矢印は二点の比較で、未知の中間点や曲線全体を表してはいません。</figcaption>
+</figure>
+<p>全てのしきい値で描いたROC曲線の下の面積がAUCです。真の陽性・真の陰性から独立に一人ずつ選んだとき、前者のスコアが後者より高い確率に同点確率の半分を足した値と解釈できます。この二点だけから全体のAUCは求まりません。</p>
+<details class="specialty-check"><summary>なぜAUCがスコアの大小の確率になるか</summary>
+<p>同点のない連続スコアで、実際に陽性の人から取ったスコアを <span class="inline-math" data-tex="W_+">W_+</span>、実際に陰性の人から独立に取ったスコアを <span class="inline-math" data-tex="W_-">W_-</span>、それぞれの累積分布関数を <span class="inline-math" data-tex="F_+,F_-">F_+,F_-</span> とします。しきい値 <span class="inline-math" data-tex="c">c</span> での偽陽性率は <span class="inline-math" data-tex="x(c)=1-F_-(c)">x(c)=1-F_-(c)</span>、感度は <span class="inline-math" data-tex="y(c)=P(W_+&gt;c)=1-F_+(c)">y(c)=P(W_+&gt;c)=1-F_+(c)</span> です。</p>
+<p>しきい値にランダムな <span class="inline-math" data-tex="W_-">W_-</span> を使うと、横位置 <span class="inline-math" data-tex="1-F_-(W_-)">1-F_-(W_-)</span> は0〜1に一様です。たとえば <span class="inline-math" data-tex="F_-">F_-</span> が狭義単調なら、<span class="inline-math" data-tex="0&lt;v&lt;1">0&lt;v&lt;1</span> に対して <span class="inline-math" data-tex="P(F_-(W_-)\le v)=P(W_-\le F_-^{-1}(v))=v">P(F_-(W_-)\le v)=P(W_-\le F_-^{-1}(v))=v</span> だからです。</p>
+<p>横軸に一様な点で感度を平均すれば、ROC曲線の下の面積になります。<span class="inline-math" data-tex="W_-">W_-</span> を固定したときの感度 <span class="inline-math" data-tex="1-F_+(W_-)">1-F_+(W_-)</span> は、独立に取った陽性スコアがそれを上回る条件付き確率です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \operatorname{AUC}
+ &amp;=E[1-F_+(W_-)]\\
+ &amp;=E[P(W_+&gt;W_-\mid W_-)]\\
+ &amp;=P(W_+&gt;W_-).
+ \end{aligned}">\begin{aligned}
+ \operatorname{AUC}
+ &amp;=E[1-F_+(W_-)]\\
+ &amp;=E[P(W_+&gt;W_-\mid W_-)]\\
+ &amp;=P(W_+&gt;W_-).
+ \end{aligned}</div>
+<p>最後は条件付き確率を陰性者のスコア全体で平均したものです。離散スコアで同点がある場合は、通常の台形補間ではその同点確率を半分だけ足します。</p>
+</details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="検査性能：しきい値とROCの動画">
         <source src="media/diagnostics.mp4" type="video/mp4">
+        <track kind="captions" src="media/diagnostics.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/diagnostics.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>本当に陽性の五十人のうち四十人を拾えれば感度は八割。本当に陰性の五十人のうち四十人を陰性と判定できれば特異度は八割です。</li><li>横軸は一から特異度を引いた値、縦軸は感度です。判定のしきい値一つが、グラフの一点になります。</li><li>陽性と呼ぶ範囲を広げると、見逃しが減る一方、誤って陽性とする件数も増えます。ROC曲線はこの交換関係を見せます。</li></ol></details>
+      <p class="film-file"><a href="media/diagnostics.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>実際に陽性の五十人のうち、検査で陽性になったのは四十人。これが感度の八割です。特異度では、実際に陰性の五十人のうち、陰性だと正しく分かった四十人を見ます。</li><li>アール・オー・シー曲線の横は、陰性の人を誤って陽性とした割合。ここでは、特異度の八割を一から引いた二割です。縦は感度の八割。しきい値一つが、一つの点になります。</li><li>しきい値を下げると、陽性と判定する範囲が広がります。この例では、感度は八割から九割になりますが、偽陽性率も二割から四割に増えます。見逃しを減らすとき、何が増えるかも一緒に読みます。</li></ol></details>
     </details>
 </section>
-<nav class="tree-steps" aria-label="学習順"><a href="../applied-common/">共通編に戻る</a><a href="../">1級の目次</a></nav>
+<details class="specialty-sources"><summary>定義や方法の参照資料</summary><ul><li><a href="https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html">CDC：コホートと症例対照研究</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9-statistical-principles-clinical-trials">FDA／ICH：臨床試験の統計原則</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/apr/section2/apr215.htm">NIST：カプラン・マイヤー法</a></li></ul></details>
+<nav class="tree-steps" aria-label="上位の目次"><a href="../applied/">統計応用の目次へ</a></nav>
 </main></body>
 </html>

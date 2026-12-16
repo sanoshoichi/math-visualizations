@@ -21,7 +21,7 @@
   <header class="course-intro">
     <p class="eyebrow">統計検定1級の基礎・補講 · 第6章</p>
     <h1>ベイズ・計算・因果推論</h1>
-    <p class="lead">事前・事後分布、再標本化、因果図からの効果の識別。</p>
+    <p class="lead">予測に過去の情報を使う方法、計算や標本の揺れを測る方法、そもそも観測から教材の効果を言える条件を順に見ます。</p>
 
   </header>
   <div class="chapter-bar">
@@ -39,22 +39,58 @@
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#bayesian">ベイズ法</a>。</p>
     <p>同じ教材を使った4人のうち3人が確認テストに合格しました。観測した合格率は <span class="inline-math" data-tex="3/4">3/4</span>。まだ4人しか見ていないとき、過去の知識を予測にどう反映すればよいでしょうか。</p>
     <h3>ベータ・二項モデルの事後分布</h3>
+<p class="reading"><strong>まず押さえる：</strong> 観測した人数は固定して、未知の合格確率を動かします。事後分布の形は「尤度×事前密度」で求め、予測はその事後分布で平均します。</p>
     <p>未知の合格確率を <span class="inline-math" data-tex="0&lt;\theta&lt;1">0&lt;\theta&lt;1</span> とし、これを固定すると各人の結果は独立とします。<span class="inline-math" data-tex="n">n</span> 人の合格者数 <span class="inline-math" data-tex="X">X</span> は二項分布。観測値 <span class="inline-math" data-tex="x">x</span> を固定したとき、<span class="inline-math" data-tex="\theta">\theta</span> の関数として見た確率が尤度 <span class="inline-math" data-tex="L">L</span> です。</p>
     <div class="equation" data-tex="L(\theta)=\binom{n}{x}\theta^x(1-\theta)^{n-x}.">L(\theta)=\binom{n}{x}\theta^x(1-\theta)^{n-x}.</div>
     <p>データを見る前の <span class="inline-math" data-tex="\theta">\theta</span> の不確かさを<strong>事前分布</strong>の密度 <span class="inline-math" data-tex="\pi(\theta)">\pi(\theta)</span> で表します。尤度と掛けるとデータと <span class="inline-math" data-tex="\theta">\theta</span> の同時分布です。それを、<span class="inline-math" data-tex="\theta">\theta</span> の候補全体にわたる積分で割ると、観測後の<strong>事後分布</strong>が得られます。</p>
     <div class="equation" data-tex="\pi(\theta\mid x)=\frac{L(\theta)\pi(\theta)}{\int_0^1 L(t)\pi(t)\,dt}.">\pi(\theta\mid x)=\frac{L(\theta)\pi(\theta)}{\int_0^1 L(t)\pi(t)\,dt}.</div>
     <p>事前分布に、正の形状パラメータ <span class="inline-math" data-tex="a,b">a,b</span> を持つベータ分布 <span class="inline-math" data-tex="\mathrm{Beta}(a,b)">\mathrm{Beta}(a,b)</span> を選びます。密度は <span class="inline-math" data-tex="\theta^{a-1}(1-\theta)^{b-1}">\theta^{a-1}(1-\theta)^{b-1}</span> に比例します。分母や二項係数は <span class="inline-math" data-tex="\theta">\theta</span> によらないので、べきの部分だけ集めましょう。</p>
     <div class="equation" data-tex="\begin{aligned} \pi(\theta\mid x)&amp;\propto\theta^x(1-\theta)^{n-x}\\ &amp;\quad{}\times\theta^{a-1}(1-\theta)^{b-1}\\ &amp;=\theta^{a+x-1}(1-\theta)^{b+n-x-1}. \end{aligned}">\begin{aligned} \pi(\theta\mid x)&amp;\propto\theta^x(1-\theta)^{n-x}\\ &amp;\quad{}\times\theta^{a-1}(1-\theta)^{b-1}\\ &amp;=\theta^{a+x-1}(1-\theta)^{b+n-x-1}. \end{aligned}</div>
-    <p>事後分布は <span class="inline-math" data-tex="\mathrm{Beta}(a+x,b+n-x)">\mathrm{Beta}(a+x,b+n-x)</span>。事前と同じ分布族に戻るので<strong>共役事前分布</strong>と呼びます。事前を左右対称な <span class="inline-math" data-tex="\mathrm{Beta}(2,2)">\mathrm{Beta}(2,2)</span> とすると、合格3人、不合格1人を加えて <span class="inline-math" data-tex="\mathrm{Beta}(5,3)">\mathrm{Beta}(5,3)</span> です。</p>
-    <p>次の人の合格を <span class="inline-math" data-tex="Y=1">Y=1</span> とします。<span class="inline-math" data-tex="\theta">\theta</span> が決まれば次の合格確率は <span class="inline-math" data-tex="\theta">\theta</span> なので、事後分布でその値を平均します。</p>
-    <div class="equation" data-tex="\begin{aligned} P(Y=1\mid X=x)&amp;=\int_0^1\theta\pi(\theta\mid x)\,d\theta\\ &amp;=\frac{a+x}{a+b+n}\\ &amp;=\frac{2+3}{2+2+4}=\frac58. \end{aligned}">\begin{aligned} P(Y=1\mid X=x)&amp;=\int_0^1\theta\pi(\theta\mid x)\,d\theta\\ &amp;=\frac{a+x}{a+b+n}\\ &amp;=\frac{2+3}{2+2+4}=\frac58. \end{aligned}</div>
-    <p>これは事前平均 <span class="inline-math" data-tex="1/2">1/2</span> と観測合格率 <span class="inline-math" data-tex="3/4">3/4</span> を、今回は重み <span class="inline-math" data-tex="4:4">4:4</span> で混ぜた値です。<span class="inline-math" data-tex="5/8">5/8</span> は次の人の予測確率で、「真の合格確率が必ず <span class="inline-math" data-tex="5/8">5/8</span>」という意味ではありません。</p>
+    <p>事後分布は <span class="inline-math" data-tex="\mathrm{Beta}(a+x,b+n-x)">\mathrm{Beta}(a+x,b+n-x)</span>。事前と同じ分布族に戻るので<strong>共役事前分布</strong>と呼びます。ここでは <span class="inline-math" data-tex="\mathrm{Beta}(a,b)=\mathrm{Beta}(2,2)">\mathrm{Beta}(a,b)=\mathrm{Beta}(2,2)</span> を事前にし、<span class="inline-math" data-tex="n=4,x=3">n=4,x=3</span> を観測しました。合格・不合格それぞれの数を、元の形状パラメータに足します。</p>
+<div class="equation" data-tex="\begin{aligned}
+ a_{\rm post}&amp;=a+x=2+3=5,\\
+ b_{\rm post}&amp;=b+n-x=2+(4-3)=3.
+ \end{aligned}">\begin{aligned}
+ a_{\rm post}&amp;=a+x=2+3=5,\\
+ b_{\rm post}&amp;=b+n-x=2+(4-3)=3.
+ \end{aligned}</div>
+<p>したがって事後分布は <span class="inline-math" data-tex="\mathrm{Beta}(5,3)">\mathrm{Beta}(5,3)</span>。次の人の合否を <span class="inline-math" data-tex="Y">Y</span>（合格1、不合格0）とします。同じ集団から独立に来ると仮定するので、<span class="inline-math" data-tex="\theta">\theta</span> を固定すれば過去の観測 <span class="inline-math" data-tex="X=x">X=x</span> をさらに知っても <span class="inline-math" data-tex="P(Y=1\mid\theta,X=x)=\theta">P(Y=1\mid\theta,X=x)=\theta</span> です。それを、<span class="inline-math" data-tex="\theta">\theta</span> の事後密度 <span class="inline-math" data-tex="\pi(\theta\mid x)">\pi(\theta\mid x)</span> で平均します。</p>
+<p>形状が <span class="inline-math" data-tex="a_{\rm post},b_{\rm post}">a_{\rm post},b_{\rm post}</span> のベータ分布の平均は <span class="inline-math" data-tex="a_{\rm post}/(a_{\rm post}+b_{\rm post})">a_{\rm post}/(a_{\rm post}+b_{\rm post})</span>（下の折りたたみで導出）。したがって予測確率は、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(Y=1\mid X=x)\\
+ &amp;\quad=\int_0^1\theta\pi(\theta\mid x)\,\mathrm d\theta\\
+ &amp;\quad=\frac{a_{\rm post}}{a_{\rm post}+b_{\rm post}}\\
+ &amp;\quad=\frac{a+x}{a+b+n}
+      =\frac5{5+3}=\frac58.
+ \end{aligned}">\begin{aligned}
+ &amp;P(Y=1\mid X=x)\\
+ &amp;\quad=\int_0^1\theta\pi(\theta\mid x)\,\mathrm d\theta\\
+ &amp;\quad=\frac{a_{\rm post}}{a_{\rm post}+b_{\rm post}}\\
+ &amp;\quad=\frac{a+x}{a+b+n}
+      =\frac5{5+3}=\frac58.
+ \end{aligned}</div>
+<p>これは事前平均 <span class="inline-math" data-tex="1/2">1/2</span> と観測合格率 <span class="inline-math" data-tex="3/4">3/4</span> を、今回は重み <span class="inline-math" data-tex="4:4">4:4</span> で混ぜた値です。<span class="inline-math" data-tex="5/8">5/8</span> は次の人の予測確率で、「真の合格確率が必ず <span class="inline-math" data-tex="5/8">5/8</span>」という意味ではありません。</p>
     <p>事前平均の分母を <span class="inline-math" data-tex="a+b">a+b</span>、観測合格率の分母を <span class="inline-math" data-tex="n">n</span> のまま取り出すと、重みの出所が見えます（<span class="inline-math" data-tex="n&gt;0">n&gt;0</span>）。</p>
     <div class="equation" data-tex="\begin{aligned}\frac{a+x}{a+b+n}&amp;=\frac{a+b}{a+b+n}\frac{a}{a+b}\\&amp;\quad+\frac{n}{a+b+n}\frac{x}{n}\\&amp;=\frac48\cdot\frac12+\frac48\cdot\frac34\\&amp;=\frac28+\frac38=\frac58.\end{aligned}">\begin{aligned}\frac{a+x}{a+b+n}&amp;=\frac{a+b}{a+b+n}\frac{a}{a+b}\\&amp;\quad+\frac{n}{a+b+n}\frac{x}{n}\\&amp;=\frac48\cdot\frac12+\frac48\cdot\frac34\\&amp;=\frac28+\frac38=\frac58.\end{aligned}</div>
     <details>
       <summary>ベータ分布の期待値の導出</summary>
-      <p>密度を正規化する積分を <span class="inline-math" data-tex="B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt">B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt</span> とします。平均を取ると被積分関数に <span class="inline-math" data-tex="t">t</span> が掛かるので、平均は <span class="inline-math" data-tex="B(a+1,b)/B(a,b)">B(a+1,b)/B(a,b)</span> です。</p>
-      <p>まず被積分関数に <span class="inline-math" data-tex="1=t+(1-t)">1=t+(1-t)</span> を掛けて分けます。次に <span class="inline-math" data-tex="t^a(1-t)^b">t^a(1-t)^b</span> の微分を積分します。<span class="inline-math" data-tex="a,b&gt;0">a,b&gt;0</span> なので両端の値が0です。</p>
+      <p>密度を正規化する積分を <span class="inline-math" data-tex="B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,\mathrm dt">B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,\mathrm dt</span> とします。<span class="inline-math" data-tex="T\sim\mathrm{Beta}(a,b)">T\sim\mathrm{Beta}(a,b)</span> の期待値は、値 <span class="inline-math" data-tex="t">t</span> に密度を掛けて積分することから、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;E[T]\\
+ &amp;\quad=\frac{1}{B(a,b)}
+       \int_0^1 t\cdot t^{a-1}(1-t)^{b-1}\,\mathrm dt\\
+ &amp;\quad=\frac{1}{B(a,b)}
+       \int_0^1 t^a(1-t)^{b-1}\,\mathrm dt\\
+ &amp;\quad=\frac{B(a+1,b)}{B(a,b)}.
+ \end{aligned}">\begin{aligned}
+ &amp;E[T]\\
+ &amp;\quad=\frac{1}{B(a,b)}
+       \int_0^1 t\cdot t^{a-1}(1-t)^{b-1}\,\mathrm dt\\
+ &amp;\quad=\frac{1}{B(a,b)}
+       \int_0^1 t^a(1-t)^{b-1}\,\mathrm dt\\
+ &amp;\quad=\frac{B(a+1,b)}{B(a,b)}.
+ \end{aligned}</div>
+<p>まず被積分関数に <span class="inline-math" data-tex="1=t+(1-t)">1=t+(1-t)</span> を掛けて分けます。次に <span class="inline-math" data-tex="t^a(1-t)^b">t^a(1-t)^b</span> の微分を積分します。<span class="inline-math" data-tex="a,b&gt;0">a,b&gt;0</span> なので両端の値が0です。</p>
       <p>積の微分を2項に分けてから、各項の指数を <span class="inline-math" data-tex="B">B</span> の定義と見比べます。</p>
       <div class="equation" data-tex="\begin{aligned}\frac{d}{dt}\{t^a(1-t)^b\}&amp;=a t^{a-1}(1-t)^b\\&amp;\quad-b t^a(1-t)^{b-1}.\end{aligned}">\begin{aligned}\frac{d}{dt}\{t^a(1-t)^b\}&amp;=a t^{a-1}(1-t)^b\\&amp;\quad-b t^a(1-t)^{b-1}.\end{aligned}</div>
       <p>第2項の負号は <span class="inline-math" data-tex="(1-t)">(1-t)</span> の微分です。両辺を0から1まで積分すると、左辺は <span class="inline-math" data-tex="[t^a(1-t)^b]_0^1=0">[t^a(1-t)^b]_0^1=0</span>。以上の2つの計算をまとめると、</p>
@@ -62,14 +98,28 @@
       <p>2式目から <span class="inline-math" data-tex="B(a,b+1)=(b/a)B(a+1,b)">B(a,b+1)=(b/a)B(a+1,b)</span>。1式目に代入すると <span class="inline-math" data-tex="B(a,b)=(1+b/a)B(a+1,b)">B(a,b)=(1+b/a)B(a+1,b)</span> となり、求める比は <span class="inline-math" data-tex="a/(a+b)">a/(a+b)</span> です。</p>
     </details>
     <h3 id="hierarchical-bayes">階層ベイズモデル</h3>
-    <p>クラス <span class="inline-math" data-tex="j">j</span> の合格確率を <span class="inline-math" data-tex="\theta_j">\theta_j</span>、人数と合格者数を <span class="inline-math" data-tex="n_j,x_j">n_j,x_j</span> とします。全クラスに同じ合格率を仮定すると差が消え、別々に推定すると少人数のクラスが不安定になります。<strong>階層ベイズモデル</strong>では各クラスの確率の分布を共有します。</p>
+    <p>クラス <span class="inline-math" data-tex="j">j</span> の合格確率を <span class="inline-math" data-tex="\theta_j">\theta_j</span>、人数を <span class="inline-math" data-tex="n_j">n_j</span>、合格者数を確率変数 <span class="inline-math" data-tex="X_j">X_j</span>（観測値 <span class="inline-math" data-tex="x_j">x_j</span>）とします。全クラスに同じ合格率を仮定すると差が消え、別々に推定すると少人数のクラスが不安定になります。<strong>階層ベイズモデル</strong>では各クラスの確率の分布を共有します。</p>
     <p>例えば全体の中心 <span class="inline-math" data-tex="\mu">\mu</span> に一様事前分布を置き、正の定数 <span class="inline-math" data-tex="\kappa">\kappa</span> で各クラスの確率が中心にどれくらい集まるかを指定します。<span class="inline-math" data-tex="\mu">\mu</span> の下で各クラスを独立に生成します。</p>
     <div class="equation" data-tex="\begin{aligned} \mu &amp;\sim \mathrm{Beta}(1,1),\\ \theta_j\mid\mu &amp;\sim \mathrm{Beta}(\kappa\mu,\kappa(1-\mu)),\\ X_j\mid\theta_j &amp;\sim \mathrm{Bin}(n_j,\theta_j). \end{aligned}">\begin{aligned} \mu &amp;\sim \mathrm{Beta}(1,1),\\ \theta_j\mid\mu &amp;\sim \mathrm{Beta}(\kappa\mu,\kappa(1-\mu)),\\ X_j\mid\theta_j &amp;\sim \mathrm{Bin}(n_j,\theta_j). \end{aligned}</div>
-    <p><span class="inline-math" data-tex="\mu">\mu</span> を固定すれば先ほどの更新を使えます。<span class="inline-math" data-tex="n_j&gt;0">n_j&gt;0</span> のクラスでは、</p>
+    <p><span class="inline-math" data-tex="\mu">\mu</span> を固定すれば、別のクラスは <span class="inline-math" data-tex="\theta_j">\theta_j</span> の計算に直接は入りません。先ほどのベータ更新に、事前の形状 <span class="inline-math" data-tex="\kappa\mu,\kappa(1-\mu)">\kappa\mu,\kappa(1-\mu)</span>、成功 <span class="inline-math" data-tex="x_j">x_j</span>、失敗 <span class="inline-math" data-tex="n_j-x_j">n_j-x_j</span> を入れると次の分布です。</p>
+<div class="equation" data-tex="\begin{gathered}\theta_j\mid \mu,X_j=x_j\sim \mathrm{Beta}(a_j,b_j),\\ a_j=\kappa\mu+x_j,\quad b_j=\kappa(1-\mu)+n_j-x_j.\end{gathered}">\begin{gathered}\theta_j\mid \mu,X_j=x_j\sim \mathrm{Beta}(a_j,b_j),\\ a_j=\kappa\mu+x_j,\quad b_j=\kappa(1-\mu)+n_j-x_j.\end{gathered}</div>
+    <p>2つの形状を足すと <span class="inline-math" data-tex="\kappa\mu+\kappa(1-\mu)+x_j+n_j-x_j=\kappa+n_j">\kappa\mu+\kappa(1-\mu)+x_j+n_j-x_j=\kappa+n_j</span>。<span class="inline-math" data-tex="\theta_j">\theta_j</span> の条件付き事後平均を、<span class="inline-math" data-tex="n_j&gt;0">n_j&gt;0</span> の場合に分けて書くと、</p>
     <div class="equation" data-tex="\begin{aligned} E[\theta_j\mid\mu,x_j]&amp;=\frac{\kappa\mu+x_j}{\kappa+n_j}\\ &amp;=\frac{\kappa}{\kappa+n_j}\mu +\frac{n_j}{\kappa+n_j}\frac{x_j}{n_j}. \end{aligned}">\begin{aligned} E[\theta_j\mid\mu,x_j]&amp;=\frac{\kappa\mu+x_j}{\kappa+n_j}\\ &amp;=\frac{\kappa}{\kappa+n_j}\mu +\frac{n_j}{\kappa+n_j}\frac{x_j}{n_j}. \end{aligned}</div>
     <p>少人数ほど全体の中心に引き寄せられます。実際には <span class="inline-math" data-tex="\mu">\mu</span> も未知なので、この式を全クラスのデータで更新した <span class="inline-math" data-tex="\mu">\mu</span> の事後分布で平均します。こうして別のクラスのデータも予測に影響します。</p>
-    <p>例えば <span class="inline-math" data-tex="\mu=0.5,\ \kappa=4">\mu=0.5,\ \kappa=4</span> にいったん固定します。同じ75%の合格率でも、3人／4人なら先ほどの <span class="inline-math" data-tex="5/8=0.625">5/8=0.625</span>、30人／40人なら <span class="inline-math" data-tex="(2+30)/(4+40)=32/44\approx0.727">(2+30)/(4+40)=32/44\approx0.727</span>。人数が増えると、事前の中心よりもそのクラスの実績に近づきます。</p>
-    <h3 id="mcmc">マルコフ連鎖モンテカルロ法（MCMC）</h3>
+    <p>数値例では <span class="inline-math" data-tex="\mu=0.5,\kappa=4">\mu=0.5,\kappa=4</span> にいったん固定し、事前側の合格数に相当する量は <span class="inline-math" data-tex="\kappa\mu=4(0.5)=2">\kappa\mu=4(0.5)=2</span> とします。クラスの合格者数 <span class="inline-math" data-tex="x_j">x_j</span>、人数 <span class="inline-math" data-tex="n_j">n_j</span> を元の条件付き事後平均の式 <span class="inline-math" data-tex="(\kappa\mu+x_j)/(\kappa+n_j)">(\kappa\mu+x_j)/(\kappa+n_j)</span> に入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;\text{4人中3人：}\\
+ &amp;\quad \frac{4(0.5)+3}{4+4}=\frac58=0.625,\\[.25em]
+ &amp;\text{40人中30人：}\\
+ &amp;\quad \frac{4(0.5)+30}{4+40}=\frac{32}{44}\simeq0.727.
+ \end{aligned}">\begin{aligned}
+ &amp;\text{4人中3人：}\\
+ &amp;\quad \frac{4(0.5)+3}{4+4}=\frac58=0.625,\\[.25em]
+ &amp;\text{40人中30人：}\\
+ &amp;\quad \frac{4(0.5)+30}{4+40}=\frac{32}{44}\simeq0.727.
+ \end{aligned}</div>
+<p>観測合格率はどちらも <span class="inline-math" data-tex="x_j/n_j=0.75">x_j/n_j=0.75</span> ですが、人数が大きいとデータ側の重み <span class="inline-math" data-tex="n_j/(\kappa+n_j)">n_j/(\kappa+n_j)</span> が <span class="inline-math" data-tex="4/8=0.5">4/8=0.5</span> から <span class="inline-math" data-tex="40/44\simeq0.909">40/44\simeq0.909</span> に増え、全体の中心0.5よりそのクラスの実績に近づきます。</p>
+<h3 id="mcmc">マルコフ連鎖モンテカルロ法（MCMC）</h3>
     <p>未知数が増えたら、事後分布が定常分布になるマルコフ連鎖を作り、訪れた値の平均で積分を近似できます。これが<strong>マルコフ連鎖モンテカルロ法（MCMC）</strong>です。目標分布に比例する関数を <span class="inline-math" data-tex="w">w</span> とします。正規化積分を計算しなくても比は求まります。</p>
     <p><strong>MH法（Metropolis–Hastingsアルゴリズム）</strong>では、現在の状態 <span class="inline-math" data-tex="s">s</span> から提案分布 <span class="inline-math" data-tex="q(t\mid s)">q(t\mid s)</span> に従って候補 <span class="inline-math" data-tex="t">t</span> を一つ出します。<span class="inline-math" data-tex="w(s)&gt;0">w(s)&gt;0</span> とし、次の確率で移ります。</p>
     <div class="equation" data-tex="\alpha(s,t)=\min\left\{1,\frac{w(t)q(s\mid t)}{w(s)q(t\mid s)}\right\}.">\alpha(s,t)=\min\left\{1,\frac{w(t)q(s\mid t)}{w(s)q(t\mid s)}\right\}.</div>
@@ -85,21 +135,35 @@
       <p>最後の和は <span class="inline-math" data-tex="t">t</span> からどこかへ移る確率の合計で、自分に残る分も数えるから1です。左辺が1歩後、右辺が元の確率です。</p>
     </details>
     <details>
-      <summary>演習｜目標確率の高い候補でも棄却される？</summary>
-      <p>目標確率が状態Aで <span class="inline-math" data-tex="1/4">1/4</span>、Bで <span class="inline-math" data-tex="3/4">3/4</span>。AからBを提案する確率が <span class="inline-math" data-tex="0.8">0.8</span>、BからAが <span class="inline-math" data-tex="0.2">0.2</span> で、残りは同じ状態を提案します。AからBへの採択確率はいくつですか。</p>
-      <p><strong>解答。</strong>比は <span class="inline-math" data-tex="(3/4)\times0.2\div[(1/4)\times0.8]=0.75">(3/4)\times0.2\div[(1/4)\times0.8]=0.75</span>。よって採択確率は <span class="inline-math" data-tex="0.75">0.75</span>、実際の移動確率は <span class="inline-math" data-tex="0.8\times0.75=0.6">0.8\times0.75=0.6</span>。逆向きは比が <span class="inline-math" data-tex="1/0.75">1/0.75</span> なので必ず採択します。両方向の流れは <span class="inline-math" data-tex="(1/4)\times0.6=(3/4)\times0.2=0.15">(1/4)\times0.6=(3/4)\times0.2=0.15</span> です。</p>
-    </details>
-    <p><strong>ギブスサンプリング</strong>では、ほかの成分を固定したときの各成分の分布（完全条件付き分布）から順に引き直します。例えば未知数が <span class="inline-math" data-tex="u,v">u,v</span>、データが <span class="inline-math" data-tex="D">D</span> なら、反復 <span class="inline-math" data-tex="r">r</span> から次へ進む順は</p>
+<summary>演習｜目標確率の高い候補でも棄却される？</summary>
+<p>目標確率を <span class="inline-math" data-tex="\pi(A)=1/4,\pi(B)=3/4">\pi(A)=1/4,\pi(B)=3/4</span>、提案確率を <span class="inline-math" data-tex="q(B\mid A)=0.8,q(A\mid B)=0.2">q(B\mid A)=0.8,q(A\mid B)=0.2</span> とします。残りは同じ状態を提案します。AからBへの採択確率はいくつですか。</p>
+<p><strong>解答。</strong> 正規化済みの目標確率 <span class="inline-math" data-tex="\pi">\pi</span> の比は未正規化の <span class="inline-math" data-tex="w">w</span> の比と同じです。状態 <span class="inline-math" data-tex="s">s</span> から <span class="inline-math" data-tex="t">t</span> への採択確率は <span class="inline-math" data-tex="1">1</span> と比 <span class="inline-math" data-tex="\pi(t)q(s\mid t)/\{\pi(s)q(t\mid s)\}">\pi(t)q(s\mid t)/\{\pi(s)q(t\mid s)\}</span> の小さい方。AからBなら、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \alpha(A,B)&amp;=\min\left\{1,
+   \frac{\pi(B)q(A\mid B)}{\pi(A)q(B\mid A)}\right\}\\
+ &amp;=\min\left\{1,\frac{(3/4)0.2}{(1/4)0.8}\right\}\\
+ &amp;=\min\{1,0.15/0.20\}=0.75.
+ \end{aligned}">\begin{aligned}
+ \alpha(A,B)&amp;=\min\left\{1,
+   \frac{\pi(B)q(A\mid B)}{\pi(A)q(B\mid A)}\right\}\\
+ &amp;=\min\left\{1,\frac{(3/4)0.2}{(1/4)0.8}\right\}\\
+ &amp;=\min\{1,0.15/0.20\}=0.75.
+ \end{aligned}</div>
+<p>実際に移動する条件は、Bを提案し、かつ採択することです。したがって <span class="inline-math" data-tex="P_{AB}=q(B\mid A)\alpha(A,B)=0.8\cdot0.75=0.6">P_{AB}=q(B\mid A)\alpha(A,B)=0.8\cdot0.75=0.6</span>。逆向きは比が <span class="inline-math" data-tex="0.20/0.15&gt;1">0.20/0.15&gt;1</span> なので <span class="inline-math" data-tex="\alpha(B,A)=1">\alpha(B,A)=1</span>、<span class="inline-math" data-tex="P_{BA}=0.2\cdot1=0.2">P_{BA}=0.2\cdot1=0.2</span>。定常状態からの両方向の流れも、<span class="inline-math" data-tex="\pi(A)P_{AB}=(1/4)0.6=0.15">\pi(A)P_{AB}=(1/4)0.6=0.15</span> と <span class="inline-math" data-tex="\pi(B)P_{BA}=(3/4)0.2=0.15">\pi(B)P_{BA}=(3/4)0.2=0.15</span> で一致します。</p>
+</details>
+<p><strong>ギブスサンプリング</strong>では、ほかの成分を固定したときの各成分の分布（完全条件付き分布）から順に引き直します。例えば未知数が <span class="inline-math" data-tex="u,v">u,v</span>、データが <span class="inline-math" data-tex="D">D</span> なら、反復 <span class="inline-math" data-tex="r">r</span> から次へ進む順は</p>
     <div class="equation" data-tex="\begin{aligned} u_{r+1}&amp;\sim \pi(u\mid v_r,D),\\ v_{r+1}&amp;\sim \pi(v\mid u_{r+1},D). \end{aligned}">\begin{aligned} u_{r+1}&amp;\sim \pi(u\mid v_r,D),\\ v_{r+1}&amp;\sim \pi(v\mid u_{r+1},D). \end{aligned}</div>
     <p>2行目には<strong>更新したばかりの値</strong>を使います。各更新は残した成分の周辺分布と正しい条件付き分布を組み合わせるため、目標の同時分布を保ちます。階層モデルなら <span class="inline-math" data-tex="\theta_j">\theta_j</span> は更新後のベータ分布から引き、直接引きにくい <span class="inline-math" data-tex="\mu">\mu</span> だけMH法で更新することもできます。</p>
+    <p>MH法で記録するのは、採択した値だけでなく、棄却で同じ値が続く部分も含む列です。同じ山に長くとどまる連鎖では、反復回数をそのまま独立標本数とみなせません。</p>
     <p class="reading">定常分布が正しくても、一つの山から動けない連鎖は役に立ちません。到達可能性や非周期性などの収束条件を確認します。異なる初期値から複数の連鎖を走らせ、初期の過渡部分を除いて、軌跡の重なり、連鎖間と連鎖内のばらつきを比べる <span class="inline-math" data-tex="\widehat R">\widehat R</span> が1に近いか、自己相関を考慮した有効標本数が十分かを調べます。ただし、これらの診断だけでは収束を証明できません。</p>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="4人中3人が合格。次の1人の確率は？の動画">
         <source src="media/bayes.mp4" type="video/mp4">
+        <track kind="captions" src="media/bayes.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/bayes.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ教材を使った四人のうち、三人が合格しました。ただし、まだ四人分です。合格確率の事前分布を、中心が二分の一のベータ二、二とします。</li><li>事前の二、二に、合格三と不合格一を別々に足します。事後分布はベータ五、三。次の一人は事後平均、八分の五です。</li><li>中心が同じで、今度は四十人中三十人なら、予測は四十四分の三十二、約七十二点七パーセントです。人数が増えるほど、予測は観測した合格率に近づきます。</li></ol></details>
+      <p class="film-file"><a href="media/bayes.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>四人のうち三人が合格しました。観測した割合は四分の三です。ただし、まだ四人分です。ここでは、合格率について、中心が二分の一のベータ分布を事前に置きます。</li><li>事前分布の二つの数は、どちらも二です。合格した三人は成功の側に、不合格の一人は失敗の側に足します。すると五と三になり、次の一人の合格予測は、合計八のうち五です。</li><li>四十人中三十人なら、観測の割合は同じ四分の三です。でも、同じ事前分布から出した次の一人の予測は、四十四分の三十二、約七十三パーセントです。観測が増えるほど、予測が観測割合に近づきます。</li></ol></details>
     </details>
 </section>
   <section id="simulation">
@@ -107,10 +171,18 @@
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#simulation">シミュレーション</a>。</p>
     <p>0から1までの値のうち、大きな値ほど出やすい乱数を作りましょう。目標の密度は <span class="inline-math" data-tex="0\le x\le1">0\le x\le1</span> で <span class="inline-math" data-tex="f(x)=2x">f(x)=2x</span>、範囲外では0です。この例は平均を手で計算できるので、乱数で近似したときの誤差も点検できます。</p>
     <h3>逆関数法</h3>
-    <p><span class="inline-math" data-tex="U">U</span> を区間 <span class="inline-math" data-tex="(0,1)">(0,1)</span> の一様乱数とします。目標の累積分布関数は区間内で <span class="inline-math" data-tex="F(x)=\int_0^x 2t\,dt=x^2">F(x)=\int_0^x 2t\,dt=x^2</span>。左からの面積が <span class="inline-math" data-tex="U">U</span> になる位置を選ぶと、<span class="inline-math" data-tex="X=\sqrt U">X=\sqrt U</span> です。例えば <span class="inline-math" data-tex="U=0.36">U=0.36</span> なら <span class="inline-math" data-tex="X=0.6">X=0.6</span>。実際、</p>
-    <div class="equation" data-tex="\begin{aligned}P(X\le x)&amp;=P(\sqrt U\le x)\\ &amp;=P(U\le x^2)=x^2=F(x). \end{aligned}">\begin{aligned}P(X\le x)&amp;=P(\sqrt U\le x)\\ &amp;=P(U\le x^2)=x^2=F(x). \end{aligned}</div>
-    <p>最後から2番目の等号は、一様乱数が長さ <span class="inline-math" data-tex="x^2">x^2</span> の区間に入る確率も <span class="inline-math" data-tex="x^2">x^2</span> だからです。一般には分位点関数 <span class="inline-math" data-tex="F^{-1}(u)=\inf\{x:F(x)\ge u\}">F^{-1}(u)=\inf\{x:F(x)\ge u\}</span> が使えます。これなら段差のある離散分布でも、累積確率が初めて <span class="inline-math" data-tex="u">u</span> 以上になる値を選べます。</p>
-    <h3>採択・棄却法</h3>
+    <p class="reading"><strong>まず押さえる：</strong> 一様乱数を「累積確率」と読んで、確率から横軸の位置に逆向きに戻します。採択・棄却法では「候補を出す分布」と「採択後に欲しい分布」を区別します。</p>
+    <p><span class="inline-math" data-tex="U">U</span> を区間 <span class="inline-math" data-tex="(0,1)">(0,1)</span> の一様乱数とします。目標の密度は <span class="inline-math" data-tex="f(x)=2x">f(x)=2x</span>（<span class="inline-math" data-tex="0\le x\le1">0\le x\le1</span>）なので、区間内の累積分布関数は <span class="inline-math" data-tex="F(x)=\int_0^x f(t)\,\mathrm dt=[t^2]_0^x=x^2">F(x)=\int_0^x f(t)\,\mathrm dt=[t^2]_0^x=x^2</span>。面積 <span class="inline-math" data-tex="u">u</span> に対応する座標を求めるには <span class="inline-math" data-tex="F(x)=u">F(x)=u</span>、つまり <span class="inline-math" data-tex="x^2=u">x^2=u</span> を解きます。<span class="inline-math" data-tex="x\ge0">x\ge0</span> なので正の平方根 <span class="inline-math" data-tex="x=\sqrt u">x=\sqrt u</span> を選び、生成値は <span class="inline-math" data-tex="X=\sqrt U">X=\sqrt U</span>。たとえば <span class="inline-math" data-tex="U=0.36">U=0.36</span> なら、この式に入れて <span class="inline-math" data-tex="X=\sqrt{0.36}=0.6">X=\sqrt{0.36}=0.6</span> です。</p>
+<p>一般のしきい値 <span class="inline-math" data-tex="0\le x\le1">0\le x\le1</span> に対しても、式から生成値の累積確率を計算できます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ P(X\le x)&amp;=P(\sqrt U\le x)\\
+ &amp;=P(U\le x^2)=x^2=F(x).
+ \end{aligned}">\begin{aligned}
+ P(X\le x)&amp;=P(\sqrt U\le x)\\
+ &amp;=P(U\le x^2)=x^2=F(x).
+ \end{aligned}</div>
+<p>両辺が非負なので二乗しても不等号が変わりません。一様乱数なら <span class="inline-math" data-tex="0">0</span> から <span class="inline-math" data-tex="x^2">x^2</span> までに入る確率は区間の長さ <span class="inline-math" data-tex="x^2">x^2</span>。範囲外では <span class="inline-math" data-tex="x&lt;0">x&lt;0</span> なら0、<span class="inline-math" data-tex="x&gt;1">x&gt;1</span> なら1です。一般には分位点関数 <span class="inline-math" data-tex="F^{-1}(u)=\inf\{x:F(x)\ge u\}">F^{-1}(u)=\inf\{x:F(x)\ge u\}</span> が使えます。段差のある離散分布でも、累積確率が初めて <span class="inline-math" data-tex="u">u</span> 以上になる値を選べます。</p>
+<h3>採択・棄却法</h3>
     <p>逆関数を解けないときは、面積の比を使います。独立な一様乱数 <span class="inline-math" data-tex="U,V">U,V</span> で、幅1、高さ2の長方形内に点 <span class="inline-math" data-tex="(U,2V)">(U,2V)</span> を打ちます。<span class="inline-math" data-tex="2V\le2U">2V\le2U</span> なら横座標 <span class="inline-math" data-tex="U">U</span> を採択し、それ以外なら両方を引き直します。</p>
     <figure class="snapshot">
       <svg viewBox="0 0 332 207" role="img" aria-label="一様な候補点のうち直線 y=2x より下側の三角形に入る点だけを採択する。横座標0.6のとき高さ0.8を採択し、高さ1.6を棄却する。左下の小さい三角形は採択領域の36%。">
@@ -127,41 +199,75 @@
         <text x="86" y="52">棄却　1.6</text><text x="196" y="112">採択　0.8</text>
         <text x="211" y="150">y ≤ 2x</text>
       </svg>
-      <figcaption>横は候補 <span class="inline-math" data-tex="x=U">x=U</span>、縦は高さ <span class="inline-math" data-tex="y=2V">y=2V</span>。<span class="inline-math" data-tex="U=0.6">U=0.6</span> の境界は <span class="inline-math" data-tex="2\times0.6=1.2">2\times0.6=1.2</span>。<span class="inline-math" data-tex="V=0.4">V=0.4</span> なら <span class="inline-math" data-tex="y=0.8">y=0.8</span> で採択、<span class="inline-math" data-tex="V=0.8">V=0.8</span> なら <span class="inline-math" data-tex="y=1.6">y=1.6</span> で棄却です。採択領域は長方形の半分。左下の小さい三角形は、採択された点のうち横座標が0.6以下の部分です。</figcaption>
+      <figcaption>横は候補 <span class="inline-math" data-tex="x=U">x=U</span>、縦は高さ <span class="inline-math" data-tex="y=2V">y=2V</span>。<span class="inline-math" data-tex="U=0.6">U=0.6</span> の境界は <span class="inline-math" data-tex="2\times0.6=1.2">2\times0.6=1.2</span>。●は <span class="inline-math" data-tex="V=0.4">V=0.4</span> の候補で <span class="inline-math" data-tex="2\times0.4=0.8\le1.2">2\times0.4=0.8\le1.2</span> なので採択、×は <span class="inline-math" data-tex="V=0.8">V=0.8</span> の候補で <span class="inline-math" data-tex="2\times0.8=1.6&gt;1.2">2\times0.8=1.6&gt;1.2</span> なので棄却です。●を含む大きい三角形が採択全体、左下の小さい三角形はそのうち <span class="inline-math" data-tex="x\le0.6">x\le0.6</span> の部分です。</figcaption>
     </figure>
-    <p>一般に、引きやすい密度を <span class="inline-math" data-tex="g">g</span>、すべての候補で <span class="inline-math" data-tex="f(x)\le Cg(x)">f(x)\le Cg(x)</span> となる有限な定数を <span class="inline-math" data-tex="C">C</span> とします。<span class="inline-math" data-tex="g">g</span> から引いた <span class="inline-math" data-tex="x">x</span> を確率 <span class="inline-math" data-tex="f(x)/(Cg(x))">f(x)/(Cg(x))</span> で採択すると、</p>
+    <p>長方形の中に一様に点を打つので、確率の比は面積の比です。横座標が <span class="inline-math" data-tex="x">x</span> 以下で採択される小三角形の面積を <span class="inline-math" data-tex="A(x)">A(x)</span> とします。底辺は <span class="inline-math" data-tex="x">x</span>、高さは密度の境界 <span class="inline-math" data-tex="f(x)=2x">f(x)=2x</span> だから <span class="inline-math" data-tex="A(x)=x(2x)/2=x^2">A(x)=x(2x)/2=x^2</span>。採択全体の面積は <span class="inline-math" data-tex="A(1)=1\cdot2/2=1">A(1)=1\cdot2/2=1</span> です。したがって、</p>
+<div class="equation" data-tex="\begin{aligned}
+ P(U\le0.6\mid\text{採択})
+ &amp;=\frac{A(0.6)}{A(1)}\\
+ &amp;=\frac{0.6\cdot(2\cdot0.6)/2}{1\cdot2/2}\\
+ &amp;=\frac{0.6\cdot1.2/2}{1}=0.36.
+ \end{aligned}">\begin{aligned}
+ P(U\le0.6\mid\text{採択})
+ &amp;=\frac{A(0.6)}{A(1)}\\
+ &amp;=\frac{0.6\cdot(2\cdot0.6)/2}{1\cdot2/2}\\
+ &amp;=\frac{0.6\cdot1.2/2}{1}=0.36.
+ \end{aligned}</div>
+<p>これは逆関数法で使った <span class="inline-math" data-tex="F(0.6)=0.6^2=0.36">F(0.6)=0.6^2=0.36</span> と同じです。採択・棄却法では、もとの候補は一様でも、右に行くほど採択されやすくなります。</p>
+<p>一般に、引きやすい密度を <span class="inline-math" data-tex="g">g</span>、すべての候補で <span class="inline-math" data-tex="f(x)\le Cg(x)">f(x)\le Cg(x)</span> となる有限な定数を <span class="inline-math" data-tex="C">C</span> とします。<span class="inline-math" data-tex="g">g</span> から引いた <span class="inline-math" data-tex="x">x</span> を確率 <span class="inline-math" data-tex="f(x)/(Cg(x))">f(x)/(Cg(x))</span> で採択すると、</p>
     <div class="equation" data-tex="\begin{aligned} g(x)\frac{f(x)}{Cg(x)}&amp;=\frac{f(x)}{C},\\ P(\text{accept})&amp;=\int\frac{f(x)}{C}\,dx=\frac1C. \end{aligned}">\begin{aligned} g(x)\frac{f(x)}{Cg(x)}&amp;=\frac{f(x)}{C},\\ P(\text{accept})&amp;=\int\frac{f(x)}{C}\,dx=\frac1C. \end{aligned}</div>
-    <p>1行目を全採択確率で割れば、採択を条件とした密度は <span class="inline-math" data-tex="f(x)">f(x)</span> に戻ります。図では <span class="inline-math" data-tex="g(x)=1">g(x)=1</span>、<span class="inline-math" data-tex="C=2">C=2</span>。独立に繰り返すと平均2回の提案で1個得られます。<a href="#mcmc">MH法</a>と違い、棄却時に前の値は記録しません。</p>
-    <p>長方形の中で、横座標が <span class="inline-math" data-tex="0.6">0.6</span> 以下の<strong>採択点</strong>に注目しましょう。その部分の三角形は底辺0.6、高さ1.2。採択領域全体は底辺1、高さ2です。</p>
-    <div class="equation" data-tex="P(U\le0.6\mid\text{採択})=\frac{0.6\times1.2/2}{1\times2/2}=0.36.">P(U\le0.6\mid\text{採択})=\frac{0.6\times1.2/2}{1\times2/2}=0.36.</div>
-    <p>これは逆関数法で使った <span class="inline-math" data-tex="F(0.6)=0.6^2">F(0.6)=0.6^2</span> と同じです。採択・棄却法では、もとの候補は一様でも、右に行くほど採択されやすくなります。</p>
-    <h3>モンテカルロ法の標準誤差</h3>
+    <p>1行目を全採択確率 <span class="inline-math" data-tex="1/C">1/C</span> で割れば、採択を条件とした密度は <span class="inline-math" data-tex="(f(x)/C)/(1/C)=f(x)">(f(x)/C)/(1/C)=f(x)</span> に戻ります。図では区間内で <span class="inline-math" data-tex="g(x)=1">g(x)=1</span>、<span class="inline-math" data-tex="f(x)=2x\le2g(x)">f(x)=2x\le2g(x)</span> なので <span class="inline-math" data-tex="C=2">C=2</span>。横座標 <span class="inline-math" data-tex="x">x</span> での採択確率は <span class="inline-math" data-tex="f(x)/(Cg(x))=2x/(2\cdot1)=x">f(x)/(Cg(x))=2x/(2\cdot1)=x</span>、候補全体での採択確率を <span class="inline-math" data-tex="p_{\rm acc}">p_{\rm acc}</span> とすると、<span class="inline-math" data-tex="p_{\rm acc}=1/C=1/2">p_{\rm acc}=1/C=1/2</span> です。独立に同じ手順を繰り返すと、最初の採択までの提案数は成功確率 <span class="inline-math" data-tex="p_{\rm acc}">p_{\rm acc}</span> の幾何分布なので、平均は <span class="inline-math" data-tex="1/p_{\rm acc}=1/(1/2)=2">1/p_{\rm acc}=1/(1/2)=2</span> 回。MH法と違い、棄却時に前の値は記録しません。</p>
+<h3>モンテカルロ法の標準誤差</h3>
     <p>上の方法で独立に <span class="inline-math" data-tex="N">N</span> 個の値 <span class="inline-math" data-tex="X_1,\ldots,X_N">X_1,\ldots,X_N</span> を生成します。関数 <span class="inline-math" data-tex="h">h</span> の期待値を求めたいときは、各値を <span class="inline-math" data-tex="h">h</span> に入れて平均します。<span class="inline-math" data-tex="h(X)">h(X)</span> の分散を有限な <span class="inline-math" data-tex="\sigma_h^2">\sigma_h^2</span> とすると、独立性で共分散が消えるので</p>
     <div class="equation" data-tex="\begin{aligned} \widehat\mu_N &amp;=\frac1N\sum_{i=1}^N h(X_i),\\ \operatorname{Var}(\widehat\mu_N)&amp;=\frac{N\sigma_h^2}{N^2}=\frac{\sigma_h^2}{N}. \end{aligned}">\begin{aligned} \widehat\mu_N &amp;=\frac1N\sum_{i=1}^N h(X_i),\\ \operatorname{Var}(\widehat\mu_N)&amp;=\frac{N\sigma_h^2}{N^2}=\frac{\sigma_h^2}{N}. \end{aligned}</div>
     <p>平均の標準誤差は <span class="inline-math" data-tex="\sigma_h/\sqrt N">\sigma_h/\sqrt N</span>。通常は <span class="inline-math" data-tex="\sigma_h">\sigma_h</span> を生成値 <span class="inline-math" data-tex="h(X_i)">h(X_i)</span> の標本標準偏差で置き換えます。ここでは <span class="inline-math" data-tex="h(x)=x">h(x)=x</span> とし、真値から誤差の目安を計算しましょう。</p>
     <div class="equation" data-tex="\begin{aligned}E[X]&amp;=\int_0^1 x\cdot 2x\,dx=\left[\frac{2x^3}3\right]_0^1=\frac23,\\E[X^2]&amp;=\int_0^1 x^2\cdot 2x\,dx=\left[\frac{x^4}2\right]_0^1=\frac12,\\\sigma_h^2&amp;=\frac12-\left(\frac23\right)^2=\frac{9-8}{18}=\frac1{18}.\end{aligned}">\begin{aligned}E[X]&amp;=\int_0^1 x\cdot 2x\,dx=\left[\frac{2x^3}3\right]_0^1=\frac23,\\E[X^2]&amp;=\int_0^1 x^2\cdot 2x\,dx=\left[\frac{x^4}2\right]_0^1=\frac12,\\\sigma_h^2&amp;=\frac12-\left(\frac23\right)^2=\frac{9-8}{18}=\frac1{18}.\end{aligned}</div>
-    <p>1万個なら標準誤差は <span class="inline-math" data-tex="1/\sqrt{18\times10000}\approx0.00236">1/\sqrt{18\times10000}\approx0.00236</span>。中心極限定理による近似では、繰り返し計算した平均の約95%が真値 <span class="inline-math" data-tex="2/3">2/3</span> の周囲 <span class="inline-math" data-tex="\pm1.96\times0.00236\approx\pm0.0046">\pm1.96\times0.00236\approx\pm0.0046</span> に入ります。これは<strong>計算上の誤差</strong>で、仮定した密度が現実と違うことによる誤差は含みません。</p>
-    <p class="scope">疑似乱数は生成器とシード（初期値）をそろえると再現できます。1個引くたびに同じシードに戻すと、同じ値を繰り返すだけです。また、相関のあるMCMCの標本に独立な場合の標準誤差をそのまま使えません。</p>
-    <details class="review">
-      <summary>演習｜標準誤差を半分にするには、1万個を何個に増やす？</summary>
-      <p>新しい個数を <span class="inline-math" data-tex="N">N</span> とすると誤差の比は <span class="inline-math" data-tex="\sqrt{10000/N}">\sqrt{10000/N}</span>。これを <span class="inline-math" data-tex="1/2">1/2</span> と置き、両辺を2乗すると <span class="inline-math" data-tex="10000/N=1/4">10000/N=1/4</span>。必要なのは<strong>4万個</strong>です。図の採択・棄却法なら提案数は平均8万回です。</p>
-    </details>
+    <p>ここで <span class="inline-math" data-tex="h(x)=x">h(x)=x</span> なので、上の計算から <span class="inline-math" data-tex="\sigma_h^2=1/18">\sigma_h^2=1/18</span>。平均の標準誤差の一般式へ生成個数 <span class="inline-math" data-tex="N=10000">N=10000</span> を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \mathrm{SE}(\widehat\mu_N)&amp;=\frac{\sigma_h}{\sqrt N}
+ =\sqrt{\frac{\sigma_h^2}{N}}\\
+ \mathrm{SE}(\widehat\mu_{10000})
+ &amp;=\frac{1}{\sqrt{18\cdot10000}}
+ \simeq0.00236.
+ \end{aligned}">\begin{aligned}
+ \mathrm{SE}(\widehat\mu_N)&amp;=\frac{\sigma_h}{\sqrt N}
+ =\sqrt{\frac{\sigma_h^2}{N}}\\
+ \mathrm{SE}(\widehat\mu_{10000})
+ &amp;=\frac{1}{\sqrt{18\cdot10000}}
+ \simeq0.00236.
+ \end{aligned}</div>
+<p>中心極限定理で <span class="inline-math" data-tex="{(\widehat\mu_N-\mu)}/{\mathrm{SE}(\widehat\mu_N)}">{(\widehat\mu_N-\mu)}/{\mathrm{SE}(\widehat\mu_N)}</span> を標準正規分布で近似します。真値 <span class="inline-math" data-tex="\mu=2/3">\mu=2/3</span> の左右にその97.5%点（約1.96）の標準誤差を1.96個分取ると、反復して計算した平均の約95%が <span class="inline-math" data-tex="\mu\pm1.96\,\mathrm{SE}(\widehat\mu_N)">\mu\pm1.96\,\mathrm{SE}(\widehat\mu_N)</span> の範囲に入ります。<span class="inline-math" data-tex="N=10000">N=10000</span> では半幅が <span class="inline-math" data-tex="1.96\cdot0.00236\simeq0.0046">1.96\cdot0.00236\simeq0.0046</span> です。これは計算上の誤差で、仮定した密度が現実と違うことによる誤差は含みません。</p>
+<p>疑似乱数は生成器とシード（初期値）をそろえると再現できます。1個引くたびに同じシードに戻すと、同じ値を繰り返すだけです。相関のあるMCMCの標本に独立な場合の標準誤差をそのまま使えません。</p>
+<details class="review">
+<summary>演習｜標準誤差を半分にするには、1万個を何個に増やす？</summary>
+<p>元の個数を <span class="inline-math" data-tex="N_0=10000">N_0=10000</span>、新しい個数を <span class="inline-math" data-tex="N">N</span> とします。どちらも標準誤差は <span class="inline-math" data-tex="\sigma_h/\sqrt N">\sigma_h/\sqrt N</span> 型で、分子 <span class="inline-math" data-tex="\sigma_h">\sigma_h</span> は同じです。新旧の比を取って半分と置くと、</p>
+<div class="equation" data-tex="\frac{\sigma_h/\sqrt N}{\sigma_h/\sqrt{N_0}}
+ =\sqrt{\frac{N_0}{N}}=\frac12.">\frac{\sigma_h/\sqrt N}{\sigma_h/\sqrt{N_0}}
+ =\sqrt{\frac{N_0}{N}}=\frac12.</div>
+<p>両辺を二乗すると <span class="inline-math" data-tex="N_0/N=1/4">N_0/N=1/4</span>。必要なのは <span class="inline-math" data-tex="N=4N_0=4\cdot10000=40000">N=4N_0=4\cdot10000=40000</span> 個です。図の採択・棄却法なら1個あたり平均 <span class="inline-math" data-tex="1/p_{\rm acc}=2">1/p_{\rm acc}=2</span> 回の提案が必要なので、独立な生成を繰り返したときの平均提案数は <span class="inline-math" data-tex="40000\cdot2=80000">40000\cdot2=80000</span> 回です。</p>
+</details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="一様乱数から大きな値が出やすい分布への動画">
         <source src="media/simulation.mp4" type="video/mp4">
+        <track kind="captions" src="media/simulation.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/simulation.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一の範囲で、高さ二エックスの密度から乱数を作ります。左からエックスまでの面積は、三角形の底辺エックスと高さ二エックスを掛けて二で割るので、エックスの二乗です。</li><li>面積がゼロ点三六になる位置は、平方根を取ってゼロ点六。逆関数が使えないときは、長方形に点を打って、密度の直線より下の点だけ残せば、残った横座標が同じ密度になります。</li><li>この分布の真の平均は三分の二。乱数を一万個、独立に生成して平均すると、標準誤差は約ゼロ点ゼロゼロ二三六です。誤差を半分にするには、四万個が必要です。</li></ol></details>
+      <p class="film-file"><a href="media/simulation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一の範囲で、右へ行くほど高くなる密度から値を作ります。左端からエックスまでの面積は三角形です。底辺がエックス、高さが二エックスなので、面積はエックスの二乗です。</li><li>まず、ゼロから一の間の面積を同じように選びます。たとえば面積がゼロ点三六なら、平方根を取って位置はゼロ点六です。累積確率から元の位置に戻す方法です。</li><li>乱数で平均を近似すると、結果は実行するたびに少し動きます。独立なら、その揺れの標準誤差は試行数の平方根に反比例します。一万回から四万回に増やすと、標準誤差は半分になります。</li></ol></details>
     </details>
 </section>
   <section id="resampling">
     <h2>再標本化</h2>
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#simulation">ブートストラップ</a>。</p>
     <p>今度は母分布が分かりません。独立に同じ母集団から抽出した3人の学習時間が1、2、3時間だったとします。平均は2時間。<strong>別の3人を選んだら平均はどれくらい動くか</strong>を、手元のデータだけで見積もります。</p>
+    <p class="reading"><strong>まず押さえる：</strong> ジャックナイフは元のデータから1人ずつ除き、ブートストラップは元のデータから同じ人数を復元抽出します。どちらも毎回、同じ統計量を計算し直します。</p>
     <h3>ジャックナイフ法</h3>
-    <p>標本サイズを <span class="inline-math" data-tex="n">n</span>、推定値を <span class="inline-math" data-tex="\widehat\theta">\widehat\theta</span> とします。観測 <span class="inline-math" data-tex="i">i</span> だけを除いて計算し直した値を <span class="inline-math" data-tex="\widehat\theta_{(-i)}">\widehat\theta_{(-i)}</span>、その <span class="inline-math" data-tex="n">n</span> 通りの平均を <span class="inline-math" data-tex="\bar\theta_{(-)}">\bar\theta_{(-)}</span> とします。</p>
-    <div class="table-wrap">
+    <p>標本サイズを <span class="inline-math" data-tex="n">n</span>、観測値を <span class="inline-math" data-tex="x_i">x_i</span>、全標本での推定値を <span class="inline-math" data-tex="\widehat\theta">\widehat\theta</span> とします。観測 <span class="inline-math" data-tex="i">i</span> だけを除いた推定値を <span class="inline-math" data-tex="\widehat\theta_{(-i)}">\widehat\theta_{(-i)}</span>、その平均を <span class="inline-math" data-tex="\bar\theta_{(-)}=\sum_i\widehat\theta_{(-i)}/n">\bar\theta_{(-)}=\sum_i\widehat\theta_{(-i)}/n</span> と書きます。この例で使う推定量は標本平均なので、1個除いた後は残りの値の和を <span class="inline-math" data-tex="n-1">n-1</span> で割ります。</p>
+<div class="equation" data-tex="\widehat\theta_{(-i)}
+ =\frac{\sum_{j\ne i}x_j}{n-1}.">\widehat\theta_{(-i)}
+ =\frac{\sum_{j\ne i}x_j}{n-1}.</div>
+<p>たとえば <span class="inline-math" data-tex="x_1=1">x_1=1</span> 時間を除く場合は <span class="inline-math" data-tex="n=3">n=3</span>、残りが2と3なので <span class="inline-math" data-tex="\widehat\theta_{(-1)}=(2+3)/(3-1)=2.5">\widehat\theta_{(-1)}=(2+3)/(3-1)=2.5</span> 時間です。</p>
+<div class="table-wrap">
       <table>
         <caption>学習時間の平均を計算し直す（単位：時間）</caption>
         <thead><tr><th scope="col">除く値</th><th scope="col">残る値</th><th scope="col">平均</th><th scope="col">2との差</th></tr></thead>
@@ -172,10 +278,24 @@
         </tbody>
       </table>
     </div>
-    <p>一つずつ除いた平均の平均も2時間です。各組は観測を共有するので、3組を独立な標本として扱いません。ジャックナイフによる分散推定値は</p>
-    <div class="equation" data-tex="\begin{aligned} \widehat V_{\mathrm J}&amp;=\frac{n-1}{n}\sum_{i=1}^n (\widehat\theta_{(-i)}-\bar\theta_{(-)})^2\\ &amp;=\frac23\left(0.5^2+0^2+(-0.5)^2\right)\\ &amp;=\frac13. \end{aligned}">\begin{aligned} \widehat V_{\mathrm J}&amp;=\frac{n-1}{n}\sum_{i=1}^n (\widehat\theta_{(-i)}-\bar\theta_{(-)})^2\\ &amp;=\frac23\left(0.5^2+0^2+(-0.5)^2\right)\\ &amp;=\frac13. \end{aligned}</div>
-    <p>標準誤差は平方根を取って約0.577時間です。</p>
-    <details>
+    <p>除いて計算し直した3つの平均を、元の式 <span class="inline-math" data-tex="\bar\theta_{(-)}=\sum_i \widehat\theta_{(-i)}/n">\bar\theta_{(-)}=\sum_i \widehat\theta_{(-i)}/n</span> で平均すると <span class="inline-math" data-tex="(2.5+2+1.5)/3=2">(2.5+2+1.5)/3=2</span> 時間です。各組は観測を共有するので独立な標本として扱わず、ジャックナイフの分散推定では中心からの偏差平方和に <span class="inline-math" data-tex="{(n-1)}/n">{(n-1)}/n</span> を掛けます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \widehat V_{\mathrm J}
+ &amp;=\frac{n-1}{n}\sum_{i=1}^n
+     (\widehat\theta_{(-i)}-\bar\theta_{(-)})^2\\
+ &amp;=\frac{3-1}{3}\bigl\{(2.5-2)^2+(2-2)^2\\
+ &amp;\qquad\quad{}+(1.5-2)^2\bigr\}\\
+ &amp;=\frac23(0.25+0+0.25)=\frac13.
+ \end{aligned}">\begin{aligned}
+ \widehat V_{\mathrm J}
+ &amp;=\frac{n-1}{n}\sum_{i=1}^n
+     (\widehat\theta_{(-i)}-\bar\theta_{(-)})^2\\
+ &amp;=\frac{3-1}{3}\bigl\{(2.5-2)^2+(2-2)^2\\
+ &amp;\qquad\quad{}+(1.5-2)^2\bigr\}\\
+ &amp;=\frac23(0.25+0+0.25)=\frac13.
+ \end{aligned}</div>
+<p>標準誤差は推定分散の平方根 <span class="inline-math" data-tex="\widehat{\mathrm{SE}}_{\mathrm J}=\sqrt{\widehat V_{\mathrm J}}=\sqrt{1/3}\simeq0.577">\widehat{\mathrm{SE}}_{\mathrm J}=\sqrt{\widehat V_{\mathrm J}}=\sqrt{1/3}\simeq0.577</span> 時間です。</p>
+<details>
       <summary>ジャックナイフの分散推定とバイアス補正</summary>
       <p>標本平均 <span class="inline-math" data-tex="\bar x">\bar x</span> なら、観測 <span class="inline-math" data-tex="x_i">x_i</span> を除くと平均は <span class="inline-math" data-tex="(n\bar x-x_i)/(n-1)">(n\bar x-x_i)/(n-1)</span>。ここから <span class="inline-math" data-tex="\bar x">\bar x</span> を引くと <span class="inline-math" data-tex="(\bar x-x_i)/(n-1)">(\bar x-x_i)/(n-1)</span> です。この差の総和は0なので <span class="inline-math" data-tex="\bar\theta_{(-)}=\bar x">\bar\theta_{(-)}=\bar x</span>。分散の式に代入すると</p>
       <div class="equation" data-tex="\begin{aligned} \widehat V_{\mathrm J}&amp;=\frac{n-1}{n}\sum_{i=1}^n\frac{(x_i-\bar x)^2}{(n-1)^2}\\ &amp;=\frac1n\frac{\sum_i(x_i-\bar x)^2}{n-1}. \end{aligned}">\begin{aligned} \widehat V_{\mathrm J}&amp;=\frac{n-1}{n}\sum_{i=1}^n\frac{(x_i-\bar x)^2}{(n-1)^2}\\ &amp;=\frac1n\frac{\sum_i(x_i-\bar x)^2}{n-1}. \end{aligned}</div>
@@ -185,33 +305,58 @@
       <p>表の平均なら推定バイアスは <span class="inline-math" data-tex="2(2-2)=0">2(2-2)=0</span>。標本中央値など、1点を除くだけで離散的に飛ぶ統計量では、通常のジャックナイフ分散がうまく働かないことがあります。</p>
     </details>
     <h3>ブートストラップ法</h3>
-    <p>母集団の代わりに、観測した各人に確率 <span class="inline-math" data-tex="1/n">1/n</span> を置いた<strong>経験分布</strong>を使います。毎回元に戻して <span class="inline-math" data-tex="n">n</span> 人を引き、同じ推定量を計算します。例えば <span class="inline-math" data-tex="(1,1,3)">(1,1,3)</span> なら平均は <span class="inline-math" data-tex="5/3">5/3</span> 時間。同じ人を何度選んでもよく、選ばれない人もいます。</p>
-    <p>今回は順序を区別すると <span class="inline-math" data-tex="3^3=27">3^3=27</span> 通りが等確率です。1回の抽出値を <span class="inline-math" data-tex="X^*">X^*</span>、元の標本を固定して再抽出するときの平均と分散を <span class="inline-math" data-tex="E_*,\operatorname{Var}_*">E_*,\operatorname{Var}_*</span> で表します。27通りを書き出さずに標準誤差を求めましょう。</p>
-    <div class="equation" data-tex="\begin{aligned} E_*[X^*]&amp;=(1+2+3)/3=2,\\ \operatorname{Var}_*(X^*)&amp;=\frac{(1-2)^2+0+(3-2)^2}{3}\\&amp;=\frac{1+0+1}{3}=\frac23,\\ \operatorname{Var}_*(\bar X^*)&amp;=\frac{2/3}{3}=\frac29. \end{aligned}">\begin{aligned} E_*[X^*]&amp;=(1+2+3)/3=2,\\ \operatorname{Var}_*(X^*)&amp;=\frac{(1-2)^2+0+(3-2)^2}{3}\\&amp;=\frac{1+0+1}{3}=\frac23,\\ \operatorname{Var}_*(\bar X^*)&amp;=\frac{2/3}{3}=\frac29. \end{aligned}</div>
-    <p>最後は3回が独立だからです。標準誤差は <span class="inline-math" data-tex="\sqrt{2/9}\approx0.471">\sqrt{2/9}\approx0.471</span> 時間。ジャックナイフとの違いは、経験分布の分散の分母が <span class="inline-math" data-tex="n-1">n-1</span> でなく <span class="inline-math" data-tex="n">n</span> だからです。再抽出の回数を増やしても、この違いは消えません。</p>
-    <details>
+    <p>母集団の代わりに、観測した各人に確率 <span class="inline-math" data-tex="1/n">1/n</span> を置いた<strong>経験分布</strong>を使います。毎回元に戻して <span class="inline-math" data-tex="n">n</span> 人を引き、同じ推定量を計算します。再抽出した値を <span class="inline-math" data-tex="X_1^*,\ldots,X_n^*">X_1^*,\ldots,X_n^*</span>、平均を <span class="inline-math" data-tex="\bar X^*=(X_1^*+\cdots+X_n^*)/n">\bar X^*=(X_1^*+\cdots+X_n^*)/n</span> と書きます。例えば引いた値が <span class="inline-math" data-tex="(1,1,3)">(1,1,3)</span> なら <span class="inline-math" data-tex="\bar X^*=(1+1+3)/3=5/3">\bar X^*=(1+1+3)/3=5/3</span> 時間。同じ人を何度選んでもよく、選ばれない人もいます。</p>
+<p><span class="inline-math" data-tex="n=3">n=3</span> の今回は、それぞれの抽出で3人から独立に1人を選ぶので、順序を区別すると <span class="inline-math" data-tex="3^3=27">3^3=27</span> 通り、各順序は <span class="inline-math" data-tex="{(1/3)}^3=1/27">{(1/3)}^3=1/27</span> です。1回の抽出値を <span class="inline-math" data-tex="X^*">X^*</span>、元の標本を固定したときの確率・期待値・分散を <span class="inline-math" data-tex="P_*,E_*,\operatorname{Var}_*">P_*,E_*,\operatorname{Var}_*</span> で表します。今回は <span class="inline-math" data-tex="X^*=1,2,3">X^*=1,2,3</span> がそれぞれ確率1/3なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;E_*[X^*]=\sum_{j=1}^3 x_j P_*(X^*=x_j)\\
+ &amp;\quad=(1+2+3)/3=2,\\
+ &amp;\operatorname{Var}_*(X^*)\\
+ &amp;\quad=\sum_{j=1}^3 (x_j-2)^2 P_*(X^*=x_j)\\
+ &amp;\quad=\frac{(1-2)^2+(2-2)^2+(3-2)^2}{3}\\
+ &amp;\quad=\frac{1+0+1}{3}=\frac23.
+ \end{aligned}">\begin{aligned}
+ &amp;E_*[X^*]=\sum_{j=1}^3 x_j P_*(X^*=x_j)\\
+ &amp;\quad=(1+2+3)/3=2,\\
+ &amp;\operatorname{Var}_*(X^*)\\
+ &amp;\quad=\sum_{j=1}^3 (x_j-2)^2 P_*(X^*=x_j)\\
+ &amp;\quad=\frac{(1-2)^2+(2-2)^2+(3-2)^2}{3}\\
+ &amp;\quad=\frac{1+0+1}{3}=\frac23.
+ \end{aligned}</div>
+<p>3回の抽出は独立なので、平均の分散は一回分の分散を <span class="inline-math" data-tex="n">n</span> で割った値です。一般式 <span class="inline-math" data-tex="\operatorname{Var}_*(\bar X^*)=\operatorname{Var}_*(X^*)/n">\operatorname{Var}_*(\bar X^*)=\operatorname{Var}_*(X^*)/n</span> に代入して <span class="inline-math" data-tex="(2/3)/3=2/9">(2/3)/3=2/9</span>。標準誤差は <span class="inline-math" data-tex="\sqrt{2/9}\simeq0.471">\sqrt{2/9}\simeq0.471</span> 時間です。</p>
+<p>標本平均では、ブートストラップの平均の分散は偏差平方和を <span class="inline-math" data-tex="n^2">n^2</span> で割ったもの、先のジャックナイフ分散は同じ偏差平方和を <span class="inline-math" data-tex="n(n-1)">n(n-1)</span> で割ったものです。だから偏差平方和が正なら比は <span class="inline-math" data-tex="n(n-1)/n^2=(n-1)/n">n(n-1)/n^2=(n-1)/n</span>。この例でも <span class="inline-math" data-tex="(2/9)/(1/3)=2/3=(3-1)/3">(2/9)/(1/3)=2/3=(3-1)/3</span> です。再抽出の反復回数ではなく、同じ標本の分散の分母の違いなので、反復を増やしても消えません。他の統計量にこの比をそのまま使うことはできません。</p>
+<details>
       <summary>ブートストラップ標本の大きさと反復回数</summary>
       <p>1組の中で選んだ3回の値を <span class="inline-math" data-tex="X_1^*,X_2^*,X_3^*">X_1^*,X_2^*,X_3^*</span> とします。観測した3人を固定したうえで毎回引き直すので、同じ人が選ばれることがあっても抽出は独立です。</p>
       <div class="equation" data-tex="\begin{aligned}\bar X^*&amp;=(X_1^*+X_2^*+X_3^*)/3,\\\operatorname{Var}_*(\bar X^*)&amp;=\frac1{3^2}\left(\frac23+\frac23+\frac23\right)\\&amp;=\frac29.\end{aligned}">\begin{aligned}\bar X^*&amp;=(X_1^*+X_2^*+X_3^*)/3,\\\operatorname{Var}_*(\bar X^*)&amp;=\frac1{3^2}\left(\frac23+\frac23+\frac23\right)\\&amp;=\frac29.\end{aligned}</div>
       <p>分母 <span class="inline-math" data-tex="3^2">3^2</span> は平均を取るときの係数 <span class="inline-math" data-tex="1/3">1/3</span> を二乗したものです。ここまでに「何組繰り返すか」は出てきません。</p>
     </details>
-    <p>一般には独立に <span class="inline-math" data-tex="B">B</span> 組を再抽出し、推定値 <span class="inline-math" data-tex="\widehat\theta_b^*">\widehat\theta_b^*</span> の平均を <span class="inline-math" data-tex="\bar\theta^*">\bar\theta^*</span> とします。バイアスは <span class="inline-math" data-tex="\bar\theta^*-\widehat\theta">\bar\theta^*-\widehat\theta</span>、元の推定量の標準誤差は再抽出値の標準偏差で見積もります。</p>
+    <p>一般には独立に <span class="inline-math" data-tex="B">B</span> 組（<span class="inline-math" data-tex="B\ge2">B\ge2</span>）を再抽出し、推定値 <span class="inline-math" data-tex="\widehat\theta_b^*">\widehat\theta_b^*</span> の平均を <span class="inline-math" data-tex="\bar\theta^*">\bar\theta^*</span> とします。バイアスは <span class="inline-math" data-tex="\bar\theta^*-\widehat\theta">\bar\theta^*-\widehat\theta</span>、元の推定量の標準誤差は再抽出値の標準偏差で見積もります。</p>
     <div class="equation" data-tex="\widehat{\mathrm{SE}}_{\mathrm{boot}}= \sqrt{\frac{\sum_{b=1}^B(\widehat\theta_b^*-\bar\theta^*)^2}{B-1}}.">\widehat{\mathrm{SE}}_{\mathrm{boot}}= \sqrt{\frac{\sum_{b=1}^B(\widehat\theta_b^*-\bar\theta^*)^2}{B-1}}.</div>
     <p>ここでさらに <span class="inline-math" data-tex="\sqrt B">\sqrt B</span> で割ると、知りたい標準誤差ではなく、再抽出値を平均する計算の誤差になってしまいます。</p>
     <details class="review">
       <summary>演習｜27通りを使った95%パーセンタイル区間は？</summary>
-      <p>パーセンタイル法は再抽出分布の2.5%点と97.5%点を端点とします。累積確率が初めて指定値以上になる分位点を使います。</p>
-      <p>最小の平均1と最大の平均3は、それぞれ全員が同じ値を引く1通りです。最小値での累積確率は <span class="inline-math" data-tex="1/27\approx0.037">1/27\approx0.037</span>。最大値の直前は <span class="inline-math" data-tex="26/27\approx0.963">26/27\approx0.963</span> なので、区間は <span class="inline-math" data-tex="[1,3]">[1,3]</span> 時間です。</p>
-      <p>これは名目95%の近似法です。標本が3個では端の情報が乏しく、実際の被覆率95%を保証しません。通常の復元抽出では観測最大値を超えられず、母分布の上端の推定などには不向きです。時系列では依存を壊さないよう、連続する観測をまとめて引く方法もあります。</p>
+      <p>再抽出した平均の累積分布を <span class="inline-math" data-tex="F_*(t)=P_*(\bar X^*\le t)">F_*(t)=P_*(\bar X^*\le t)</span> とします。パーセンタイル法の両端は分位点 <span class="inline-math" data-tex="q(p)=\inf\{t:F_*(t)\ge p\}">q(p)=\inf\{t:F_*(t)\ge p\}</span> に <span class="inline-math" data-tex="p=0.025,0.975">p=0.025,0.975</span> を入れたものです。27通りは等確率で、最小の平均1と最大の平均3を生む経路はそれぞれ全員が同じ値を引く1通りだけです。</p>
+<div class="equation" data-tex="\begin{aligned}
+ F_*(1)&amp;=1/27\simeq0.037&gt;0.025,\\
+ F_*(3^-)&amp;=26/27\simeq0.963&lt;0.975,\\
+ F_*(3)&amp;=27/27=1\ge0.975.
+ \end{aligned}">\begin{aligned}
+ F_*(1)&amp;=1/27\simeq0.037&gt;0.025,\\
+ F_*(3^-)&amp;=26/27\simeq0.963&lt;0.975,\\
+ F_*(3)&amp;=27/27=1\ge0.975.
+ \end{aligned}</div>
+<p><span class="inline-math" data-tex="3^-">3^-</span> は3より少し左の値です。下の目標0.025は最初の段差の1、上の目標0.975は最後の段差の3で初めて達します。よって <span class="inline-math" data-tex="[q(0.025),q(0.975)]=[1,3]">[q(0.025),q(0.975)]=[1,3]</span> 時間です。</p>
+<p>これは名目95%の近似法です。標本が3個では端の情報が乏しく、実際の被覆率95%を保証しません。通常の復元抽出では観測最大値を超えられず、母分布の上端の推定などには不向きです。時系列では依存を壊さないよう、連続する観測をまとめて引く方法もあります。</p>
     </details>
     <p class="reading">再標本化で見積もったのは標本の選ばれ方によるばらつきです。そもそも新教材を選んだ人のほうが学習経験が豊富なら、どれほど精密に比較しても教材の効果とは限りません。</p>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="1、2、3時間から平均の標準誤差を見積もるの動画">
         <source src="media/resampling.mp4" type="video/mp4">
+        <track kind="captions" src="media/resampling.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/resampling.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新しく三人を調べたら、平均は二時間からどれだけ動くでしょうか。この分からない揺れを、手元の三人の学習時間だけから推定します。</li><li>ジャックナイフでは一人ずつ除きます。三つの平均の中心は二。中心からの差を二乗して足し、三分の二を掛けると、分散の推定値は三分の一です。</li><li>ブートストラップでは元へ戻しながら三回引きます。一回の値の分散は三分の二。独立な三回を平均したときの分散はその三分の一で、九分の二です。</li></ol></details>
+      <p class="film-file"><a href="media/resampling.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>学習時間が一、二、三時間の三人で、平均は二時間です。別の三人を選んだら平均はどれくらい変わるか、いま手元にある三人のデータから見積もります。</li><li>ジャックナイフは一人ずつ外します。残った二人の平均は、二点五、二、一点五です。中心の二からのずれを二乗して足し、調整の三分の二を掛けます。得られた分散の平方根が、標準誤差の推定値です。</li><li>ブートストラップでは元に戻しながら三回引きます。元の三つの値から一回引いた値の分散は三分の二。三回の平均ではさらに三で割るので、分散は九分の二です。</li></ol></details>
     </details>
 </section>
   <section id="causal">
@@ -230,6 +375,7 @@
       </table>
     </div>
     <p>新教材の群では8割が経験者、従来の群では2割です。経験者同士、初学者同士で比べると、どちらでも差は10ポイントしかありません。</p>
+    <p class="reading"><strong>まず押さえる：</strong> 教材を自分で選んだ人どうしの比較と、同じ対象集団に別の教材を割り当てた場合の比較は別です。調整は何でも加えるのではなく、因果図で閉じたい道を決めてから行います。</p>
     <h3>条件付き確率と介入の違い</h3>
     <p>教材を <span class="inline-math" data-tex="X">X</span>（新1、従来0）、合否を <span class="inline-math" data-tex="Y">Y</span>（合格1、不合格0）、受講前の経験を <span class="inline-math" data-tex="Z">Z</span> とします。<span class="inline-math" data-tex="P(Y=1\mid X=x)">P(Y=1\mid X=x)</span> は実際に教材 <span class="inline-math" data-tex="x">x</span> を選んだ人の合格率です。</p>
     <p>一方、<span class="inline-math" data-tex="P(Y=1\mid\operatorname{do}(X=x))">P(Y=1\mid\operatorname{do}(X=x))</span> は対象集団の<strong>全員に同じ教材を割り当てたとしたら</strong>、どれだけ合格するかを表します。各人について、そのときの合否を潜在結果 <span class="inline-math" data-tex="Y(x)">Y(x)</span> と書くと、知りたい平均因果効果は</p>
@@ -267,19 +413,60 @@
     <p>一般には、道の途中の非合流点が一つも条件に含まれず、かつすべての合流点で本人または子孫が条件に含まれると、その道は開きます。すべての道が閉じればd分離です。DAGに従って分解できる分布なら、このとき条件付き独立です。道が開いても、効果の相殺などで独立になる可能性は残ります。</p>
     <details class="review">
       <summary>演習｜独立な2科目でも、表彰者だけに絞ると？</summary>
-      <p>英語・数学の合格は独立で、それぞれ確率 <span class="inline-math" data-tex="1/2">1/2</span>。どちらか一方以上で合格すると表彰されます。表彰は二つの合否の合流点です。</p>
-      <p>表彰された人の合否は「両方」「英語だけ」「数学だけ」の等確率の3通り。数学合格率は <span class="inline-math" data-tex="2/3">2/3</span> ですが、英語が不合格だと知ると数学合格率は1になります。表彰という条件が、元はなかった関連を作りました。</p>
-    </details>
+      <p>英語の合格を <span class="inline-math" data-tex="E=1">E=1</span>、数学の合格を <span class="inline-math" data-tex="M=1">M=1</span>、表彰を <span class="inline-math" data-tex="S=1">S=1</span> とします。各科目の合格確率は1/2で独立なので、合否の4通りはそれぞれ <span class="inline-math" data-tex="(1/2)(1/2)=1/4">(1/2)(1/2)=1/4</span>。表彰 <span class="inline-math" data-tex="S=1">S=1</span> は少なくとも一方に合格した3通りです。</p>
+<p>条件付き確率は「条件と調べたい事象を両方満たす確率」を「条件を満たす確率」で割ります。表彰者のうち数学に合格した場合は、両方と数学だけの2通りです。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(M=1\mid S=1)\\
+ &amp;\quad=\frac{P(M=1,S=1)}{P(S=1)}
+        =\frac{2/4}{3/4}=\frac23.
+ \end{aligned}">\begin{aligned}
+ &amp;P(M=1\mid S=1)\\
+ &amp;\quad=\frac{P(M=1,S=1)}{P(S=1)}
+        =\frac{2/4}{3/4}=\frac23.
+ \end{aligned}</div>
+<p>一方、表彰され、さらに英語が不合格（<span class="inline-math" data-tex="E=0">E=0</span>）なら、残るのは数学だけ合格した1通りです。したがって <span class="inline-math" data-tex="P(M=1\mid S=1,E=0)=(1/4)/(1/4)=1">P(M=1\mid S=1,E=0)=(1/4)/(1/4)=1</span>。同じ分子・分母の定義で条件を入れ替えただけなのに、結果は2/3から1へ変わりました。</p>
+</details>
     <h3 id="backdoor">バックドア基準</h3>
     <p>教材から出る因果の道とは別に、教材へ<strong>入る</strong>矢印で始まる道が関連を作ることがあります。この交絡を除くには、① <span class="inline-math" data-tex="X">X</span> の子孫を含まず、② <span class="inline-math" data-tex="X">X</span> に入る矢印で始まる <span class="inline-math" data-tex="Y">Y</span> までの道をすべて遮断する変数集合を探します。これがバックドア基準です。</p>
     <p>左図では <span class="inline-math" data-tex="Z">Z</span> だけで満たします。教材の内容は明確で、実際の教材に対応する潜在結果が観測され、他人の割り当ては本人の合否に影響しないとします。また各経験層で両教材が選ばれる確率は正とします。右図では <span class="inline-math" data-tex="Z">Z</span> の分布は元のままなので、対象集団での割合を重みにします。</p>
+    <details><summary>導出で確認｜どうして介入に観察した層内の合格率を使える？</summary>
+      <p>知りたいのは、全員に教材 <span class="inline-math" data-tex="x">x</span> を割り当てたときの合格割合 <span class="inline-math" data-tex="P(Y(x)=1)">P(Y(x)=1)</span> です。どの経験層も含めた割合なので、経験 <span class="inline-math" data-tex="Z">Z</span> で分けて足します。ここで必要なのは、同じ経験内なら教材選択 <span class="inline-math" data-tex="X">X</span> と潜在結果 <span class="inline-math" data-tex="Y(x)">Y(x)</span> が独立という仮定です（この図では <span class="inline-math" data-tex="Z">Z</span> がバックドア基準を満たすことに対応）。これがあれば、経験を固定したうえで実際に <span class="inline-math" data-tex="x">x</span> を選んだ人に限っても、潜在結果の確率は変わりません。対象集団での各層の割合は <span class="inline-math" data-tex="w_z=P(Z=z)">w_z=P(Z=z)</span> と書きます。</p>
+<div class="equation" data-tex="\begin{aligned}&amp;P(Y(x)=1)\\&amp;=\sum_z w_z\,P(Y(x)=1\mid Z=z)\\&amp;=\sum_z w_z\\&amp;\quad\cdot P(Y(x)=1\mid X=x,Z=z)\\&amp;=\sum_z w_z\,P(Y=1\mid X=x,Z=z).\end{aligned}">\begin{aligned}&amp;P(Y(x)=1)\\&amp;=\sum_z w_z\,P(Y(x)=1\mid Z=z)\\&amp;=\sum_z w_z\\&amp;\quad\cdot P(Y(x)=1\mid X=x,Z=z)\\&amp;=\sum_z w_z\,P(Y=1\mid X=x,Z=z).\end{aligned}</div>
+      <p>最後は、実際に <span class="inline-math" data-tex="x">x</span> を選んだ人なら潜在結果 <span class="inline-math" data-tex="Y(x)">Y(x)</span> と観測した <span class="inline-math" data-tex="Y">Y</span> が一致するためです。その層で誰も <span class="inline-math" data-tex="x">x</span> を選んでいなければ、右辺の層内合格率はデータから求められません。これが、各層で選択確率が正であるという条件です。</p>
+    </details>
     <p>観察と介入の違いは、経験者と初学者を<strong>どの割合で混ぜるか</strong>です。この図の仮定では、層内の合格率は同じものを使えます。</p>
     <div class="equation" data-tex="\begin{aligned}P(y\mid x)&amp;=\sum_z P(y\mid x,z)\,P(z\mid x),\\P(y\mid\operatorname{do}(x))&amp;=\sum_z P(y\mid x,z)\,P(z).\end{aligned}">\begin{aligned}P(y\mid x)&amp;=\sum_z P(y\mid x,z)\,P(z\mid x),\\P(y\mid\operatorname{do}(x))&amp;=\sum_z P(y\mid x,z)\,P(z).\end{aligned}</div>
     <p>1行目の重み <span class="inline-math" data-tex="P(z\mid x)">P(z\mid x)</span> は実際に教材を選んだ人の経験の内訳です。2行目は、教材を指定した後の同時確率 <span class="inline-math" data-tex="P(z)P(y\mid x,z)">P(z)P(y\mid x,z)</span> を経験について足したものです。</p>
-    <p>表では経験者が <span class="inline-math" data-tex="80+20=100">80+20=100</span> 人、初学者も <span class="inline-math" data-tex="20+80=100">20+80=100</span> 人。200人全体を対象に、両群とも重みを半々にして合格率を推定します。</p>
-    <div class="equation" data-tex="\begin{aligned} \text{new}:&amp;\quad 0.5(0.90)+0.5(0.50)=0.70,\\ \text{old}:&amp;\quad 0.5(0.80)+0.5(0.40)=0.60. \end{aligned}">\begin{aligned} \text{new}:&amp;\quad 0.5(0.90)+0.5(0.50)=0.70,\\ \text{old}:&amp;\quad 0.5(0.80)+0.5(0.40)=0.60. \end{aligned}</div>
-    <p>推定した差は <span class="inline-math" data-tex="0.70-0.60=0.10">0.70-0.60=0.10</span>、つまり<strong>10ポイント</strong>です。未調整の34ポイントは経験者の重みを <span class="inline-math" data-tex="0.8">0.8</span> と <span class="inline-math" data-tex="0.2">0.2</span> に変えて比較した値です。学習意欲など、ほかに未調整の共通原因があれば、この10ポイントにも交絡が残り得ます。</p>
-    <figure class="snapshot" id="experience-mix">
+    <p>表では経験者が <span class="inline-math" data-tex="80+20=100">80+20=100</span> 人、初学者も <span class="inline-math" data-tex="20+80=100">20+80=100</span> 人です。対象集団全員の経験割合が <span class="inline-math" data-tex="w_{\rm exp}=100/200=0.5">w_{\rm exp}=100/200=0.5</span> なので、介入の式 <span class="inline-math" data-tex="P(Y=1\mid\operatorname{do}(X=x))=\sum_z P(Y=1\mid X=x,Z=z)P(Z=z)">P(Y=1\mid\operatorname{do}(X=x))=\sum_z P(Y=1\mid X=x,Z=z)P(Z=z)</span> に入れる重みはどちらも0.5です。層内合格率は表の各セル（例えば新教材の経験者 <span class="inline-math" data-tex="72/80=0.90">72/80=0.90</span>）から取ります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(Y=1\mid\operatorname{do}(X=1))\\
+ &amp;\quad=0.5(72/80)+0.5(10/20)\\
+ &amp;\quad=0.5(0.90)+0.5(0.50)=0.70,\\[.35em]
+ &amp;P(Y=1\mid\operatorname{do}(X=0))\\
+ &amp;\quad=0.5(16/20)+0.5(32/80)\\
+ &amp;\quad=0.5(0.80)+0.5(0.40)=0.60.
+ \end{aligned}">\begin{aligned}
+ &amp;P(Y=1\mid\operatorname{do}(X=1))\\
+ &amp;\quad=0.5(72/80)+0.5(10/20)\\
+ &amp;\quad=0.5(0.90)+0.5(0.50)=0.70,\\[.35em]
+ &amp;P(Y=1\mid\operatorname{do}(X=0))\\
+ &amp;\quad=0.5(16/20)+0.5(32/80)\\
+ &amp;\quad=0.5(0.80)+0.5(0.40)=0.60.
+ \end{aligned}</div>
+<p>新教材と従来教材の平均因果効果の推定値は、二つの介入後の確率の差 <span class="inline-math" data-tex="0.70-0.60=0.10">0.70-0.60=0.10</span>、つまり10ポイントです。観察での重み <span class="inline-math" data-tex="P(Z=z\mid X=x)">P(Z=z\mid X=x)</span> を使うと、新教材の経験者は <span class="inline-math" data-tex="80/100=0.8">80/100=0.8</span>、従来教材では <span class="inline-math" data-tex="20/100=0.2">20/100=0.2</span>。同じ層内率でも、現実の構成ではまとめ方が変わります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(Y=1\mid X=1)\\
+ &amp;\quad=0.8(0.90)+0.2(0.50)=0.82,\\
+ &amp;P(Y=1\mid X=0)\\
+ &amp;\quad=0.2(0.80)+0.8(0.40)=0.48.
+ \end{aligned}">\begin{aligned}
+ &amp;P(Y=1\mid X=1)\\
+ &amp;\quad=0.8(0.90)+0.2(0.50)=0.82,\\
+ &amp;P(Y=1\mid X=0)\\
+ &amp;\quad=0.2(0.80)+0.8(0.40)=0.48.
+ \end{aligned}</div>
+<p>未調整の差は <span class="inline-math" data-tex="0.82-0.48=0.34">0.82-0.48=0.34</span>、つまり34ポイントです。ただし学習意欲など、まだ調整していない共通原因があれば、調整後の10ポイントにも交絡が残り得ます。</p>
+<figure class="snapshot" id="experience-mix">
       <strong>2教材を、同じ経験者比率で比べる</strong>
       <svg viewBox="0 0 328 253" role="img" aria-label="横軸が経験者の割合、縦軸が合格率。実績は従来教材が経験者20%で合格48%、新教材が経験者80%で合格82%。経験者を50%にそろえると合格率は60%と70%で、同じ横位置の差はどこでも10ポイント。">
         <path d="M42 30V180H262" stroke="var(--muted)" fill="none"/>
@@ -296,14 +483,37 @@
         <text x="115" y="83">70%</text><text x="161" y="134">60%</text>
         <g text-anchor="middle"><text x="42" y="201">0</text><text x="86" y="201">20%</text><text x="152" y="201">50%</text><text x="218" y="201">80%</text><text x="262" y="201">100%</text><text x="152" y="224">経験者の割合</text><text x="158" y="247">● 実際の構成　　■ 全員の構成</text></g>
       </svg>
-      <figcaption>●どうしを比べると、教材と経験者の割合が同時に変わります。中央の■どうしなら、変わるのは教材だけ。縦の線分が調整後の10ポイントです。</figcaption>
+      <figcaption>●は各教材の実際の構成での合格率、■は経験者を50%にそろえた値です。横座標は経験者の割合、縦座標は合格率（縦軸は40%から）。●どうしでは横も違うので差は <span class="inline-math" data-tex="82-48=34">82-48=34</span> ポイント。■は横が同じなので、縦の線分の長さは <span class="inline-math" data-tex="70-60=10">70-60=10</span> ポイントです。</figcaption>
     </figure>
-    <p>図の横座標を <span class="inline-math" data-tex="w">w</span> とします。各教材で、初学者の合格率から経験者の合格率までの差はどちらも40ポイントです。新・従来の合格率をそれぞれ <span class="inline-math" data-tex="p_1(w),p_0(w)">p_1(w),p_0(w)</span> とすると、</p>
-    <div class="equation" data-tex="\begin{aligned}p_1(w)&amp;=0.9w+0.5(1-w)\\&amp;=0.5+0.4w,\\p_0(w)&amp;=0.8w+0.4(1-w)\\&amp;=0.4+0.4w.\end{aligned}">\begin{aligned}p_1(w)&amp;=0.9w+0.5(1-w)\\&amp;=0.5+0.4w,\\p_0(w)&amp;=0.8w+0.4(1-w)\\&amp;=0.4+0.4w.\end{aligned}</div>
-    <p>実際の2点では、経験者の割合が違うため、横のずれに傾きを掛けた分が残ります。</p>
-    <div class="equation" data-tex="\begin{aligned}&amp;p_1(0.8)-p_0(0.2)\\&amp;=(0.5-0.4)+0.4(0.8-0.2)\\&amp;=0.10+0.24=0.34.\end{aligned}">\begin{aligned}&amp;p_1(0.8)-p_0(0.2)\\&amp;=(0.5-0.4)+0.4(0.8-0.2)\\&amp;=0.10+0.24=0.34.\end{aligned}</div>
-    <p>この例で同じ横位置ならどこでも差が10ポイントなのは、経験による合格率の差が2教材で等しく、線が平行だからです。一般にはどの集団の構成で比べるかも重要です。</p>
-    <h3 id="frontdoor">フロントドア基準</h3>
+    <p>図の横座標、つまり経験者の割合を <span class="inline-math" data-tex="w">w</span> とすると、初学者は <span class="inline-math" data-tex="1-w">1-w</span> です。教材 <span class="inline-math" data-tex="x">x</span> での経験者の合格率を <span class="inline-math" data-tex="r_{x,\mathrm{exp}}">r_{x,\mathrm{exp}}</span>、初学者の率を <span class="inline-math" data-tex="r_{x,\mathrm{beg}}">r_{x,\mathrm{beg}}</span> とすれば、図の縦座標を作る式は <span class="inline-math" data-tex="p_x(w)=w r_{x,\mathrm{exp}}+(1-w)r_{x,\mathrm{beg}}">p_x(w)=w r_{x,\mathrm{exp}}+(1-w)r_{x,\mathrm{beg}}</span>。表の層内率を入れて展開すると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ p_1(w)&amp;=0.90w+0.50(1-w)\\
+       &amp;=0.50+(0.90-0.50)w\\
+       &amp;=0.50+0.40w,\\[.25em]
+ p_0(w)&amp;=0.80w+0.40(1-w)\\
+       &amp;=0.40+(0.80-0.40)w\\
+       &amp;=0.40+0.40w.
+ \end{aligned}">\begin{aligned}
+ p_1(w)&amp;=0.90w+0.50(1-w)\\
+       &amp;=0.50+(0.90-0.50)w\\
+       &amp;=0.50+0.40w,\\[.25em]
+ p_0(w)&amp;=0.80w+0.40(1-w)\\
+       &amp;=0.40+(0.80-0.40)w\\
+       &amp;=0.40+0.40w.
+ \end{aligned}</div>
+<p>実際の構成を表す●は、異なる経験者割合を入れた <span class="inline-math" data-tex="p_1(0.8)=0.50+0.40(0.8)=0.82">p_1(0.8)=0.50+0.40(0.8)=0.82</span> と <span class="inline-math" data-tex="p_0(0.2)=0.40+0.40(0.2)=0.48">p_0(0.2)=0.40+0.40(0.2)=0.48</span>。構成をそろえた■は、同じ <span class="inline-math" data-tex="w=0.5">w=0.5</span> を入れた <span class="inline-math" data-tex="p_1(0.5)=0.50+0.40(0.5)=0.70">p_1(0.5)=0.50+0.40(0.5)=0.70</span> と <span class="inline-math" data-tex="p_0(0.5)=0.40+0.40(0.5)=0.60">p_0(0.5)=0.40+0.40(0.5)=0.60</span> です。</p>
+<p>●どうしの差を、初学者の合格率の差と横方向のずれに分けると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;p_1(0.8)-p_0(0.2)\\
+ &amp;\quad=(0.50-0.40)+0.40(0.8-0.2)\\
+ &amp;\quad=0.10+0.24=0.34.
+ \end{aligned}">\begin{aligned}
+ &amp;p_1(0.8)-p_0(0.2)\\
+ &amp;\quad=(0.50-0.40)+0.40(0.8-0.2)\\
+ &amp;\quad=0.10+0.24=0.34.
+ \end{aligned}</div>
+<p>■どうしなら横の差は <span class="inline-math" data-tex="0.5-0.5=0">0.5-0.5=0</span> なので、残る差は10ポイントです。この例で同じ横位置ならどこでも差が10ポイントなのは、経験による合格率の差が2教材で等しく、線が平行だからです。一般にはどの集団の構成で比べるかも重要です。</p>
+<h3 id="frontdoor">フロントドア基準</h3>
     <p>別の仮定を置きます。学習意欲 <span class="inline-math" data-tex="U">U</span> は教材選択と合否に影響するのに観測できず、教材の影響はすべて演習の完了 <span class="inline-math" data-tex="M">M</span> を経るとします。次の図で、<span class="inline-math" data-tex="U">U</span> から <span class="inline-math" data-tex="M">M</span> への直接の矢印が<strong>ない</strong>ことも重要です。</p>
     <figure class="snapshot">
       <svg viewBox="0 0 328 135" role="img" aria-label="未観測の意欲Uが教材Xと合否Yへ影響。教材Xから演習完了Mを経て合否Yに至る経路だけが有向の因果経路。">
@@ -342,30 +552,64 @@
     </details>
     <details>
       <summary>フロントドア調整の計算例</summary>
-      <p>冒頭の表とは別の例です。両教材の利用者は半々で、完了者の合格率は新・従来の順に90%、70%、未完了者は50%、30%とします。内側の和は</p>
-      <div class="equation" data-tex="\begin{aligned} r(1)&amp;=0.5(0.9)+0.5(0.7)=0.8,\\ r(0)&amp;=0.5(0.5)+0.5(0.3)=0.4. \end{aligned}">\begin{aligned} r(1)&amp;=0.5(0.9)+0.5(0.7)=0.8,\\ r(0)&amp;=0.5(0.5)+0.5(0.3)=0.4. \end{aligned}</div>
-      <p>完了率が新教材で80%、従来で30%なら、外側の和はそれぞれ <span class="inline-math" data-tex="0.8(0.8)+0.2(0.4)=0.72">0.8(0.8)+0.2(0.4)=0.72</span> と <span class="inline-math" data-tex="0.3(0.8)+0.7(0.4)=0.52">0.3(0.8)+0.7(0.4)=0.52</span>。差は <span class="inline-math" data-tex="0.20">0.20</span>、完了率の差 <span class="inline-math" data-tex="0.5">0.5</span> と調整した合格率の差 <span class="inline-math" data-tex="0.4">0.4</span> の積です。</p>
-      <p>一般に完了率を <span class="inline-math" data-tex="q">q</span> とすると、合格率は <span class="inline-math" data-tex="q\,r(1)+(1-q)r(0)=r(0)+q\{r(1)-r(0)\}">q\,r(1)+(1-q)r(0)=r(0)+q\{r(1)-r(0)\}</span>。2教材の差を取れば <span class="inline-math" data-tex="r(0)">r(0)</span> が消え、<span class="inline-math" data-tex="(0.8-0.3)(0.8-0.4)=0.20">(0.8-0.3)(0.8-0.4)=0.20</span> が残ります。</p>
-    </details>
+      <p>冒頭の表とは別の例です。両教材の利用者は半々で、完了者の合格率は新・従来の順に90%、70%、未完了者は50%、30%とします。内側の原式 <span class="inline-math" data-tex="r(m)=\sum_t P(Y=1\mid M=m,X=t)P(X=t)">r(m)=\sum_t P(Y=1\mid M=m,X=t)P(X=t)</span> には、この例では <span class="inline-math" data-tex="P(X=1)=P(X=0)=0.5">P(X=1)=P(X=0)=0.5</span> を入れます。完了・未完了それぞれについて、二つの教材の観測合格率を同じ重みで平均します。</p>
+<div class="equation" data-tex="\begin{aligned}
+ r(1)&amp;=0.90(0.5)+0.70(0.5)=0.80,\\
+ r(0)&amp;=0.50(0.5)+0.30(0.5)=0.40.
+ \end{aligned}">\begin{aligned}
+ r(1)&amp;=0.90(0.5)+0.70(0.5)=0.80,\\
+ r(0)&amp;=0.50(0.5)+0.30(0.5)=0.40.
+ \end{aligned}</div>
+<p>教材 <span class="inline-math" data-tex="x">x</span> の完了率を <span class="inline-math" data-tex="q_x=P(M=1\mid X=x)">q_x=P(M=1\mid X=x)</span> とし、外側の式を <span class="inline-math" data-tex="\widetilde p_x=\sum_m P(M=m\mid X=x)r(m)=q_x r(1)+(1-q_x)r(0)">\widetilde p_x=\sum_m P(M=m\mid X=x)r(m)=q_x r(1)+(1-q_x)r(0)</span> と書きます。新教材は <span class="inline-math" data-tex="q_1=0.80">q_1=0.80</span>、従来は <span class="inline-math" data-tex="q_0=0.30">q_0=0.30</span>。未完了の重みはそれぞれ <span class="inline-math" data-tex="1-q_1=0.20">1-q_1=0.20</span> と <span class="inline-math" data-tex="1-q_0=0.70">1-q_0=0.70</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \widetilde p_1&amp;=0.80(0.80)+0.20(0.40)=0.72,\\
+ \widetilde p_0&amp;=0.30(0.80)+0.70(0.40)=0.52.
+ \end{aligned}">\begin{aligned}
+ \widetilde p_1&amp;=0.80(0.80)+0.20(0.40)=0.72,\\
+ \widetilde p_0&amp;=0.30(0.80)+0.70(0.40)=0.52.
+ \end{aligned}</div>
+<p>調整後の差は <span class="inline-math" data-tex="0.72-0.52=0.20">0.72-0.52=0.20</span>。原式を <span class="inline-math" data-tex="\widetilde p_x=r(0)+q_x\{r(1)-r(0)\}">\widetilde p_x=r(0)+q_x\{r(1)-r(0)\}</span> と展開する見方でも確かめられます。差を取ると共通の <span class="inline-math" data-tex="r(0)">r(0)</span> が消え、<span class="inline-math" data-tex="(q_1-q_0)(r(1)-r(0))=(0.80-0.30)(0.80-0.40)=0.20">(q_1-q_0)(r(1)-r(0))=(0.80-0.30)(0.80-0.40)=0.20</span> です。</p>
+<p>調整しない場合は、内側で別の教材の人を混ぜず、実際に教材 <span class="inline-math" data-tex="x">x</span> を選んだ人の完了・未完了別の合格率を使います。全確率の式 <span class="inline-math" data-tex="P(Y=1\mid X=x)=\sum_m P(M=m\mid X=x)P(Y=1\mid M=m,X=x)">P(Y=1\mid X=x)=\sum_m P(M=m\mid X=x)P(Y=1\mid M=m,X=x)</span> へ入れると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(Y=1\mid X=1)\\
+ &amp;\quad=0.80(0.90)+0.20(0.50)=0.82,\\
+ &amp;P(Y=1\mid X=0)\\
+ &amp;\quad=0.30(0.70)+0.70(0.30)=0.42.
+ \end{aligned}">\begin{aligned}
+ &amp;P(Y=1\mid X=1)\\
+ &amp;\quad=0.80(0.90)+0.20(0.50)=0.82,\\
+ &amp;P(Y=1\mid X=0)\\
+ &amp;\quad=0.30(0.70)+0.70(0.30)=0.42.
+ \end{aligned}</div>
+<p>未調整の差は <span class="inline-math" data-tex="0.82-0.42=0.40">0.82-0.42=0.40</span>、つまり40ポイントです。調整後の20ポイントとずれるのは、同じ完了率を使っていても、完了・未完了それぞれに掛ける合格率が違うからです。</p>
+</details>
     <p class="reading">現実には意欲が演習完了にも直接影響しそうです。そうなら <span class="inline-math" data-tex="X\leftarrow U\rightarrow M">X\leftarrow U\rightarrow M</span> が開いて②が崩れます。教材が演習以外でも合否に作用すれば①が崩れます。媒介変数を測れただけでは、フロントドア公式を使えません。</p>
     <h3 id="causal-sem">構造方程式モデルの直接効果と間接効果</h3>
     <p>最後に、合否の代わりに得点 <span class="inline-math" data-tex="Y">Y</span>、完了の有無の代わりに演習時間 <span class="inline-math" data-tex="M">M</span> を使います。教材 <span class="inline-math" data-tex="X">X</span> は無作為割り当てとし、各変数の決まり方を式で表します。<span class="inline-math" data-tex="m_0,y_0">m_0,y_0</span> は切片、<span class="inline-math" data-tex="a,b,c">a,b,c</span> は係数、<span class="inline-math" data-tex="\varepsilon_M,\varepsilon_Y">\varepsilon_M,\varepsilon_Y</span> は互いにも <span class="inline-math" data-tex="X">X</span> とも独立で平均0の誤差です。</p>
     <div class="equation" data-tex="\begin{aligned}M&amp;=m_0+aX+\varepsilon_M,\\ Y&amp;=y_0+cX+bM+\varepsilon_Y. \end{aligned}">\begin{aligned}M&amp;=m_0+aX+\varepsilon_M,\\ Y&amp;=y_0+cX+bM+\varepsilon_Y. \end{aligned}</div>
     <p>2式目に1式目を代入し、<span class="inline-math" data-tex="X">X</span> を含む項をまとめます。</p>
     <div class="equation" data-tex="\begin{aligned} Y&amp;=y_0+cX+b(m_0+aX+\varepsilon_M)+\varepsilon_Y\\ &amp;=(y_0+bm_0)+(c+ba)X\\ &amp;\quad{}+b\varepsilon_M+\varepsilon_Y. \end{aligned}">\begin{aligned} Y&amp;=y_0+cX+b(m_0+aX+\varepsilon_M)+\varepsilon_Y\\ &amp;=(y_0+bm_0)+(c+ba)X\\ &amp;\quad{}+b\varepsilon_M+\varepsilon_Y. \end{aligned}</div>
-    <p><span class="inline-math" data-tex="X">X</span> を0から1へ変えると、演習時間が同じでも上がる得点が<strong>直接効果</strong> <span class="inline-math" data-tex="c">c</span>、演習が <span class="inline-math" data-tex="a">a</span> 時間増え、1時間あたり <span class="inline-math" data-tex="b">b</span> 点ずつ変わる分が<strong>間接効果</strong> <span class="inline-math" data-tex="ab">ab</span> です。例えば <span class="inline-math" data-tex="c=1">c=1</span> 点、<span class="inline-math" data-tex="a=2">a=2</span> 時間、<span class="inline-math" data-tex="b=3">b=3</span> 点／時間なら総効果は <span class="inline-math" data-tex="1+2\times3=7">1+2\times3=7</span> 点です。</p>
-    <details class="review">
+    <p>教材 <span class="inline-math" data-tex="X">X</span> を0から1にすると、元の演習時間の式から増えるのは <span class="inline-math" data-tex="\Delta M=a(1-0)=a">\Delta M=a(1-0)=a</span> 時間です。得点の式では教材の直接の差 <span class="inline-math" data-tex="c(1-0)=c">c(1-0)=c</span> と、演習時間の変化がもたらす <span class="inline-math" data-tex="b\Delta M=ba">b\Delta M=ba</span> 点が加わります。直接効果が <span class="inline-math" data-tex="c=1">c=1</span> 点、<span class="inline-math" data-tex="a=2">a=2</span> 時間、<span class="inline-math" data-tex="b=3">b=3</span> 点／時間なら、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \text{総効果}&amp;=\text{直接効果}+\text{間接効果}\\
+ &amp;=c+ab=1+2\cdot3=7\quad\text{（点）}.
+ \end{aligned}">\begin{aligned}
+ \text{総効果}&amp;=\text{直接効果}+\text{間接効果}\\
+ &amp;=c+ab=1+2\cdot3=7\quad\text{（点）}.
+ \end{aligned}</div>
+<details class="review">
       <summary>演習｜回帰係数だけで、どちらが原因か決められる？</summary>
       <p>2変数の正の同時確率は <span class="inline-math" data-tex="P(x)P(y\mid x)">P(x)P(y\mid x)</span> とも <span class="inline-math" data-tex="P(y)P(x\mid y)">P(y)P(x\mid y)</span> とも分解できます。データへの当てはまりだけでは、矢印が <span class="inline-math" data-tex="X\to Y">X\to Y</span> か <span class="inline-math" data-tex="Y\to X">Y\to X</span> かを区別できません。</p>
       <p>上の分解を因果的に読めるのは、式が介入時にも成り立ち、未調整の交絡がなく、交互作用のない線形モデルを仮定したからです。教材を無作為化しただけでは、演習時間と得点の交絡までは消えません。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="教材を選んだ人の差と、教材そのものの差の動画">
         <source src="media/causal.mp4" type="video/mp4">
+        <track kind="captions" src="media/causal.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/causal.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新教材を選んだ人の合格率は八十二パーセント、従来教材を選んだ人は四十八パーセントです。しかし新教材の利用者には、もともと経験者が多く含まれます。</li><li>経験だけが共通原因と仮定し、経験者と初学者を同じ重みで混ぜます。新教材は九十と五十の平均で七十、従来教材は八十と四十の平均で六十。差は十ポイントです。</li><li>未観測の意欲が教材選択と合否の両方に影響するなら、経験でそろえても十分ではありません。効果がすべて演習完了を経る、などの追加条件を確かめて初めてフロントドア調整が可能です。</li></ol></details>
+      <p class="film-file"><a href="media/causal.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新教材の合格率は八十二パーセント、従来教材は四十八パーセントです。差は三十四ポイント。でも、新教材を選んだ人には、もともと経験者が多くいました。</li><li>経験だけが教材選択と合否に影響すると仮定します。経験者と初学者を、両方の教材で半分ずつにそろえます。合格率は、新教材が七割、従来教材が六割。差は十ポイントです。</li><li>観測できなかった意欲も、選択と合否に影響するなら、経験をそろえただけでは足りません。演習の完了を測っただけでも不十分です。効果がその経路を通ることなど、図にあるフロントドア調整の条件を確認します。</li></ol></details>
     </details>
 </section>
   <footer>

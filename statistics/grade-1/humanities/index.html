@@ -10,133 +10,282 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第6章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第6章　人文科学</h1><p class="lead">教育・心理などの問いを、データをどう集めるか、何を測るか、どこまで解釈できるかの順に読み解きます。統計応用の共通事項を読んだ後で進む章です。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">実験・準実験・質問紙調査</a></li><li><a href="#cross-tab">クロス集計・独立性の検定・連関</a></li><li><a href="#categorical-maps">数量化理論とコレスポンデンス分析</a></li><li><a href="#mds">多次元尺度構成法</a></li><li><a href="#sem">パス解析と構造方程式モデル</a></li><li><a href="#factor">探索的・確証的因子分析</a></li><li><a href="#latent">潜在特性モデルと潜在クラス分析</a></li><li><a href="#reliability">テストの信頼性と妥当性</a></li><li><a href="#irt">項目反応理論</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第6章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第6章　人文科学</h1><p class="lead">教育・心理の研究を題材に、データを集める → 表や地図で特徴を捉える → 直接見えない能力を測る、の順に進みます。計算した数値が同じ問いに答えているか、使った仮定と一緒に確認します。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">実験・準実験・質問紙調査</a></li><li><a href="#cross-tab">クロス集計・独立性の検定・連関</a></li><li><a href="#categorical-maps">数量化理論とコレスポンデンス分析</a></li><li><a href="#mds">多次元尺度構成法</a></li><li><a href="#sem">パス解析と構造方程式モデル</a></li><li><a href="#factor">探索的・確証的因子分析</a></li><li><a href="#latent">潜在特性モデルと潜在クラス分析</a></li><li><a href="#reliability">テストの信頼性と妥当性</a></li><li><a href="#irt">項目反応理論</a></li></ol></details>
 <section id="design" data-topic="design"><h2>6.1　実験・準実験・質問紙調査</h2>
-    <p class="topic-keywords">基本の説明：<a href="../applied-common/#research-design">研究方法の共通事項</a>。</p><p class="topic-keywords">実験、準実験、アンケート調査の設計と実践</p>
-<p>教材が成績を上げるかを知りたいとき、無作為割付の実験では割付前の理解度などが群間で平均的に釣り合う。割付ができない準実験では、制度変更や導入時期の差を利用するが、比較の仮定を明示しなければならない。</p>
-<p>ある学校は教材導入前後で平均が60点から72点、未導入校は58点から64点だった。差の差は <span class="inline-math" data-tex="(72-60)-(64-58)=12-6=6">(72-60)-(64-58)=12-6=6</span> 点。導入がなければ両校が同じ幅だけ変化したという平行トレンドを仮定すると、共通の6点上昇を除いた差を教材の効果として解釈できる。同時期に一校だけ別の教育改革があれば、この解釈は崩れる。</p>
-<p>質問紙では対象母集団、抽出枠、回答方法と期間を決める。質問は一問一概念にして誘導を避け、予備調査で理解のずれを確かめる。回収率だけで代表性は保証されないため、無回答が属性や結果と結び付いていないかも調べる。</p>
+<p class="topic-keywords">基本の説明：<a href="../applied-common/#research-design">研究方法の共通事項</a>。</p><p class="topic-keywords">実験、準実験、アンケート調査の設計と実践</p>
+<p>「新しい教材を入れたら成績が上がった」。この点数差から、教材がなければ起きなかった上昇をどう見分けるか。知りたい量は、同じ対象・同じ時点の「教材あり」と「教材なし」の平均点の差です。実際にはどちらか一方しか観測できません。</p>
+<h3>無作為割付と準実験</h3>
+<p>無作為割付の実験では、教材を使うかどうかをくじで決めます。割付前の成績などは、偶然の差は残っても平均的には釣り合います。母集団から誰を調査するかを決める「無作為抽出」とは別です。学校ごとに割り付ける場合、同じ学校の生徒の得点は似やすいので、生徒一人ずつの独立な割付とは扱いません。</p>
+<p>準実験では、導入時期の違いなどを利用して「教材なし」の得点を推定します。<span class="inline-math" data-tex="\bar y_{g,t}">\bar y_{g,t}</span> を群 <span class="inline-math" data-tex="g">g</span>・時期 <span class="inline-math" data-tex="t">t</span> の平均点とし、添字の群は導入校 <span class="inline-math" data-tex="A">A</span> と未導入校 <span class="inline-math" data-tex="B">B</span>、時期は前0・後1です。差の差は、両校で同じ向き（後から前を引く）に変化を測ってから、その変化を引きます。</p>
+<div class="equation" data-tex="\begin{aligned}D&amp;=(\bar y_{A,1}-\bar y_{A,0})\\&amp;\quad-(\bar y_{B,1}-\bar y_{B,0}).\end{aligned}">\begin{aligned}D&amp;=(\bar y_{A,1}-\bar y_{A,0})\\&amp;\quad-(\bar y_{B,1}-\bar y_{B,0}).\end{aligned}</div>
+<p>導入校は60→72点なので <span class="inline-math" data-tex="\bar y_{A,0}=60,\bar y_{A,1}=72">\bar y_{A,0}=60,\bar y_{A,1}=72</span>、未導入校は58→64点なので <span class="inline-math" data-tex="\bar y_{B,0}=58,\bar y_{B,1}=64">\bar y_{B,0}=58,\bar y_{B,1}=64</span>。まず未導入校で教材なしの伸びを求め、導入校の前の成績に足します。</p>
+<div class="equation" data-tex="\begin{aligned}  \text{未導入校の伸び}&amp;=64-58=6\ \text{点}\\  \text{教材なしの予測}&amp;=60+6=66\ \text{点}\\  \text{差の差}&amp;=72-66=6\ \text{点} \end{aligned}">\begin{aligned}  \text{未導入校の伸び}&amp;=64-58=6\ \text{点}\\  \text{教材なしの予測}&amp;=60+6=66\ \text{点}\\  \text{差の差}&amp;=72-66=6\ \text{点} \end{aligned}</div>
+<p>先に「導入校も、教材なしなら未導入校と同じだけ伸びた」と仮定しました。これが<strong>平行トレンド</strong>です。二校の出発点は同じでなくても構いません。同時期に導入校だけ別の教育改革があった、構成人数や入試条件が変わった、教材が未導入校にも広まった、という場合はこの解釈を疑います。導入前の複数時点を比べることは手掛かりになりますが、この仮定を証明はできません。</p>
+<h3>質問紙調査</h3>
+<p>「誰の何を知りたいか」と「実際に誰に聞けるか」を分けます。例えば全在校生を対象とし、連絡できる名簿を抽出枠とするなら、名簿にいない生徒や無回答者を識別できる集計を残します。「授業は分かりやすく楽しかったか」は二つの質問に分け、誘導を避け、予備調査で言葉の受け取り方を確かめます。回収率が高いだけでは代表性は保証されません。</p>
+<p>次の節では、集めた回答の比率がグループによって違うかを調べます。率に差があっても、この節で見た設計上の条件なしに因果とは言えません。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="人文科学の研究方法：実験・準実験・質問紙調査の動画">
         <source src="media/design.mp4" type="video/mp4">
+        <track kind="captions" src="media/design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新教材を入れた学校は六十点から七十二点になりました。でも、十二点すべてが教材の効果とは限りません。</li><li>未導入校でも六点上がっています。導入がなければ両校は同じ幅で伸びたと仮定して、その六点を差し引きます。</li><li>質問紙で集める場合は、同じ質問でも受け取り方が違わないか予備調査をします。回答しない人に偏りがないかも確認します。</li></ol></details>
+      <p class="film-file"><a href="media/design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>教材を取り入れた学校では、平均点が十二点上がりました。でも、教材を入れなくても伸びていた分がありそうです。何と比べれば、それが分かるでしょうか。</li><li>教材を入れなかった学校も、六点伸びました。教材がなければ両校で同じだけ伸びたと仮定し、十二点から六点を引きます。この差の差は六点です。</li><li>質問紙では、聞き方で答えが変わらないか、少人数で先に試します。回答しなかった人がどんな人かも、結果を読むための情報です。</li></ol></details>
     </details>
 </section>
 
 <section id="cross-tab" data-topic="cross-tab"><h2>6.2　クロス集計・独立性の検定・連関</h2>
-    <p class="topic-keywords">基本の説明：<a href="../methods/#contingency">分割表の検定</a>。</p><p class="topic-keywords">クロス集計、独立性の検定、連関の指標、四分相関</p>
-<p>学習会の参加／不参加別に、合格・不合格がそれぞれ <span class="inline-math" data-tex="(30,20)">(30,20)</span>、<span class="inline-math" data-tex="(20,30)">(20,30)</span> 人だった。参加群の合格率は <span class="inline-math" data-tex="30/50=0.60">30/50=0.60</span>、不参加群は <span class="inline-math" data-tex="20/50=0.40">20/50=0.40</span>。合格のオッズ比は <span class="inline-math" data-tex="(30/20)/(20/30)=900/400=2.25">(30/20)/(20/30)=900/400=2.25</span> である。比率は各群の人数を分母にして比べる。</p>
-<p>独立なら各セルの期待度数は行合計と列合計を掛けて全体数で割り、 <span class="inline-math" data-tex="50\times50/100=25">50\times50/100=25</span> 人ずつ。ピアソン統計量は差の二乗を期待度数で割って足し、 <span class="inline-math" data-tex="\chi^2=4\times5^2/25=4">\chi^2=4\times5^2/25=4</span>（自由度1）。符号付きのファイ係数は対角積の差を使い、 <span class="inline-math" data-tex="(30\times30-20\times20)/\sqrt{50^4}=0.20">(30\times30-20\times20)/\sqrt{50^4}=0.20</span>。検定結果と連関の大きさは別に報告する。</p>
-<p>四分相関は観測された二値変数の相関ではなく、二変量正規の潜在量がそれぞれ閾値で二値化されたとみなして推定する相関。この例では周辺比率が各半分なので閾値はともに標準化後のゼロ。両方が高いセルの比率 <span class="inline-math" data-tex="0.30">0.30</span> を <span class="inline-math" data-tex="\tfrac14+\arcsin(\rho)/(2\pi)">\tfrac14+\arcsin(\rho)/(2\pi)</span> とおき、 <span class="inline-math" data-tex="\rho=\sin(2\pi(0.30-0.25))\approx0.309">\rho=\sin(2\pi(0.30-0.25))\approx0.309</span> を得る。学習会への参加のように潜在正規量を仮定する理由がなければ、この推定値をそのまま採用しない。</p>
+<p class="topic-keywords">基本の説明：<a href="../methods/#contingency">分割表の検定</a>。</p><p class="topic-keywords">クロス集計、独立性の検定、連関の指標、四分相関</p>
+<p>学習会の参加と合格には、どれくらい関連があるでしょうか。1人につき参加と合否を一度だけ記録し、人どうしは独立とします。人数は次のとおりです。</p>
+<table><caption>学習会の参加と合否（人）</caption><thead><tr><th scope="col">学習会</th><th scope="col">合格</th><th scope="col">不合格</th><th scope="col">計</th></tr></thead><tbody><tr><th scope="row">参加</th><td>30</td><td>20</td><td>50</td></tr><tr><th scope="row">不参加</th><td>20</td><td>30</td><td>50</td></tr><tr><th scope="row">計</th><td>50</td><td>50</td><td>100</td></tr></tbody></table>
+<h3>割合・オッズ・独立性</h3>
+<p>人数を合格率に直す式は <span class="inline-math" data-tex="p=S/(S+F)">p=S/(S+F)</span>、合格のオッズは <span class="inline-math" data-tex="O=p/(1-p)=S/F">O=p/(1-p)=S/F</span>。ここで <span class="inline-math" data-tex="S,F">S,F</span> はそれぞれ<strong>その群</strong>の合格・不合格の人数です。オッズ比 <span class="inline-math" data-tex="\mathrm{OR}=O_A/O_B">\mathrm{OR}=O_A/O_B</span> は参加のオッズ <span class="inline-math" data-tex="O_A">O_A</span> を不参加のオッズ <span class="inline-math" data-tex="O_B">O_B</span> で割ります。</p>
+<p>参加群の合格率は <span class="inline-math" data-tex="30/50=0.60">30/50=0.60</span>、不参加群は <span class="inline-math" data-tex="20/50=0.40">20/50=0.40</span>。率の<strong>差は20ポイント</strong>、率の比は <span class="inline-math" data-tex="0.60/0.40=1.50">0.60/0.40=1.50</span> です。一方、オッズは「合格者数 ÷ 不合格者数」。群ごとのオッズを割ると <span class="inline-math" data-tex="(30/20)/(20/30)=2.25">(30/20)/(20/30)=2.25</span> です。「合格確率が2.25倍」という意味ではありません。</p>
+<p>行 <span class="inline-math" data-tex="i">i</span> の人数を <span class="inline-math" data-tex="r_i">r_i</span>、列 <span class="inline-math" data-tex="j">j</span> の人数を <span class="inline-math" data-tex="c_j">c_j</span>、全体を <span class="inline-math" data-tex="N">N</span> とします。独立なら、どの群でも列 <span class="inline-math" data-tex="j">j</span> に入る割合は全体の <span class="inline-math" data-tex="c_j/N">c_j/N</span> と同じです。観測度数を <span class="inline-math" data-tex="O_{ij}">O_{ij}</span>、独立の場合の期待度数を <span class="inline-math" data-tex="E_{ij}">E_{ij}</span> と書きます。</p>
+<div class="equation" data-tex="\begin{aligned}E_{ij}&amp;=r_i\,\frac{c_j}{N},\\ E_{11}&amp;=50\times\frac{50}{100}=25.\end{aligned}">\begin{aligned}E_{ij}&amp;=r_i\,\frac{c_j}{N},\\ E_{11}&amp;=50\times\frac{50}{100}=25.\end{aligned}</div>
+<p>ここで <span class="inline-math" data-tex="i=j=1">i=j=1</span> は参加・合格のセル。他の行合計と列合計もすべて50なので、どのセルも期待度数は25です。</p>
+<div class="equation" data-tex="\begin{aligned}   \chi^2 &amp;= \sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\\   &amp;= \frac{5^2+(-5)^2+(-5)^2+5^2}{25}    =4 . \end{aligned}">\begin{aligned}   \chi^2 &amp;= \sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\\   &amp;= \frac{5^2+(-5)^2+(-5)^2+5^2}{25}    =4 . \end{aligned}</div>
+<p>周辺の合計を固定すると、2行2列の表では一つのセルが決まれば残りも決まります。よって独立性のピアソン検定は漸近的に自由度1。ここでは補正なしの <span class="inline-math" data-tex="p\approx0.046">p\approx0.046</span> です。これで参加による効果や、連関そのものの大きさが分かるわけではありません。</p>
+<h3>ファイ係数と四分相関</h3>
+<p>参加も合格も「はい」を1、「いいえ」を0とする指標を、それぞれ <span class="inline-math" data-tex="X,Y">X,Y</span> と書きます。ファイ係数はこの二値の標本相関です。ここでは度数を確率に直した表で平均・分散を計算します。</p>
+<div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(X,Y)&amp;=E[XY]-E[X]E[Y],\\ \phi&amp;=\frac{\operatorname{Cov}(X,Y)}{\sqrt{V[X]V[Y]}}.\end{aligned}">\begin{aligned}\operatorname{Cov}(X,Y)&amp;=E[XY]-E[X]E[Y],\\ \phi&amp;=\frac{\operatorname{Cov}(X,Y)}{\sqrt{V[X]V[Y]}}.\end{aligned}</div>
+<p>この表では両指標の平均はいずれも0.5。0・1変数の分散 <span class="inline-math" data-tex="p(1-p)">p(1-p)</span> はそれぞれ <span class="inline-math" data-tex="0.5(1-0.5)=0.25">0.5(1-0.5)=0.25</span> です。積 <span class="inline-math" data-tex="XY">XY</span> は両方1のときだけ1なので、<span class="inline-math" data-tex="E[XY]=0.30">E[XY]=0.30</span>。</p>
+<div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(X,Y)&amp;=0.30-0.5(0.5)=0.05,\\ \phi&amp;=\frac{0.05}{\sqrt{0.25(0.25)}}=0.20.\end{aligned}">\begin{aligned}\operatorname{Cov}(X,Y)&amp;=0.30-0.5(0.5)=0.05,\\ \phi&amp;=\frac{0.05}{\sqrt{0.25(0.25)}}=0.20.\end{aligned}</div>
+<p>片方の0と1を入れ替えると符号は反転します。人数だけを倍にして各割合を保つと、ファイ係数は0.20のままです。一方、検定統計量の差の二乗は4倍・分母の期待度数は2倍になるので、統計量は8になります。</p>
+<strong>四分相関</strong>は観測した0・1の相関ではありません。二つの観測値の背後に、平均0・分散1・相関 <span class="inline-math" data-tex="\rho">\rho</span> の二変量正規の潜在量 <span class="inline-math" data-tex="U,V">U,V</span> があり、各量が閾値より大きければ1になると仮定します。ここでは両方の周辺割合が半分なので、閾値はともに0です。このゼロ閾値の場合に限り、両方1になる確率を次の <span class="inline-math" data-tex="q">q</span> の式で書けます。
+<div class="equation" data-tex="\begin{aligned}  q&amp;=P(U&gt;0,V&gt;0)\\   &amp;=\tfrac14+\frac{\arcsin(\rho)}{2\pi},\\  0.30-0.25&amp;=\frac{\arcsin(\rho)}{2\pi},\\  \rho&amp;=\sin(2\pi\times0.05)\approx0.309 . \end{aligned}">\begin{aligned}  q&amp;=P(U&gt;0,V&gt;0)\\   &amp;=\tfrac14+\frac{\arcsin(\rho)}{2\pi},\\  0.30-0.25&amp;=\frac{\arcsin(\rho)}{2\pi},\\  \rho&amp;=\sin(2\pi\times0.05)\approx0.309 . \end{aligned}</div>
+<details><summary>補足：なぜゼロ閾値で逆正弦が出るか</summary>
+<p>独立な標準正規 <span class="inline-math" data-tex="Z_1,Z_2">Z_1,Z_2</span> を使い、<span class="inline-math" data-tex="U=Z_1">U=Z_1</span>、<span class="inline-math" data-tex="V=\rho Z_1+\sqrt{1-\rho^2}Z_2">V=\rho Z_1+\sqrt{1-\rho^2}Z_2</span> と書けます。<span class="inline-math" data-tex="|\rho|&lt;1">|\rho|&lt;1</span> のとき二つの正半平面の法線の角度は <span class="inline-math" data-tex="\arccos\rho">\arccos\rho</span> なので、重なる扇形の角度は <span class="inline-math" data-tex="\pi-\arccos\rho=\pi/2+\arcsin\rho">\pi-\arccos\rho=\pi/2+\arcsin\rho</span> です。二次元標準正規の同時密度は原点からの距離だけで決まり、角度は一様。その角を一周 <span class="inline-math" data-tex="2\pi">2\pi</span> で割ると上式になります。</p>
+</details>
+<p>0.20と0.309は、同じ表から<strong>異なる量</strong>を答えた値です。学習会への参加がそもそも潜在正規量の閾値で決まると考える理由がなければ、四分相関の値をそのまま実質的な関係として採用しません。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="クロス集計：回答の割合と項目どうしの関係を調べるの動画">
         <source src="media/cross-tab.mp4" type="video/mp4">
+        <track kind="captions" src="media/cross-tab.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/cross-tab.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>学習会の参加者と不参加者は五十人ずつです。比率は表全体ではなく、それぞれの群の人数で割ります。</li><li>群と合否が独立なら、四つの区画すべてが二十五人になる計算です。観測との差を二乗して足すと、検定統計量は四です。</li><li>ファイ係数は、観測された二値データの連関を測ります。四分相関で推定するのは、閾値で二値化する前に正規分布の変数があったと仮定したときの相関です。</li></ol></details>
+      <p class="film-file"><a href="media/cross-tab.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>学習会の参加者は五十人で、そのうち三十人が合格しました。不参加者も五十人で、合格は二十人。合格率は、六割と四割です。参加と合否に関係がなくても、これくらいの差は出るでしょうか。</li><li>関係がなければ、全体と同じ半分が合格すると見込みます。どちらの群も五十人なので、合格と不合格が二十五人ずつ。四つのマスは、そこから五人ずつずれています。差を二乗し、期待した二十五人で割ると、一マスにつき一。四つを足した四が、カイ二乗統計量です。</li><li>ファイ係数は、観測した参加と合否を、それぞれゼロと一で表した相関です。この表ではゼロ点二です。一方、四分相関は、その二値を生んだ背後に、連続した量があると仮定して求める相関です。</li></ol></details>
     </details>
 </section>
 
-<section id="categorical-maps" data-topic="categorical-maps"><h2>6.3　数量化理論とコレスポンデンス分析</h2><p class="topic-keywords">数量化理論、コレスポンデンス分析</p>
-<p>通学方法から勉強時間を予測するとする。数量化Ⅰ類では、数値目的変数をカテゴリの指示変数で回帰する。徒歩の2人が30分・50分、電車の2人が50分・70分なら、カテゴリ内の残差平方和を最小にする予測は徒歩 <span class="inline-math" data-tex="(30+50)/2=40">(30+50)/2=40</span> 分、電車 <span class="inline-math" data-tex="(50+70)/2=60">(50+70)/2=60</span> 分。切片と全カテゴリの指示変数を同時に入れると列が従属するので、基準カテゴリを決める。</p>
-<p>数量化Ⅱ類は外的な分類ラベルをカテゴリ変数で判別する。Ⅲ類では目的変数を設定せず、反応パターンから人とカテゴリに得点を割り当てる。Ⅳ類は対象間の親近度を低次元配置で表す。どの類かは、予測対象や外部基準を持つかで選ぶ。</p>
-<p>コレスポンデンス分析は、分割表の行プロファイル（各行内のカテゴリ比率）の違いを、列の周辺比率で重み付けして表す。二行のプロファイルが <span class="inline-math" data-tex="(0.7,0.3)">(0.7,0.3)</span>、<span class="inline-math" data-tex="(0.3,0.7)">(0.3,0.7)</span>、列周辺比率が <span class="inline-math" data-tex="(0.5,0.5)">(0.5,0.5)</span> なら、行の距離の二乗は <span class="inline-math" data-tex="(0.7-0.3)^2/0.5+(0.3-0.7)^2/0.5=0.64">(0.7-0.3)^2/0.5+(0.3-0.7)^2/0.5=0.64</span>。この二行二列の例では一軸に配置すれば行間距離の <span class="inline-math" data-tex="0.8">0.8</span> を保てる。多次元ではどれだけの慣性（重み付き分散）が表示軸に残ったかも確かめる。</p>
+<section id="categorical-maps" data-topic="categorical-maps"><h2>6.3　数量化理論とコレスポンデンス分析</h2>
+<p class="topic-keywords">数量化理論、コレスポンデンス分析</p>
+<p>回答カテゴリを数値で扱う前に、何を予測するのかを決めます。通学方法から学習時間を予測するのと、正解ラベルを置かず回答の組合せを地図にするのとでは、数値化の目的が違います。</p>
+<h3>数量化理論</h3>
+<p>数量化Ⅰ類では、数値の目的変数をカテゴリで予測します。徒歩を基準にして電車なら <span class="inline-math" data-tex="D=1">D=1</span>、徒歩なら <span class="inline-math" data-tex="D=0">D=0</span> とし、学習時間の予測値を <span class="inline-math" data-tex="m(D)=\beta_0+\beta_1 D">m(D)=\beta_0+\beta_1 D</span> とします。徒歩の2人が30分・50分、電車の2人が50分・70分なら、各群の平方誤差を最小にするのは各群の平均です。</p>
+<div class="equation" data-tex="\begin{aligned}   \beta_0&amp;=(30+50)/2=40\ \text{分}\\   \beta_0+\beta_1&amp;=(50+70)/2=60\ \text{分}\\   \beta_1&amp;=60-40=20\ \text{分} \end{aligned}">\begin{aligned}   \beta_0&amp;=(30+50)/2=40\ \text{分}\\   \beta_0+\beta_1&amp;=(50+70)/2=60\ \text{分}\\   \beta_1&amp;=60-40=20\ \text{分} \end{aligned}</div>
+<p>例えば徒歩群なら、その群の予測値 <span class="inline-math" data-tex="m">m</span> に関する平方和は <span class="inline-math" data-tex="(30-m)^2+(50-m)^2">(30-m)^2+(50-m)^2</span>。<span class="inline-math" data-tex="m">m</span> で微分すると <span class="inline-math" data-tex="4m-160">4m-160</span> で、ゼロになるのが <span class="inline-math" data-tex="m=40">m=40</span> です。切片と徒歩・電車両方の指示変数を入れると、二つの指示列の和が切片の列に等しくなるため、係数が一意に決まりません。</p>
+<table><caption>数量化理論の選び方</caption><thead><tr><th scope="col">類</th><th scope="col">入力と目的</th></tr></thead><tbody><tr><th scope="row">Ⅰ類</th><td>カテゴリから数値を予測する</td></tr><tr><th scope="row">Ⅱ類</th><td>カテゴリから既知の分類先を判別する</td></tr><tr><th scope="row">Ⅲ類</th><td>外部基準なしで、回答者とカテゴリの反応パターンを低次元に表す</td></tr><tr><th scope="row">Ⅳ類</th><td>与えられた対象間の親近度をもとに、対象を低次元に配置する</td></tr></tbody></table>
+<h3>コレスポンデンス分析</h3>
+<p>行の人数ではなく、カテゴリの<strong>構成比</strong>を比べます。二つの学校がそれぞれ10人調べ、「徒歩・電車」が <span class="inline-math" data-tex="(7,3)">(7,3)</span>、<span class="inline-math" data-tex="(3,7)">(3,7)</span> 人なら、行プロファイル（行内の構成比）を <span class="inline-math" data-tex="r_1=(0.7,0.3)">r_1=(0.7,0.3)</span>、<span class="inline-math" data-tex="r_2=(0.3,0.7)">r_2=(0.3,0.7)</span> とします。列ごとに全20人で割った周辺比率はいずれも <span class="inline-math" data-tex="10/20=0.5">10/20=0.5</span>。各列の比率差の二乗を、その列の周辺比率で割ります。</p>
+<p>列 <span class="inline-math" data-tex="j">j</span> の周辺比率を <span class="inline-math" data-tex="c_j&gt;0">c_j&gt;0</span>、行 <span class="inline-math" data-tex="i">i</span> の列 <span class="inline-math" data-tex="j">j</span> に対する構成比を <span class="inline-math" data-tex="r_{ij}">r_{ij}</span> と書きます。二つの行のカイ二乗距離は、どの列で差が付いたかも区別し、差の二乗をその列の周辺比率で割ります。</p>
+<div class="equation" data-tex="d^2(r_1,r_2)=\sum_j\frac{(r_{1j}-r_{2j})^2}{c_j}.">d^2(r_1,r_2)=\sum_j\frac{(r_{1j}-r_{2j})^2}{c_j}.</div>
+<div class="equation" data-tex="\begin{aligned}  d^2(r_1,r_2)&amp;=\frac{(0.7-0.3)^2}{0.5}\\  &amp;\quad+\frac{(0.3-0.7)^2}{0.5}\\  &amp;=0.32+0.32=0.64,\\ d&amp;=\sqrt{0.64}=0.8 . \end{aligned}">\begin{aligned}  d^2(r_1,r_2)&amp;=\frac{(0.7-0.3)^2}{0.5}\\  &amp;\quad+\frac{(0.3-0.7)^2}{0.5}\\  &amp;=0.32+0.32=0.64,\\ d&amp;=\sqrt{0.64}=0.8 . \end{aligned}</div>
+<p>同じ大きさの比率差なら、全体で珍しいカテゴリの差を強く重み付けする距離です。この例では平均プロファイル <span class="inline-math" data-tex="(0.5,0.5)">(0.5,0.5)</span> を原点にすると、1軸上の行座標は <span class="inline-math" data-tex="+0.4,-0.4">+0.4,-0.4</span>（符号は逆でも可）。2行は同じ人数なので、慣性（原点からの二乗距離の重み付き平均）は <span class="inline-math" data-tex="0.5(0.4^2)+0.5(0.4^2)=0.16">0.5(0.4^2)+0.5(0.4^2)=0.16</span>。2行2列では独立でない方向は高々1本なので、この1軸ですべてを表せます。</p>
+<p>一般の表で地図を読むときは、図の軸に残った慣性の割合を見ます。行どうしの距離と、行点から列点までの距離を同じ意味で読みません（後者は表示方式にも依存します）。次は分割表ではなく、最初から対象間の非類似度が与えられた場合です。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="数量化理論と対応分析：回答の傾向を図にするの動画">
         <source src="media/categorical-maps.mp4" type="video/mp4">
+        <track kind="captions" src="media/categorical-maps.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/categorical-maps.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>数量化一類ではカテゴリから数値を予測します。ここでは徒歩の人は平均四十分、電車の人は六十分なので、それを各カテゴリの予測値にします。</li><li>分類先が分かっていれば、数量化二類で判別を考えます。外部の正解がなく回答パターンの構造を見るなら、数量化三類が候補です。</li><li>コレスポンデンス分析では、人数の違いをそのまま距離にしません。各行を比率に直して、列の周辺比率に応じた重みで違いを測ります。</li></ol></details>
+      <p class="film-file"><a href="media/categorical-maps.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>通学方法ごとに勉強時間の平均を出します。この例では、四十分と六十分。通学方法という言葉が、そのまま何分を意味するのではなく、観測した勉強時間から違いをつかみます。</li><li>予測したい値が勉強時間なら、数値の予測です。正解が合格か不合格かなら分類です。正解を決めずに、似た回答を近くに並べたいときは、配置が目的になります。</li><li>対応分析では、たとえば学校の人数が違っても、徒歩の人数そのものではなく、徒歩やバスの割合の組み合わせを比べます。どの学校が似ているかを、配置で見せます。</li></ol></details>
     </details>
 </section>
 
-<section id="mds" data-topic="mds"><h2>6.4　多次元尺度構成法</h2><p class="topic-keywords">多次元尺度構成法、ストレス、古典的尺度構成法</p>
-<p>三つの文学作品の類似性を、調査結果から地図のように見たい。多次元尺度構成法（MDS）は、作品間の非類似度に近い距離を持つ点を探す。古典的MDSでは距離の二乗を二重中心化して内積行列とし、正の固有値と固有ベクトルから座標を構成する。</p>
-<p>作品を A、B、C とし、非類似度が <span class="inline-math" data-tex="d_{AB}=1,d_{AC}=3,d_{BC}=2">d_{AB}=1,d_{AC}=3,d_{BC}=2</span> なら、座標 <span class="inline-math" data-tex="x_A=0,x_B=1,x_C=3">x_A=0,x_B=1,x_C=3</span> に置くと距離は順に <span class="inline-math" data-tex="1,3,2">1,3,2</span>。中心を平均 <span class="inline-math" data-tex="(0+1+3)/3=4/3">(0+1+3)/3=4/3</span> だけずらしても距離は変わらない。この例では一次元ですべてを再現できる。</p>
-<p>非計量MDSは非類似度の値そのものより順位を保つ。ストレス（距離と目標のずれ）を次元別に比較する。回転・反転で距離が同じなら軸の向きは任意であり、図だけから「横軸＝難しさ」のように断定せず、外部情報と照合して解釈する。</p>
+<section id="mds" data-topic="mds"><h2>6.4　多次元尺度構成法</h2>
+<p class="topic-keywords">多次元尺度構成法、ストレス、古典的尺度構成法</p>
+<p>三つの文学作品の非類似度だけから、どれが近いかを地図にできるでしょうか。作品を <span class="inline-math" data-tex="A,B,C">A,B,C</span> とし、与えられた非類似度を <span class="inline-math" data-tex="d_{AB}=1,\ d_{AC}=3,\ d_{BC}=2">d_{AB}=1,\ d_{AC}=3,\ d_{BC}=2</span> とします。<span class="inline-math" data-tex="A">A</span> と <span class="inline-math" data-tex="C">C</span> は3離れ、<span class="inline-math" data-tex="B">B</span> は <span class="inline-math" data-tex="A">A</span> から1、<span class="inline-math" data-tex="C">C</span> から2なので、その間に置けます。</p>
+<div class="equation" data-tex="\begin{aligned}  (x_A,x_B,x_C)&amp;=(0,1,3),\\  |x_A-x_B|&amp;=|0-1|=1,\\  |x_A-x_C|&amp;=|0-3|=3,\\  |x_B-x_C|&amp;=|1-3|=2 . \end{aligned}">\begin{aligned}  (x_A,x_B,x_C)&amp;=(0,1,3),\\  |x_A-x_B|&amp;=|0-1|=1,\\  |x_A-x_C|&amp;=|0-3|=3,\\  |x_B-x_C|&amp;=|1-3|=2 . \end{aligned}</div>
+<p>座標平均 <span class="inline-math" data-tex="(0+1+3)/3=4/3">(0+1+3)/3=4/3</span> を全点から引けば、座標は <span class="inline-math" data-tex="(-4/3,-1/3,5/3)">(-4/3,-1/3,5/3)</span>。平行移動は点間の差を変えません。この例は一次元で誤差なく表せます。</p>
+<details><summary>古典的MDS：距離の表から座標を計算する</summary>
+<p>中心化済みの座標ベクトルを <span class="inline-math" data-tex="x_i">x_i</span>、点 <span class="inline-math" data-tex="i,j">i,j</span> の内積を <span class="inline-math" data-tex="B_{ij}=x_i^\top x_j">B_{ij}=x_i^\top x_j</span> とします。<span class="inline-math" data-tex="D^{(2)}_{ij}=d_{ij}^2">D^{(2)}_{ij}=d_{ij}^2</span> は距離の二乗を成分とする行列です。距離を内積で展開すると、<span class="inline-math" data-tex="d_{ij}^2=B_{ii}+B_{jj}-2B_{ij}">d_{ij}^2=B_{ii}+B_{jj}-2B_{ij}</span>。中心を原点に置くと <span class="inline-math" data-tex="\sum_j x_j=0">\sum_j x_j=0</span> で、<span class="inline-math" data-tex="B">B</span> の各行・各列の平均は0です。そこで距離の二乗の表から行平均と列平均を引き、二度引いた総平均を戻せば、<span class="inline-math" data-tex="B_{ii}">B_{ii}</span> と <span class="inline-math" data-tex="B_{jj}">B_{jj}</span> に由来する項が消えて <span class="inline-math" data-tex="-2B_{ij}">-2B_{ij}</span> だけ残ります。</p>
+<div class="equation" data-tex="B_{ij}=-\tfrac12\bigl(d_{ij}^2-\bar d^2_{i\cdot}-\bar d^2_{\cdot j}+\bar d^2_{\cdot\cdot}\bigr).">B_{ij}=-\tfrac12\bigl(d_{ij}^2-\bar d^2_{i\cdot}-\bar d^2_{\cdot j}+\bar d^2_{\cdot\cdot}\bigr).</div>
+<p>バー付きの量は二乗距離の行・列・全体の平均です。この例では <span class="inline-math" data-tex="A">A</span> 行が <span class="inline-math" data-tex="(0+1+9)/3=10/3">(0+1+9)/3=10/3</span>、全体は <span class="inline-math" data-tex="2(1+9+4)/9=28/9">2(1+9+4)/9=28/9</span>。したがって <span class="inline-math" data-tex="B_{AA}=-\tfrac12(0-10/3-10/3+28/9)=16/9">B_{AA}=-\tfrac12(0-10/3-10/3+28/9)=16/9</span> です。他も同じ式で求まります。</p>
+<div class="equation" data-tex="B=\tfrac19\begin{pmatrix}16&amp;4&amp;-20\\4&amp;1&amp;-5\\-20&amp;-5&amp;25\end{pmatrix}.">B=\tfrac19\begin{pmatrix}16&amp;4&amp;-20\\4&amp;1&amp;-5\\-20&amp;-5&amp;25\end{pmatrix}.</div>
+<p>この行列の各列は同じ方向のベクトルに比例します。<span class="inline-math" data-tex="w=(-4,-1,5)^\top">w=(-4,-1,5)^\top</span> とすると <span class="inline-math" data-tex="B=ww^\top/9">B=ww^\top/9</span> で、<span class="inline-math" data-tex="w^\top w=16+1+25=42">w^\top w=16+1+25=42</span> です。固有ベクトルを求める元の式 <span class="inline-math" data-tex="Bv=\lambda v">Bv=\lambda v</span> は、まず <span class="inline-math" data-tex="w">w</span> を入れると成り立ちます。</p>
+<div class="equation" data-tex="\begin{aligned}Bw&amp;=\tfrac19w(w^\top w)\\&amp;=\tfrac{42}{9}w,\\ v&amp;=w/\sqrt{42}.\end{aligned}">\begin{aligned}Bw&amp;=\tfrac19w(w^\top w)\\&amp;=\tfrac{42}{9}w,\\ v&amp;=w/\sqrt{42}.\end{aligned}</div>
+<p><span class="inline-math" data-tex="w">w</span> に直交するベクトル <span class="inline-math" data-tex="u">u</span> では <span class="inline-math" data-tex="w^\top u=0">w^\top u=0</span> なので <span class="inline-math" data-tex="Bu=0">Bu=0</span>。よって正の固有値は <span class="inline-math" data-tex="\lambda=42/9">\lambda=42/9</span> だけです。内積行列が <span class="inline-math" data-tex="B=\lambda vv^\top">B=\lambda vv^\top</span> のとき一次元座標は <span class="inline-math" data-tex="\sqrt{\lambda}v">\sqrt{\lambda}v</span>。この例では <span class="inline-math" data-tex="\sqrt{42/9}\,w/\sqrt{42}=w/3">\sqrt{42/9}\,w/\sqrt{42}=w/3</span> に戻ります。一般には残す正の固有値の数だけこの操作を行います。大きい負の固有値があるなら、入力の非類似度をユークリッド距離として正確に再現できません。</p>
+</details>
+<h3>非計量MDSとストレス</h3>
+<p>「どの組がより違うか」という順序だけを信用するなら、<strong>非計量MDS</strong>を使います。例えば非類似度の <span class="inline-math" data-tex="1,2,3">1,2,3</span> は、<span class="inline-math" data-tex="10,30,31">10,30,31</span> に付け替えても順序は同じです。非計量MDSでは、入力順序を保つ当てはめ値 <span class="inline-math" data-tex="\hat d_{ij}">\hat d_{ij}</span> と、配置から測った距離 <span class="inline-math" data-tex="\delta_{ij}">\delta_{ij}</span> のずれを小さくします。ずれの尺度の一例、Stress-1は次の形です（分母が正の場合）。</p>
+<div class="equation" data-tex="\operatorname{Stress}_1 =\sqrt{\frac{\sum_{i&lt;j}(\delta_{ij}-\hat d_{ij})^2}{\sum_{i&lt;j}\delta_{ij}^2}}.">\operatorname{Stress}_1 =\sqrt{\frac{\sum_{i&lt;j}(\delta_{ij}-\hat d_{ij})^2}{\sum_{i&lt;j}\delta_{ij}^2}}.</div>
+<p>次元を増やすと適合が改善しやすいので、ストレスの減り方と解釈のしやすさを両方見ます。配置を回転・反転しても距離は同じです。資料なしに「横軸が作品の難しさ」とは断定できません。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="多次元尺度構成法：似ている対象を近くに配置するの動画">
         <source src="media/mds.mp4" type="video/mp4">
+        <track kind="captions" src="media/mds.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/mds.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>三つの作品の違いを、一枚の地図で見たいとします。ここでは作品間の違いが、一、三、二だとわかっています。</li><li>エーをゼロ、ビーを一、シーを三に置くと、エーとビーの間は一、エーとシーは三、ビーとシーは二です。この例では一次元で十分です。</li><li>アンケートで、どちらの組のほうが近いかだけが分かるなら、距離の順番を優先します。図の向きは自由なので、軸の意味は別の情報で確かめます。</li></ol></details>
+      <p class="film-file"><a href="media/mds.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとシーの離れぐあいを三とします。ビーは、エーから一、シーから二だけ離れています。ビーをどこに置けば、三つの関係が保てるでしょう。</li><li>一直線の上で、エーをゼロ、シーを三に置きます。その間の一にビーを置けば、エーから一、シーから二。三つの距離が同じ図で再現できます。</li><li>非計量の多次元尺度構成法では、距離の大きさそのものではなく、どちらの組がより離れているかという順番を守ります。元の数が正確な距離と見なせないときに使います。</li></ol></details>
     </details>
 </section>
 
-<section id="sem" data-topic="sem"><h2>6.5　パス解析と構造方程式モデル</h2><p class="topic-keywords">パス解析、構造方程式モデル、共分散構造分析</p>
-<p>授業時間 <span class="inline-math" data-tex="X">X</span> が学習意欲 <span class="inline-math" data-tex="M">M</span> を高め、意欲が成績 <span class="inline-math" data-tex="Y">Y</span> に関係すると仮定する。すべて中心化した量として、 <span class="inline-math" data-tex="M=aX+u,\,Y=cX+bM+v">M=aX+u,\,Y=cX+bM+v</span> と置く。 <span class="inline-math" data-tex="a,b,c">a,b,c</span> はパス係数、 <span class="inline-math" data-tex="u,v">u,v</span> は各式の誤差である。</p>
-<p>一式目を二式目に代入すると <span class="inline-math" data-tex="Y=(c+ab)X+bu+v">Y=(c+ab)X+bu+v</span>。 <span class="inline-math" data-tex="a=0.5,b=0.6,c=0.2">a=0.5,b=0.6,c=0.2</span> なら間接パスは <span class="inline-math" data-tex="ab=0.30">ab=0.30</span>、直接分と合わせて <span class="inline-math" data-tex="0.2+0.30=0.50">0.2+0.30=0.50</span> になる。これは仮定した線形モデル内の分解であり、交絡や逆因果があれば観測データの係数を因果効果とは呼べない。</p>
-<p>構造方程式モデル（SEM）は観測／潜在変数を含めた連立モデル。共分散構造分析ではモデルが予測する共分散行列を標本共分散行列に合わせる。例えば上のモデルで <span class="inline-math" data-tex="\operatorname{Var}(X)=1">\operatorname{Var}(X)=1</span> かつ <span class="inline-math" data-tex="X">X</span> と各誤差が無相関なら、 <span class="inline-math" data-tex="\operatorname{Cov}(X,Y)=(c+ab)\operatorname{Var}(X)=0.50">\operatorname{Cov}(X,Y)=(c+ab)\operatorname{Var}(X)=0.50</span> を予測する。適合度がよくても、別のモデルが同じ共分散を生成する可能性がある。</p>
+<section id="sem" data-topic="sem"><h2>6.5　パス解析と構造方程式モデル</h2>
+<p class="topic-keywords">パス解析、構造方程式モデル、共分散構造分析</p>
+<p>授業時間と成績に関連があるとき、学習意欲を通る経路と、意欲を通らない経路をモデル上で分けられるでしょうか。ここでは授業時間を <span class="inline-math" data-tex="X">X</span>、学習意欲を <span class="inline-math" data-tex="M">M</span>、成績を <span class="inline-math" data-tex="Y">Y</span> とし、すべて平均を引いた量で扱います。<span class="inline-math" data-tex="a,b,c">a,b,c</span> は矢印の係数、<span class="inline-math" data-tex="u,v">u,v</span> はそれぞれ <span class="inline-math" data-tex="M,Y">M,Y</span> を説明し残した誤差です。</p>
+<div class="equation" data-tex="\begin{aligned}  M&amp;=aX+u, &amp;Y&amp;=cX+bM+v . \end{aligned}">\begin{aligned}  M&amp;=aX+u, &amp;Y&amp;=cX+bM+v . \end{aligned}</div>
+<table><caption>仮定したパスと係数</caption><thead><tr><th scope="col">経路</th><th scope="col">1単位の変化をどう数えるか</th></tr></thead><tbody><tr><th scope="row">授業時間 → 成績</th><td>意欲を固定すると <span class="inline-math" data-tex="c=0.2">c=0.2</span></td></tr><tr><th scope="row">授業時間 → 意欲 → 成績</th><td>意欲が <span class="inline-math" data-tex="a=0.5">a=0.5</span> 動き、意欲1単位の係数 <span class="inline-math" data-tex="b=0.6">b=0.6</span> を掛ける</td></tr></tbody></table>
+<p>第一式を第二式の <span class="inline-math" data-tex="M">M</span> に入れると、意欲を経由する経路で係数が掛け算になる理由が見えます。</p>
+<div class="equation" data-tex="\begin{aligned}  Y&amp;=cX+b(aX+u)+v\\   &amp;=cX+abX+bu+v\\   &amp;=(c+ab)X+bu+v . \end{aligned}">\begin{aligned}  Y&amp;=cX+b(aX+u)+v\\   &amp;=cX+abX+bu+v\\   &amp;=(c+ab)X+bu+v . \end{aligned}</div>
+<p>間接パスは <span class="inline-math" data-tex="ab=0.5\times0.6=0.30">ab=0.5\times0.6=0.30</span>、直接と合わせると <span class="inline-math" data-tex="0.2+0.30=0.50">0.2+0.30=0.50</span>。これはモデル上で <span class="inline-math" data-tex="u,v">u,v</span> を固定し <span class="inline-math" data-tex="X">X</span> を1単位動かしたときの係数です。観測データに交絡や逆因果があるなら、その係数を介入時の因果効果と同一視できません。</p>
+<h3>共分散構造分析</h3>
+<p>複数の方程式に観測変数や潜在変数を組み込める枠組みが構造方程式モデル（SEM）です。共分散構造分析では、モデルで予測した共分散を観測データの標本共分散と照らし合わせます。例えば上のモデルで <span class="inline-math" data-tex="\operatorname{Var}(X)=1">\operatorname{Var}(X)=1</span>、<span class="inline-math" data-tex="X">X</span> は <span class="inline-math" data-tex="u,v">u,v</span> と無相関とします。</p>
+<div class="equation" data-tex="\begin{aligned}  \operatorname{Cov}(X,Y)  &amp;=(c+ab)\operatorname{Var}(X)\\  &amp;\quad+b\operatorname{Cov}(X,u)\\  &amp;\quad+\operatorname{Cov}(X,v)\\  &amp;=(0.2+0.5\times0.6)\times1\\ &amp;\quad+0+0\\  &amp;=0.50 . \end{aligned}">\begin{aligned}  \operatorname{Cov}(X,Y)  &amp;=(c+ab)\operatorname{Var}(X)\\  &amp;\quad+b\operatorname{Cov}(X,u)\\  &amp;\quad+\operatorname{Cov}(X,v)\\  &amp;=(0.2+0.5\times0.6)\times1\\ &amp;\quad+0+0\\  &amp;=0.50 . \end{aligned}</div>
+<p>共分散が当てはまっても、別の矢印の向きや異なるモデルが同じ共分散を作ることがあります。次節では「同じ能力を測っている」という測定の仮説を、共分散からどう読み取るかを考えます。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="パス解析：直接効果と間接効果を分けるの動画">
         <source src="media/sem.mp4" type="video/mp4">
+        <track kind="captions" src="media/sem.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/sem.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>授業時間が成績に関わる経路を考えます。一つは意欲を通る経路。もう一つは意欲を経由しない経路です。</li><li>意欲を通る経路では、二本の矢印の係数を掛けて零点三。直接の矢印の零点二を加えると、全体は零点五です。</li><li>モデルから予測した共分散をデータと比べます。ただし一致したことだけでは、矢印の向きや交絡がないことを確認できません。</li></ol></details>
+      <p class="film-file"><a href="media/sem.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>授業時間が増えると意欲が変わり、その意欲が成績に関係するかもしれません。図には、それとは別に、意欲を通らず授業時間から成績に向かう矢印もあります。</li><li>図のモデルでは、授業時間を一単位増やすと、意欲はゼロ点五変わります。意欲一単位につき成績がゼロ点六動くので、間接の係数は、二つを掛けたゼロ点三です。直接の係数は、別の矢印のゼロ点二です。</li><li>観測した共分散を計算で再現できても、矢印の向きが正しいとは限りません。因果の向きを言うには、データの取り方と、どんな仮定を置いたかも必要です。</li></ol></details>
     </details>
 </section>
 
-<section id="factor" data-topic="factor"><h2>6.6　探索的・確証的因子分析</h2><p class="topic-keywords">探索的因子分析、確証的因子分析、因子負荷、共通性</p>
-<p>二つの読解項目に相関があるとき、同じ潜在能力を測っているためと考える。標準化した得点を <span class="inline-math" data-tex="X_1=0.8F+e_1, X_2=0.6F+e_2">X_1=0.8F+e_1, X_2=0.6F+e_2</span> とし、因子 <span class="inline-math" data-tex="F">F</span> の分散は1、誤差同士と因子・誤差は無相関とする。</p>
-<p>項目1の共通性（因子で説明される分散）は <span class="inline-math" data-tex="0.8^2=0.64">0.8^2=0.64</span>、残りの独自分散は <span class="inline-math" data-tex="1-0.64=0.36">1-0.64=0.36</span>。両項目の共分散は誤差の積の期待値がゼロなので <span class="inline-math" data-tex="0.8\times0.6=0.48">0.8\times0.6=0.48</span>。標準化済みなので共分散と相関が一致する。数値は識別済みのモデルまたは負荷量を既知とした計算例であり、二項目の共分散だけから二つの負荷を自由推定した例ではない。</p>
-<p>探索的因子分析（EFA）では、何因子が必要か、どの項目がどの因子に強く載るかをデータから探る。回転は負荷を読みやすくし、斜交回転は因子同士の相関を許す。確証的因子分析（CFA）では、測定仮説に従ってゼロ負荷などを先に定め、モデルが標本共分散を再現するかを調べる。</p>
+<section id="factor" data-topic="factor"><h2>6.6　探索的・確証的因子分析</h2>
+<p class="topic-keywords">探索的因子分析、確証的因子分析、因子負荷、共通性</p>
+<p>読解テストの二項目が似た動きをするのは、見えない「共通の読解能力」が両方に効くからだと説明できるでしょうか。観測される標準化得点を <span class="inline-math" data-tex="X_1,X_2">X_1,X_2</span>、観測されない共通因子を <span class="inline-math" data-tex="F">F</span>、項目ごとの誤差を <span class="inline-math" data-tex="e_1,e_2">e_1,e_2</span> とします。<span class="inline-math" data-tex="\operatorname{Var}(F)=1">\operatorname{Var}(F)=1</span>、<span class="inline-math" data-tex="F,e_1,e_2">F,e_1,e_2</span> は互いに無相関と仮定します。係数0.8、0.6はここでは既知とし、二項目だけから勝手に推定できるとは考えません。</p>
+<div class="equation" data-tex="X_1=0.8F+e_1,\quad X_2=0.6F+e_2.">X_1=0.8F+e_1,\quad X_2=0.6F+e_2.</div>
+<h3>共通性と項目間の相関</h3>
+<p>元の見方は、負荷量を <span class="inline-math" data-tex="\ell_j">\ell_j</span> としたとき <span class="inline-math" data-tex="X_j=\ell_j F+e_j">X_j=\ell_j F+e_j</span> の分散を展開することです。<span class="inline-math" data-tex="F,e_j">F,e_j</span> は無相関なので、交差項が消えます。</p>
+<div class="equation" data-tex="\begin{aligned}V[X_j]&amp;=\ell_j^2 V[F]+V[e_j],\\ h_j^2&amp;=\ell_j^2 V[F].\end{aligned}">\begin{aligned}V[X_j]&amp;=\ell_j^2 V[F]+V[e_j],\\ h_j^2&amp;=\ell_j^2 V[F].\end{aligned}</div>
+<p><span class="inline-math" data-tex="h_j^2">h_j^2</span> は項目 <span class="inline-math" data-tex="j">j</span> の共通性です。項目1には <span class="inline-math" data-tex="\ell_1=0.8">\ell_1=0.8</span>、<span class="inline-math" data-tex="V[F]=1">V[F]=1</span> を入れます。</p>
+<p>項目1の全分散は標準化により1。共分散の交差項はゼロなので、<span class="inline-math" data-tex="\operatorname{Var}(X_1)=0.8^2\operatorname{Var}(F)+\operatorname{Var}(e_1)">\operatorname{Var}(X_1)=0.8^2\operatorname{Var}(F)+\operatorname{Var}(e_1)</span> です。因子が説明する分散（共通性）は <span class="inline-math" data-tex="0.8^2\times1=0.64">0.8^2\times1=0.64</span>、項目固有の独自分散は <span class="inline-math" data-tex="1-0.64=0.36">1-0.64=0.36</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}  &amp;\operatorname{Cov}(X_1,X_2)\\  &amp;=\operatorname{Cov}(0.8F+e_1,0.6F+e_2)\\  &amp;=0.8\cdot0.6\operatorname{Var}(F)\\  &amp;\quad+0.8\operatorname{Cov}(F,e_2)\\  &amp;\quad+0.6\operatorname{Cov}(e_1,F)\\  &amp;\quad+\operatorname{Cov}(e_1,e_2)\\  &amp;=0.48+0+0+0=0.48 . \end{aligned}">\begin{aligned}  &amp;\operatorname{Cov}(X_1,X_2)\\  &amp;=\operatorname{Cov}(0.8F+e_1,0.6F+e_2)\\  &amp;=0.8\cdot0.6\operatorname{Var}(F)\\  &amp;\quad+0.8\operatorname{Cov}(F,e_2)\\  &amp;\quad+0.6\operatorname{Cov}(e_1,F)\\  &amp;\quad+\operatorname{Cov}(e_1,e_2)\\  &amp;=0.48+0+0+0=0.48 . \end{aligned}</div>
+<p>両項目の標準偏差が1なので、相関も0.48。「0.8は負荷量」「0.64は一つの項目の説明分散」「0.48は二項目の相関」と、何と何の量かを区別します。</p>
+<h3>探索的因子分析と確証的因子分析</h3>
+<p>探索的因子分析（EFA）は何因子があるか、どの項目がまとまるかを探ります。回転は負荷の配置を読みやすくするためで、直交回転は因子の無相関を保ち、斜交回転は因子の相関を許します。確証的因子分析（CFA）では、例えば「読解項目の計算因子に対する負荷は0」と先に測定仮説を置き、標本共分散をモデルが再現するか調べます。</p>
+<details><summary>出力表の読み方：直交と斜交で共通性がどう違うか</summary>
+<p>二つの標準化因子を <span class="inline-math" data-tex="F_1,F_2">F_1,F_2</span>、相関を <span class="inline-math" data-tex="\rho">\rho</span> とします。ある標準化項目の共通部分が <span class="inline-math" data-tex="C=0.5F_1+0.4F_2">C=0.5F_1+0.4F_2</span> なら、共通性は負荷の単なる二乗和ではなく <span class="inline-math" data-tex="C">C</span> の分散です。</p>
+<div class="equation" data-tex="\begin{aligned}  \operatorname{Var}(C)  &amp;=0.5^2+0.4^2\\  &amp;\quad+2(0.5)(0.4)\rho\\  &amp;=0.41+0.40\rho . \end{aligned}">\begin{aligned}  \operatorname{Var}(C)  &amp;=0.5^2+0.4^2\\  &amp;\quad+2(0.5)(0.4)\rho\\  &amp;=0.41+0.40\rho . \end{aligned}</div>
+<p>因子が無相関なら0.41。相関が0.30なら <span class="inline-math" data-tex="0.41+0.40\times0.30=0.53">0.41+0.40\times0.30=0.53</span>、独自分散は0.47です。逆に斜交回転の負荷が0.5、0.4で共通性が0.53と出ていれば、<span class="inline-math" data-tex="\rho=(0.53-0.41)/0.40=0.30">\rho=(0.53-0.41)/0.40=0.30</span> と戻せます。</p>
+<p>負荷の係数と、因子に対する相関の関係も式から戻せます。<span class="inline-math" data-tex="X=C+e">X=C+e</span>、<span class="inline-math" data-tex="C=aF_1+bF_2">C=aF_1+bF_2</span> とし、標準化した <span class="inline-math" data-tex="X,F_1,F_2">X,F_1,F_2</span> で、誤差 <span class="inline-math" data-tex="e">e</span> は因子と無相関とします。標準偏差がすべて1なので、<span class="inline-math" data-tex="X">X</span> と <span class="inline-math" data-tex="F_1">F_1</span> の相関は共分散に等しく、</p>
+<div class="equation" data-tex="\begin{aligned}r(X,F_1)&amp;=\operatorname{Cov}(aF_1+bF_2+e,F_1)\\&amp;=a\cdot1+b\rho+0=a+b\rho.\end{aligned}">\begin{aligned}r(X,F_1)&amp;=\operatorname{Cov}(aF_1+bF_2+e,F_1)\\&amp;=a\cdot1+b\rho+0=a+b\rho.\end{aligned}</div>
+<p>出力に「パターン行列」と「構造行列」がある場合、前者は式の係数（この例で0.5、0.4）、後者は項目と因子の相関です。例えば因子1と項目の相関は、誤差が因子と無相関なら <span class="inline-math" data-tex="0.5+0.4\times0.30=0.62">0.5+0.4\times0.30=0.62</span>。因子どうしが無相関なら両者は一致します。直交因子の<strong>寄与率</strong>は一列の負荷の二乗和を、全項目の分散の合計（標準化済みなら項目数）で割ったものです。一行から求める共通性とは別の量です。</p>
+</details>
+<p>因子分析では共通因子と項目固有分散を分けます。主成分分析は、まず観測値の合成でデータ全体のばらつきを多く残そうとするので、両者の「軸」を同じものとみなしません。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="探索的・確証的因子分析：複数の質問に共通する因子を調べるの動画">
         <source src="media/factor.mp4" type="video/mp4">
+        <track kind="captions" src="media/factor.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/factor.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>読解の二問には、両方に効く能力と、その問題にだけ効くものがあると仮定します。共有する部分が、二問の相関を生みます。</li><li>負荷量零点八を二乗すると、その項目で能力により説明される分散は零点六四です。二つの負荷量を掛けると、予測相関は零点四八です。</li><li>探索では、どの問いがまとまるかを探ります。確証では、どの問いがどの能力を測るかを先に決めて、仮定と観測が合うかを見ます。</li></ol></details>
+      <p class="film-file"><a href="media/factor.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>いくつかの読解問題の点が一緒に動くのは、共通する能力のためかもしれません。因子分析では、その共通部分と、項目ごとに残る部分を分けます。</li><li>得点を標準化し、因子の分散を一とします。因子と誤差が無相関なら、負荷ゼロ点八の項目で共通部分の分散は、その二乗のゼロ点六四です。項目間の誤差も無相関なら、負荷ゼロ点八とゼロ点六を掛けて、予測相関はゼロ点四八です。</li><li>探索的因子分析では、どの問題が一緒に動くかを、データから探します。確証的因子分析では、どの問題がまとまるかを先に決め、その構造が観測結果に合うかを調べます。</li></ol></details>
     </details>
 </section>
 
-<section id="latent" data-topic="latent"><h2>6.7　潜在特性モデルと潜在クラス分析</h2><p class="topic-keywords">潜在特性、潜在クラス分析、局所独立、混合モデル</p>
-<p>回答の背後にある「理解度」を一続きの数値として扱うなら潜在特性モデル、「ある解法を使う群／使わない群」のように少数の群として扱うなら潜在クラス分析が候補。どちらも回答者の属性やクラスが直接観測されているわけではない。</p>
-<p>仮にクラス1が40%、クラス2が60%を占め、二つの設問の正答確率がクラス1では <span class="inline-math" data-tex="(0.8,0.5)">(0.8,0.5)</span>、クラス2では <span class="inline-math" data-tex="(0.2,0.25)">(0.2,0.25)</span> とする。クラスが同じ人の中では二問の正誤が独立（局所独立）と仮定すると、両方正解の割合は <span class="inline-math" data-tex="0.4(0.8\times0.5)+0.6(0.2\times0.25)=0.16+0.03=0.19">0.4(0.8\times0.5)+0.6(0.2\times0.25)=0.16+0.03=0.19</span>。</p>
-<p>両方正解した人がクラス1に属する事後確率は <span class="inline-math" data-tex="0.16/0.19\approx0.842">0.16/0.19\approx0.842</span>。所属を確定する値ではない。実際のクラス数は当てはまり、複雑さ、解釈可能性で選び、同じ文章を使う二問などで局所独立が不自然でないか点検する。</p>
+<section id="latent" data-topic="latent"><h2>6.7　潜在特性モデルと潜在クラス分析</h2>
+<p class="topic-keywords">潜在特性、潜在クラス分析、局所独立、混合モデル</p>
+<p>同じ回答パターンを、連続的な「理解度」で説明することも、「解法が異なる少数の群」で説明することも考えられます。前者は潜在特性モデル、後者は潜在クラス分析です。いずれも直接観測するのは各設問の正誤で、理解度や群のラベルは観測しません。</p>
+<h3>クラス内の確率から全体の正答確率へ</h3>
+<p>潜在クラスを <span class="inline-math" data-tex="C">C</span>、設問1・2の正誤を <span class="inline-math" data-tex="Y_1,Y_2">Y_1,Y_2</span>（正答を1）とします。クラス1は全体の40%、正答確率は設問ごとに0.8、0.5。クラス2は60%、正答確率は0.2、0.25とします。クラスを固定すると二問の正誤は独立だと仮定します。これが<strong>局所独立</strong>です。両方正答した事象を <span class="inline-math" data-tex="B=\{Y_1=1,Y_2=1\}">B=\{Y_1=1,Y_2=1\}</span> とします。</p>
+<p>正答確率を <span class="inline-math" data-tex="p_{jc}=P(Y_j=1\mid C=c)">p_{jc}=P(Y_j=1\mid C=c)</span> と書くと、局所独立から、クラス <span class="inline-math" data-tex="c">c</span> での両方正答は <span class="inline-math" data-tex="P(B\mid C=c)=p_{1c}p_{2c}">P(B\mid C=c)=p_{1c}p_{2c}</span>。以下で <span class="inline-math" data-tex="c=1,2">c=1,2</span> を順に入れます。</p>
+<div class="equation" data-tex="\begin{aligned}  P(B\mid C=1)&amp;=0.8\times0.5=0.40,\\  P(B\mid C=2)&amp;=0.2\times0.25=0.05 . \end{aligned}">\begin{aligned}  P(B\mid C=1)&amp;=0.8\times0.5=0.40,\\  P(B\mid C=2)&amp;=0.2\times0.25=0.05 . \end{aligned}</div>
+<p>全体に戻すには、全確率の式に従ってクラスごとの値にそのクラスの割合を掛けて足します。</p>
+<div class="equation" data-tex="\begin{aligned}P(B)&amp;=\sum_{c=1}^2P(C=c)P(B\mid C=c)\\&amp;=0.4(0.40)+0.6(0.05)\\&amp;=0.16+0.03=0.19.\end{aligned}">\begin{aligned}P(B)&amp;=\sum_{c=1}^2P(C=c)P(B\mid C=c)\\&amp;=0.4(0.40)+0.6(0.05)\\&amp;=0.16+0.03=0.19.\end{aligned}</div>
+<p>掛け算は<strong>同じクラスの中</strong>だけです。周辺正答率は <span class="inline-math" data-tex="P(Y_j=1)=\sum_c P(C=c)p_{jc}">P(Y_j=1)=\sum_c P(C=c)p_{jc}</span> に <span class="inline-math" data-tex="j=1,2">j=1,2</span> を入れて <span class="inline-math" data-tex="0.4(0.8)+0.6(0.2)=0.44">0.4(0.8)+0.6(0.2)=0.44</span> と <span class="inline-math" data-tex="0.4(0.5)+0.6(0.25)=0.35">0.4(0.5)+0.6(0.25)=0.35</span>。全体でこの二つを掛けると <span class="inline-math" data-tex="0.44(0.35)=0.154">0.44(0.35)=0.154</span> となり、同時確率0.19とは違います。</p>
+<h3>回答からクラスの確率を逆算する</h3>
+<p>条件付き確率の定義 <span class="inline-math" data-tex="P(C=c\mid B)=P(C=c,B)/P(B)">P(C=c\mid B)=P(C=c,B)/P(B)</span> を使います。分子の同時確率はクラスの割合とそのクラス内の両方正答確率の積です。</p>
+<div class="equation" data-tex="\begin{aligned}&amp;P(C=1\mid B)\\&amp;=\frac{P(C=1)P(B\mid C=1)}{P(B)}\\&amp;=\frac{0.4(0.40)}{0.19}\\&amp;=\frac{0.16}{0.19}\approx0.842.\end{aligned}">\begin{aligned}&amp;P(C=1\mid B)\\&amp;=\frac{P(C=1)P(B\mid C=1)}{P(B)}\\&amp;=\frac{0.4(0.40)}{0.19}\\&amp;=\frac{0.16}{0.19}\approx0.842.\end{aligned}</div>
+<p>両方正答した19%が分母、そのうちクラス1かつ正答した16%が分子です。84.2%は所属の確率で、所属の確定ではありません。</p>
+<p>ここでクラスの比率と正答確率は既知とした計算例です。二問の表には独立な度数比率が三つしかなく、仮定なく二クラスの混合割合一つと正答確率四つを自由に求められません。実際は項目を増やし、モデルの適合と解釈を見ながら、設問を増やしても局所独立が自然か確認します。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="連続的な潜在特性と潜在クラスを区別するの動画">
         <source src="media/latent.mp4" type="video/mp4">
+        <track kind="captions" src="media/latent.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/latent.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>目に見えない要因でも、理解度のように連続的なものと、解法の選び方のように種類として扱うものがあります。後者が潜在クラスです。</li><li>クラス内では二問が独立として掛け算します。クラスの割合で重みを付けると、全体の十九パーセントが両方正解します。</li><li>クラス一に由来する十六パーセントを、両問正解した十九パーセントで割ります。答えは約八十四パーセントで、所属は確定ではありません。</li></ol></details>
+      <p class="film-file"><a href="media/latent.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>見えない能力を一つの連続した目盛りで表す方法もあれば、反応パターンの違ういくつかの群で表す方法もあります。ここでは後者を使います。</li><li>百人に換算すると、両方の問題に正解するのは、第一のクラスから十六人相当、第二のクラスから三人相当です。各クラスの中では二つの反応が独立だと仮定して、その確率を掛けます。</li><li>両方正解した人だけに絞ると、分母は十九人相当です。そのうち十六人相当が第一のクラスなので、約八十四パーセント。もっともらしい所属であって、所属が確定したわけではありません。</li></ol></details>
     </details>
 </section>
 
-<section id="reliability" data-topic="reliability"><h2>6.8　テストの信頼性と妥当性</h2><p class="topic-keywords">信頼性、妥当性、内的妥当性、外的妥当性、クロンバックのアルファ</p>
-<p>同じ能力を測るはずの項目同士に一貫性があるかは信頼性の問い。測りたい能力を本当に測れているかは測定の妥当性の問いで、例えば読解テストが語の暗記だけを強く測っていれば、内的一貫性が高くても妥当とは限らない。再検査信頼性は同じ受検者を別の時点で測ったときの安定性を見る。</p>
-<p>項目数を <span class="inline-math" data-tex="k">k</span>、各項目の得点を <span class="inline-math" data-tex="X_j">X_j</span>、合計点を <span class="inline-math" data-tex="S=\sum_{j=1}^{k}X_j">S=\sum_{j=1}^{k}X_j</span> として、クロンバックのアルファは <span class="inline-math" data-tex="\alpha=\frac{k}{k-1}(1-\frac{\sum_j\operatorname{Var}(X_j)}{\operatorname{Var}(S)})">\alpha=\frac{k}{k-1}(1-\frac{\sum_j\operatorname{Var}(X_j)}{\operatorname{Var}(S)})</span>。二項目の分散が各1、共分散が0.6なら、合計点の分散は <span class="inline-math" data-tex="1+1+2(0.6)=3.2">1+1+2(0.6)=3.2</span>。ゆえに <span class="inline-math" data-tex="\alpha=2(1-2/3.2)=0.75">\alpha=2(1-2/3.2)=0.75</span>。アルファは内的一貫性の指標であり、値が高くても単一次元性や妥当性を保証しない。</p>
-<p>研究の内的妥当性は、観測された差を操作した要因に帰属できるかという問い。外的妥当性は、その知見が別の集団や状況まで一般化できるかという問い。無作為割付で内的妥当性を高めても、一校の結果が全国に一般化できるとは限らない。</p>
+<section id="reliability" data-topic="reliability"><h2>6.8　テストの信頼性と妥当性</h2>
+<p class="topic-keywords">信頼性、妥当性、内的妥当性、外的妥当性、クロンバックのアルファ</p>
+<p>同じ人の能力を測るテストに、二つの別の問いがあります。「繰り返しても同じような結果が出るか」が信頼性、「その点数を意図した能力の指標として解釈してよいか」が測定の妥当性です。漢字の暗記ばかりを安定して測るテストでも、読解力全体の指標として使う根拠があるとは限りません。再検査信頼性は、同じ受検者を別時点で測った点数の安定性を見ます。</p>
+<h3>クロンバックのアルファ</h3>
+<p>一度のテストの項目が一緒に動く度合いを、クロンバックのアルファで要約します。項目数を <span class="inline-math" data-tex="k\ge2">k\ge2</span>、項目 <span class="inline-math" data-tex="j">j</span> の得点を <span class="inline-math" data-tex="X_j">X_j</span>、合計点を <span class="inline-math" data-tex="S=\sum_{j=1}^k X_j">S=\sum_{j=1}^k X_j</span> とし、<span class="inline-math" data-tex="\operatorname{Var}(S)&gt;0">\operatorname{Var}(S)&gt;0</span> とします。</p>
+<div class="equation" data-tex="\alpha=\frac{k}{k-1}\left(     1-\frac{\sum_{j=1}^k\operatorname{Var}(X_j)}           {\operatorname{Var}(S)}  \right).">\alpha=\frac{k}{k-1}\left(     1-\frac{\sum_{j=1}^k\operatorname{Var}(X_j)}           {\operatorname{Var}(S)}  \right).</div>
+<p>二項目の分散は各1、共分散は0.6とします。独立と仮定せず、合計の分散に共分散を含めます。</p>
+<div class="equation" data-tex="\begin{aligned}  \operatorname{Var}(S)  &amp;= \operatorname{Var}(X_1)+\operatorname{Var}(X_2)\\  &amp;\quad +2\operatorname{Cov}(X_1,X_2)\\  &amp;=1+1+2(0.6)=3.2,\\  \alpha&amp;=\frac{2}{2-1}(1-2/3.2)=0.75 . \end{aligned}">\begin{aligned}  \operatorname{Var}(S)  &amp;= \operatorname{Var}(X_1)+\operatorname{Var}(X_2)\\  &amp;\quad +2\operatorname{Cov}(X_1,X_2)\\  &amp;=1+1+2(0.6)=3.2,\\  \alpha&amp;=\frac{2}{2-1}(1-2/3.2)=0.75 . \end{aligned}</div>
+<p>分子は項目ごとの分散の和、分母は<strong>同じ受検者内で足した点数</strong>の分散です。共分散がゼロならこの例のアルファは0。逆向きに採点すべき項目をそのまま足すと、負の共分散で負の値にもなります。高いアルファは内的一貫性の手掛かりで、単一次元性も、読解力を測れていることも保証しません。</p>
+<h3>研究の内的妥当性と外的妥当性</h3>
+<p>研究の<strong>内的妥当性</strong>は、観測差を介入に帰属できるか。<strong>外的妥当性</strong>は、その結果が別の集団や状況にも当てはまるかです。一校で無作為割付をした結果は、前者が高くても全国に一般化できるとは限りません。これは「テスト項目同士が一貫しているか」とは異なる区別です。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="テストの信頼性と妥当性を分けるの動画">
         <source src="media/reliability.mp4" type="video/mp4">
+        <track kind="captions" src="media/reliability.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/reliability.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>毎回似た結果を出すテストでも、読解力ではなく漢字の暗記ばかり測っていたら、読解力のテストとしては妥当ではありません。</li><li>二項目の合計点の分散は、一足す一足す、零点六の二倍で三点二。公式に入れるとアルファは零点七五です。</li><li>内的妥当性は、結果の差を原因に帰属できるか。外的妥当性は、その結果を他の集団や場面にまで持ち出せるかです。</li></ol></details>
+      <p class="film-file"><a href="media/reliability.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じような結果が安定して出ることと、本当に測りたい力を測っていることは別です。結果の安定性を見るのが信頼性で、測りたいものに合っているかは妥当性の問題です。</li><li>各項目の分散は一で、二つの項目分散を足すと二です。合計点の分散には、共分散ゼロ点六を二回足すので三点二になります。この二つをアルファの式に入れると、ゼロ点七五です。</li><li>研究の中で、結果の差を本当に処置のせいと言えるか。別の学校や学年にも、その結果を当てはめられるか。この二つも、別々に確かめます。</li></ol></details>
     </details>
 </section>
 
-<section id="irt" data-topic="irt"><h2>6.9　項目反応理論</h2><p class="topic-keywords">項目反応理論、困難度、識別力、項目特性曲線</p>
-<p>同じ能力の受検者でも、問題によって正解確率が違う。二値の2パラメータ・ロジスティックモデルでは、能力を <span class="inline-math" data-tex="\theta">\theta</span>、項目の困難度を <span class="inline-math" data-tex="b">b</span>、識別力を <span class="inline-math" data-tex="a&gt;0">a&gt;0</span> として、正答確率を <span class="inline-math" data-tex="P(\theta)=1/(1+\exp[-a(\theta-b)])">P(\theta)=1/(1+\exp[-a(\theta-b)])</span> と表す。</p>
-<p>能力が困難度と等しければ指数の中身はゼロで <span class="inline-math" data-tex="P(b)=1/(1+1)=0.5">P(b)=1/(1+1)=0.5</span>。 <span class="inline-math" data-tex="a=2,b=0.5,\theta=1.5">a=2,b=0.5,\theta=1.5</span> なら <span class="inline-math" data-tex="-a(\theta-b)=-2(1.5-0.5)=-2">-a(\theta-b)=-2(1.5-0.5)=-2</span>、よって <span class="inline-math" data-tex="P(1.5)=1/(1+e^{-2})\approx0.881">P(1.5)=1/(1+e^{-2})\approx0.881</span>。 <span class="inline-math" data-tex="b">b</span> は曲線の位置、 <span class="inline-math" data-tex="a">a</span> は立ち上がりの急さを決める。例えば <span class="inline-math" data-tex="P&#x27;(\theta)=aP(\theta)(1-P(\theta))">P&#x27;(\theta)=aP(\theta)(1-P(\theta))</span> なので難度の位置での傾きは <span class="inline-math" data-tex="a/4">a/4</span>。</p>
-<p>複数項目を一緒に使うとき、能力を固定すれば項目間の正誤が独立という局所独立を通常仮定する。同じ資料の読解を繰り返す問題では、この仮定が崩れることがある。また能力と項目パラメータを比較するには尺度の原点と単位を固定する必要がある。</p>
+<section id="irt" data-topic="irt"><h2>6.9　項目反応理論</h2>
+<p class="topic-keywords">項目反応理論、困難度、識別力、項目特性曲線</p>
+<p>同じ受検者でも、問題が違えば正答確率は違います。また、同じ難しさでも、能力が境目の少し上か下かで正答確率が大きく変わる問題と、あまり変わらない問題があります。二値の2パラメータ・ロジスティックモデルで、二つの違いを区別します。</p>
+<h3>困難度と識別力</h3>
+<p>能力を <span class="inline-math" data-tex="\theta">\theta</span>、ある項目の困難度を <span class="inline-math" data-tex="b">b</span>、識別力を <span class="inline-math" data-tex="a&gt;0">a&gt;0</span> とし、<span class="inline-math" data-tex="Y=1">Y=1</span> を正答とします。項目の <span class="inline-math" data-tex="a,b">a,b</span> を固定して、能力だけを動かしたときの正答確率 <span class="inline-math" data-tex="P(\theta)=P(Y=1\mid\theta)">P(\theta)=P(Y=1\mid\theta)</span> を次で表します。</p>
+<div class="equation" data-tex="P(\theta)=\frac1{1+\exp[-a(\theta-b)]}.">P(\theta)=\frac1{1+\exp[-a(\theta-b)]}.</div>
+<p><span class="inline-math" data-tex="\theta=b">\theta=b</span> では指数の中身が0なので、<span class="inline-math" data-tex="P(b)=1/(1+e^0)=0.5">P(b)=1/(1+e^0)=0.5</span>。したがってこのモデルの困難度 <span class="inline-math" data-tex="b">b</span> は、50%の境目の能力です。例えば <span class="inline-math" data-tex="a=2,\ b=0.5,\ \theta=1.5">a=2,\ b=0.5,\ \theta=1.5</span> で計算します。</p>
+<div class="equation" data-tex="\begin{aligned}  -a(\theta-b)&amp;=-2(1.5-0.5)\\  &amp;=-2,\\  P(1.5)&amp;=(1+e^{-2})^{-1}\\  &amp;\approx0.881 . \end{aligned}">\begin{aligned}  -a(\theta-b)&amp;=-2(1.5-0.5)\\  &amp;=-2,\\  P(1.5)&amp;=(1+e^{-2})^{-1}\\  &amp;\approx0.881 . \end{aligned}</div>
+<figure>
+<svg viewBox="0 0 320 164" role="img" aria-labelledby="irt-plot-title irt-plot-desc" style="display:block;width:100%;max-width:31rem;margin:auto;color:var(--ink)">
+<title id="irt-plot-title">困難度を0.5に固定した二つの項目特性曲線</title><desc id="irt-plot-desc">横軸は能力θ、縦軸は正答確率。識別力が2の実線と1の破線は能力0.5でともに0.50。実線には能力1.5で正答確率0.881の点を示す。</desc>
+<path d="M38 22V132H299" fill="none" stroke="currentColor"/>
+<path d="M38 77H168.5V132M220.7 132V35.11232142243294" fill="none" stroke="currentColor" stroke-dasharray="2 3" opacity=".55"/>
+<polyline points="38.00,123.66 44.52,122.64 51.05,121.51 57.58,120.26 64.10,118.89 70.63,117.37 77.15,115.71 83.67,113.90 90.20,111.93 96.72,109.80 103.25,107.50 109.78,105.04 116.30,102.42 122.83,99.64 129.35,96.71 135.88,93.65 142.40,90.47 148.93,87.19 155.45,83.84 161.97,80.43 168.50,77.00 175.03,73.57 181.55,70.16 188.07,66.81 194.60,63.53 201.13,60.35 207.65,57.29 214.18,54.36 220.70,51.58 227.22,48.96 233.75,46.50 240.28,44.20 246.80,42.07 253.32,40.10 259.85,38.29 266.38,36.63 272.90,35.11 279.43,33.74 285.95,32.49 292.48,31.36 299.00,30.34" fill="none" stroke="var(--green)" stroke-width="2.1" stroke-dasharray="5 3"/>
+<polyline points="38.00,131.26 44.52,131.06 51.05,130.79 57.58,130.45 64.10,130.02 70.63,129.47 77.15,128.78 83.67,127.89 90.20,126.78 96.72,125.39 103.25,123.66 109.78,121.51 116.30,118.89 122.83,115.71 129.35,111.93 135.88,107.50 142.40,102.42 148.93,96.71 155.45,90.47 161.97,83.84 168.50,77.00 175.03,70.16 181.55,63.53 188.07,57.29 194.60,51.58 201.13,46.50 207.65,42.07 214.18,38.29 220.70,35.11 227.22,32.49 233.75,30.34 240.28,28.61 246.80,27.22 253.32,26.11 259.85,25.22 266.38,24.53 272.90,23.98 279.43,23.55 285.95,23.21 292.48,22.94 299.00,22.74" fill="none" stroke="var(--blue)" stroke-width="2.2"/>
+<circle cx="168.5" cy="77" r="3.5" fill="currentColor"/>
+<circle cx="220.7" cy="35.11232142243294" r="3.5" fill="var(--blue)"/>
+<g fill="currentColor" font-size="10">
+<text x="38" y="13">正答確率</text><text x="32" y="25" text-anchor="end">1</text><text x="32" y="80" text-anchor="end">0.5</text><text x="32" y="135" text-anchor="end">0</text>
+<text x="38" y="146" text-anchor="middle">−2</text><text x="168.5" y="146" text-anchor="middle">0.5</text><text x="220.7" y="146" text-anchor="middle">1.5</text><text x="299" y="146" text-anchor="middle">3</text><text x="299" y="160" text-anchor="end">能力 θ</text>
+<text x="173.5" y="91">0.50</text><text x="213.7" y="28.1" text-anchor="end">0.881</text>
+</g></svg>
+<figcaption>実線は識別力2、破線は1。困難度はどちらも0.5に固定。図の元の正答確率は <span class="inline-math" data-tex="P(\theta)=1/(1+e^{-a(\theta-b)})">P(\theta)=1/(1+e^{-a(\theta-b)})</span>。<span class="inline-math" data-tex="\theta=0.5">\theta=0.5</span> ではどちらも0.50ですが、それより少し上の <span class="inline-math" data-tex="\theta=1.5">\theta=1.5</span> では実線が <span class="inline-math" data-tex="1/(1+e^{-2(1.5-0.5)})\approx0.881">1/(1+e^{-2(1.5-0.5)})\approx0.881</span>、破線が <span class="inline-math" data-tex="1/(1+e^{-(1.5-0.5)})\approx0.731">1/(1+e^{-(1.5-0.5)})\approx0.731</span> です。</figcaption>
+</figure>
+<details><summary>導出：困難度の位置での傾き</summary>
+<p>分母を <span class="inline-math" data-tex="1+w(\theta)">1+w(\theta)</span>、<span class="inline-math" data-tex="w(\theta)=e^{-a(\theta-b)}">w(\theta)=e^{-a(\theta-b)}</span> と置きます。<span class="inline-math" data-tex="w'(\theta)=-aw(\theta)">w'(\theta)=-aw(\theta)</span> なので、連鎖律から <span class="inline-math" data-tex="P'(\theta)=-(1+w(\theta))^{-2}w'(\theta)">P'(\theta)=-(1+w(\theta))^{-2}w'(\theta)</span>。さらに <span class="inline-math" data-tex="P(\theta)=1/(1+w)">P(\theta)=1/(1+w)</span>、<span class="inline-math" data-tex="1-P(\theta)=w/(1+w)">1-P(\theta)=w/(1+w)</span> を代入します。</p>
+<div class="equation" data-tex="\begin{aligned}  P'(\theta)  &amp;=\frac{aw(\theta)}{(1+w(\theta))^2}\\  &amp;=aP(\theta)(1-P(\theta)),\\  P'(b)&amp;=a\times0.5\times0.5=a/4. \end{aligned}">\begin{aligned}  P'(\theta)  &amp;=\frac{aw(\theta)}{(1+w(\theta))^2}\\  &amp;=aP(\theta)(1-P(\theta)),\\  P'(b)&amp;=a\times0.5\times0.5=a/4. \end{aligned}</div>
+<p>同じ <span class="inline-math" data-tex="b">b</span> でも <span class="inline-math" data-tex="a=2">a=2</span> なら境目の傾きは0.50、<span class="inline-math" data-tex="a=1">a=1</span> なら0.25。高い識別力は<strong>境目付近</strong>で能力差を見分けやすいという意味で、全員に正答しやすいという意味ではありません。</p>
+</details>
+<h3>複数項目と能力尺度</h3>
+<p>受検者の能力を固定したら項目間の正誤は独立という<strong>局所独立</strong>を通常仮定します。同じ文章を使い、一問目のヒントが二問目に効くなら不自然です。また能力と項目の尺度を一緒に伸縮できるため、比較には原点と単位の固定が必要です。例えば <span class="inline-math" data-tex="\theta_* = s\theta+t">\theta_* = s\theta+t</span>、<span class="inline-math" data-tex="b_* = sb+t">b_* = sb+t</span>、<span class="inline-math" data-tex="a_* = a/s">a_* = a/s</span>（<span class="inline-math" data-tex="s&gt;0">s&gt;0</span>）なら、<span class="inline-math" data-tex="a_*(\theta_*-b_*)=(a/s)s(\theta-b)=a(\theta-b)">a_*(\theta_*-b_*)=(a/s)s(\theta-b)=a(\theta-b)</span> で曲線が与える確率は変わりません。共通項目や参照集団を使って尺度をそろえてから比較します。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="項目反応理論：問題の難しさと識別力を調べるの動画">
         <source src="media/irt.mp4" type="video/mp4">
+        <track kind="captions" src="media/irt.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/irt.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>問題の難しさは、正解の確率が半分になる能力で位置付けます。難しい問題ほど、その境目が能力の高い側へ移動します。</li><li>識別力が高い問題は、境目を少し越えただけで正答率が大きく変化します。境目の能力を見分けやすいという意味です。</li><li>能力から困難度を引くと一。そこにマイナス二を掛けて、指数関数に入れます。分母は一足すイーのマイナス二乗となり、正答確率はおよそ八十八パーセントです。</li></ol></details>
+      <p class="film-file"><a href="media/irt.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>このモデルで困難度がゼロ点五とは、能力がゼロ点五の人の正答率が、半分になるという意味です。この位置を基準に、二つの曲線を比べましょう。</li><li>二つの問題の難しさが同じでも、能力の違いを見分けやすいとは限りません。境目で曲線が急なほうが、能力が少し変わっただけで、正答率が大きく変わります。</li><li>能力一点五は、困難度ゼロ点五より一だけ右です。この図で識別力を二にすると、曲線に沿って読む正答率は、およそ八十八パーセントです。</li></ol></details>
     </details>
+</section>
+<section aria-labelledby="humanities-choices-title">
+<h2 id="humanities-choices-title">人文科学の分析方法の選び方</h2>
+<table><caption>入力と知りたい量で見分ける</caption><thead><tr><th scope="col">知りたいもの</th><th scope="col">手法を選ぶ目印</th></tr></thead><tbody>
+<tr><th scope="row">カテゴリから数値・分類を予測</th><td>予測先があるなら数量化Ⅰ・Ⅱ類。外部基準なしで反応の構造を見るならⅢ類。</td></tr>
+<tr><th scope="row">カテゴリや対象の配置</th><td>分割表の行・列の構成比からならコレスポンデンス分析。対象間の非類似度からならMDS。親近度の配置は数量化Ⅳ類にも近い。</td></tr>
+<tr><th scope="row">相関を生む能力と変数間の経路</th><td>項目の共通因子はEFA／CFA。変数間に仮定した経路の直接・間接分解や、測定と構造を一つに扱うならSEM。</td></tr>
+<tr><th scope="row">潜在的な群・能力と回答</th><td>群の構成や所属確率なら潜在クラス分析。連続的な能力を固定したときの項目別の反応確率ならIRT。</td></tr>
+<tr><th scope="row">テスト得点の一貫性と解釈</th><td>内的一貫性ならアルファ。何を測る点数として妥当かは別の証拠で判断する。</td></tr>
+</tbody></table>
+<p><strong>条件ごと再現する：</strong>独立性を仮定したセルの期待度数、局所独立のもとでの混合確率、2パラメータIRTの正答確率。<strong>式から組み直せる：</strong>パスの積と和（代入）、共通性（分散の展開）、アルファの例の分母（項目得点の和の分散）。ここでの区別は復習の目安で、公式の出題優先順位ではありません。</p>
+</section>
+<section aria-labelledby="humanities-practice-title">
+<h2 id="humanities-practice-title">人文科学の復習問題</h2>
+<p>同じ二値の正誤データでも、①二つの項目の観測上の関連、②正答者が特定の解法群に属する確率、③ある能力における正答確率では、どの手法を使うでしょうか。</p>
+<details><summary>解答と考え方</summary><p>①観測された二値変数どうしなら<a href="#cross-tab">ファイ係数</a>。②人数の割合とクラス内正答率が分かるなら、<a href="#latent">潜在クラスの事後確率</a>。③能力を連続量として固定するなら、<a href="#irt">項目反応理論の項目特性曲線</a>。同じ正誤データでも、何を条件にして何を知りたいかで答えが変わります。</p></details>
+<p>次に、<a href="https://www.toukei-kentei.jp/hubfs/files/40.information/past/pbt/202511grade1ouyo.pdf#page=8">2025年11月の公式問題（人文科学・問3）</a>で、因子分析の表から共通性・負荷・因子間相関を読み取る練習ができます。先に直交／斜交のどちらかを確かめ、自分で計算してから<a href="https://www.toukei-kentei.jp/hubfs/files/40.information/past/pbt/ans2025n_grade1ouyo_3.pdf#page=1">公式略解</a>と照合します。</p>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../applied-common/">共通編に戻る</a><a href="../">1級の目次</a></nav>
 </main></body>

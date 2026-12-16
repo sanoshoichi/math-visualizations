@@ -83,6 +83,7 @@
     const x = u => left + (right-left)*u/4;
     const density = u => rate * Math.exp(-rate*u);
     const cdf = u => -Math.expm1(-rate*u);
+    const survival = u => Math.exp(-rate*u);
     const path = (f, max, end) => Array.from({ length: 161 }, (_, i) => {
       const u = i * end/160;
       return (i ? 'L' : 'M')+x(u)+' '+y(f(u),max);
@@ -100,7 +101,8 @@
     const power = 'e<sup>−'+r+' × '+t+'</sup>';
     byId('wait-work').innerHTML =
       '<p>f('+t+') = '+r+' × '+power+' ≈ '+fmt(density(time))+'（1/分）</p>'+
-      '<p>F('+t+') = 1 − '+power+' ≈ '+fmt(cdf(time))+'</p>';
+      '<p>F('+t+') = 1 − '+power+' ≈ '+fmt(cdf(time))+'</p>'+
+      '<p>S('+t+') = 1 − F('+t+') = '+power+' ≈ '+fmt(survival(time))+'（その時点でも未到着）</p>';
   }
 
   // Stretch only the surviving part of the first strip to a unit interval.

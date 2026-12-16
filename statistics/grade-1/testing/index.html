@@ -12,58 +12,223 @@
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第3章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第3章　検定</h1><p class="lead">何を棄却するかを決め、誤りと検出力の意味を確認してから、分布・データに応じた検定を組み立てます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#principles">仮説検定・p値・検出力</a></li><li><a href="#test-design">ネイマン–ピアソンの基本定理・尤度比検定・ワルド検定・スコア検定</a></li><li><a href="#normal-tests">正規母集団の平均・分散と複数群の平均の検定</a></li><li><a href="#other-tests">離散分布の検定・適合度検定・ノンパラメトリック検定</a></li></ol></details>
 <section id="principles" data-topic="principles"><h2>3.1　仮説検定・p値・検出力</h2><p class="topic-keywords">仮説、検定統計量、p値、有意水準、棄却域、第一種と第二種の過誤、検出力曲線</p>
-<p>検定ではまず帰無仮説 <span class="inline-math" data-tex="H_0">H_0</span> と対立仮説 <span class="inline-math" data-tex="H_1">H_1</span> を決め、どんなデータなら <span class="inline-math" data-tex="H_0">H_0</span> に反するかを検定統計量で表す。例としてコイン5回の成功数 <span class="inline-math" data-tex="S">S</span> で <span class="inline-math" data-tex="H_0:p=1/2">H_0:p=1/2</span>、<span class="inline-math" data-tex="H_1:p&gt;1/2">H_1:p&gt;1/2</span> を考える。この片側検定では <span class="inline-math" data-tex="S">S</span> が大きいほど帰無仮説に反する。5回すべて成功したなら <span class="inline-math" data-tex="p">p</span> 値は <span class="inline-math" data-tex="P_{1/2}(S\ge5)=(1/2)^5=1/32=0.03125">P_{1/2}(S\ge5)=(1/2)^5=1/32=0.03125</span>。</p>
-<p>有意水準 <span class="inline-math" data-tex="\alpha=0.05">\alpha=0.05</span> ならこのデータで棄却する。<span class="inline-math" data-tex="S=4">S=4</span> なら <span class="inline-math" data-tex="P_{1/2}(S\ge4)=(5+1)/32=0.1875">P_{1/2}(S\ge4)=(5+1)/32=0.1875</span> なので、棄却域は <span class="inline-math" data-tex="\{5\}">\{5\}</span> のみ。第一種の過誤は <span class="inline-math" data-tex="H_0">H_0</span> が真なのに棄却すること。この例の実際の確率は <span class="inline-math" data-tex="0.03125">0.03125</span> で、名目の5%以下。<span class="inline-math" data-tex="p">p</span> 値は <span class="inline-math" data-tex="H_0">H_0</span> が正しい確率ではない。</p>
-<p>第二種の過誤は対立仮説側で棄却し損ねること。真の成功確率が <span class="inline-math" data-tex="p=0.8">p=0.8</span> なら検出力 <span class="inline-math" data-tex="P_{0.8}(S=5)=0.8^5=0.32768">P_{0.8}(S=5)=0.8^5=0.32768</span>、第二種の過誤確率は <span class="inline-math" data-tex="1-0.32768=0.67232">1-0.32768=0.67232</span>。横軸を真の <span class="inline-math" data-tex="p">p</span>、縦軸を棄却確率 <span class="inline-math" data-tex="p^5">p^5</span> としたものが検出力曲線。</p>
+<p>コイン5回で全て表が出たとき、「公平なコインでは珍しい」と「表が出やすいことを見抜ける」は同じでしょうか。<strong>同じ棄却域を使い、確率を計算する母数だけを変える</strong>と違いが見えます。</p>
+<p>各試行は独立、表確率を <span class="inline-math" data-tex="p">p</span>、表の回数を <span class="inline-math" data-tex="K\sim\operatorname{Bin}(5,p)">K\sim\operatorname{Bin}(5,p)</span> とします。帰無仮説は <span class="inline-math" data-tex="H_0:p\le1/2">H_0:p\le1/2</span>、対立仮説は <span class="inline-math" data-tex="H_1:p&gt;1/2">H_1:p&gt;1/2</span>。表が多いほど対立側を支持するので、観測の前に検定統計量 <span class="inline-math" data-tex="K">K</span> の上側を使うと決め、ここでは有意水準を <span class="inline-math" data-tex="\alpha=0.05">\alpha=0.05</span> にします。</p>
+<h3>p値と有意水準</h3>
+<p>観測した表の回数を <span class="inline-math" data-tex="k">k</span> とすると、p値は帰無仮説の範囲で最も大きい <span class="inline-math" data-tex="P_p(K\ge k)">P_p(K\ge k)</span> です。<span class="inline-math" data-tex="p">p</span> が上がるほど表の多い側の確率は上がるので、帰無の境界 <span class="inline-math" data-tex="p=1/2">p=1/2</span> で計算します。独立な <span class="inline-math" data-tex="n">n</span> 回で、表の出る位置を <span class="inline-math" data-tex="j">j</span> 個選んで掛けると、元の確率質量関数と上側確率は</p>
+<div class="equation" data-tex="\begin{aligned}
+P_p(K=j)&amp;=\binom nj p^j(1-p)^{n-j},\\
+P_p(K\ge k)&amp;=\sum_{j=k}^{n}P_p(K=j).
+\end{aligned}">\begin{aligned}
+P_p(K=j)&amp;=\binom nj p^j(1-p)^{n-j},\\
+P_p(K\ge k)&amp;=\sum_{j=k}^{n}P_p(K=j).
+\end{aligned}</div>
+<p><span class="inline-math" data-tex="n=5,p=1/2">n=5,p=1/2</span> を入れると、各並びの確率は <span class="inline-math" data-tex="(1/2)^5=1/32">(1/2)^5=1/32</span> です。このため表が5回の1通りと、表が4回の5通りを、次のように数えられます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ P_{1/2}(K\ge5)&amp;=\frac{\binom55}{2^5}
+   =1/32=0.03125,\\
+ P_{1/2}(K\ge4)&amp;=\frac{\binom54+\binom55}{2^5}\\
+   &amp;=(5+1)/32=0.1875.
+\end{aligned}">\begin{aligned}
+ P_{1/2}(K\ge5)&amp;=\frac{\binom55}{2^5}
+   =1/32=0.03125,\\
+ P_{1/2}(K\ge4)&amp;=\frac{\binom54+\binom55}{2^5}\\
+   &amp;=(5+1)/32=0.1875.
+\end{aligned}</div>
+<p>5%以下になるのは <span class="inline-math" data-tex="k=5">k=5</span> だけなので棄却域は <span class="inline-math" data-tex="\{5\}">\{5\}</span>。帰無仮説が真なのに棄却するのが第一種の過誤です。帰無仮説の範囲での最大棄却確率は <span class="inline-math" data-tex="0.03125\le0.05">0.03125\le0.05</span> で、離散型なのでちょうど5%にはなりません。p値は「帰無仮説が正しい確率」ではありません。</p>
+<h3>検出力と第二種の過誤</h3>
+<p>決めた棄却域 <span class="inline-math" data-tex="\{5\}">\{5\}</span> は変えず、真の表確率だけを <span class="inline-math" data-tex="p=0.8">p=0.8</span> に替えます。上と同じ二項の確率式で <span class="inline-math" data-tex="n=5,j=5">n=5,j=5</span> の項を使うので、<span class="inline-math" data-tex="\pi(p)=P_p(K=5)=\binom55 p^5(1-p)^0=p^5">\pi(p)=P_p(K=5)=\binom55 p^5(1-p)^0=p^5</span> です。ここに <span class="inline-math" data-tex="p=0.8">p=0.8</span> を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \pi(0.8)&amp;=P_{0.8}(K=5)\\
+         &amp;=0.8^5=0.32768,\\
+ 1-\pi(0.8)&amp;=P_{0.8}(K&lt;5)=0.67232.
+\end{aligned}">\begin{aligned}
+ \pi(0.8)&amp;=P_{0.8}(K=5)\\
+         &amp;=0.8^5=0.32768,\\
+ 1-\pi(0.8)&amp;=P_{0.8}(K&lt;5)=0.67232.
+\end{aligned}</div>
+<p>前者は真の値が0.8のときの<strong>検出力</strong>、後者は対立仮説が真なのに棄却しない<strong>第二種の過誤</strong>の確率です。検出力曲線は横軸が真の表確率 <span class="inline-math" data-tex="p">p</span>、縦軸が同じ規則での棄却確率 <span class="inline-math" data-tex="\pi(p)=p^5">\pi(p)=p^5</span> です。この例では5%の誤検出基準を守れても、表の出やすさを見逃す方が多くなります。試行数を変えたときの比較は <a href="../../pre-1/inference/#power-curve">補講の検出力曲線</a> で確認できます。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="仮説検定・p値・検出力の動画">
         <source src="media/principles.mp4" type="video/mp4">
+        <track kind="captions" src="media/principles.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/principles.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>表が出やすいか調べるなら、先にどちら向きの結果が帰無仮説と食い違うか決めます。この例では表の回数が多いほど食い違います。</li><li>公平だと仮定すると、五回すべてが表になる確率は三十二分の一。五パーセント未満なので、今回は帰無仮説を棄却します。</li><li>表が出やすいコインでも、五回中五回が表になるとは限りません。表確率が〇・八のとき、実際に棄却できる確率は約三十三パーセントです。</li></ol></details>
+      <p class="film-file"><a href="media/principles.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>表が出やすいか知りたいので、表が多い側を調べると先に決めます。公平なコインなら、五回すべてが表という結果は、どれくらい珍しいでしょうか。</li><li>五回すべてが表になる確率は、二分の一を五回掛けて、三十二分の一。今回の片側のピー値はこの値です。五パーセントを下回るので棄却します。</li><li>棄却するのは五回すべてが表のとき、と同じ規則を保ちます。本当の表確率が八割なら、八割を五回掛けます。実際に棄却できるのは、約三十三パーセントです。</li></ol></details>
     </details>
 </section>
 
 <section id="test-design" data-topic="test-design"><h2>3.2　ネイマン–ピアソンの基本定理・尤度比検定・ワルド検定・スコア検定</h2><p class="topic-keywords">ネイマン・ピアソンの基本定理、尤度比検定、ワルド型検定、スコア型検定</p>
-<p>単純仮説 <span class="inline-math" data-tex="H_0:\theta=\theta_0">H_0:\theta=\theta_0</span> と単純対立 <span class="inline-math" data-tex="H_1:\theta=\theta_1">H_1:\theta=\theta_1</span> では、同じ有意水準で検出力を最大にするために、尤度の比 <span class="inline-math" data-tex="L(\theta_1)/L(\theta_0)">L(\theta_1)/L(\theta_0)</span> が大きい結果から棄却域に入れる（ネイマン–ピアソンの補題。離散分布では境界で無作為化を要することがある）。コイン5回で表確率 <span class="inline-math" data-tex="0.5">0.5</span> と <span class="inline-math" data-tex="0.8">0.8</span> を比べると、成功数 <span class="inline-math" data-tex="s">s</span> に対する比は <span class="inline-math" data-tex="1.6^s0.4^{5-s}">1.6^s0.4^{5-s}</span>。<span class="inline-math" data-tex="s">s</span> が一つ増すと比は4倍なので、多い側から捨てる根拠が説明できる。</p>
-<p>複合仮説を含む一般化尤度比検定は、帰無制約つきの最大尤度と制約なしの最大尤度の比 <span class="inline-math" data-tex="\Lambda">\Lambda</span> を使い、<span class="inline-math" data-tex="2[\ell(\hat\theta)-\ell(\hat\theta_0)]=-2\log\Lambda">2[\ell(\hat\theta)-\ell(\hat\theta_0)]=-2\log\Lambda</span> が大きければ棄却する。ワルド型は推定値と帰無値の差を標準誤差で割る。スコア型は帰無値での対数尤度の傾きを、帰無の情報量から求める標準偏差で割る。正則な一パラメータ大標本では、帰無の下でワルド・スコアの二乗および尤度比統計量を <span class="inline-math" data-tex="\chi^2_1">\chi^2_1</span> で近似できる。</p>
-<p>正規平均・既知分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> なら、帰無値 <span class="inline-math" data-tex="\mu_0">\mu_0</span> に対してスコア <span class="inline-math" data-tex="n(\bar X-\mu_0)/\sigma^2">n(\bar X-\mu_0)/\sigma^2</span>、情報量 <span class="inline-math" data-tex="n/\sigma^2">n/\sigma^2</span>。よって平方したスコア統計量は <span class="inline-math" data-tex="n(\bar X-\mu_0)^2/\sigma^2">n(\bar X-\mu_0)^2/\sigma^2</span> で、ワルドの二乗と尤度比統計量もこの例では同じ。例えば <span class="inline-math" data-tex="n=16,\sigma=4,\bar X-\mu_0=2">n=16,\sigma=4,\bar X-\mu_0=2</span> なら値は <span class="inline-math" data-tex="16\cdot4/16=4">16\cdot4/16=4</span>。</p>
+<p>誤って棄却する確率に上限があるとき、どの観測を優先して棄却域に入れると、対立仮説を見抜きやすいでしょうか。</p>
+<h3>ネイマン–ピアソンの基本定理</h3>
+<p>直前のコイン例を、二つの単純仮説 <span class="inline-math" data-tex="H_0:p=p_0=0.5">H_0:p=p_0=0.5</span> と <span class="inline-math" data-tex="H_1:p=p_1=0.8">H_1:p=p_1=0.8</span> の比較に変えます。観測された表の数を <span class="inline-math" data-tex="k">k</span> とし、二項の元の尤度 <span class="inline-math" data-tex="L(p;k)=\binom5k p^k(1-p)^{5-k}">L(p;k)=\binom5k p^k(1-p)^{5-k}</span> を、分子と分母で別の値に評価します。</p>
+<div class="equation" data-tex="\begin{gathered}
+\frac{L(p_1;k)}{L(p_0;k)}
+ =\left(\frac{p_1}{p_0}\right)^k
+  \left(\frac{1-p_1}{1-p_0}\right)^{5-k}.
+\end{gathered}">\begin{gathered}
+\frac{L(p_1;k)}{L(p_0;k)}
+ =\left(\frac{p_1}{p_0}\right)^k
+  \left(\frac{1-p_1}{1-p_0}\right)^{5-k}.
+\end{gathered}</div>
+<p>以下は <span class="inline-math" data-tex="p_1=0.8,p_0=0.5">p_1=0.8,p_0=0.5</span> を入れた場合です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \frac{L(0.8;k)}{L(0.5;k)}
+ &amp;=\frac{\binom5k(0.8)^k(0.2)^{5-k}}
+ {\binom5k(0.5)^k(0.5)^{5-k}}\\
+ &amp;=1.6^k\,0.4^{5-k}.
+\end{aligned}">\begin{aligned}
+ \frac{L(0.8;k)}{L(0.5;k)}
+ &amp;=\frac{\binom5k(0.8)^k(0.2)^{5-k}}
+ {\binom5k(0.5)^k(0.5)^{5-k}}\\
+ &amp;=1.6^k\,0.4^{5-k}.
+\end{aligned}</div>
+<p>二項係数は同じ観測に対するものなので消えます。表が1回増えると比は <span class="inline-math" data-tex="1.6/0.4=4">1.6/0.4=4</span> 倍。ネイマン–ピアソンの基本定理によれば、指定水準の下で検出力を最大化するには、<strong>帰無の下での起こりやすさに比べて対立の下で起こりやすい</strong>結果から棄却域に入れます。この例では表の多い側からです。</p>
+<details><summary>補足：離散型で5%を使い切る方法</summary>
+<p>表5回は常に棄却し、表4回なら確率 <span class="inline-math" data-tex="r">r</span> で無作為に棄却します。二つの表の回数は重ならないので、帰無の下での棄却確率は <span class="inline-math" data-tex="P_{0.5}(K=5)+rP_{0.5}(K=4)">P_{0.5}(K=5)+rP_{0.5}(K=4)</span> です。二項の確率 <span class="inline-math" data-tex="1/32">1/32</span> と <span class="inline-math" data-tex="5/32">5/32</span> をそれぞれ入れ、指定した水準に等しいと置きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+0.05&amp;=1/32+r(5/32),\\
+r&amp;=\frac{0.05-1/32}{5/32}=0.12.
+\end{aligned}">\begin{aligned}
+0.05&amp;=1/32+r(5/32),\\
+r&amp;=\frac{0.05-1/32}{5/32}=0.12.
+\end{aligned}</div>
+<p>無作為化しない直前の検定では、表5回だけを棄却域にしました。</p>
+</details>
+<h3>尤度比・ワルド・スコア</h3>
+<p>複数の母数値を許す仮説では、単純仮説同士の比ではなく、制約付きと制約なしそれぞれの最大尤度を比べます。ここでは <span class="inline-math" data-tex="H_0:\theta=\theta_0">H_0:\theta=\theta_0</span> を一母数で考え、<span class="inline-math" data-tex="\hat\theta">\hat\theta</span> を制約なしの最尤推定量、<span class="inline-math" data-tex="U_\theta">U_\theta</span> と <span class="inline-math" data-tex="I_n(\theta)">I_n(\theta)</span> を標本全体のスコアと情報量とします。三つの測り方は次の通りです。</p>
+<ul><li><strong>尤度比：</strong>帰無制約で最大尤度がどれだけ下がるか。比 <span class="inline-math" data-tex="\Lambda=L(\theta_0)/L(\hat\theta)">\Lambda=L(\theta_0)/L(\hat\theta)</span> は1以下で、<span class="inline-math" data-tex="-2\log\Lambda=2[\ell(\hat\theta)-\ell(\theta_0)]">-2\log\Lambda=2[\ell(\hat\theta)-\ell(\theta_0)]</span> が大きいほど棄却側。</li><li><strong>ワルド：</strong>推定値が帰無値から標準誤差何個分離れたか。標準誤差の推定値を <span class="inline-math" data-tex="\widehat{\mathrm{SE}}(\hat\theta)">\widehat{\mathrm{SE}}(\hat\theta)</span> として、<span class="inline-math" data-tex="W=[(\hat\theta-\theta_0)/\widehat{\mathrm{SE}}(\hat\theta)]^2">W=[(\hat\theta-\theta_0)/\widehat{\mathrm{SE}}(\hat\theta)]^2</span>。</li><li><strong>スコア：</strong>帰無値での傾きが、帰無の下のスコアの標準偏差に比べて大きいか。<span class="inline-math" data-tex="R=U_{\theta_0}^2/I_n(\theta_0)">R=U_{\theta_0}^2/I_n(\theta_0)</span>。</li></ul>
+<p>帰無値が内点で識別可能、情報量が正などの条件を満たす正則な一母数モデルでは、これらは帰無の下で大標本なら <span class="inline-math" data-tex="\chi_1^2">\chi_1^2</span> で近似できます。有限標本で同じ値になるとは限りません。</p>
+<p>既知分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> の独立正規標本では三つが一致します。平均 <span class="inline-math" data-tex="\mu">\mu</span> を動かす対数尤度は、<span class="inline-math" data-tex="\mu">\mu</span> に依存する部分が <span class="inline-math" data-tex="-\sum_i(X_i-\mu)^2/(2\sigma^2)">-\sum_i(X_i-\mu)^2/(2\sigma^2)</span> です。偏差を <span class="inline-math" data-tex="X_i-\mu=(X_i-\bar X)+(\bar X-\mu)">X_i-\mu=(X_i-\bar X)+(\bar X-\mu)</span> と分けて二乗すると、交差項は <span class="inline-math" data-tex="\sum_i(X_i-\bar X)=0">\sum_i(X_i-\bar X)=0</span> で消えます。<span class="inline-math" data-tex="\mu">\mu</span> によらない部分を <span class="inline-math" data-tex="C">C</span> にまとめてから微分すると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \ell(\mu)&amp;=C-\frac{n}{2\sigma^2}(\bar X-\mu)^2,\\
+ U_{\mu_0}&amp;=\frac{n(\bar X-\mu_0)}{\sigma^2},\qquad
+ I_n(\mu_0)=\frac{n}{\sigma^2}.
+\end{aligned}">\begin{aligned}
+ \ell(\mu)&amp;=C-\frac{n}{2\sigma^2}(\bar X-\mu)^2,\\
+ U_{\mu_0}&amp;=\frac{n(\bar X-\mu_0)}{\sigma^2},\qquad
+ I_n(\mu_0)=\frac{n}{\sigma^2}.
+\end{aligned}</div>
+<p>よって最大化する点は <span class="inline-math" data-tex="\hat\mu=\bar X">\hat\mu=\bar X</span>。その標準誤差は <span class="inline-math" data-tex="\sigma/\sqrt n">\sigma/\sqrt n</span> です。下で、尤度の高さの差・標準化した距離・標準化した傾きの順に代入します。</p>
+<div class="equation" data-tex="\begin{aligned}
+ -2\log\Lambda&amp;=2[C-\ell(\mu_0)]\\
+ &amp;=2(C-C)+\frac{n(\bar X-\mu_0)^2}{\sigma^2},\\
+ W&amp;=\frac{(\bar X-\mu_0)^2}{\sigma^2/n},\\
+ R&amp;=\frac{[n(\bar X-\mu_0)/\sigma^2]^2}{n/\sigma^2}.
+\end{aligned}">\begin{aligned}
+ -2\log\Lambda&amp;=2[C-\ell(\mu_0)]\\
+ &amp;=2(C-C)+\frac{n(\bar X-\mu_0)^2}{\sigma^2},\\
+ W&amp;=\frac{(\bar X-\mu_0)^2}{\sigma^2/n},\\
+ R&amp;=\frac{[n(\bar X-\mu_0)/\sigma^2]^2}{n/\sigma^2}.
+\end{aligned}</div>
+<p>整理すると三つとも <span class="inline-math" data-tex="n(\bar X-\mu_0)^2/\sigma^2">n(\bar X-\mu_0)^2/\sigma^2</span> です。<span class="inline-math" data-tex="n=16,\sigma=4,\bar x-\mu_0=2">n=16,\sigma=4,\bar x-\mu_0=2</span> を入れると、</p>
+<div class="equation" data-tex="\frac{n(\bar x-\mu_0)^2}{\sigma^2}
+ =\frac{16\cdot2^2}{4^2}=4.">\frac{n(\bar x-\mu_0)^2}{\sigma^2}
+ =\frac{16\cdot2^2}{4^2}=4.</div>
+<p>分散を推定する場合は次節で帰無分布を選び直します。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="ネイマン–ピアソン・尤度比・ワルド・スコアの動画">
         <source src="media/test-design.mp4" type="video/mp4">
+        <track kind="captions" src="media/test-design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/test-design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ有意水準を使うなら、対立仮説の下で相対的に起きやすい結果を棄却域に優先して入れます。二つの単純仮説を比べる原理です。</li><li>表確率〇・八と〇・五を比較すると、表一つは一・六倍、裏一つは〇・四倍の寄与です。裏を表に置き換えると、比が四倍になります。</li><li>一般の検定では、尤度比は高さの差、ワルドは推定値の距離、スコアは帰無仮説の地点での傾きを測ります。見ているものが違います。</li></ol></details>
+      <p class="film-file"><a href="media/test-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの仮説が、それぞれ分布を一つに決めるとします。帰無の下に比べて、対立の下で出やすい結果から棄却に回すと、同じ有意水準でも対立を見抜きやすくなります。</li><li>表の確率が八割のコインと、五割のコインを比べます。表一回の尤度比は一点六、裏一回はゼロ点四。裏を一回だけ表に替えると、尤度比は四倍です。</li><li>一般化尤度比は、帰無の制約で尤度がどれだけ下がるか。ワルドは推定値と帰無値の距離。スコアは帰無値での傾き。三つのうち、どの量を測っているかを区別しましょう。</li></ol></details>
     </details>
 </section>
 
 <section id="normal-tests" data-topic="normal-tests"><h2>3.3　正規母集団の平均・分散と複数群の平均の検定</h2><p class="topic-keywords">正規母集団、平均値の検定、分散の検定、複数の平均、Welchのt検定、F検定</p>
-<p>独立な正規標本で母分散未知なら、<span class="inline-math" data-tex="H_0:\mu=\mu_0">H_0:\mu=\mu_0</span> の下で <span class="inline-math" data-tex="T=(\bar X-\mu_0)/(s/\sqrt n)\sim t_{n-1}">T=(\bar X-\mu_0)/(s/\sqrt n)\sim t_{n-1}</span>。<span class="inline-math" data-tex="n=9,\bar X=12,s=3,\mu_0=10">n=9,\bar X=12,s=3,\mu_0=10</span> なら <span class="inline-math" data-tex="T=(12-10)/(3/3)=2">T=(12-10)/(3/3)=2</span>。両側5%の臨界値 <span class="inline-math" data-tex="t_{8,0.975}\approx2.306">t_{8,0.975}\approx2.306</span> に届かず、帰無仮説は棄却できない。対応のある2群なら、独立な組の差に対する1標本検定として扱う。</p>
-<p><span class="inline-math" data-tex="H_0:\sigma^2=\sigma_0^2">H_0:\sigma^2=\sigma_0^2</span> では <span class="inline-math" data-tex="(n-1)s^2/\sigma_0^2\sim\chi^2_{n-1}">(n-1)s^2/\sigma_0^2\sim\chi^2_{n-1}</span>。同じ数値で <span class="inline-math" data-tex="\sigma_0^2=4">\sigma_0^2=4</span> なら <span class="inline-math" data-tex="8\cdot9/4=18">8\cdot9/4=18</span>。分散の両側検定では左右の異なる臨界値を用いる。独立な正規2群の分散比では、等分散の帰無仮説の下で <span class="inline-math" data-tex="s_1^2/s_2^2\sim F_{n_1-1,n_2-1}">s_1^2/s_2^2\sim F_{n_1-1,n_2-1}</span>。</p>
-<p>独立な正規2群の平均差を検定するとき、等分散を仮定できればプールした分散を使う。分散が異なってよい場合は <span class="inline-math" data-tex="s_1^2/n_1+s_2^2/n_2">s_1^2/n_1+s_2^2/n_2</span> の平方根を標準誤差とする Welch の <span class="inline-math" data-tex="t">t</span> 検定（自由度も近似する）。3群以上の同じ平均を一括で検定する場合、等分散の独立正規誤差モデルでは一元配置分散分析を使う。</p>
+<p>前節では母分散を既知としました。未知なら、どの量をデータから推定するかによって帰無分布が変わります。まず平均を調べるのか分散を調べるのかを決めます。</p>
+<h3>1標本の母平均と母分散</h3>
+<p><span class="inline-math" data-tex="n\ge2">n\ge2</span> 個の独立な正規標本の平均を <span class="inline-math" data-tex="\bar X">\bar X</span>、不偏分散を <span class="inline-math" data-tex="S^2=\sum_i(X_i-\bar X)^2/(n-1)">S^2=\sum_i(X_i-\bar X)^2/(n-1)</span> とします。分散が未知で <span class="inline-math" data-tex="H_0:\mu=\mu_0">H_0:\mu=\mu_0</span> を検定するなら、平均のずれを推定標準誤差 <span class="inline-math" data-tex="S/\sqrt n">S/\sqrt n</span> で割ります。</p>
+<div class="equation" data-tex="T=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}\quad(H_0\text{の下}).">T=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}\quad(H_0\text{の下}).</div>
+<p><span class="inline-math" data-tex="n=9,\bar x=12,s=3,\mu_0=10">n=9,\bar x=12,s=3,\mu_0=10</span> を平均の統計量に入れると、</p>
+<div class="equation" data-tex="t_{\mathrm{obs}}
+ =\frac{\bar x-\mu_0}{s/\sqrt n}
+ =\frac{12-10}{3/\sqrt9}=2.">t_{\mathrm{obs}}
+ =\frac{\bar x-\mu_0}{s/\sqrt n}
+ =\frac{12-10}{3/\sqrt9}=2.</div>
+<p>両側5%の臨界値は自由度 <span class="inline-math" data-tex="n-1=8">n-1=8</span> の下側97.5%点 <span class="inline-math" data-tex="t_{8,0.975}\approx2.306">t_{8,0.975}\approx2.306</span>。<span class="inline-math" data-tex="|2|&lt;2.306">|2|&lt;2.306</span> で棄却できません。</p>
+<p>同じ標本で分散を調べるなら <span class="inline-math" data-tex="H_0:\sigma^2=\sigma_0^2">H_0:\sigma^2=\sigma_0^2</span> の下で <span class="inline-math" data-tex="V=(n-1)S^2/\sigma_0^2\sim\chi^2_{n-1}">V=(n-1)S^2/\sigma_0^2\sim\chi^2_{n-1}</span>。<span class="inline-math" data-tex="n=9,s=3,\sigma_0^2=4">n=9,s=3,\sigma_0^2=4</span> を入れると、</p>
+<div class="equation" data-tex="v_{\mathrm{obs}}=\frac{(n-1)s^2}{\sigma_0^2}
+ =\frac{(9-1)\,3^2}{4}=18.">v_{\mathrm{obs}}=\frac{(n-1)s^2}{\sigma_0^2}
+ =\frac{(9-1)\,3^2}{4}=18.</div>
+<p>上側と下側の臨界値は対称でないため、それぞれの分位点を使います。</p>
+<h3>独立2群・対応あり2群・3群以上</h3>
+<p>独立な正規2群の<strong>分散比</strong>を比べるなら、各群の標本数を <span class="inline-math" data-tex="n_j">n_j</span>、不偏分散を <span class="inline-math" data-tex="S_j^2">S_j^2</span> とします。共通の母分散で割った独立なカイ二乗変数を、それぞれの自由度で割って比を取るため、等分散の帰無仮説の下で <span class="inline-math" data-tex="S_1^2/S_2^2\sim F_{n_1-1,n_2-1}">S_1^2/S_2^2\sim F_{n_1-1,n_2-1}</span> です。</p>
+<p>独立な2群の<strong>平均差</strong>では、帰無の母平均差を <span class="inline-math" data-tex="\Delta_0">\Delta_0</span> とし、分子を <span class="inline-math" data-tex="\bar X_1-\bar X_2-\Delta_0">\bar X_1-\bar X_2-\Delta_0</span> とします。等分散を仮定しない Welch の <span class="inline-math" data-tex="t">t</span> 検定では、独立なので標本平均の推定分散 <span class="inline-math" data-tex="v_j=S_j^2/n_j">v_j=S_j^2/n_j</span> を足します。</p>
+<div class="equation" data-tex="\begin{aligned}
+ T_{\mathrm W}&amp;=\frac{\bar X_1-\bar X_2-\Delta_0}{\sqrt{v_1+v_2}},\\
+ \nu_{\mathrm W}&amp;=\frac{(v_1+v_2)^2}{v_1^2/(n_1-1)+v_2^2/(n_2-1)}.
+\end{aligned}">\begin{aligned}
+ T_{\mathrm W}&amp;=\frac{\bar X_1-\bar X_2-\Delta_0}{\sqrt{v_1+v_2}},\\
+ \nu_{\mathrm W}&amp;=\frac{(v_1+v_2)^2}{v_1^2/(n_1-1)+v_2^2/(n_2-1)}.
+\end{aligned}</div>
+<p>帰無分布は自由度 <span class="inline-math" data-tex="\nu_{\mathrm W}">\nu_{\mathrm W}</span> の <span class="inline-math" data-tex="t">t</span> 分布で近似します。等分散を仮定する場合は各群の偏差平方和を合計し、自由度の和 <span class="inline-math" data-tex="n_1+n_2-2">n_1+n_2-2</span> で割って共通分散を推定します。計算は <a href="../../pre-1/inference/#intervals">補講の2標本の信頼区間</a> と同じです。</p>
+<p><strong>対応のある2群</strong>なら、各組の差を作り、組同士が独立かつ差が同じ正規分布に従う場合に差の1標本検定を使います。<strong>3群以上</strong>なら、独立な正規誤差で等分散という前提の下で、<a href="../methods/#analysis-of-variance">一元配置分散分析</a> を使って平均の等しさを一度に調べます。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="正規標本の平均・分散・複数群の検定の動画">
         <source src="media/normal-tests.mp4" type="video/mp4">
+        <track kind="captions" src="media/normal-tests.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/normal-tests.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>九個の観測の平均が十二、標準偏差が三なら、平均との差二を標準誤差一で割って、ティーの値は二です。</li><li>平均の検定とは物差しを変えます。正規標本なら、自由度を掛けた分散の比はカイ二乗分布に従います。</li><li>二つの独立群で等分散を仮定しないなら、ウェルチの検定を考えます。三群以上を一括で比べる例は、分散分析の章へつながります。</li></ol></details>
+      <p class="film-file"><a href="media/normal-tests.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>観測は九個で、標本平均が十二、標本標準偏差が三です。帰無値の十との差は二。標準誤差は、三を九の平方根で割って一なので、ティー統計量は二です。</li><li>分散を検定するときは、標本分散を、帰無仮説の母分散で割ります。独立な正規標本なら、この比に自由度を掛けた量が、カイ二乗分布に従います。</li><li>独立な二群で、等分散を仮定しないなら、ウェルチのティー検定です。三群以上の平均をまとめて比べる場合は、条件を確かめて分散分析を使います。</li></ol></details>
     </details>
 </section>
 
 <section id="other-tests" data-topic="other-tests"><h2>3.4　離散分布の検定・適合度検定・ノンパラメトリック検定</h2><p class="topic-keywords">二項・ポアソンに関する検定、適合度の検定、符号検定、順位に基づく検定</p>
-<p>基本的な離散分布なら帰無仮説の下の尾確率から直接検定を組み立てられる。単位時間のポアソン平均が2か、2より大きいかを、1単位時間の観測 <span class="inline-math" data-tex="X=5">X=5</span> で検定すると、片側 <span class="inline-math" data-tex="p">p</span> 値は <span class="inline-math" data-tex="P_{\lambda=2}(X\ge5)=1-e^{-2}(1+2+2+8/6+16/24)=1-7e^{-2}\approx0.0527">P_{\lambda=2}(X\ge5)=1-e^{-2}(1+2+2+8/6+16/24)=1-7e^{-2}\approx0.0527</span>。5%水準では棄却しない。</p>
-<p>適合度の検定ではカテゴリ別の観測数 <span class="inline-math" data-tex="O_j">O_j</span> と帰無の期待数 <span class="inline-math" data-tex="E_j">E_j</span> を比べる。固定の確率 <span class="inline-math" data-tex="(1/3,1/3,1/3)">(1/3,1/3,1/3)</span> に対する観測 <span class="inline-math" data-tex="(18,10,2)">(18,10,2)</span> なら期待数は各10、ピアソン統計量は <span class="inline-math" data-tex="(18-10)^2/10+(10-10)^2/10+(2-10)^2/10=12.8">(18-10)^2/10+(10-10)^2/10+(2-10)^2/10=12.8</span>。十分な期待数なら自由度2のカイ二乗で近似する。母数をデータから推定した場合は同じ自由度と決めつけない。</p>
-<p>正規分布を仮定しない方法もある。例えば符号検定では、連続な分布で中央値が <span class="inline-math" data-tex="m_0">m_0</span> なら各 <span class="inline-math" data-tex="X_i-m_0">X_i-m_0</span> の符号は独立に確率1/2で正となる。5個中全部が正なら「中央値が大きい」の片側 <span class="inline-math" data-tex="p">p</span> 値は <span class="inline-math" data-tex="1/32">1/32</span>。ただしノンパラメトリックでも独立性などの条件は残る。順位和・符号付き順位和・順位相関はデータ解析の章で使い分ける。</p>
+<p>検定の形は「帰無仮説を置く → その下で検定統計量の分布を決める → 観測値と比べる」です。分布の種類や、残す情報（値、カテゴリ、符号）が違うと、計算に使う分布が変わります。</p>
+<h3>二項分布・ポアソン分布の正確な検定</h3>
+<p><a href="#principles">二項検定</a> と同じ考え方で、単位時間の件数 <span class="inline-math" data-tex="X\sim\operatorname{Poisson}(\lambda)">X\sim\operatorname{Poisson}(\lambda)</span> から、平均件数が2か、2より多いかを調べます。元の確率質量関数と、整数 <span class="inline-math" data-tex="j\ge1">j\ge1</span> に対する上側確率は</p>
+<div class="equation" data-tex="\begin{aligned}
+P_\lambda(X=k)&amp;=e^{-\lambda}\frac{\lambda^k}{k!},
+ \qquad k=0,1,\ldots,\\
+P_\lambda(X\ge j)&amp;=1-\sum_{k=0}^{j-1}P_\lambda(X=k).
+\end{aligned}">\begin{aligned}
+P_\lambda(X=k)&amp;=e^{-\lambda}\frac{\lambda^k}{k!},
+ \qquad k=0,1,\ldots,\\
+P_\lambda(X\ge j)&amp;=1-\sum_{k=0}^{j-1}P_\lambda(X=k).
+\end{aligned}</div>
+<p>観測が5件なので <span class="inline-math" data-tex="j=5">j=5</span>、帰無の平均件数は <span class="inline-math" data-tex="\lambda=2">\lambda=2</span>。これらを隣の2式に入れると、無限に足す代わりに <span class="inline-math" data-tex="k=0,1,\ldots,4">k=0,1,\ldots,4</span> の和を引けばよいと分かります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \sum_{k=0}^{4}\frac{2^k}{k!}
+ &amp;=1+2+2+\tfrac43+\tfrac23=7,\\
+ P_{\lambda=2}(X\ge5)
+ &amp;=1-e^{-2}\sum_{k=0}^{4}\frac{2^k}{k!}\\
+ &amp;=1-7e^{-2}\approx0.0527.
+\end{aligned}">\begin{aligned}
+ \sum_{k=0}^{4}\frac{2^k}{k!}
+ &amp;=1+2+2+\tfrac43+\tfrac23=7,\\
+ P_{\lambda=2}(X\ge5)
+ &amp;=1-e^{-2}\sum_{k=0}^{4}\frac{2^k}{k!}\\
+ &amp;=1-7e^{-2}\approx0.0527.
+\end{aligned}</div>
+<p>0.05を少し上回るので、5%水準で棄却しません。2であることを証明したわけではありません。</p>
+<h3>カイ二乗適合度検定</h3>
+<p>独立な <span class="inline-math" data-tex="n">n</span> 回の試行が <span class="inline-math" data-tex="k">k</span> カテゴリに分かれるとします。帰無のカテゴリ確率を <span class="inline-math" data-tex="p_j">p_j</span>、観測度数を <span class="inline-math" data-tex="O_j">O_j</span>、その帰無の期待値を <span class="inline-math" data-tex="E_j=np_j&gt;0">E_j=np_j&gt;0</span> とします。観測度数と期待度数の違いを、ピアソンの統計量で測ります。</p>
+<div class="equation" data-tex="X^2=\sum_{j=1}^k\frac{(O_j-E_j)^2}{E_j}.">X^2=\sum_{j=1}^k\frac{(O_j-E_j)^2}{E_j}.</div>
+<p>3カテゴリの帰無確率が全て <span class="inline-math" data-tex="1/3">1/3</span>、観測度数が <span class="inline-math" data-tex="(18,10,2)">(18,10,2)</span> なら <span class="inline-math" data-tex="n=30">n=30</span>、期待度数は各 <span class="inline-math" data-tex="30/3=10">30/3=10</span> です。代入すると <span class="inline-math" data-tex="[(18-10)^2+(10-10)^2+(2-10)^2]/10=12.8">[(18-10)^2+(10-10)^2+(2-10)^2]/10=12.8</span>。確率が事前に固定され、期待度数が十分大きければ、合計が固定のため自由度は <span class="inline-math" data-tex="3-1=2">3-1=2</span>。上側5%点の約5.991を超えるので棄却します。確率を同じ度数データから推定した場合には自由度が変わり得ます。</p>
+<h3>符号検定と順位を使う検定</h3>
+<p>独立同分布の連続な標本で中央値が <span class="inline-math" data-tex="m_0">m_0</span> なら、<span class="inline-math" data-tex="P(X_i&gt;m_0)=1/2">P(X_i&gt;m_0)=1/2</span>。観測値から <span class="inline-math" data-tex="m_0">m_0</span> を引いた符号だけを使うので、<span class="inline-math" data-tex="n">n</span> 個のうち正の個数 <span class="inline-math" data-tex="B">B</span> は帰無の下で <span class="inline-math" data-tex="\operatorname{Bin}(n,1/2)">\operatorname{Bin}(n,1/2)</span> です。元の確率 <span class="inline-math" data-tex="P(B=j)=\binom nj(1/2)^n">P(B=j)=\binom nj(1/2)^n</span> に <span class="inline-math" data-tex="n=j=5">n=j=5</span> を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+P(B\ge5)&amp;=P(B=5)\\
+ &amp;=\binom55(1/2)^5=1/32.
+\end{aligned}">\begin{aligned}
+P(B\ge5)&amp;=P(B=5)\\
+ &amp;=\binom55(1/2)^5=1/32.
+\end{aligned}</div>
+<p>これは「中央値が <span class="inline-math" data-tex="m_0">m_0</span> より大きい」という片側のp値です。</p>
+<p>値の順番も使えるなら、独立な2群の順位和検定と、対応のある差に対する符号付き順位検定を区別します。後者では差の分布の対称性なども仮定します。どの仮定がどこで使われるかは <a href="../methods/#rank-tests">データ解析法の順位検定</a> で扱います。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="離散分布・適合度・ノンパラメトリック検定の動画">
         <source src="media/other-tests.mp4" type="video/mp4">
+        <track kind="captions" src="media/other-tests.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/other-tests.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均二のポアソン分布を仮定し、五件以上になる確率を求めます。四件以下の確率を足して、一から引くと約五・三パーセントです。</li><li>三分類の期待数がどれも十なのに、実際は十八、十、二でした。二乗したずれを期待数で割って足すと、カイ二乗の統計量は十二・八です。</li><li>観測値の距離でなく符号だけを使う方法もあります。中央値が帰無の値なら、連続分布で正になる確率は半分です。</li></ol></details>
+      <p class="film-file"><a href="media/other-tests.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均二件のポアソン分布で、五件以上はどれくらい珍しいでしょう。四件以下の確率を全部足して、一から引きます。約五点三パーセントです。</li><li>三分類の期待度数は、どれも十です。実際は十八、十、二。ずれを二乗し、それぞれ期待度数で割って足すと、統計量は十二点八になります。</li><li>符号検定では、中央値の候補より上か下かだけを使います。独立な連続標本で候補が真の中央値なら、値がそれより上になる確率は、二分の一です。</li></ol></details>
     </details>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../estimation/">前の章：推定</a><a class="tree-next" href="../methods/">次の章：データ解析法 →</a><a href="../">1級の目次</a></nav>

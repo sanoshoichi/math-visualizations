@@ -3,124 +3,402 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第5章 統計応用・共通｜統計検定1級 · 数学の可視化</title>
+<title>研究設計とデータ解析｜統計検定1級・統計応用共通</title>
 <link rel="stylesheet" href="../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../assets/figure-theme.css">
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第5章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>第5章　統計応用・共通</h1><p class="lead">研究設計から多変量・時系列まで。四分野に共通する、データを集め、モデル化し、出力を解釈する流れです。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">標本調査法</a></li><li><a href="#experimental-design">実験計画法</a></li><li><a href="#regression-diagnostics">重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">多変量解析と分類</a></li><li><a href="#response-models">一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">確率過程</a></li><li><a href="#time-series">時系列解析と状態空間モデル</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">白紙での復習では、まず「何を固定し、どの量を比べるか」と入口の式を出します。数値は覚えるより、節末の例で代入し直して確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">標本調査法</a></li><li><a href="#experimental-design">実験計画法</a></li><li><a href="#regression-diagnostics">重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">多変量解析と分類</a></li><li><a href="#response-models">一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">確率過程</a></li><li><a href="#time-series">時系列解析と状態空間モデル</a></li></ol></details>
 <section id="research-design" data-topic="research-design"><h2>5.1　研究デザイン：実験・観察・調査</h2><p class="topic-keywords">実験研究、観察研究、調査、交絡</p>
-<p>介入が成績を変えるか知りたいとき、研究者が介入を割り付ける実験研究、自発的な介入の有無を比べる観察研究、母集団の成績や回答の分布を調べる調査を区別する。無作為割付はベースラインの差を平均的に減らすため、無作為抽出は母集団を代表させるための設計で、同じ操作ではない。</p>
-<p>観察データで初期成績が高い層と低い層があり、介入が全く効かず、どちらの群も層別平均が80点と60点だとする。高い層の構成比が介入群80%、非介入群20%なら、全体の平均は <span class="inline-math" data-tex="0.8(80)+0.2(60)=76">0.8(80)+0.2(60)=76</span> 点と <span class="inline-math" data-tex="0.2(80)+0.8(60)=64">0.2(80)+0.8(60)=64</span> 点。全体では12点差だが、各層で差は0点なので初期成績による交絡の例である。</p>
+<p>「新しい教材で成績が上がるか」と「この学校で成績が何点くらいか」は別の問いです。最初に、<strong>介入の効果</strong>を測りたいのか、<strong>集団の実態</strong>を測りたいのかを決めます。</p>
+<ul>
+  <li><strong>実験研究：</strong>研究者が教材を割り付ける。無作為割付では、介入前の条件が一方に偏らないようにする。有限の1回の実験で、すべての条件が必ず同じになるわけではない。</li>
+  <li><strong>観察研究：</strong>既に選ばれた教材を使った人どうしを比較する。教材の選択と成績の両方に関わる背景が違うと、単純な群差は介入効果ではない。</li>
+  <li><strong>調査：</strong>母集団の成績・回答の分布などを調べる。無作為抽出は「誰を観測するか」、無作為割付は「観測する人に何を割り当てるか」。片方をしても、もう片方をしたことにはならない。</li>
+</ul>
+<p>初期成績の高い層と低い層があり、どちらの層でも教材の効果はないとします。以下の表で、各層の平均点は固定し、<strong>教材を使った群に高い層が多い</strong>ことだけを変えます。</p>
+<div class="table-wrap"><table>
+  <caption>各層での群差は0点。異なるのは層の構成比。</caption>
+  <thead><tr><th scope="col">初期成績</th><th scope="col">両群の層別平均</th><th scope="col">介入群の構成比</th><th scope="col">非介入群の構成比</th></tr></thead>
+  <tbody><tr><th scope="row">高い</th><td>80点</td><td>80%</td><td>20%</td></tr>
+  <tr><th scope="row">低い</th><td>60点</td><td>20%</td><td>80%</td></tr></tbody>
+</table></div>
+<p>介入の有無を <span class="inline-math" data-tex="A=1,0">A=1,0</span>、初期成績の層を <span class="inline-math" data-tex="C">C</span>、最終成績を <span class="inline-math" data-tex="Y">Y</span> と書きます。群 <span class="inline-math" data-tex="A=a">A=a</span> の中で層 <span class="inline-math" data-tex="C=c">C=c</span> が占める割合を <span class="inline-math" data-tex="w_{c\mid a}">w_{c\mid a}</span>、その層での平均を <span class="inline-math" data-tex="m_{c,a}">m_{c,a}</span> とします。群全体の平均は、群を固定して層を足したものです。</p>
+<div class="equation" data-tex="\begin{aligned}
+E[Y\mid A=a]&amp;=\sum_c w_{c\mid a}m_{c,a},\\
+w_{c\mid a}&amp;=P(C=c\mid A=a),\\
+m_{c,a}&amp;=E[Y\mid C=c,A=a].
+\end{aligned}">\begin{aligned}
+E[Y\mid A=a]&amp;=\sum_c w_{c\mid a}m_{c,a},\\
+w_{c\mid a}&amp;=P(C=c\mid A=a),\\
+m_{c,a}&amp;=E[Y\mid C=c,A=a].
+\end{aligned}</div>
+<p>この例では <span class="inline-math" data-tex="m_{c,1}=m_{c,0}">m_{c,1}=m_{c,0}</span> でも重みが違います。介入群の80%とは、介入した人の<strong>中で</strong>高い層が80%という意味です。</p>
+<p>全体の平均は「各層の平均 × その群での層の割合」を足した値です。</p>
+<div class="equation" data-tex="\begin{aligned}\text{介入群 } &amp; 0.8\cdot80+0.2\cdot60=76,\\\text{非介入群 } &amp; 0.2\cdot80+0.8\cdot60=64.\end{aligned}">\begin{aligned}\text{介入群 } &amp; 0.8\cdot80+0.2\cdot60=76,\\\text{非介入群 } &amp; 0.2\cdot80+0.8\cdot60=64.\end{aligned}</div>
+<p>全体の差は <span class="inline-math" data-tex="76-64=12">76-64=12</span> 点。数がずれる理由は、介入の効果ではなく、初期成績の異なる人を別の割合で混ぜたことです。これが<strong>交絡</strong>の一例です。</p>
+<details class="review"><summary>確認：両群を高い層50%、低い層50%にそろえたら？</summary><p>両群とも <span class="inline-math" data-tex="0.5\cdot80+0.5\cdot60=70">0.5\cdot80+0.5\cdot60=70</span> 点となり、差は0です。実データで一つの背景をそろえても、測っていない交絡までなくなったとはいえません。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="研究の目的に合ったデータの集め方の動画">
         <source src="media/research-design.mp4" type="video/mp4">
+        <track kind="captions" src="media/research-design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/research-design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>研究デザインは、知りたい答えから決めます。介入の効果を問うのか、集団に何がどれくらいあるかを問うのか、区別しましょう。</li><li>初期成績が高い人が介入群に多いとします。各層で介入の効果がなくても、全体では十二点の差が見えます。</li><li>割付は介入群と対照群を比較しやすくします。抽出は母集団を代表するための設計です。片方を行っても他方を行ったことにはなりません。</li></ol></details>
+      <p class="film-file"><a href="media/research-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新しい方法で成績が上がるかを知りたいのか、それとも今の成績がどれくらいかを知りたいのか。聞きたいことが違えば、集めるデータの取り方も違います。</li><li>この例では、介入した群に、もともと成績の高い人が多くいます。初期成績をそろえて比べると差はありませんが、全体の平均だけを見ると、七十六対六十四で十二点の差になります。</li><li>無作為割付は、介入する群としない群を比べやすくするため。無作為抽出は、調べたい集団を偏りなく捉えるためです。どちらかを行っても、もう片方まで行ったことにはなりません。</li></ol></details>
     </details>
 </section>
 
 <section id="sampling-design" data-topic="sampling-design"><h2>5.2　標本調査法</h2><p class="topic-keywords">完全無作為抽出、層化抽出、二段階抽出、サンプルサイズ設計</p>
-<p>完全無作為抽出（単純無作為抽出、非復元）では、サイズ <span class="inline-math" data-tex="n">n</span> のすべての標本の選択確率が等しい。層化抽出では層別に抽出し、層 <span class="inline-math" data-tex="h">h</span> の母集団比率 <span class="inline-math" data-tex="W_h">W_h</span> で層平均 <span class="inline-math" data-tex="\bar y_h">\bar y_h</span> を重みづけする。母集団が都市80%、地方20%、層別推定値が50%と30%なら、両層の標本が同数でも推定比率は <span class="inline-math" data-tex="\sum_h W_h\bar y_h=0.8(0.50)+0.2(0.30)=0.46">\sum_h W_h\bar y_h=0.8(0.50)+0.2(0.30)=0.46</span>。</p>
-<p>二段階抽出では例えば学校、次にその学校の生徒を選ぶ。学校の選択確率が <span class="inline-math" data-tex="1/4">1/4</span>、選んだ学校内で生徒の選択確率が <span class="inline-math" data-tex="1/5">1/5</span> なら、当該生徒の包含確率は <span class="inline-math" data-tex="1/20">1/20</span>。総計を推定するときは観測値に逆確率重み20を掛ける。同じ学校の生徒は類似しがちなので、分散の評価にも学校のまとまりを反映させる。</p>
-<p>大きな母集団からの単純無作為抽出で比率 <span class="inline-math" data-tex="p">p</span> を推定するとき、95%近似の許容半幅を <span class="inline-math" data-tex="d">d</span> とすれば <span class="inline-math" data-tex="1.96\sqrt{p(1-p)/n}\le d">1.96\sqrt{p(1-p)/n}\le d</span>。<span class="inline-math" data-tex="p">p</span> が不明なら <span class="inline-math" data-tex="p(1-p)\le1/4">p(1-p)\le1/4</span> を使う。<span class="inline-math" data-tex="d=0.05">d=0.05</span> なら <span class="inline-math" data-tex="n\ge1.96^2/(4\cdot0.05^2)=384.16">n\ge1.96^2/(4\cdot0.05^2)=384.16</span> なので385件以上が目安。小さな母集団の有限修正や、想定回収率、複雑な抽出設計は別途考える。</p>
+<p>都市と地方から同数の回答を集めても、母集団の人数は同数とは限りません。<strong>どの人がどれくらい選ばれやすかったか</strong>を使って、母集団の比率や合計を推定します。</p>
+<h3>単純無作為抽出・層化抽出・二段階抽出</h3>
+<p>単純無作為抽出（非復元）では、サイズ <span class="inline-math" data-tex="n">n</span> のすべての標本の選択確率が等しくなります。層化抽出では層ごとに抽出し、その層の推定値を<strong>母集団での構成比</strong>で平均します。層 <span class="inline-math" data-tex="h">h</span> の母集団比率を <span class="inline-math" data-tex="W_h">W_h</span>、層の標本平均を <span class="inline-math" data-tex="\bar y_h">\bar y_h</span> とします。各人の値が0か1なら、平均は「1」の比率です。</p>
+<p>母集団では都市80%、地方20%。それぞれの標本の比率が50%、30%のとき、母集団全体の比率の推定値 <span class="inline-math" data-tex="\hat p_{\rm st}">\hat p_{\rm st}</span> は、</p>
+<div class="equation" data-tex="\begin{aligned}\hat p_{\rm st}&amp;=\sum_h W_h\bar y_h\\&amp;=0.8\cdot0.50+0.2\cdot0.30=0.46.\end{aligned}">\begin{aligned}\hat p_{\rm st}&amp;=\sum_h W_h\bar y_h\\&amp;=0.8\cdot0.50+0.2\cdot0.30=0.46.\end{aligned}</div>
+<p>層の標本数が同じでも、40%という単純平均ではなく46%です。5.1では構成比の違いが群の比較をゆがめましたが、ここでは既知の母集団構成比を使って、意図した集団の平均を作っています。</p>
+<p>二段階抽出なら、まず学校を選び、その学校の生徒を選びます。生徒 <span class="inline-math" data-tex="i">i</span> の包含確率 <span class="inline-math" data-tex="\pi_i">\pi_i</span> は「学校が選ばれる確率 × 選ばれた学校内で本人が選ばれる条件付き確率」です。例えば <span class="inline-math" data-tex="\pi_i=(1/4)(1/5)=1/20">\pi_i=(1/4)(1/5)=1/20</span>。標本に入った生徒の集合を <span class="inline-math" data-tex="s">s</span>、生徒 <span class="inline-math" data-tex="i">i</span> の値を <span class="inline-math" data-tex="y_i">y_i</span> とすれば、母集団の総計の推定値は <span class="inline-math" data-tex="\hat T=\sum_{i\in s}y_i/\pi_i">\hat T=\sum_{i\in s}y_i/\pi_i</span>。この生徒の値には重み20を掛けます。同じ学校の生徒は似る場合があるので、分散の計算では学校のまとまりを無視しません。</p>
+<details id="inverse-probability-mean"><summary>導出：逆確率を掛けると、平均として何が戻る？</summary>
+<p>名簿を固定し、抽出だけを繰り返します。人 <span class="inline-math" data-tex="i">i</span> が入れば1、入らなければ0の変数を <span class="inline-math" data-tex="I_i">I_i</span> とすれば、<span class="inline-math" data-tex="E[I_i]=\pi_i&gt;0">E[I_i]=\pi_i&gt;0</span> です。1人分の寄与は、入ったときだけ <span class="inline-math" data-tex="y_i/\pi_i">y_i/\pi_i</span> なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+E[I_i y_i/\pi_i]&amp;=(y_i/\pi_i)E[I_i]\\
+&amp;=(y_i/\pi_i)\pi_i=y_i,\\
+E[\hat T]&amp;=\sum_i y_i.
+\end{aligned}">\begin{aligned}
+E[I_i y_i/\pi_i]&amp;=(y_i/\pi_i)E[I_i]\\
+&amp;=(y_i/\pi_i)\pi_i=y_i,\\
+E[\hat T]&amp;=\sum_i y_i.
+\end{aligned}</div>
+<p>最後は期待値が足し算に分かれるためです。選出が独立でなくても総計の<strong>期待値</strong>には使えますが、分散では同じ学校から一緒に選ばれることも考えます。</p>
+</details>
+<h3>比率のサンプルサイズ</h3>
+<p>大きな母集団の単純無作為抽出で有限修正を無視し、母比率 <span class="inline-math" data-tex="p">p</span> の95%信頼区間を正規近似で設計します。標本数は <span class="inline-math" data-tex="n">n</span>、許容する半幅は <span class="inline-math" data-tex="d&gt;0">d&gt;0</span>、1.96は標準正規分布の97.5%点です。</p>
+<div class="equation" data-tex="\begin{aligned}1.96\sqrt{p(1-p)/n}\le d\\
+\Longleftrightarrow \frac{1.96^2p(1-p)}{d^2}\le n.\end{aligned}">\begin{aligned}1.96\sqrt{p(1-p)/n}\le d\\
+\Longleftrightarrow \frac{1.96^2p(1-p)}{d^2}\le n.\end{aligned}</div>
+<p>両辺が非負なので二乗でき、<span class="inline-math" data-tex="n">n</span> と <span class="inline-math" data-tex="d^2">d^2</span> は正なので不等号の向きは変わりません。<span class="inline-math" data-tex="p">p</span> が不明なら <span class="inline-math" data-tex="p(1-p)=1/4-(p-1/2)^2\le1/4">p(1-p)=1/4-(p-1/2)^2\le1/4</span> を使います。半幅を5百分率ポイントにする場合は、</p>
+<div class="equation" data-tex="n\ge\frac{1.96^2}{4(0.05)^2}=384.16.">n\ge\frac{1.96^2}{4(0.05)^2}=384.16.</div>
+<p>切り上げて385件が近似の目安です。小さい母集団、非回答や集落抽出によるばらつきには別途対応します。</p>
+<details class="review"><summary>確認：許容半幅を5から2.5百分率ポイントにすると？</summary><p><span class="inline-math" data-tex="d^2">d^2</span> が1/4になるので、丸める前の必要数は4倍です。<span class="inline-math" data-tex="384.16\times4=1536.64">384.16\times4=1536.64</span> を切り上げて1537件。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="標本調査：抽出確率に応じて回答に重みを付けるの動画">
         <source src="media/sampling-design.mp4" type="video/mp4">
+        <track kind="captions" src="media/sampling-design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/sampling-design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>都市の比率は五割、地方は三割です。標本数で単純平均するのではなく、母集団の構成で重み付けすると、四割六分になります。</li><li>二段階抽出では、学校を選んだ後、その中から生徒を選びます。確率の積で選ばれやすさが分かり、総数の推定では逆数を重みにします。</li><li>比率がどれくらいか事前に分からないときは、ばらつきが最大になる五割を置きます。回収漏れや集落の影響はこの式と別に考えます。</li></ol></details>
+      <p class="film-file"><a href="media/sampling-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>都市の利用率は五割、地方は三割です。標本が半分ずつでも、母集団では都市が八割です。母集団の割合で平均すると、全体の利用率は四十六パーセントになります。</li><li>学校を四分の一の確率で選び、その学校の生徒を五分の一の確率で選びます。生徒が選ばれるには両方が必要なので、掛けて二十分の一。総数を推定するときは、逆数の二十を重みにします。</li><li>割合がまだ分からないときには、ばらつきが最大になる五割を仮に置きます。この例の条件では、単純無作為抽出で三百八十五件が目安です。回答が集まらない場合や、集団ごとに選ぶ場合は別に考えます。</li></ol></details>
     </details>
 </section>
 
 <section id="experimental-design" data-topic="experimental-design"><h2>5.3　実験計画法</h2><p class="topic-keywords">フィッシャーの3原則、反復、無作為化、局所管理、一元配置法、二元配置法、ブロック化、乱塊法、一部実施要因計画</p>
-<p>フィッシャーの3原則は、誤差を評価する<strong>反復</strong>、順番などとの交絡を防ぐ<strong>無作為化</strong>、環境差を抑える<strong>局所管理</strong>。一元配置では要因を一つ、二元配置では二つ計画し、両要因の効果が相手の水準で変わるか比較できる。乱塊法では似た条件をブロックとして、その中に各処理を無作為に割り付ける。</p>
-<p>例えばブロック1で処理A・Bの測定値が11・14、ブロック2では21・24。どちらも <span class="inline-math" data-tex="B-A=3">B-A=3</span> なので、ブロック間に10の差があっても、同じブロック内の比較から処理効果3が分かる。同一試料を繰り返し測るだけでは、試料間のばらつきへの独立な反復にならない。</p>
-<p>3つの2水準要因 <span class="inline-math" data-tex="A,B,C\in\{-1,1\}">A,B,C\in\{-1,1\}</span> の完全実施は <span class="inline-math" data-tex="2^3=8">2^3=8</span> 条件。一部実施要因計画の例として <span class="inline-math" data-tex="C=AB">C=AB</span> の4条件だけを選ぶと、使用した設計行では列 <span class="inline-math" data-tex="C">C</span> と交互作用の列 <span class="inline-math" data-tex="AB">AB</span> が同一。測定が半分で済む代わりに、この二つの係数はデータだけでは分離できない。</p>
+<p>処理AとBの差を見たいのに、Aは朝、Bは夕方にしか測らなかったとします。見えた差には処理だけでなく環境も含まれます。<strong>どの比較なら処理の違いを切り出せるか</strong>を、実験前に決めます。</p>
+<ul>
+  <li><strong>反復：</strong>独立の実験単位を増やし、同じ処理でも出るばらつきを測る。同じ試料を何度測っても、試料間のばらつきは分からない。</li>
+  <li><strong>無作為化：</strong>処理の割付や実施順をランダムにし、時間などと処理が系統的に結び付くのを防ぐ。</li>
+  <li><strong>局所管理：</strong>環境が似た単位をブロックにまとめ、ブロック内で比べる。乱塊法では各ブロックに全処理を無作為に割り付ける。</li>
+</ul>
+<p>ブロック1でAが11、Bが14、環境が異なるブロック2ではAが21、Bが24とします。同じ処理でもブロックが違えば10ずれますが、<strong>同じブロック内</strong>の差は <span class="inline-math" data-tex="14-11=3">14-11=3</span> と <span class="inline-math" data-tex="24-21=3">24-21=3</span>。この例では環境による一様なずれが引き算で消えます。</p>
+<h3>要因と交互作用</h3>
+<p>一元配置では調べる要因を一つ、二元配置では二つ動かします。二つの場合、例えば教材の差が授業時間の長短で変わるかを「差の差」で測れます。平均の違いを誤差と比較する手順は、<a href="../methods/#analysis-of-variance">分散分析</a>に戻って確認できます。</p>
+<p>ここからは別の設計です。3つの要因A・B・Cに各2水準あり、その低・高水準をそれぞれ <span class="inline-math" data-tex="-1,+1">-1,+1</span> とします。計 <span class="inline-math" data-tex="2^3=8">2^3=8</span> 通りのうち、AとBの水準の積と一致するCだけを選ぶと、<span class="inline-math" data-tex="C=AB">C=AB</span> の4通りで済みます。一方、Cの係数を <span class="inline-math" data-tex="\beta_C">\beta_C</span>、AとBの交互作用の係数を <span class="inline-math" data-tex="\beta_{AB}">\beta_{AB}</span> とすると、</p>
+<div class="equation" data-tex="\beta_CC+\beta_{AB}(AB)=(\beta_C+\beta_{AB})C.">\beta_CC+\beta_{AB}(AB)=(\beta_C+\beta_{AB})C.</div>
+<p>選んだ行では2列が同じため、当てはめから分かるのは係数の<strong>和</strong>だけです。5.1の背景による交絡とは場面が異なり、ここでは設計上、二つの効果に同じデータ列が割り当てられています。</p>
+<details id="fractional-design-pair"><summary>導出：残り4条件を加えると、なぜ二つの効果が分かれる？</summary>
+<p>初めの4条件は <span class="inline-math" data-tex="AB=C">AB=C</span>。ここで他の列と一緒に当てはめた <span class="inline-math" data-tex="C">C</span> の係数は <span class="inline-math" data-tex="g_+=\beta_C+\beta_{AB}">g_+=\beta_C+\beta_{AB}</span> です。残り4条件では <span class="inline-math" data-tex="AB=-C">AB=-C</span> なので、同じ手順で <span class="inline-math" data-tex="g_-=\beta_C-\beta_{AB}">g_-=\beta_C-\beta_{AB}</span> が分かります。</p>
+<div class="equation" data-tex="\begin{aligned}g_++g_-&amp;=2\beta_C,\\g_+-g_-&amp;=2\beta_{AB}.\end{aligned}">\begin{aligned}g_++g_-&amp;=2\beta_C,\\g_+-g_-&amp;=2\beta_{AB}.\end{aligned}</div>
+<p>例えば二つが4と2なら、<span class="inline-math" data-tex="\beta_C=(4+2)/2=3">\beta_C=(4+2)/2=3</span>、<span class="inline-math" data-tex="\beta_{AB}=(4-2)/2=1">\beta_{AB}=(4-2)/2=1</span>。同じ4条件を繰り返すだけでは2本目の式は手に入りません。</p>
+</details>
+<details class="review"><summary>確認：同じ4条件を2回ずつ実施すれば、2つの係数を分けられる？</summary><p>分けられません。反復で誤差は測れますが、列は同じままです。この例では未実施の <span class="inline-math" data-tex="C=-AB">C=-AB</span> の4条件も加えれば、CとABを分離できます。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="実験計画：条件以外のばらつきを抑えるの動画">
         <source src="media/experimental-design.mp4" type="video/mp4">
+        <track kind="captions" src="media/experimental-design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/experimental-design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>独立に繰り返して誤差を測り、処理の割り付けを無作為にし、似た環境で比較します。それぞれ別の目的があります。</li><li>二つの環境はもともと十ずれています。しかし同じ環境のエーとビーを引けば、どちらも三。環境の差を処理の差に混ぜません。</li><li>全条件を実験できないとき、一部の組合せを選べます。ただし、この選び方ではシーとエー・ビーの交互作用が同じ列になり、それぞれの効果は分かりません。</li></ol></details>
+      <p class="film-file"><a href="media/experimental-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ条件を独立に繰り返して誤差を測ります。処理の割付は偶然に任せ、環境が似たものの中で比較します。この三つは、それぞれ別の問題を抑える工夫です。</li><li>環境が変わると、測った値はもともと十違います。でも、同じ環境の中でビーからエーを引くと、どちらも差は三です。環境の違いを、処理の差に混ぜないようにします。</li><li>八条件をすべて試せないときは、四条件だけに絞ることもできます。ただし、この選び方ではシーの列が、エーとビーの交互作用の列と同じです。どちらの効果かを、観測結果からは分けられません。</li></ol></details>
     </details>
 </section>
 
 <section id="regression-diagnostics" data-topic="regression-diagnostics"><h2>5.4　重回帰分析と回帰診断</h2><p class="topic-keywords">重回帰モデル、変数選択、残差分析、一般化最小二乗推定、ガウス・マルコフの定理、多重共線性、L1正則化法、回帰診断法</p>
-<p>デザイン行列 <span class="inline-math" data-tex="X">X</span> と応答ベクトル <span class="inline-math" data-tex="y">y</span> に対し <span class="inline-math" data-tex="y=X\beta+\varepsilon">y=X\beta+\varepsilon</span>。列が独立で <span class="inline-math" data-tex="E(\varepsilon\mid X)=0">E(\varepsilon\mid X)=0</span>、<span class="inline-math" data-tex="\operatorname{Var}(\varepsilon\mid X)=\sigma^2 I">\operatorname{Var}(\varepsilon\mid X)=\sigma^2 I</span> なら、ガウス・マルコフの定理によりOLSは線形不偏推定量の中で分散が最小。列の相関が強い多重共線性では、係数を個別に精密に推定しにくい。例えば説明変数を2本に限る場合、相関 <span class="inline-math" data-tex="r=0.9">r=0.9</span> なら分散拡大係数は <span class="inline-math" data-tex="1/(1-r^2)=1/0.19\approx5.26">1/(1-r^2)=1/0.19\approx5.26</span>。</p>
-<p>誤差共分散 <span class="inline-math" data-tex="\Sigma">\Sigma</span> が既知で正定値なら、一般化最小二乗法は <span class="inline-math" data-tex="e=y-X\beta">e=y-X\beta</span> に対し <span class="inline-math" data-tex="e^\top\Sigma^{-1}e">e^\top\Sigma^{-1}e</span> を最小にする。独立で分散が <span class="inline-math" data-tex="1,4">1,4</span> の2観測 <span class="inline-math" data-tex="2,6">2,6</span> から共通平均を推定するとき、重み <span class="inline-math" data-tex="1,1/4">1,1/4</span> を用いて <span class="inline-math" data-tex="\hat\mu=(2+6/4)/(1+1/4)=2.8">\hat\mu=(2+6/4)/(1+1/4)=2.8</span>。ばらつきの大きい観測を弱く反映する。</p>
-<p>回帰診断では、残差対予測値図の曲がりを非線形の、扇形を不均一分散の手がかりとして見る。レバレッジは説明変数の極端さ、クックの距離は観測を除いたときの当てはめへの影響を測る。変数選択では検証データと訓練データを分ける。変数の尺度をそろえた上で、L1正則化は残差平方和に <span class="inline-math" data-tex="\lambda\sum_j|\beta_j|">\lambda\sum_j|\beta_j|</span> を足し、係数をちょうど0にできる。選択後に通常の検定をそのまま読む際は選択の影響に注意する。</p>
+<p>学習時間と出席回数を使って成績を予測します。<strong>係数の推定が不安定</strong>なのか、<strong>平均の形や誤差の仮定</strong>が合っていないのかでは、対処が違います。</p>
+<h3>重回帰の仮定と多重共線性</h3>
+<p><span class="inline-math" data-tex="n">n</span> は人数、<span class="inline-math" data-tex="p">p</span> は切片を含む係数の数です。各人の説明変数を1行ずつ並べたデザイン行列を <span class="inline-math" data-tex="X">X</span>（<span class="inline-math" data-tex="n\times p">n\times p</span>）、得点の列ベクトルを <span class="inline-math" data-tex="y">y</span>、係数を <span class="inline-math" data-tex="\beta">\beta</span>、誤差を <span class="inline-math" data-tex="\varepsilon">\varepsilon</span>、<span class="inline-math" data-tex="n">n</span> 次の単位行列を <span class="inline-math" data-tex="I_n">I_n</span> とします。<span class="inline-math" data-tex="X">X</span> を与えたとき、正しい平均が <span class="inline-math" data-tex="X\beta">X\beta</span> で、誤差が同じ分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> をもち、互いに無相関だと仮定します。</p>
+<div class="equation" data-tex="\begin{aligned}
+y &amp;= X\beta+\varepsilon,\\
+E[\varepsilon\mid X]&amp;=0,\\
+\operatorname{Cov}(\varepsilon\mid X)&amp;=\sigma^2 I_n.
+\end{aligned}">\begin{aligned}
+y &amp;= X\beta+\varepsilon,\\
+E[\varepsilon\mid X]&amp;=0,\\
+\operatorname{Cov}(\varepsilon\mid X)&amp;=\sigma^2 I_n.
+\end{aligned}</div>
+<p><span class="inline-math" data-tex="X">X</span> の列が一次独立なら、最小二乗推定量（OLS）は線形不偏推定量の中で最も小さい分散をもちます（ガウス・マルコフの定理）。係数のどの線形結合でも同じ性質があり、ここまでに誤差の正規性は必要ありません。</p>
+<details id="gauss-markov-calculation"><summary>導出：「分散が最小」とは、どの分散を比べる？</summary>
+<p><span class="inline-math" data-tex="X">X</span> を固定し、最小二乗を <span class="inline-math" data-tex="A_0y">A_0y</span>（<span class="inline-math" data-tex="A_0=(X^\top X)^{-1}X^\top">A_0=(X^\top X)^{-1}X^\top</span>）、ほかの線形不偏推定量を <span class="inline-math" data-tex="Ay">Ay</span> とします。任意の <span class="inline-math" data-tex="\beta">\beta</span> に対し <span class="inline-math" data-tex="E[Ay\mid X]=AX\beta=\beta">E[Ay\mid X]=AX\beta=\beta</span> なので、<span class="inline-math" data-tex="AX=I_p">AX=I_p</span>。最小二乗も <span class="inline-math" data-tex="A_0X=I_p">A_0X=I_p</span> です。</p>
+<p>差 <span class="inline-math" data-tex="D=A-A_0">D=A-A_0</span> は <span class="inline-math" data-tex="DX=0">DX=0</span> を満たします。したがって <span class="inline-math" data-tex="A_0D^\top=(X^\top X)^{-1}(DX)^\top=0">A_0D^\top=(X^\top X)^{-1}(DX)^\top=0</span> で、転置 <span class="inline-math" data-tex="DA_0^\top">DA_0^\top</span> も0です。二つの共分散行列の差を <span class="inline-math" data-tex="\Delta">\Delta</span> と書きます。</p>
+<div class="equation" data-tex="\begin{aligned}
+\Delta&amp;=\sigma^2\{(A_0+D)(A_0+D)^\top\\
+&amp;\qquad-A_0A_0^\top\}\\
+&amp;=\sigma^2(A_0D^\top+DA_0^\top+DD^\top)\\
+&amp;=\sigma^2DD^\top.
+\end{aligned}">\begin{aligned}
+\Delta&amp;=\sigma^2\{(A_0+D)(A_0+D)^\top\\
+&amp;\qquad-A_0A_0^\top\}\\
+&amp;=\sigma^2(A_0D^\top+DA_0^\top+DD^\top)\\
+&amp;=\sigma^2DD^\top.
+\end{aligned}</div>
+<p>任意の重みベクトル <span class="inline-math" data-tex="c">c</span> で係数をまとめたときの分散差は <span class="inline-math" data-tex="\sigma^2c^\top DD^\top c=\sigma^2\lVert D^\top c\rVert^2\ge0">\sigma^2c^\top DD^\top c=\sigma^2\lVert D^\top c\rVert^2\ge0</span>。どの線形結合でも差が負にならない、という意味です。</p>
+</details>
+<p>学習時間と出席回数がいつも一緒に増えるなら、予測がよく合っても、それぞれの傾きを切り分けにくくなります。ある列を残りの説明変数で回帰した決定係数を <span class="inline-math" data-tex="R_j^2">R_j^2</span> とすると、<strong>分散拡大係数</strong>は <span class="inline-math" data-tex="\mathrm{VIF}_j=1/(1-R_j^2)">\mathrm{VIF}_j=1/(1-R_j^2)</span>。切片と説明変数2本のとき、列同士の標本相関 <span class="inline-math" data-tex="r">r</span> を使い <span class="inline-math" data-tex="R_j^2=r^2">R_j^2=r^2</span> です。</p>
+<div class="equation" data-tex="\mathrm{VIF}_j=\frac{1}{1-(0.9)^2}=\frac{1}{0.19}\approx5.26.">\mathrm{VIF}_j=\frac{1}{1-(0.9)^2}=\frac{1}{0.19}\approx5.26.</div>
+<p>約5.26倍になるのは<strong>その係数の推定分散</strong>で、残差の大きさが5.26倍という意味ではありません。標準誤差なら約 <span class="inline-math" data-tex="\sqrt{5.26}=2.29">\sqrt{5.26}=2.29</span> 倍です。</p>
+<p>傾きを分けるのに使えるのは、その説明変数の変化のうち<strong>ほかの列で説明できなかった部分</strong>です。<span class="inline-math" data-tex="R_j^2=0.81">R_j^2=0.81</span> なら、その平方和は元の <span class="inline-math" data-tex="1-0.81=0.19">1-0.81=0.19</span> 倍。傾きの推定分散はこの平方和で割るので、逆数の約5.26倍になります。<a href="../../pre-1/regression/#vif-derivation">残差に置き換えて分散を示す導出</a></p>
+<h3>ばらつきが違う観測の重み</h3>
+<p>誤差共分散 <span class="inline-math" data-tex="\Sigma">\Sigma</span> が既知で正定値の場合、一般化最小二乗法（GLS）は、係数候補 <span class="inline-math" data-tex="b">b</span> に対するずれ <span class="inline-math" data-tex="e(b)=y-Xb">e(b)=y-Xb</span> を重み付きで測り、<span class="inline-math" data-tex="e(b)^\top\Sigma^{-1}e(b)">e(b)^\top\Sigma^{-1}e(b)</span> を最小にします。共通の平均 <span class="inline-math" data-tex="\mu">\mu</span> を測った独立な2観測が2と6で、誤差分散が1と4なら、共分散行列は対角行列、逆行列の対角は1と1/4です。</p>
+<div class="equation" data-tex="\begin{aligned}
+Q(\mu)&amp;=(2-\mu)^2+\tfrac14(6-\mu)^2,\\
+0&amp;=(\hat\mu-2)+\tfrac14(\hat\mu-6),\\
+\hat\mu&amp;=\frac{2+6/4}{1+1/4}=2.8.
+\end{aligned}">\begin{aligned}
+Q(\mu)&amp;=(2-\mu)^2+\tfrac14(6-\mu)^2,\\
+0&amp;=(\hat\mu-2)+\tfrac14(\hat\mu-6),\\
+\hat\mu&amp;=\frac{2+6/4}{1+1/4}=2.8.
+\end{aligned}</div>
+<p>2行目は <span class="inline-math" data-tex="Q">Q</span> を微分して2で割り、最小点で0とした式です。単純平均4より、誤差の小さい2に寄ります。</p>
+<h3>残差・レバレッジ・変数選択</h3>
+<p>残差は「観測値 − 当てはめ値」。横軸を当てはめ値、縦軸を残差とした図で、曲がりは平均式、扇形は誤差分散を見直す手がかりです。レバレッジは説明変数側の位置、Cookの距離は一点を除くと当てはめ全体がどれだけ変わるかを表します。</p>
+<p>予測する変数を選ぶなら、検証用データは選択に使わず取っておきます。L₁正則化では、尺度をそろえた説明変数について、切片を除く係数候補の絶対値の和 <span class="inline-math" data-tex="\lambda\sum_{j=1}^{p-1}|b_j|">\lambda\sum_{j=1}^{p-1}|b_j|</span> を残差平方和などの目的関数に足します。<span class="inline-math" data-tex="\lambda\ge0">\lambda\ge0</span> は罰則の強さで、係数をちょうど0にできます。選択に使ったデータで通常の信頼区間や検定を計算すると、選択前と同じ解釈はできません。</p>
+<details class="review"><summary>確認：予測が良く、係数の標準誤差だけが大きい。考えるのは？</summary><p>まず説明変数間の多重共線性を調べます。観測値と予測値のずれが大きいという話ではありません。レバレッジの計算は<a href="../../pre-1/regression/#diagnostics">補講の回帰診断</a>で追えます。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="重回帰分析：残差と説明変数を確認するの動画">
         <source src="media/regression-diagnostics.mp4" type="video/mp4">
+        <track kind="captions" src="media/regression-diagnostics.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/regression-diagnostics.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの説明変数の相関がゼロ点九の場合、各変数の独自の効果を分離しにくくなります。分散拡大係数は約五点二六です。</li><li>値が二と六、誤差分散が一と四なら、重みは一と四分の一です。精度の高い二に寄って、一般化最小二乗の平均は二点八になります。</li><li>残差の図が曲がるか、扇形かを見ます。さらに特定の観測を除くと結論が変わるかを調べ、変数選択は訓練データだけで行います。</li></ol></details>
+      <p class="film-file"><a href="media/regression-diagnostics.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの説明変数がよく似た動きをすると、一方だけが変わったときの回帰係数を推定しにくくなります。相関がゼロ点九の例では、分散拡大係数はおよそ五点二六です。</li><li>観測値が二と六で、誤差分散が一と四なら、重みは一と四分の一です。精度の高いほうを重くすると、平均は二に近い、二点八になります。</li><li>残差を並べて、曲がった形や扇形がないかを見ます。それに加えて、一点を除いただけで結論が大きく変わらないかを調べます。変数選びと性能の確認には、同じデータをそのまま使い回しません。</li></ol></details>
     </details>
 </section>
 
 <section id="multivariate-projection" data-topic="multivariate-projection"><h2>5.5　多変量解析と分類</h2><p class="topic-keywords">主成分分析、因子分析、判別分析、クラスター分析、サポートベクターマシン</p>
-<p>主成分分析では中心化した点を長さ1の方向 <span class="inline-math" data-tex="v">v</span> に射影し、射影分散 <span class="inline-math" data-tex="v^\top Sv">v^\top Sv</span> が最大の方向を取る（<span class="inline-math" data-tex="S">S</span> は標本共分散）。例えば <span class="inline-math" data-tex="S=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}">S=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span> なら、同符号方向 <span class="inline-math" data-tex="v=(1,1)^\top/\sqrt2">v=(1,1)^\top/\sqrt2</span> では <span class="inline-math" data-tex="Sv=3v">Sv=3v</span> なので分散3、反対符号方向では分散1。第1主成分が <span class="inline-math" data-tex="3/(3+1)=75\%">3/(3+1)=75\%</span> の分散を説明する。因子分析では、観測 <span class="inline-math" data-tex="x">x</span> を共通因子 <span class="inline-math" data-tex="f">f</span> と変数固有の誤差 <span class="inline-math" data-tex="u">u</span> に分け <span class="inline-math" data-tex="x=\Lambda f+u">x=\Lambda f+u</span> とモデル化する。分散を最大にする主成分を計算することとは目的が異なる。</p>
-<p>判別分析とサポートベクターマシン（SVM）はラベルあり。線形判別分析は群ごとの中心と共通共分散で距離を測り、等事前確率なら近い群を選ぶ。1次元で中心2と6、共通分散なら境界は <span class="inline-math" data-tex="(2+6)/2=4">(2+6)/2=4</span>。ハードマージンSVMは境界に近い点のマージンを最大化するので、最近接異群点が3と8のみであれば境界は5.5。現実には誤分類を許すソフトマージンも使う。</p>
-<p>クラスター分析には群ラベルがない。例えば <span class="inline-math" data-tex="k">k</span>-means は各点を最も近い中心へ割り当て、中心を群内平均に更新し、群内平方和を減らす。変数の単位により距離が変わるため、何を同じ重みで扱うべきかを考えて標準化を選ぶ。</p>
+<p>複数科目の得点があるとき、「ばらつきを残して要約したい」「共通の力を説明したい」「既知の群を当てたい」では、使う情報も結果の読み方も変わります。</p>
+<h3>主成分分析と因子分析</h3>
+<p>主成分分析では、観測の各変数から平均を引き、単位ベクトル <span class="inline-math" data-tex="v">v</span> に沿った座標に落とします。中心化したデータの共分散行列を <span class="inline-math" data-tex="S">S</span> とすると、その座標の分散は <span class="inline-math" data-tex="v^\top Sv">v^\top Sv</span>。この分散が最大の方向を第1軸にします。</p>
+<p>例えば2変数の分散が2ずつ、共分散が1なら <span class="inline-math" data-tex="S=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}">S=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span>。同じ向きの軸を <span class="inline-math" data-tex="v_+=(1,1)^\top/\sqrt2">v_+=(1,1)^\top/\sqrt2</span>、差の軸を <span class="inline-math" data-tex="v_-=(1,-1)^\top/\sqrt2">v_-=(1,-1)^\top/\sqrt2</span> とすると、</p>
+<div class="equation" data-tex="\begin{aligned}
+Sv_+&amp;=(3,3)^\top/\sqrt2=3v_+,\\
+Sv_-&amp;=(1,-1)^\top/\sqrt2=v_- .
+\end{aligned}">\begin{aligned}
+Sv_+&amp;=(3,3)^\top/\sqrt2=3v_+,\\
+Sv_-&amp;=(1,-1)^\top/\sqrt2=v_- .
+\end{aligned}</div>
+<p>各ベクトルの長さは1なので <span class="inline-math" data-tex="v_+^\top Sv_+=3">v_+^\top Sv_+=3</span>、<span class="inline-math" data-tex="v_-^\top Sv_-=1">v_-^\top Sv_-=1</span>。どの単位方向もこの2軸の線形結合で、分散は1と3の重み付き平均です。第1軸は合計の方向で、その寄与率は <span class="inline-math" data-tex="3/(3+1)=75\%">3/(3+1)=75\%</span>。</p>
+<p>任意の単位方向を <span class="inline-math" data-tex="v=a v_++b v_-">v=a v_++b v_-</span>（<span class="inline-math" data-tex="a^2+b^2=1">a^2+b^2=1</span>）と書けます。異なる軸の内積が0なので、交差項は消えます。</p>
+<div class="equation" data-tex="\begin{aligned}
+v^\top Sv&amp;=(a v_++b v_-)^\top(3a v_++b v_-)\\
+&amp;=3a^2+b^2=3-2b^2\le3.
+\end{aligned}">\begin{aligned}
+v^\top Sv&amp;=(a v_++b v_-)^\top(3a v_++b v_-)\\
+&amp;=3a^2+b^2=3-2b^2\le3.
+\end{aligned}</div>
+<p>等号は <span class="inline-math" data-tex="b=0">b=0</span> のとき、すなわち合計の軸に沿うときです。向きを逆にしても分散は同じです。</p>
+<p>因子分析では逆に、観測された得点ベクトル <span class="inline-math" data-tex="x">x</span> に、測れない共通因子 <span class="inline-math" data-tex="f">f</span> がどう表れるかを <span class="inline-math" data-tex="x=\Lambda f+u">x=\Lambda f+u</span> とモデル化します。<span class="inline-math" data-tex="\Lambda">\Lambda</span> は因子の各科目への負荷、<span class="inline-math" data-tex="u">u</span> は科目固有のずれ。主成分は得点から<strong>計算して作る量</strong>、因子は得点を<strong>生成すると仮定した量</strong>です。</p>
+<h3>既知の群を判別するか、群を見つけるか</h3>
+<p>ラベルがあるなら、線形判別分析やサポートベクターマシン（SVM）で境界を作れます。例として、1変数の群Aに0・1・8、群Bに9・10・11があるとします。</p>
+<ul>
+  <li><strong>線形判別分析：</strong>群平均は <span class="inline-math" data-tex="(0+1+8)/3=3">(0+1+8)/3=3</span> と <span class="inline-math" data-tex="(9+10+11)/3=10">(9+10+11)/3=10</span>。正規分布で分散が共通、各群の事前確率と誤判別の損失も等しいなら、二つの中心から等距離の <span class="inline-math" data-tex="(3+10)/2=6.5">(3+10)/2=6.5</span> が境界です。</li>
+  <li><strong>ハードマージンSVM：</strong>分離できるときは、境界に最も近い群Aの8と群Bの9を使います。両点からの距離を等しくする境界は <span class="inline-math" data-tex="(8+9)/2=8.5">(8+9)/2=8.5</span>。誤分類を許すソフトマージンもあります。</li>
+</ul>
+<p>線形判別では、等事前確率かつ同じ分散の正規密度を比べるので、指数の中の距離の二乗だけを等しくすれば境界が求まります。</p>
+<div class="equation" data-tex="\begin{aligned}
+(x-3)^2&amp;=(x-10)^2,\\
+-6x+9&amp;=-20x+100,\\
+14x&amp;=91,\quad x=6.5.
+\end{aligned}">\begin{aligned}
+(x-3)^2&amp;=(x-10)^2,\\
+-6x+9&amp;=-20x+100,\\
+14x&amp;=91,\quad x=6.5.
+\end{aligned}</div>
+<p>2行目で両辺の <span class="inline-math" data-tex="x^2">x^2</span> を消しました。SVMでは <span class="inline-math" data-tex="8\le x\le9">8\le x\le9</span> の間で左の余裕 <span class="inline-math" data-tex="x-8">x-8</span> と右の余裕 <span class="inline-math" data-tex="9-x">9-x</span> の小さい方を広げます。和が1なので小さい方は0.5以下、両方が0.5になる <span class="inline-math" data-tex="x=8.5">x=8.5</span> で上限に届きます。</p>
+<figure class="snapshot" id="classification-two-boundaries">
+  <strong>同じ6点なのに、境界が違うのはなぜ？</strong>
+  <svg viewBox="0 0 320 131" role="img" aria-label="同じ1次元のデータで、線形判別の境界6.5は群Aの8を右側に置く。SVMの境界8.5は群Aの8と群Bの9の間にある。丸が群A、四角が群B。">
+    <path d="M30 75H299" stroke="var(--muted)" fill="none"/>
+    <path d="M181 30V94 M181 30L170 21" stroke="var(--gold)" stroke-width="2.1" fill="none" stroke-dasharray="6 3"/>
+    <path d="M225 48V94 M225 48L235 39" stroke="var(--blue)" stroke-width="2.1" fill="none" stroke-dasharray="2 3"/>
+    <g fill="var(--paper)" stroke="var(--green)" stroke-width="2.4"><circle cx="38" cy="75" r="4.5"/><circle cx="60" cy="75" r="4.5"/><circle cx="214" cy="75" r="4.5"/></g>
+    <g fill="var(--green)"><rect x="232" y="71" width="8" height="8"/><rect x="254" y="71" width="8" height="8"/><rect x="276" y="71" width="8" height="8"/></g>
+    <g text-anchor="middle">
+      <text x="38" y="101">0</text><text x="60" y="101">1</text><text x="211" y="111">8</text><text x="237" y="101">9</text><text x="258" y="101">10</text><text x="282" y="101">11</text>
+      <text x="130" y="127">説明変数の値</text>
+    </g>
+    <text x="166" y="19" text-anchor="end">線形判別 6.5</text><text x="237" y="37">SVM 8.5</text>
+  </svg>
+  <figcaption>○は群A、■は群B。長い破線の線形判別は<strong>群平均3と10</strong>を、点線のSVMは<strong>境界に最も近い8と9</strong>を使います。線形判別は群Aの8を群B側に置きますが、ここでの判別ルールは全訓練点を分け切ることを目的としていません。</figcaption>
+</figure>
+<p>群ラベルがないならクラスター分析です。<span class="inline-math" data-tex="k">k</span>-meansの <span class="inline-math" data-tex="k">k</span> は先に決める群の数。各点を今の中心のうち最も近いものに割り当て、各群の平均に中心を置き直して、群内の距離の二乗和を減らします。変数ごとに単位が違うなら、距離に何をどの程度効かせたいか考えて標準化を選びます。</p>
+<details class="review"><summary>確認：群Aの0だけを−3へ動かす。どちらの境界が変わる？</summary><p>群Aの平均は <span class="inline-math" data-tex="(-3+1+8)/3=2">(-3+1+8)/3=2</span> になり、同じ線形判別モデルなら境界は <span class="inline-math" data-tex="(2+10)/2=6">(2+10)/2=6</span>。SVMの最近接点8・9は動いていないので、その境界は8.5のままです。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="多変量解析：多数の変数を要約し、データを分類するの動画">
         <source src="media/multivariate-projection.mp4" type="video/mp4">
+        <track kind="captions" src="media/multivariate-projection.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/multivariate-projection.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>正の相関がある二変量なら、同じ向きに増える方向が長く広がります。この例では、その方向に全分散の七十五パーセントがあります。</li><li>線形判別分析は群の中心と共分散を使います。サポートベクターマシンでは、境界の近くにある点が境界を決めます。</li><li>クラスタリングでは正解の群はありません。センチメートルをメートルに変えただけで結果が変わらないよう、距離の尺度を吟味します。</li></ol></details>
+      <p class="film-file"><a href="media/multivariate-projection.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの量が一緒に増えやすいと、点の集まりは右上がりに長くなります。その方向に点を落とすと、この例では、全体のばらつきの七十五パーセントが残ります。</li><li>群のラベルがあるなら、何を使って区切るかを選べます。線形判別分析は各群の中心と共分散を使い、サポートベクターマシンは、境界に近い点との余裕を使います。</li><li>ラベルのない点をまとめるときは、何を近いとするかが結果を決めます。たとえば長さの単位を変えただけで群が変わるなら、距離や標準化のしかたを見直します。</li></ol></details>
     </details>
 </section>
 
 <section id="response-models" data-topic="response-models"><h2>5.6　一般化線形モデルと非線形回帰</h2><p class="topic-keywords">ロジスティック回帰、プロビット分析、一般化線形モデル、非線形回帰モデル</p>
-<p>0か1の応答 <span class="inline-math" data-tex="Y">Y</span> の平均は成功確率 <span class="inline-math" data-tex="p">p</span>。一般化線形モデル（GLM）は分布とリンクを選び、<span class="inline-math" data-tex="g(p)=\eta=x^\top\beta">g(p)=\eta=x^\top\beta</span> と置く。ロジスティック回帰なら <span class="inline-math" data-tex="g(p)=\log(p/(1-p))">g(p)=\log(p/(1-p))</span>。説明変数が1増えると <span class="inline-math" data-tex="\eta">\eta</span> が係数 <span class="inline-math" data-tex="\beta_j">\beta_j</span> 増え、オッズは <span class="inline-math" data-tex="e^{\beta_j}">e^{\beta_j}</span> 倍。例えば <span class="inline-math" data-tex="\eta">\eta</span> が <span class="inline-math" data-tex="0">0</span> から <span class="inline-math" data-tex="\log 2">\log 2</span> になれば、オッズは1から2へ、確率は <span class="inline-math" data-tex="1/(1+1)=1/2">1/(1+1)=1/2</span> から <span class="inline-math" data-tex="2/(1+2)=2/3">2/(1+2)=2/3</span> へ動く。</p>
-<p>プロビットでは標準正規の分布関数 <span class="inline-math" data-tex="\Phi">\Phi</span> を使い <span class="inline-math" data-tex="p=\Phi(\eta)">p=\Phi(\eta)</span>。潜在変数 <span class="inline-math" data-tex="\eta+Z">\eta+Z</span>（<span class="inline-math" data-tex="Z\sim N(0,1)">Z\sim N(0,1)</span>）が0を超える確率として <span class="inline-math" data-tex="P(Z&gt;-\eta)=\Phi(\eta)">P(Z&gt;-\eta)=\Phi(\eta)</span> と理解できる。回数データには <span class="inline-math" data-tex="Y\sim\operatorname{Pois}(\mu)">Y\sim\operatorname{Pois}(\mu)</span> と対数リンク <span class="inline-math" data-tex="\log \mu=x^\top\beta">\log \mu=x^\top\beta</span> などを使い、平均を正に保つ。</p>
-<p>GLMはリンク後の平均が係数の線形結合。これに対し、正規誤差の非線形回帰の例 <span class="inline-math" data-tex="Y=a(1-e^{-bx})+\varepsilon">Y=a(1-e^{-bx})+\varepsilon</span> では、係数 <span class="inline-math" data-tex="b">b</span> が指数の中に入る。<span class="inline-math" data-tex="x=0">x=0</span> の平均は0、<span class="inline-math" data-tex="x\to\infty">x\to\infty</span> の平均は <span class="inline-math" data-tex="a">a</span>（<span class="inline-math" data-tex="b&gt;0">b&gt;0</span>）。この曲線を当てはめたいなら、二値のモデルとは別の問題として扱う。</p>
+<p>結果が合格・不合格の二値なら、直線をそのまま予測確率にすると0未満や1超が出ます。<strong>直線で表す対象を、確率から確率の変換値へ替える</strong>のが考え方です。</p>
+<h3>二値応答：ロジットとプロビット</h3>
+<p>応答 <span class="inline-math" data-tex="Y">Y</span> を合格なら1、不合格なら0とします。説明変数の列ベクトル（切片の1を含む）を <span class="inline-math" data-tex="x">x</span>、係数を <span class="inline-math" data-tex="\beta">\beta</span> とすると、条件付き平均は合格確率 <span class="inline-math" data-tex="p=P(Y=1\mid x)">p=P(Y=1\mid x)</span>。一般化線形モデル（GLM）では、応答の分布、線形予測子 <span class="inline-math" data-tex="\eta=x^\top\beta">\eta=x^\top\beta</span>、平均を予測子と結ぶリンク関数 <span class="inline-math" data-tex="g">g</span> を決めます。</p>
+<div class="equation" data-tex="g(p)=\eta,\qquad p=g^{-1}(\eta).">g(p)=\eta,\qquad p=g^{-1}(\eta).</div>
+<p>ロジスティック回帰では、合格と不合格の確率の比 <span class="inline-math" data-tex="o=p/(1-p)">o=p/(1-p)</span>（オッズ）の対数が <span class="inline-math" data-tex="\eta">\eta</span> です。指数を取ると <span class="inline-math" data-tex="o=e^\eta">o=e^\eta</span>。<span class="inline-math" data-tex="o(1-p)=p">o(1-p)=p</span> を整理すると <span class="inline-math" data-tex="p=o/(1+o)">p=o/(1+o)</span> で、確率に戻せます。</p>
+<div class="equation" data-tex="\begin{aligned}
+p(\eta=0)&amp;=\frac{e^0}{1+e^0}=\tfrac12,\\
+p(\eta=\log2)&amp;=\frac{e^{\log2}}{1+e^{\log2}}=\tfrac23.
+\end{aligned}">\begin{aligned}
+p(\eta=0)&amp;=\frac{e^0}{1+e^0}=\tfrac12,\\
+p(\eta=\log2)&amp;=\frac{e^{\log2}}{1+e^{\log2}}=\tfrac23.
+\end{aligned}</div>
+<p>ほかの説明変数を固定して第 <span class="inline-math" data-tex="j">j</span> 成分を1増やすと、係数 <span class="inline-math" data-tex="\beta_j">\beta_j</span> だけ <span class="inline-math" data-tex="\eta">\eta</span> が増え、オッズは <span class="inline-math" data-tex="e^{\eta+\beta_j}/e^\eta=e^{\beta_j}">e^{\eta+\beta_j}/e^\eta=e^{\beta_j}</span> 倍。上の例ではオッズは1から2ですが、確率が2倍になったわけではありません。</p>
+<p>プロビット回帰では、標準正規分布の累積分布関数を <span class="inline-math" data-tex="\Phi">\Phi</span> として <span class="inline-math" data-tex="p=\Phi(\eta)">p=\Phi(\eta)</span>。標準正規変数 <span class="inline-math" data-tex="Z">Z</span> を使えば、潜在的な得点 <span class="inline-math" data-tex="\eta+Z">\eta+Z</span> が0を超える確率です。</p>
+<div class="equation" data-tex="\begin{aligned}P(\eta+Z&gt;0)&amp;=P(Z&gt;-\eta)\\&amp;=1-\Phi(-\eta)\\&amp;=\Phi(\eta).\end{aligned}">\begin{aligned}P(\eta+Z&gt;0)&amp;=P(Z&gt;-\eta)\\&amp;=1-\Phi(-\eta)\\&amp;=\Phi(\eta).\end{aligned}</div>
+<p>最後の等号は標準正規分布の0まわりの対称性です。ロジットもプロビットも <span class="inline-math" data-tex="\eta=0">\eta=0</span> で確率は1/2ですが、同じ <span class="inline-math" data-tex="\eta">\eta</span> に対して一般に同じ確率ではありません。</p>
+<h3>回数の回帰と非線形回帰</h3>
+<p>件数 <span class="inline-math" data-tex="Y">Y</span> にポアソン分布を使うなら、条件付き平均 <span class="inline-math" data-tex="\mu=E[Y\mid x]">\mu=E[Y\mid x]</span> の対数を <span class="inline-math" data-tex="\log\mu=x^\top\beta">\log\mu=x^\top\beta</span> とすれば <span class="inline-math" data-tex="\mu=e^{x^\top\beta}&gt;0">\mu=e^{x^\top\beta}&gt;0</span> です。観測時間が人ごとに違うなら、件数の平均と単位時間あたりの率を区別します。</p>
+<p>GLMはリンク後の平均について係数が線形に入るモデルです。別の例として、時間 <span class="inline-math" data-tex="t\ge0">t\ge0</span> に対する学習の改善量を <span class="inline-math" data-tex="Y=a(1-e^{-bt})+\varepsilon">Y=a(1-e^{-bt})+\varepsilon</span> とします。<span class="inline-math" data-tex="a">a</span> は到達する平均改善幅、<span class="inline-math" data-tex="b&gt;0">b&gt;0</span> は到達の速さ、<span class="inline-math" data-tex="\varepsilon">\varepsilon</span> は条件付き平均0の誤差です。<span class="inline-math" data-tex="t=0">t=0</span> では <span class="inline-math" data-tex="a(1-e^0)=0">a(1-e^0)=0</span>、時間を十分長くすると <span class="inline-math" data-tex="e^{-bt}\to0">e^{-bt}\to0</span> なので平均は <span class="inline-math" data-tex="a">a</span> に近づきます。ここでは未知係数 <span class="inline-math" data-tex="b">b</span> が指数の中に入る形を平均に直接当てはめています。</p>
+<p>例えば平均改善量が到達幅の半分になる時間を求めます。<span class="inline-math" data-tex="a&gt;0">a&gt;0</span> の下で平均式を <span class="inline-math" data-tex="a/2">a/2</span> に等しくし、<span class="inline-math" data-tex="a">a</span> で割ってから指数の項を移します。</p>
+<div class="equation" data-tex="\begin{aligned}
+a(1-e^{-bt})&amp;=a/2,\\
+e^{-bt}&amp;=1/2,\\
+-bt&amp;=-\log 2,\quad t=\frac{\log 2}{b}.
+\end{aligned}">\begin{aligned}
+a(1-e^{-bt})&amp;=a/2,\\
+e^{-bt}&amp;=1/2,\\
+-bt&amp;=-\log 2,\quad t=\frac{\log 2}{b}.
+\end{aligned}</div>
+<p>左辺と右辺の対数を取って最後に <span class="inline-math" data-tex="b&gt;0">b&gt;0</span> で割りました。<span class="inline-math" data-tex="b=0.2\ \mathrm{h}^{-1}">b=0.2\ \mathrm{h}^{-1}</span> なら <span class="inline-math" data-tex="(0.693\ldots)/0.2\approx3.47">(0.693\ldots)/0.2\approx3.47</span> 時間です。</p>
+<details class="review"><summary>確認：出発点が確率1/5なら、オッズ2倍で確率はいくつ？</summary><p>元のオッズは <span class="inline-math" data-tex="(1/5)/(4/5)=1/4">(1/5)/(4/5)=1/4</span>。2倍した <span class="inline-math" data-tex="1/2">1/2</span> を確率に戻すと <span class="inline-math" data-tex="(1/2)/(1+1/2)=1/3">(1/2)/(1+1/2)=1/3</span> です。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="確率や件数を予測する回帰モデルの動画">
         <source src="media/response-models.mp4" type="video/mp4">
+        <track kind="captions" src="media/response-models.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/response-models.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>普通の直線をそのまま確率にすると、ゼロ未満や一より大きい値が出ることがあります。リンク関数で範囲を守ります。</li><li>ロジスティック回帰の係数は、確率ではなく、オッズの対数を何だけ動かすかです。オッズ二倍を確率二倍と読まないようにしましょう。</li><li>プロビットは正規曲線の面積で成功確率を作ります。回数ならポアソン分布と対数リンクのように、応答に合わせて分布とリンクを選びます。</li></ol></details>
+      <p class="film-file"><a href="media/response-models.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>成功を一、失敗をゼロとすると、平均は成功確率です。確率にそのまま直線を当てると、ゼロより下や、一より上に出ることがあります。そこで別の目盛りに変換してから、直線を使います。</li><li>確率が二分の一なら、オッズは一です。オッズだけを二倍にすると、成功対失敗が二対一になるので、確率は三分の二。確率そのものが二倍になるわけではありません。</li><li>プロビットは、正規分布の面積を使って成功確率を表します。件数を扱うときは、ポアソン分布と対数リンクなど、データの取り得る範囲に合った組み合わせを選びます。</li></ol></details>
     </details>
 </section>
 
 <section id="stochastic-processes" data-topic="stochastic-processes"><h2>5.7　確率過程</h2><p class="topic-keywords">確率過程、マルコフ連鎖、ランダムウォーク、ポアソン過程、ブラウン運動</p>
-<p>マルコフ連鎖では、現在の状態が分かれば次の状態の条件付き分布にそれ以前の履歴は不要。状態0から1へ行く確率0.2、状態1から1にとどまる確率0.7なら、0から2歩で1になるには、途中状態0か1を通る。遷移確率は <span class="inline-math" data-tex="0.8(0.2)+0.2(0.7)=0.30">0.8(0.2)+0.2(0.7)=0.30</span>。これは遷移行列 <span class="inline-math" data-tex="P">P</span> の <span class="inline-math" data-tex="P^2_{01}">P^2_{01}</span> の計算。</p>
-<p>対称ランダムウォーク <span class="inline-math" data-tex="S_n=\sum_{j=1}^n X_j">S_n=\sum_{j=1}^n X_j</span> は独立な <span class="inline-math" data-tex="\pm1">\pm1</span> の歩幅を足すので、<span class="inline-math" data-tex="E(S_n)=n\cdot0=0">E(S_n)=n\cdot0=0</span>、<span class="inline-math" data-tex="\operatorname{Var}(S_n)=n\cdot1=n">\operatorname{Var}(S_n)=n\cdot1=n</span>。ブラウン運動 <span class="inline-math" data-tex="B_t">B_t</span> は連続経路を持ち、増分 <span class="inline-math" data-tex="B_{s+t}-B_s\sim N(0,t)">B_{s+t}-B_s\sim N(0,t)</span> は互いに重ならない時間区間で独立。時間刻みを細かくしつつ歩幅を対応する平方根で縮めたランダムウォークが、標準例の直感を与える。</p>
-<p>ポアソン過程 <span class="inline-math" data-tex="N_t">N_t</span> は時間長 <span class="inline-math" data-tex="t">t</span> に起きたイベント数を数え、率 <span class="inline-math" data-tex="\lambda">\lambda</span> のとき <span class="inline-math" data-tex="N_t\sim\operatorname{Pois}(\lambda t)">N_t\sim\operatorname{Pois}(\lambda t)</span> で独立増分を持つ。1時間の平均が2件なら半時間の期待件数は1件。半時間に1件もない確率は <span class="inline-math" data-tex="e^{-1}">e^{-1}</span> で、次のイベントまで半時間を超えて待つ確率と等しい。</p>
+<p>次の状態やイベントの時刻を知りたいときは、<strong>何が時間とともに変わるか</strong>から確率過程を選びます。状態の移り変わり、位置の変化、イベントの累積件数を区別します。</p>
+<h3>マルコフ連鎖：2歩先を途中の状態で分ける</h3>
+<p>マルコフ性とは、現在の状態が分かれば、次の状態の条件付き分布にそれ以前の履歴は不要ということです。状態が0と1で、時間によらない1歩の遷移確率を <span class="inline-math" data-tex="P_{ij}">P_{ij}</span>（今 <span class="inline-math" data-tex="i">i</span>、次 <span class="inline-math" data-tex="j">j</span>）とします。<span class="inline-math" data-tex="P_{01}=0.2">P_{01}=0.2</span>、<span class="inline-math" data-tex="P_{11}=0.7">P_{11}=0.7</span> なら <span class="inline-math" data-tex="P_{00}=1-0.2=0.8">P_{00}=1-0.2=0.8</span>。初めに0にいるとき、2歩後に1であるには、途中で0にいる経路と1にいる経路のどちらかを通ります。</p>
+<p>各時点の状態を <span class="inline-math" data-tex="X_0,X_1,X_2">X_0,X_1,X_2</span> とします。途中で0にいる経路の確率は <span class="inline-math" data-tex="P(X_1=0\mid X_0=0)">P(X_1=0\mid X_0=0)</span> に <span class="inline-math" data-tex="P(X_2=1\mid X_1=0,X_0=0)">P(X_2=1\mid X_1=0,X_0=0)</span> を掛けたもの。マルコフ性で後者から <span class="inline-math" data-tex="X_0=0">X_0=0</span> を外せるので <span class="inline-math" data-tex="P_{00}P_{01}">P_{00}P_{01}</span> です。途中で1の場合も同様に求まります。</p>
+<div class="equation" data-tex="\begin{aligned}
+(P^2)_{01}&amp;=P_{00}P_{01}+P_{01}P_{11}\\
+&amp;=0.8\cdot0.2+0.2\cdot0.7\\
+&amp;=0.16+0.14=0.30.
+\end{aligned}">\begin{aligned}
+(P^2)_{01}&amp;=P_{00}P_{01}+P_{01}P_{11}\\
+&amp;=0.8\cdot0.2+0.2\cdot0.7\\
+&amp;=0.16+0.14=0.30.
+\end{aligned}</div>
+<p>同じ経路内では条件付き確率を掛け、互いに排反な経路の間では足します。<span class="inline-math" data-tex="P^2">P^2</span> は各成分を二乗するのではなく、遷移行列 <span class="inline-math" data-tex="P">P</span> を2回掛けたものです。</p>
+<h3>ランダムウォーク・ブラウン運動・ポアソン過程</h3>
+<p>離散時刻の対称ランダムウォークでは、第 <span class="inline-math" data-tex="i">i</span> 歩の移動量 <span class="inline-math" data-tex="U_i">U_i</span> が互いに独立で、<span class="inline-math" data-tex="+1,-1">+1,-1</span> が等確率です。<span class="inline-math" data-tex="E[U_i]=(+1-1)/2=0">E[U_i]=(+1-1)/2=0</span>、分散は <span class="inline-math" data-tex="E[U_i^2]-0^2=1">E[U_i^2]-0^2=1</span>。位置 <span class="inline-math" data-tex="S_n=\sum_{i=1}^n U_i">S_n=\sum_{i=1}^n U_i</span> は平均0、分散は独立性により <span class="inline-math" data-tex="n\cdot1=n">n\cdot1=n</span> です。</p>
+<p>標準ブラウン運動 <span class="inline-math" data-tex="B_t">B_t</span> は連続時刻で連続な経路を持ちます。長さ <span class="inline-math" data-tex="h&gt;0">h&gt;0</span> の増分は <span class="inline-math" data-tex="B_{t+h}-B_t\sim N(0,h)">B_{t+h}-B_t\sim N(0,h)</span> で、重ならない区間の増分は独立です。刻み <span class="inline-math" data-tex="h">h</span> のランダムウォークで、時刻 <span class="inline-math" data-tex="t">t</span> が刻みの整数倍であるとして歩幅を <span class="inline-math" data-tex="\sqrt h">\sqrt h</span> にすると、<span class="inline-math" data-tex="t/h">t/h</span> 歩分の分散は <span class="inline-math" data-tex="(t/h)\cdot h=t">(t/h)\cdot h=t</span> となり、分散が時間に比例する理由が見えます。</p>
+<p>ポアソン過程 <span class="inline-math" data-tex="N_t">N_t</span> は時刻0から <span class="inline-math" data-tex="t">t</span> までのイベント数。率 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> が一定なら <span class="inline-math" data-tex="N_t\sim\operatorname{Pois}(\lambda t)">N_t\sim\operatorname{Pois}(\lambda t)</span> で、重ならない区間に起きた件数は独立です。最初のイベントまでの待ち時間を <span class="inline-math" data-tex="W">W</span> とすると、「<span class="inline-math" data-tex="t">t</span> までゼロ件」と「<span class="inline-math" data-tex="t">t</span> を超えて待つ」は同じ事象です。</p>
+<div class="equation" data-tex="\begin{aligned}
+P(W&gt;t)&amp;=P(N_t=0)\\
+&amp;=e^{-\lambda t}(\lambda t)^0/0!\\
+&amp;=e^{-\lambda t}.
+\end{aligned}">\begin{aligned}
+P(W&gt;t)&amp;=P(N_t=0)\\
+&amp;=e^{-\lambda t}(\lambda t)^0/0!\\
+&amp;=e^{-\lambda t}.
+\end{aligned}</div>
+<p>毎時2件なら、30分は0.5時間なので <span class="inline-math" data-tex="P(W&gt;0.5)=e^{-2\cdot0.5}=e^{-1}\approx0.368">P(W&gt;0.5)=e^{-2\cdot0.5}=e^{-1}\approx0.368</span>。これは率2の指数分布の生存確率です。</p>
+<details class="review"><summary>確認：ブラウン運動で分散が大きいのは、時刻5の値と、時刻2から5の増分のどちら？</summary><p>時刻5の値は0から5までなので分散5、増分の分散は <span class="inline-math" data-tex="5-2=3">5-2=3</span>。区間の長さを使います。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="確率過程：時間とともに変わる状態や件数を扱うの動画">
         <source src="media/stochastic-processes.mp4" type="video/mp4">
+        <track kind="captions" src="media/stochastic-processes.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/stochastic-processes.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>マルコフ連鎖では、次にどこへ行くかは現在の場所で決まります。二歩先を求めるには、一歩目の行き先ごとに確率の積を足します。</li><li>一歩ずつ独立なプラス一、マイナス一を足します。平均はゼロのままですが、広がりは増えます。ブラウン運動でも分散は時間に比例します。</li><li>ポアソン過程では、件数ゼロと次のイベントがまだ来ていないことが同じ出来事です。その関係から指数分布の待ち時間を導けます。</li></ol></details>
+      <p class="film-file"><a href="media/stochastic-processes.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>マルコフ連鎖で二歩先を考えます。一歩目に状態ゼロを通る場合と、状態一を通る場合を分けます。それぞれの経路では二つの確率を掛け、経路同士は足し合わせます。</li><li>ランダムウォークでは、一歩ずつ独立に、プラス一かマイナス一を足します。平均はゼロのままですが、独立な一歩の分散を足すので、歩数と同じだけ分散が増えます。</li><li>半時間に一件も起きないとき、最初の出来事までの待ち時間は半時間を超えます。件数の確率を待ち時間の確率に読み替えると、指数分布が出てきます。</li></ol></details>
     </details>
 </section>
 
 <section id="time-series" data-topic="time-series"><h2>5.8　時系列解析と状態空間モデル</h2><p class="topic-keywords">AR、MA、差分、ARIMAモデル、状態空間モデル</p>
-<p>時系列 <span class="inline-math" data-tex="y_t">y_t</span> は観測順を捨てない。AR(1) は <span class="inline-math" data-tex="y_t=\phi y_{t-1}+\varepsilon_t">y_t=\phi y_{t-1}+\varepsilon_t</span> と過去の値を使い、MA(1) は <span class="inline-math" data-tex="y_t=\varepsilon_t+\theta\varepsilon_{t-1}">y_t=\varepsilon_t+\theta\varepsilon_{t-1}</span> と過去のショックを使う（<span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> は平均0の独立な誤差）。例えば <span class="inline-math" data-tex="\phi=0.6">\phi=0.6</span>、現在値5なら1期先の条件付き予測は <span class="inline-math" data-tex="0.6(5)=3">0.6(5)=3</span>、2期先はさらに <span class="inline-math" data-tex="0.6(3)=1.8">0.6(3)=1.8</span>。</p>
-<p>ARIMAの <span class="inline-math" data-tex="d">d</span> は差分の回数、<span class="inline-math" data-tex="p,q">p,q</span> は差分後のAR・MAの次数。ARIMA(0,1,0) なら <span class="inline-math" data-tex="\Delta y_t=y_t-y_{t-1}=\varepsilon_t">\Delta y_t=y_t-y_{t-1}=\varepsilon_t</span> なので <span class="inline-math" data-tex="y_t=y_{t-1}+\varepsilon_t">y_t=y_{t-1}+\varepsilon_t</span>。このモデルでは現在が5なら任意の予測時点の条件付き平均は5、<span class="inline-math" data-tex="h">h</span> 期先の誤差分散は <span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> の分散を <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> として <span class="inline-math" data-tex="h\sigma^2">h\sigma^2</span>。差分の役割は水準の変動を直接モデル化せず変化に移ること。</p>
-<p>状態空間モデルでは、直接観測できない状態 <span class="inline-math" data-tex="x_t">x_t</span> の更新式と測定式を分ける。局所水準モデルなら <span class="inline-math" data-tex="x_t=x_{t-1}+w_t,\ y_t=x_t+v_t">x_t=x_{t-1}+w_t,\ y_t=x_t+v_t</span>。線形ガウスならカルマンフィルタで、予測した状態平均 <span class="inline-math" data-tex="m">m</span>、予測分散 <span class="inline-math" data-tex="P">P</span>、独立な観測誤差分散 <span class="inline-math" data-tex="R">R</span> から観測 <span class="inline-math" data-tex="y">y</span> を使い <span class="inline-math" data-tex="m+P/(P+R)(y-m)">m+P/(P+R)(y-m)</span> と更新する。<span class="inline-math" data-tex="m=5,P=1,R=3,y=9">m=5,P=1,R=3,y=9</span> なら <span class="inline-math" data-tex="5+(1/4)(4)=6">5+(1/4)(4)=6</span>。</p>
+<p>今日の値が高いとき、明日も高いでしょうか。それとも今日の偶然が薄れるでしょうか。<strong>過去の観測値</strong>を引き継ぐモデルと、<strong>過去のショック</strong>を引き継ぐモデルを分けます。</p>
+<h3>自己回帰（AR）・移動平均（MA）・差分</h3>
+<p>時点 <span class="inline-math" data-tex="t">t</span> の値を <span class="inline-math" data-tex="y_t">y_t</span>、ショックを独立な平均0・分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> の <span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> とします。係数 <span class="inline-math" data-tex="\phi">\phi</span> と <span class="inline-math" data-tex="\theta">\theta</span> をそれぞれ使う、切片なしの例です。</p>
+<div class="equation" data-tex="\begin{aligned}
+\mathrm{AR}(1):\quad y_t&amp;=\phi y_{t-1}+\varepsilon_t,\\
+\mathrm{MA}(1):\quad y_t&amp;=\varepsilon_t+\theta\varepsilon_{t-1}.
+\end{aligned}">\begin{aligned}
+\mathrm{AR}(1):\quad y_t&amp;=\phi y_{t-1}+\varepsilon_t,\\
+\mathrm{MA}(1):\quad y_t&amp;=\varepsilon_t+\theta\varepsilon_{t-1}.
+\end{aligned}</div>
+<p>ARでは昨日の値の中にも、それより前の影響があります。MAでは昨日の<strong>ショック</strong>が入るのであって、昨日の観測値を平均する方法ではありません。ARの係数が <span class="inline-math" data-tex="\phi=0.6">\phi=0.6</span>、現在の値が <span class="inline-math" data-tex="y_t=5">y_t=5</span> なら、将来のショックの平均は0なので、1期先の予測は <span class="inline-math" data-tex="0.6\cdot5=3">0.6\cdot5=3</span>、2期先の予測は <span class="inline-math" data-tex="0.6\cdot3=1.8">0.6\cdot3=1.8</span> です。</p>
+<p>時点 <span class="inline-math" data-tex="t">t</span> までの観測を固定し、2期後の式に1期後を代入します。</p>
+<div class="equation" data-tex="\begin{aligned}
+y_{t+2}
+ &amp;=\phi(\phi y_t+\varepsilon_{t+1})+\varepsilon_{t+2}\\
+ &amp;=\phi^2y_t+\phi\varepsilon_{t+1}+\varepsilon_{t+2}.
+\end{aligned}">\begin{aligned}
+y_{t+2}
+ &amp;=\phi(\phi y_t+\varepsilon_{t+1})+\varepsilon_{t+2}\\
+ &amp;=\phi^2y_t+\phi\varepsilon_{t+1}+\varepsilon_{t+2}.
+\end{aligned}</div>
+<p>将来のショックは固定した過去と独立で平均0。条件付き平均を取ると後ろの2項が消え、<span class="inline-math" data-tex="\phi^2y_t=(0.6)^2(5)=1.8">\phi^2y_t=(0.6)^2(5)=1.8</span> が残ります。<strong>実際の値ではショックは消えず、予測の中心を求めたときだけ</strong>0になります。</p>
+<p>ARIMA<span class="inline-math" data-tex=" (p,d,q) "> (p,d,q) </span>の <span class="inline-math" data-tex="d">d</span> は差分の回数、<span class="inline-math" data-tex="p,q">p,q</span> は差分した系列で使うARとMAの次数。ARIMA(0,1,0) では1階差分がショックそのもので、元に戻すとランダムウォークになります。</p>
+<div class="equation" data-tex="\begin{aligned}
+\Delta y_t&amp;=y_t-y_{t-1}=\varepsilon_t,\\
+y_t&amp;=y_{t-1}+\varepsilon_t.
+\end{aligned}">\begin{aligned}
+\Delta y_t&amp;=y_t-y_{t-1}=\varepsilon_t,\\
+y_t&amp;=y_{t-1}+\varepsilon_t.
+\end{aligned}</div>
+<p>この場合、<span class="inline-math" data-tex="h">h</span> 期先の値は今の値に未来のショック <span class="inline-math" data-tex="\varepsilon_{t+1}+\cdots+\varepsilon_{t+h}">\varepsilon_{t+1}+\cdots+\varepsilon_{t+h}</span> を足したものです。現在が5なら予測の中心は5のまま。ショックの独立性により、予測誤差の分散は <span class="inline-math" data-tex="h\sigma^2">h\sigma^2</span> です。予測の中心が動かないことと、不確実さが増えないことは別です。</p>
+<h3>状態空間モデルと観測後の更新</h3>
+<p>ある時点の本当の水準 <span class="inline-math" data-tex="x_t">x_t</span> が直接見えず、雑音付きの値 <span class="inline-math" data-tex="y_t">y_t</span> だけが見えるとします。<span class="inline-math" data-tex="w_t">w_t</span> は水準の変化を表す雑音、<span class="inline-math" data-tex="v_t">v_t</span> は測定の雑音です。</p>
+<div class="equation" data-tex="\begin{aligned}
+x_t&amp;=x_{t-1}+w_t &amp;&amp; \text{状態の変化},\\
+y_t&amp;=x_t+v_t &amp;&amp; \text{観測}.
+\end{aligned}">\begin{aligned}
+x_t&amp;=x_{t-1}+w_t &amp;&amp; \text{状態の変化},\\
+y_t&amp;=x_t+v_t &amp;&amp; \text{観測}.
+\end{aligned}</div>
+<p>線形ガウスのモデルで、観測前の状態の平均を <span class="inline-math" data-tex="m">m</span>、予測誤差分散を <span class="inline-math" data-tex="P">P</span>、独立な測定雑音の分散を <span class="inline-math" data-tex="R">R</span> とします。観測値を <span class="inline-math" data-tex="y">y</span> とすると、カルマンフィルタは予測と観測の差 <span class="inline-math" data-tex="y-m">y-m</span> にゲイン <span class="inline-math" data-tex="K=P/(P+R)">K=P/(P+R)</span> を掛けます。更新後の平均を <span class="inline-math" data-tex="m_{\mathrm{new}}">m_{\mathrm{new}}</span> と書きます。<span class="inline-math" data-tex="m=5,P=1,R=3,y=9">m=5,P=1,R=3,y=9</span> なら、</p>
+<div class="equation" data-tex="\begin{aligned}
+m_{\mathrm{new}}&amp;=m+K(y-m)\\
+&amp;=5+\frac{1}{1+3}(9-5)=6.
+\end{aligned}">\begin{aligned}
+m_{\mathrm{new}}&amp;=m+K(y-m)\\
+&amp;=5+\frac{1}{1+3}(9-5)=6.
+\end{aligned}</div>
+<p>測定の分散が予測の分散より大きいので、観測値の9まで動かず、予測からの差4のうち1だけ取り込みます。</p>
+<p>更新式を <span class="inline-math" data-tex="m_{\mathrm{new}}=(1-K)m+Ky">m_{\mathrm{new}}=(1-K)m+Ky</span> と展開すれば、予測への重みは <span class="inline-math" data-tex="1-K=R/(P+R)">1-K=R/(P+R)</span>、観測への重みは <span class="inline-math" data-tex="K=P/(P+R)">K=P/(P+R)</span>。両方の分散が正なら重みの和は1で、例では <span class="inline-math" data-tex="(3/4)5+(1/4)9=6">(3/4)5+(1/4)9=6</span> です。<a href="../../pre-1/multivariate/#kalman-gain-calculation">重みを誤差分散から求める導出</a></p>
+<details class="review"><summary>確認：測定誤差の分散だけが3から1に下がったら？</summary><p>観測に掛ける重みは <span class="inline-math" data-tex="1/(1+1)=1/2">1/(1+1)=1/2</span> になり、更新後は <span class="inline-math" data-tex="5+(1/2)(9-5)=7">5+(1/2)(9-5)=7</span>。より精密な観測を強く反映します。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="時系列解析：過去の観測値や観測できない状態を扱うの動画">
         <source src="media/time-series.mp4" type="video/mp4">
+        <track kind="captions" src="media/time-series.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>自己回帰では過去の値を使います。移動平均モデルでは、観測値ではなく過去の誤差が次にも残ります。</li><li>昨日と今日の差が独立なショックなら、元の水準はランダムウォークです。予測の中心は動きませんが、先になるほど誤差は大きくなります。</li><li>予測した見えない状態と、雑音のある測定を分けます。測定誤差が大きいこの例では、九をそのまま採用せず、予測を六まで動かします。</li></ol></details>
+      <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>次の観測を予測するとき、自己回帰は過去に観測した値を使います。移動平均モデルが使うのは、過去の観測値そのものではなく、そこで生じたショックです。</li><li>今日から昨日を引くと、観測水準ではなく変化量になります。変化量が独立なショックなら、元の水準の予測の中心は変わりませんが、遠い時点ほど誤差は広がります。</li><li>見えない状態を五と予測し、雑音を含む観測値が九だったとします。観測にも誤差があるので、予測を九に置き換えるのではなく、この例では六まで動かします。</li></ol></details>
     </details>
 </section>
-<nav class="tree-steps" aria-label="学習順"><a href="../methods/">前の章：データ解析法</a><a class="tree-next" href="../#applied">専門分野を選ぶ →</a><a href="../">1級の目次</a></nav>
+<nav class="tree-steps" aria-label="学習順"><a href="../methods/">前の章：データ解析法</a><a class="tree-next" href="../humanities/">次へ：人文科学 →</a></nav>
 </main></body>
 </html>

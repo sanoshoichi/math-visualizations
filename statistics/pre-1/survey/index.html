@@ -21,7 +21,7 @@
   <header class="course-intro">
     <p class="eyebrow">統計検定1級の基礎・補講 · 第5章</p>
     <h1>標本調査とデータ分析</h1>
-    <p class="lead">標本の取り方、カテゴリの関係、欠測、モデル比較。</p>
+    <p class="lead">集計表の数を足す前に、誰をどの割合で含めたかを確かめます。標本調査から、カテゴリの関連、無回答、未知の人への予測へ進みます。</p>
 
   </header>
   <div class="chapter-bar">
@@ -39,6 +39,7 @@
     <h2>標本調査法</h2>
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#sampling-design">標本調査</a>。</p>
     <p>音楽ホールの来場者1,000人のうち、翌月も来た人の割合を知りたい。昼公演と夜公演で40人ずつ無作為に選び、全員から回答を得ました。架空の調査です。再来場した32人を80人で割ればよいでしょうか。</p>
+<p class="reading"><strong>まず押さえる：</strong> 昼と夜を混ぜるときの重みは、調査票の枚数ではなく、推定したい母集団における層の割合です。</p>
     <div class="table-wrap">
       <table>
         <caption>重複のない名簿から抽出した人数と再来場者数</caption>
@@ -51,9 +52,11 @@
       </table>
     </div>
     <h3>層化抽出と母集団比率による重み付け</h3>
-    <p>昼の人は母集団の20%なのに、標本の50%を占めます。単純に割った40%は、再来場率が低い昼の人を重く見すぎています。公演ごとの集団を<strong>層</strong>と呼びます。層 <span class="inline-math" data-tex="h">h</span> の人数を <span class="inline-math" data-tex="N_h">N_h</span>、標本数を <span class="inline-math" data-tex="n_h">n_h</span>、標本再来場率を <span class="inline-math" data-tex="\hat p_h">\hat p_h</span>、総人数を <span class="inline-math" data-tex="N">N</span> とします。層ごとの再来場者数を <span class="inline-math" data-tex="N_h\hat p_h">N_h\hat p_h</span> と推定して足し、総人数で割ります。</p>
+    <p>昼の人は母集団の20%なのに、標本の50%を占めます。同じ昼夜別の再来場率を使っても、単純に割った40%は、率の低い昼の回答に大きな重みを置いた値です。公演ごとの集団を<strong>層</strong>と呼びます。層 <span class="inline-math" data-tex="h">h</span> の人数を <span class="inline-math" data-tex="N_h">N_h</span>、標本数を <span class="inline-math" data-tex="n_h">n_h</span>、標本再来場率を <span class="inline-math" data-tex="\hat p_h">\hat p_h</span>、総人数を <span class="inline-math" data-tex="N">N</span> とします。層ごとの再来場者数を <span class="inline-math" data-tex="N_h\hat p_h">N_h\hat p_h</span> と推定して足し、総人数で割ります。</p>
     <div class="equation" data-tex="\begin{aligned}\hat p_{\mathrm{st}}&amp;=\frac{\sum_h N_h\hat p_h}{N}\\&amp;=\frac{200(8/40)+800(24/40)}{1000}\\&amp;=\frac{40+480}{1000}=0.52.\end{aligned}">\begin{aligned}\hat p_{\mathrm{st}}&amp;=\frac{\sum_h N_h\hat p_h}{N}\\&amp;=\frac{200(8/40)+800(24/40)}{1000}\\&amp;=\frac{40+480}{1000}=0.52.\end{aligned}</div>
     <p>1人に注目しても同じです。各層で重複なく単純無作為に抽出すると、その人が選ばれる確率は <span class="inline-math" data-tex="\pi_h=n_h/N_h">\pi_h=n_h/N_h</span>。逆数 <span class="inline-math" data-tex="1/\pi_h">1/\pi_h</span> が調査の<strong>重み</strong>です。昼の1人は5人、夜の1人は20人を代表するので、再来場者は <span class="inline-math" data-tex="8\times5+24\times20=520">8\times5+24\times20=520</span> 人と推定できます。</p>
+    <p>昼の抽出率は <span class="inline-math" data-tex="40/200=0.20">40/200=0.20</span>、夜は <span class="inline-math" data-tex="40/800=0.05">40/800=0.05</span>。1人ずつを数え直した母集団総数も <span class="inline-math" data-tex="40\times5+40\times20=1000">40\times5+40\times20=1000</span> なので、<span class="inline-math" data-tex="520/1000=0.52">520/1000=0.52</span> に戻ります。逆抽出確率の重み5・20と、層を混ぜる重み0.2・0.8は、対象も単位も違います。</p>
+    <p>この一致は偶然ではありません。層 <span class="inline-math" data-tex="h">h</span> の再来場の観測数を <span class="inline-math" data-tex="r_h">r_h</span> とします。逆確率 <span class="inline-math" data-tex="1/\pi_h=N_h/n_h">1/\pi_h=N_h/n_h</span> を再来場者にだけ掛ければ、層の人数推定は <span class="inline-math" data-tex="r_h/\pi_h=N_h(r_h/n_h)=N_h\hat p_h">r_h/\pi_h=N_h(r_h/n_h)=N_h\hat p_h</span>。延べ人数ではなく名簿全体 <span class="inline-math" data-tex="N">N</span> で割ると、層の重み <span class="inline-math" data-tex="N_h/N">N_h/N</span> を使った式に戻ります。</p>
     <figure class="snapshot" id="sampling-weights">
       <strong>同じ80人の回答で、なぜ40%と52%になる？</strong>
       <svg viewBox="0 0 316 184" role="img" aria-label="再来場率は昼20%、夜60%。昼夜を半々に混ぜると40%。夜の重みを8割にすると、平均は夜の60%に近づいて52%になる。">
@@ -68,7 +71,7 @@
         <g fill="var(--blue)"><circle cx="38" cy="67" r="4"/><circle cx="38" cy="140" r="4"/><circle cx="278" cy="67" r="4"/><circle cx="278" cy="140" r="4"/></g>
         <path d="M158 59l8 8-8 8-8-8Z M230 132l8 8-8 8-8-8Z" fill="var(--gold)"/>
       </svg>
-      <figcaption>横は再来場率。両端の率は固定したまま、夜に置く重みだけを変えます。◆は昼から夜までの差を、上では半分、下では8割進んだ点です。</figcaption>
+      <figcaption>横は再来場率。端の●は昼 <span class="inline-math" data-tex="8/40=20\%">8/40=20\%</span> と夜 <span class="inline-math" data-tex="24/40=60\%">24/40=60\%</span> です。◆は昼の20%から夜への差40ポイントを、回答者の比なら半分、名簿の比なら8割進んだ点。<span class="inline-math" data-tex="20+0.5\times40=40">20+0.5\times40=40</span>% と <span class="inline-math" data-tex="20+0.8\times40=52">20+0.8\times40=52</span>% になります。</figcaption>
     </figure>
     <p>夜の重みを <span class="inline-math" data-tex="w">w</span>、昼を <span class="inline-math" data-tex="1-w">1-w</span> とします。夜に重みを移すと、昼の分が同じだけ減るので、</p>
     <div class="equation" data-tex="\begin{aligned}\hat p(w)&amp;=(1-w)\cdot0.2+w\cdot0.6\\&amp;=0.2+w(0.6-0.2),\\\hat p(0.5)&amp;=0.2+0.5\cdot0.4=0.40,\\\hat p(0.8)&amp;=0.2+0.8\cdot0.4=0.52.\end{aligned}">\begin{aligned}\hat p(w)&amp;=(1-w)\cdot0.2+w\cdot0.6\\&amp;=0.2+w(0.6-0.2),\\\hat p(0.5)&amp;=0.2+0.5\cdot0.4=0.40,\\\hat p(0.8)&amp;=0.2+0.8\cdot0.4=0.52.\end{aligned}</div>
@@ -79,14 +82,15 @@
       <li><strong>層別抽出（層化抽出）</strong>：全ての層から独立に抽出します。上の例のように小さい層にも標本数を確保できます。比例配分なら各層の抽出率が等しく、全員の重みも同じです。</li>
       <li><strong>系統抽出</strong>：1,000人から100人なら、最初の10人から無作為に1人を選び、以後10人おきに取ります。名簿に10人周期の並びがあれば、選ぶ開始位置によって結果が大きく変わります。</li>
       <li><strong>集落抽出（クラスター抽出）</strong>：複数日の公演からいくつかを抽出し、選んだ公演の全員を調べます。同じ公演の人が似ていれば、同じ総標本数でも独立な情報が少なくなります。</li>
-      <li><strong>多段抽出</strong>：公演を抽出し、その中からさらに人を抽出します。例えば公演が選ばれる確率が <span class="inline-math" data-tex="1/4">1/4</span>、選ばれた公演内で個人が選ばれる条件付き確率が <span class="inline-math" data-tex="1/5">1/5</span> なら、その人の抽出確率は <span class="inline-math" data-tex="1/20">1/20</span> です。</li>
+      <li><strong>多段抽出</strong>：公演を抽出し、その中からさらに人を抽出します。例えば公演が選ばれる確率が <span class="inline-math" data-tex="1/4">1/4</span>、選ばれた公演内で個人が選ばれる条件付き確率が <span class="inline-math" data-tex="1/5">1/5</span> なら、両段階を通る確率は <span class="inline-math" data-tex="\frac14\times\frac15=\frac1{20}">\frac14\times\frac15=\frac1{20}</span> です。</li>
     </ul>
     <h3>有限母集団修正</h3>
     <p>次は、固定された有限母集団から重複なく選ぶことが精度にどう効くかを見ます。来場者 <span class="inline-math" data-tex="i">i</span> の入場待ち時間を <span class="inline-math" data-tex="y_i">y_i</span> 分とし、母平均と、分母を <span class="inline-math" data-tex="N-1">N-1</span> とする母集団分散を次で定めます。</p>
     <div class="equation" data-tex="\begin{aligned}\mu&amp;=\frac1N\sum_{i=1}^N y_i,\\ S^2&amp;=\frac{\sum_{i=1}^N(y_i-\mu)^2}{N-1}.\end{aligned}">\begin{aligned}\mu&amp;=\frac1N\sum_{i=1}^N y_i,\\ S^2&amp;=\frac{\sum_{i=1}^N(y_i-\mu)^2}{N-1}.\end{aligned}</div>
     <p><span class="inline-math" data-tex="N&gt;1">N&gt;1</span> 人から <span class="inline-math" data-tex="n">n</span> 人を単純無作為・非復元で選んだ標本平均を <span class="inline-math" data-tex="\bar Y">\bar Y</span> とします。抽出をやり直したときの分散は、抽出率 <span class="inline-math" data-tex="f=n/N">f=n/N</span> を使って</p>
     <div class="equation" data-tex="\operatorname{Var}(\bar Y)=(1-f)\frac{S^2}{n}.">\operatorname{Var}(\bar Y)=(1-f)\frac{S^2}{n}.</div>
-    <p>分散への有限修正は <span class="inline-math" data-tex="1-f">1-f</span>、標準誤差にはその平方根が掛かります。例えば <span class="inline-math" data-tex="N=1000,\ n=200,\ S=5">N=1000,\ n=200,\ S=5</span> 分なら、標準誤差は次のとおりです。</p>
+    <p>分散への有限修正は <span class="inline-math" data-tex="1-f">1-f</span>、標準誤差にはその平方根が掛かります。例えば <span class="inline-math" data-tex="N=1000,\ n=200,\ S=5">N=1000,\ n=200,\ S=5</span> （標準偏差の単位は分）なら、標準誤差は次のとおりです。</p>
+    <p><span class="inline-math" data-tex="S=5">S=5</span> 分なので、以下の平方根の中身の単位は分の2乗、平方根を取った標準誤差の単位は分です。</p>
     <div class="equation" data-tex="\begin{aligned}\sqrt{\left(1-\frac{200}{1000}\right)\frac{25}{200}}&amp;=\sqrt{0.1}\\&amp;\approx0.316\ \mathrm{min}.\end{aligned}">\begin{aligned}\sqrt{\left(1-\frac{200}{1000}\right)\frac{25}{200}}&amp;=\sqrt{0.1}\\&amp;\approx0.316\ \mathrm{min}.\end{aligned}</div>
     <p>全数調査なら <span class="inline-math" data-tex="n=N">n=N</span> で抽出による誤差は消えます。測定ミスや無回答が消えるわけではありません。通常、未知の <span class="inline-math" data-tex="S^2">S^2</span> には標本の不偏分散を代入します。</p>
     <details>
@@ -116,14 +120,28 @@
     <details class="review">
       <summary>解答：2通りの比を比べる</summary>
       <p>比例配分は <span class="inline-math" data-tex="200:800=1:4">200:800=1:4</span> で昼16人・夜64人。ネイマン配分は <span class="inline-math" data-tex="(200\times4):(800\times1)=1:1">(200\times4):(800\times1)=1:1</span> で昼40人・夜40人です。後者でも母平均を求めるときの層の重みは0.2と0.8です。</p>
+      <p>標本配分で分散がどれだけ変わるかも計算できます。下の添字 day、eve はそれぞれ昼と夜です。今は <span class="inline-math" data-tex="W_{\mathrm{day}}=0.2,S_{\mathrm{day}}=4">W_{\mathrm{day}}=0.2,S_{\mathrm{day}}=4</span>、<span class="inline-math" data-tex="W_{\mathrm{eve}}=0.8,S_{\mathrm{eve}}=1">W_{\mathrm{eve}}=0.8,S_{\mathrm{eve}}=1</span> なので、どちらの <span class="inline-math" data-tex="W_h^2S_h^2">W_h^2S_h^2</span> も <span class="inline-math" data-tex="0.64">0.64</span> 分²。有限修正から引く共通の分は <span class="inline-math" data-tex="0.64/200+0.64/800=0.004">0.64/200+0.64/800=0.004</span> 分²です。</p>
+      <div class="equation" data-tex="\begin{aligned}
+&amp;\text{比例配分}\\
+&amp;0.64/16+0.64/64-0.004=0.046,\\
+&amp;\text{ネイマン配分}\\
+&amp;0.64/40+0.64/40-0.004=0.028 .
+\end{aligned}">\begin{aligned}
+&amp;\text{比例配分}\\
+&amp;0.64/16+0.64/64-0.004=0.046,\\
+&amp;\text{ネイマン配分}\\
+&amp;0.64/40+0.64/40-0.004=0.028 .
+\end{aligned}</div>
+      <p>同じ80人でも、ばらつきの大きい昼の不確かさが減り、全体の分散が小さくなります。二つは標本平均を繰り返し得たときの分散で、個人の待ち時間の分散ではありません。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="80人で1,000人を代表するにはの動画">
         <source src="media/sampling.mp4" type="video/mp4">
+        <track kind="captions" src="media/sampling.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/sampling.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>音楽ホールの再来場率を調べます。昼と夜から四十人ずつ選ぶと、再来場率は昼が二十パーセント、夜は六十パーセントでした。</li><li>三十二人を八十人で割ると四十パーセントですが、これは昼と夜を半分ずつ混ぜた値です。名簿では夜の人が八割いるので、夜に八割の重みを置きます。</li><li>昼の二十パーセントに零点二を掛け、夜の六十パーセントに零点八を掛けて足すと、五十二パーセントです。昼の回答一人を五人、夜の一人を二十人と数えても同じになります。</li></ol></details>
+      <p class="film-file"><a href="media/sampling.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ホールの昼公演と夜公演から、四十人ずつ選びました。再来場したのは、昼が八人で二割。夜は二十四人で六割です。</li><li>回答をそのまま集計すると、八十人中三十二人で四割ですが、標本では昼と夜を半分ずつ選んでいます。名簿を見ると、実際には夜の人が八割います。</li><li>昼の再来場率には二割の重み、夜の再来場率には八割の重みを付けます。二割掛ける二割と、八割掛ける六割を足して、全体の推定値は五十二パーセントです。</li></ol></details>
     </details>
 </section>
 
@@ -143,9 +161,15 @@
       </table>
     </div>
     <h3>リスク比とオッズ比</h3>
+<p class="reading"><strong>まず押さえる：</strong> リスクは「起きた人数÷全員」、オッズは「起きた人数÷起きなかった人数」。どちらも分子を案内ありにそろえてから比べます。</p>
     <p>確率 <span class="inline-math" data-tex="p">p</span> の事象の<strong>オッズ</strong>は <span class="inline-math" data-tex="p/(1-p)">p/(1-p)</span>。起きる人と起きない人の比です。上の表で案内ありを分子にすると、</p>
     <div class="equation" data-tex="\begin{aligned}\text{RR}&amp;=\frac{8/10}{2/10}=4,\\\text{OR}&amp;=\frac{8/2}{2/8}=16.\end{aligned}">\begin{aligned}\text{RR}&amp;=\frac{8/10}{2/10}=4,\\\text{OR}&amp;=\frac{8/2}{2/8}=16.\end{aligned}</div>
     <p>上が再来場率の比（リスク比）、下がオッズ比です。表を上の行から順に <span class="inline-math" data-tex="(a,b),(c,d)">(a,b),(c,d)</span> と書けば、標本オッズ比は <span class="inline-math" data-tex="(a/b)/(c/d)=ad/(bc)">(a/b)/(c/d)=ad/(bc)</span>。正のセル確率のもとで、母オッズ比1は独立を表します。行だけを入れ替えると比は逆数になります。</p>
+    <details><summary>導出で確認｜オッズ比16は、なぜリスク比4と違う？</summary>
+      <p>案内あり・なしの再来場率を順に <span class="inline-math" data-tex="p_1,p_0">p_1,p_0</span> とします。<span class="inline-math" data-tex="0&lt;p_0,p_1&lt;1">0&lt;p_0,p_1&lt;1</span> で、オッズ比の割り算を分けると、</p>
+<div class="equation" data-tex="\begin{aligned}\mathrm{OR}&amp;=\frac{p_1/(1-p_1)}{p_0/(1-p_0)}\\&amp;=\underbrace{\frac{p_1}{p_0}}_{\mathrm{RR}}\frac{1-p_0}{1-p_1}\\&amp;=4\frac{1-0.2}{1-0.8}=4\cdot4=16.\end{aligned}">\begin{aligned}\mathrm{OR}&amp;=\frac{p_1/(1-p_1)}{p_0/(1-p_0)}\\&amp;=\underbrace{\frac{p_1}{p_0}}_{\mathrm{RR}}\frac{1-p_0}{1-p_1}\\&amp;=4\frac{1-0.2}{1-0.8}=4\cdot4=16.\end{aligned}</div>
+      <p>両群とも事象がまれなら、起きない確率 <span class="inline-math" data-tex="1-p_0,1-p_1">1-p_0,1-p_1</span> がどちらも1に近く、オッズ比もリスク比に近づきます。この表では案内ありの再来場率が80%なので近似できません。セルが0なら、オッズ比を通常どおり有限な正数として推定できるとは限りません。</p>
+    </details>
     <h3>独立性の検定と期待度数・残差</h3>
     <p>標本数を <span class="inline-math" data-tex="n">n</span>、行 <span class="inline-math" data-tex="i">i</span> の合計を <span class="inline-math" data-tex="r_i">r_i</span>、列 <span class="inline-math" data-tex="j">j</span> の合計を <span class="inline-math" data-tex="c_j">c_j</span>、セルの観測度数を <span class="inline-math" data-tex="O_{ij}">O_{ij}</span> とします。独立なら同時確率は周辺確率の積なので、標本の周辺比率を使った期待度数は</p>
     <div class="equation" data-tex="E_{ij}=n\frac{r_i}{n}\frac{c_j}{n}=\frac{r_i c_j}{n}.">E_{ij}=n\frac{r_i}{n}\frac{c_j}{n}=\frac{r_i c_j}{n}.</div>
@@ -156,6 +180,23 @@
     <div class="equation" data-tex="z_{ij}=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}(1-r_i/n)(1-c_j/n)}}.">z_{ij}=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}(1-r_i/n)(1-c_j/n)}}.</div>
     <div class="equation" data-tex="z_{11}=\frac{3}{\sqrt{5(1-0.5)(1-0.5)}}\approx2.68.">z_{11}=\frac{3}{\sqrt{5(1-0.5)(1-0.5)}}\approx2.68.</div>
     <p>正なら独立の予想より多く、負なら少ないセルです。大標本での標準正規近似を使う場合も、各セルは独立でなく、多数のセルから目立つものを探すと多重比較の問題が生じます。</p>
+    <p>この例では同じ3人のずれでも、ピアソン残差は約1.34、調整済みは約2.68です。前者の二乗を全セルで足すと独立性検定の統計量、後者は個々のセルのずれを大標本で標準正規分布と比べるための値です。調整済み残差を二乗して足しても、上のカイ二乗統計量にはなりません。</p>
+    <details id="adjusted-residual-variance"><summary>導出：残差の分母に、なぜ行と列の補正がそれぞれ掛かる？</summary>
+      <p>全体 <span class="inline-math" data-tex="n">n</span> 人中、列 <span class="inline-math" data-tex="j">j</span> のカテゴリに入るのは <span class="inline-math" data-tex="c_j">c_j</span> 人です。独立を仮定して両方の周辺合計を固定すると、行 <span class="inline-math" data-tex="i">i</span> の <span class="inline-math" data-tex="r_i">r_i</span> 人を全体から非復元で取ったとき、列 <span class="inline-math" data-tex="j">j</span> に入る人数がセル度数 <span class="inline-math" data-tex="O_{ij}">O_{ij}</span> です。</p>
+      <p>成功割合を <span class="inline-math" data-tex="q=c_j/n">q=c_j/n</span> とすると、超幾何分布の分散は「復元抽出での分散」 <span class="inline-math" data-tex="r_iq(1-q)">r_iq(1-q)</span> に有限修正 <span class="inline-math" data-tex="(n-r_i)/(n-1)">(n-r_i)/(n-1)</span> を掛けた値です。<span class="inline-math" data-tex="r_iq=E_{ij}">r_iq=E_{ij}</span> を入れます。</p>
+      <div class="equation" data-tex="\begin{aligned}
+&amp;\operatorname{Var}(O_{ij}\mid r_i,c_j)\\
+&amp;=r_iq(1-q)\frac{n-r_i}{n-1}\\
+&amp;=E_{ij}(1-c_j/n)(1-r_i/n)\\
+&amp;\quad{}\times\frac{n}{n-1}.
+\end{aligned}">\begin{aligned}
+&amp;\operatorname{Var}(O_{ij}\mid r_i,c_j)\\
+&amp;=r_iq(1-q)\frac{n-r_i}{n-1}\\
+&amp;=E_{ij}(1-c_j/n)(1-r_i/n)\\
+&amp;\quad{}\times\frac{n}{n-1}.
+\end{aligned}</div>
+      <p>大標本で最後の <span class="inline-math" data-tex="n/(n-1)">n/(n-1)</span> を1と近似し、平方根を取ると上の分母です。例では正確な分散 <span class="inline-math" data-tex="10(0.5)(0.5)(10/19)=25/19">10(0.5)(0.5)(10/19)=25/19</span> に対し、近似は <span class="inline-math" data-tex="5(0.5)(0.5)=1.25">5(0.5)(0.5)=1.25</span>。標準化残差から計算する近似の検定と、次の正確検定を使い分けます。</p>
+    </details>
     <h3>フィッシャーの正確検定</h3>
     <p>少人数なので近似を使わず計算します。独立という帰無仮説のもとで再来場者10人と非再来場者10人を固定すると、案内ありの10人を選ぶ <span class="inline-math" data-tex="\binom{20}{10}">\binom{20}{10}</span> 通りは等確率です。左上の人数を <span class="inline-math" data-tex="X">X</span> とすると、再来場者から <span class="inline-math" data-tex="x">x</span> 人、非再来場者から残りを選ぶので、条件付き分布は超幾何分布です。</p>
     <div class="equation" data-tex="P(X=x)=\frac{\binom{10}{x}\binom{10}{10-x}}{\binom{20}{10}},\quad x=0,\ldots,10.">P(X=x)=\frac{\binom{10}{x}\binom{10}{10-x}}{\binom{20}{10}},\quad x=0,\ldots,10.</div>
@@ -168,6 +209,19 @@
     <div class="equation" data-tex="\phi=\frac{ad-bc}{\sqrt{(a+b)(c+d)(a+c)(b+d)}}.">\phi=\frac{ad-bc}{\sqrt{(a+b)(c+d)(a+c)(b+d)}}.</div>
     <div class="equation" data-tex="\phi=\frac{8\cdot8-2\cdot2}{\sqrt{10^4}}=0.60.">\phi=\frac{8\cdot8-2\cdot2}{\sqrt{10^4}}=0.60.</div>
     <p>2×2表では連続性補正なしの <span class="inline-math" data-tex="X^2=n\phi^2">X^2=n\phi^2</span> で、実際 <span class="inline-math" data-tex="20(0.60)^2=7.2">20(0.60)^2=7.2</span>。片方の0と1を交換すると <span class="inline-math" data-tex="\phi">\phi</span> は負になります。絶対値だけをファイ係数と呼ぶ場合もあります。</p>
+    <details id="phi-pearson-check"><summary>導出：2×2表で、なぜカイ二乗がファイ係数の二乗に比例する？</summary>
+      <p>セルを上から <span class="inline-math" data-tex="(a,b),(c,d)">(a,b),(c,d)</span>、行和を <span class="inline-math" data-tex="r_1,r_2">r_1,r_2</span>、列和を <span class="inline-math" data-tex="c_1,c_2">c_1,c_2</span> とします。左上の「観測 − 期待」は <span class="inline-math" data-tex="a-r_1c_1/n=(ad-bc)/n">a-r_1c_1/n=(ad-bc)/n</span>。この量を <span class="inline-math" data-tex="g">g</span> と置くと、全ての行・列で差の和が0なので、残りの差は右上 <span class="inline-math" data-tex="-g">-g</span>、左下 <span class="inline-math" data-tex="-g">-g</span>、右下 <span class="inline-math" data-tex="g">g</span> に決まります。</p>
+      <div class="equation" data-tex="\begin{aligned}
+      X^2&amp;=g^2\sum_{i,j}\frac1{E_{ij}}\\
+      &amp;=ng^2(1/r_1+1/r_2)(1/c_1+1/c_2)\\
+      &amp;=\frac{n(ad-bc)^2}{r_1r_2c_1c_2}=n\phi^2 .
+      \end{aligned}">\begin{aligned}
+      X^2&amp;=g^2\sum_{i,j}\frac1{E_{ij}}\\
+      &amp;=ng^2(1/r_1+1/r_2)(1/c_1+1/c_2)\\
+      &amp;=\frac{n(ad-bc)^2}{r_1r_2c_1c_2}=n\phi^2 .
+      \end{aligned}</div>
+      <p>2行目は <span class="inline-math" data-tex="E_{ij}=r_ic_j/n">E_{ij}=r_ic_j/n</span> を代入して因数分解し、3行目では <span class="inline-math" data-tex="r_1+r_2=c_1+c_2=n">r_1+r_2=c_1+c_2=n</span> を使いました。行和・列和はすべて正、連続性補正はしていません。</p>
+    </details>
     <details>
       <summary>ファイ係数の導出</summary>
       <p>案内と再来場の指標を <span class="inline-math" data-tex="U,V">U,V</span> とし、表から無作為に1人選びます。<span class="inline-math" data-tex="UV=1">UV=1</span> は両方が1のときだけです。<span class="inline-math" data-tex="n=a+b+c+d">n=a+b+c+d</span> なので、</p>
@@ -188,12 +242,13 @@
       <p>オッズ比は <span class="inline-math" data-tex="1/16">1/16</span>、ファイ係数は <span class="inline-math" data-tex="-0.60">-0.60</span>。表の並べ替えで個々の表の確率は変わらず、両側の <span class="inline-math" data-tex="p">p</span> 値は約0.0230のままです。次は、会員かどうかを揃えると関連そのものが消える場合を見ます。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="同じ分割表から、何を比べるかの動画">
         <source src="media/contingency.mp4" type="video/mp4">
+        <track kind="captions" src="media/contingency.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/contingency.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありの十人中八人が再来場しました。案内なしでは十人中二人です。再来場率の比は八割割る二割で、四倍です。</li><li>オッズは、起きた人数を起きなかった人数で割ります。案内ありで八割る二、案内なしで二割る八。その比は十六です。確率の比とは分母が違います。</li><li>行と列の合計から、独立なら各セルに五人が入ります。四セルのずれはプラスまたはマイナス三人。二乗して五で割り、四セル分を足すと七点二です。少数例ではフィッシャーの正確検定でも照合できます。</li></ol></details>
+      <p class="film-file"><a href="media/contingency.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありでは十人中八人が再来場しました。案内なしでは、同じ十人中二人です。再来場した確率同士を比べると、八割を二割で割って四倍です。</li><li>オッズの分母は全員ではなく、再来場しなかった人数です。案内ありでは八人を二人で割り、案内なしでは二人を八人で割ります。二つのオッズの比は十六です。</li><li>案内と再来場が独立と仮定し、行と列の合計から期待人数を計算すると、四つのマスは五人ずつです。そこからのずれは三人。二乗して期待した五人で割り、四つを足すと七点二になります。</li></ol></details>
     </details>
 </section>
   <section id="loglinear">
@@ -222,11 +277,30 @@
     <h3>対数線形モデル</h3>
     <p>各セルの度数を独立なポアソン変数として、その正の平均をモデル化します。総度数を固定して条件付ければ多項分布になります。まず2変数で、案内の区分を <span class="inline-math" data-tex="i">i</span>、再来場の区分を <span class="inline-math" data-tex="j">j</span> とし、平均総数を <span class="inline-math" data-tex="m">m</span>、周辺確率を <span class="inline-math" data-tex="p_i,q_j">p_i,q_j</span> とします。独立なら、セルの平均 <span class="inline-math" data-tex="m_{ij}">m_{ij}</span> は</p>
     <div class="equation" data-tex="\begin{aligned}m_{ij}&amp;=m\,p_iq_j,\\\log m_{ij}&amp;=\log m+\log p_i+\log q_j.\end{aligned}">\begin{aligned}m_{ij}&amp;=m\,p_iq_j,\\\log m_{ij}&amp;=\log m+\log p_i+\log q_j.\end{aligned}</div>
+    <details id="poisson-conditional-multinomial"><summary>導出：独立ポアソンから、総数固定の多項分布へ</summary>
+      <p>セル度数の確率変数を <span class="inline-math" data-tex="N_{ij}">N_{ij}</span>、実際の度数を <span class="inline-math" data-tex="n_{ij}">n_{ij}</span>、総数を <span class="inline-math" data-tex="N=\sum_{ij}N_{ij}">N=\sum_{ij}N_{ij}</span> とします。独立なポアソン分布の平均をセルごとに <span class="inline-math" data-tex="m_{ij}&gt;0">m_{ij}&gt;0</span>、合計を <span class="inline-math" data-tex="m=\sum_{ij}m_{ij}">m=\sum_{ij}m_{ij}</span> とし、観測の総数を <span class="inline-math" data-tex="n=\sum_{ij}n_{ij}">n=\sum_{ij}n_{ij}</span> に固定します。</p>
+      <p>セルをすべて指定した事象は既に <span class="inline-math" data-tex="N=n">N=n</span> を含むので、条件付き確率は同時確率を <span class="inline-math" data-tex="P(N=n)">P(N=n)</span> で割ります。独立ポアソンの和もポアソンなので、分母は <span class="inline-math" data-tex="e^{-m}m^n/n!">e^{-m}m^n/n!</span> です。</p>
+      <div class="equation" data-tex="\begin{aligned}
+      &amp;P(N_{ij}=n_{ij}\ \forall i,j\mid N=n)\\
+      &amp;=\frac{e^{-m}\prod_{ij}(m_{ij}^{n_{ij}}/n_{ij}!)}
+              {e^{-m}m^n/n!}\\
+      &amp;=\frac{n!}{\prod_{ij}n_{ij}!}
+          \prod_{ij}\left(\frac{m_{ij}}m\right)^{n_{ij}}.
+      \end{aligned}">\begin{aligned}
+      &amp;P(N_{ij}=n_{ij}\ \forall i,j\mid N=n)\\
+      &amp;=\frac{e^{-m}\prod_{ij}(m_{ij}^{n_{ij}}/n_{ij}!)}
+              {e^{-m}m^n/n!}\\
+      &amp;=\frac{n!}{\prod_{ij}n_{ij}!}
+          \prod_{ij}\left(\frac{m_{ij}}m\right)^{n_{ij}}.
+      \end{aligned}</div>
+      <p>最後は <span class="inline-math" data-tex="\prod_{ij}m^{n_{ij}}=m^n">\prod_{ij}m^{n_{ij}}=m^n</span> で各セルに分けました。これは総数 <span class="inline-math" data-tex="n">n</span>、セルの確率 <span class="inline-math" data-tex="m_{ij}/m">m_{ij}/m</span> の多項分布なので、総数を独立ポアソンの偶然の変動として扱うか、固定して比率だけを見るかを区別できます。</p>
+    </details>
     <p>このように行と列の効果の和だけで書ければ独立です。行と列の組み合わせによる効果も許すと、定数項 <span class="inline-math" data-tex="\lambda">\lambda</span>、主効果 <span class="inline-math" data-tex="\alpha_i,\beta_j">\alpha_i,\beta_j</span>、交互作用 <span class="inline-math" data-tex="\delta_{ij}">\delta_{ij}</span> を用いて</p>
     <div class="equation" data-tex="\log m_{ij}=\lambda+\alpha_i+\beta_j+\delta_{ij}.">\log m_{ij}=\lambda+\alpha_i+\beta_j+\delta_{ij}.</div>
     <p>区分を0と1とし、0を基準にして <span class="inline-math" data-tex="\alpha_0=\beta_0=0">\alpha_0=\beta_0=0</span>、少なくとも一方が0の <span class="inline-math" data-tex="\delta_{ij}">\delta_{ij}</span> も0と置きます。オッズ比の対数を取ると、</p>
     <div class="equation" data-tex="\begin{aligned}\log\frac{m_{11}m_{00}}{m_{10}m_{01}}&amp;=(\lambda+\alpha_1+\beta_1+\delta_{11})+\lambda\\&amp;\quad-(\lambda+\alpha_1)-(\lambda+\beta_1)\\&amp;=\delta_{11}.\end{aligned}">\begin{aligned}\log\frac{m_{11}m_{00}}{m_{10}m_{01}}&amp;=(\lambda+\alpha_1+\beta_1+\delta_{11})+\lambda\\&amp;\quad-(\lambda+\alpha_1)-(\lambda+\beta_1)\\&amp;=\delta_{11}.\end{aligned}</div>
     <p>この交互作用を外すことは、オッズ比を1に固定し、独立を仮定することです。</p>
+    <p>たとえば<a href="#contingency">20人の表</a>のセル平均を飽和モデルで観測度数どおりに当てはめると、<span class="inline-math" data-tex="\delta_{11}=\log(8\cdot8/(2\cdot2))=\log16">\delta_{11}=\log(8\cdot8/(2\cdot2))=\log16</span>。交互作用を外すモデルでは当てはめ値は各5で、<span class="inline-math" data-tex="\log(5\cdot5/(5\cdot5))=0">\log(5\cdot5/(5\cdot5))=0</span> になります。独立モデルは観測度数を0にするのではなく、<strong>組合せの効果</strong>を0とします。</p>
     <h3>階層対数線形モデルと条件付き独立</h3>
     <p><strong>階層モデル</strong>では、ある交互作用を入れると、そこに含まれる低次の効果も全て入れます。最大の組だけを角括弧で示します。例えば <span class="inline-math" data-tex="[AC][BC]">[AC][BC]</span> は、定数項、3つの主効果、<span class="inline-math" data-tex="AC,BC">AC,BC</span> の交互作用を含み、<span class="inline-math" data-tex="AB,ABC">AB,ABC</span> は含みません。</p>
     <p>会員資格の区分を <span class="inline-math" data-tex="k">k</span> とすると、このモデルは資格ごとに定数 <span class="inline-math" data-tex="u_k">u_k</span>、行効果 <span class="inline-math" data-tex="v_{ik}">v_{ik}</span>、列効果 <span class="inline-math" data-tex="w_{jk}">w_{jk}</span> を使って書けます。<span class="inline-math" data-tex="k">k</span> を固定すると、</p>
@@ -235,6 +309,8 @@
     <div class="equation" data-tex="\begin{aligned}m_{11k}m_{00k}&amp;=e^{2u_k+v_{1k}+v_{0k}+w_{1k}+w_{0k}}\\&amp;=m_{10k}m_{01k}.\end{aligned}">\begin{aligned}m_{11k}m_{00k}&amp;=e^{2u_k+v_{1k}+v_{0k}+w_{1k}+w_{0k}}\\&amp;=m_{10k}m_{01k}.\end{aligned}</div>
     <p>どちらの積にも行と列の効果が1回ずつ現れるので、比を取ると打ち消し合います。</p>
     <p>行だけの因子と列だけの因子に分かれるので、各層のオッズ比は1です。会員50人のうち案内あり40人、再来場40人なら、このモデルの当てはめ値は <span class="inline-math" data-tex="40\times40/50=32">40\times40/50=32</span> 人。表の左上と一致します。</p>
+    <p>一般に資格 <span class="inline-math" data-tex="k">k</span> での人数を <span class="inline-math" data-tex="n_k">n_k</span>、行 <span class="inline-math" data-tex="i">i</span> の人数を <span class="inline-math" data-tex="r_{ik}">r_{ik}</span>、列 <span class="inline-math" data-tex="j">j</span> の人数を <span class="inline-math" data-tex="c_{jk}">c_{jk}</span> とします。その資格の中で独立なら、行の確率と列の確率を掛けるので、セルの期待度数は <span class="inline-math" data-tex="n_k(r_{ik}/n_k)(c_{jk}/n_k)=r_{ik}c_{jk}/n_k">n_k(r_{ik}/n_k)(c_{jk}/n_k)=r_{ik}c_{jk}/n_k</span>。左上の32人は、会員という1枚の表で両方の周辺を使った計算です。</p>
+    <p>各層の観測値で直接確かめると、会員は <span class="inline-math" data-tex="(32\cdot2)/(8\cdot8)=1">(32\cdot2)/(8\cdot8)=1</span>、非会員も <span class="inline-math" data-tex="(2\cdot32)/(8\cdot8)=1">(2\cdot32)/(8\cdot8)=1</span>。足し合わせた表の4.52に戻らないのは、会員と非会員を同じ重みで混ぜていないからです。個々のケースで条件付きの関連を因果効果と読めるかは、<a href="../computation/#backdoor">どの変数を条件にしたか</a>にもよります。</p>
     <p><strong>グラフィカルモデル</strong>では、変数を点、関連を許す組を無向の辺で表します。次のグラフで <span class="inline-math" data-tex="C">C</span> を取り除くと <span class="inline-math" data-tex="A">A</span> から <span class="inline-math" data-tex="B">B</span> へ行けません。この分離が <span class="inline-math" data-tex="A\perp B\mid C">A\perp B\mid C</span> に対応します。線は因果の矢印ではありません。</p>
     <div class="equation" data-tex="\underbrace{A}_{\text{案内}}\;\rule{1.1em}{0.04em}\;\underbrace{C}_{\text{会員資格}}\;\rule{1.1em}{0.04em}\;\underbrace{B}_{\text{再来場}}">\underbrace{A}_{\text{案内}}\;\rule{1.1em}{0.04em}\;\underbrace{C}_{\text{会員資格}}\;\rule{1.1em}{0.04em}\;\underbrace{B}_{\text{再来場}}</div>
     <ul class="summary-list">
@@ -249,12 +325,13 @@
       <p>2値なので、各主効果・交互作用に自由な係数は1個ずつです。独立ポアソンで飽和モデルは8個、条件付き独立モデルは定数1、主効果3、2因子交互作用2の計6個。差は <span class="inline-math" data-tex="8-6=2">8-6=2</span> で、外した <span class="inline-math" data-tex="AB,ABC">AB,ABC</span> に対応します。総数を固定した場合も両方から1を引くので差は同じです。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="会員資格をそろえると差が消えるの動画">
         <source src="media/loglinear.mp4" type="video/mp4">
+        <track kind="captions" src="media/loglinear.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/loglinear.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありとなしの再来場率を全体で比べると、六十八パーセントと三十二パーセントです。ところが会員に限ると、どちらも八十パーセントです。非会員もどちらも二十パーセントです。</li><li>差を生んだのは会員の混ざり方です。案内ありでは会員が八割、案内なしでは二割。その差の零点六に、会員と非会員の再来場率の差、零点六を掛けると、全体の差は零点三六です。</li><li>モデルで案内と再来場の交互作用を、資格ごとにゼロと考えます。対数オッズ比がゼロ、オッズ比は一です。資格をそろえたときに独立という意味で、全体での独立とは別です。</li></ol></details>
+      <p class="film-file"><a href="media/loglinear.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありとなしを全体で比べると、再来場率は六十八パーセントと三十二パーセントです。でも、会員に絞るとどちらも八割。非会員に絞ると、どちらも二割です。</li><li>違っていたのは、会員が占める割合でした。案内ありのうち会員が八割、案内なしでは二割です。再来場しやすい会員がどのくらい混ざるかで、全体の値が動きます。</li><li>会員かどうかを固定すると、案内があってもなくても再来場率は変わりません。その条件でのオッズ比は一です。条件をそろえた場合の独立であり、全体でそのまま比べた独立ではありません。</li></ol></details>
     </details>
 </section>
 
@@ -280,11 +357,29 @@
       <li><strong>MNAR（ランダムでない欠測）</strong>：同じ資格の中でも、再来場しなかった人ほど答えにくいなど、未観測の値そのものに回答確率が依存します。</li>
     </ul>
     <p>この表だけでは、無回答者がどの程度再来場したかは見えず、MARとMNARを判別できません。例えば無回答者50人が誰も再来場していなければ全体は34%、50人全員が再来場していれば84%。これ以上絞るには追加情報か仮定が要ります。</p>
+    <p class="reading"><strong>まず押さえる：</strong> MARの仮定から分かるのは、同じ資格の中では回答者の率を無回答者にも使える、ということです。無回答者の率が実際に同じだったと確認したわけではありません。</p>
+    <p>なぜ同じ資格なら回答者の率を使えるか、資格 <span class="inline-math" data-tex="C=c">C=c</span> を固定して確認します。<span class="inline-math" data-tex="P(R=1\mid C=c)&gt;0">P(R=1\mid C=c)&gt;0</span> ならベイズの公式で、</p>
+    <div class="equation" data-tex="\begin{aligned}
+&amp;P(Y=1\mid R=1,C=c)\\
+&amp;=\frac{P(R=1\mid Y=1,C=c)}
+        {P(R=1\mid C=c)}\\ &amp;\quad{}\times P(Y=1\mid C=c)\\
+&amp;=P(Y=1\mid C=c).
+\end{aligned}">\begin{aligned}
+&amp;P(Y=1\mid R=1,C=c)\\
+&amp;=\frac{P(R=1\mid Y=1,C=c)}
+        {P(R=1\mid C=c)}\\ &amp;\quad{}\times P(Y=1\mid C=c)\\
+&amp;=P(Y=1\mid C=c).
+\end{aligned}</div>
+    <p>最後はMARの仮定で分子の回答確率と分母が等しくなり、消えるためです。資格を条件にしないと、会員・非会員の混ざり方が変わるので同じ等号は成り立ちません。</p>
     <h3>削除法と代入法</h3>
     <p>欠測のある人を除く<strong>完全ケース分析</strong>なら <span class="inline-math" data-tex="34/50=0.68">34/50=0.68</span> です。MCARなら単純な平均の推定には使えますが、標本数を失います。項目の組ごとに欠測のない人を使うペアワイズ削除では、相関ごとに対象者が変わる点にも注意します。</p>
     <p>この例ではMARとし、各資格で回答確率が正と仮定します。会員内の再来場率を <span class="inline-math" data-tex="32/40=0.8">32/40=0.8</span>、非会員内を <span class="inline-math" data-tex="2/10=0.2">2/10=0.2</span> と推定し、無回答者の再来場人数を期待値で補います。</p>
     <div class="equation" data-tex="\begin{aligned}\text{会員分}&amp;:10\times0.8=8,\\\text{非会員分}&amp;:40\times0.2=8,\\\hat p&amp;=\frac{34+8+8}{100}=0.50.\end{aligned}">\begin{aligned}\text{会員分}&amp;:10\times0.8=8,\\\text{非会員分}&amp;:40\times0.2=8,\\\hat p&amp;=\frac{34+8+8}{100}=0.50.\end{aligned}</div>
     <p>これは<a href="#sampling">層の人数比に戻す計算</a>と同じ <span class="inline-math" data-tex="0.5\times0.8+0.5\times0.2">0.5\times0.8+0.5\times0.2</span> です。回答者だけでは会員を重く見すぎたため、68%との差が生じました。0.8や0.2は、個々人の事実ではありません。</p>
+    <p>同じ計算を回答の逆確率でも確認できます。会員の回答率は <span class="inline-math" data-tex="40/50=0.8">40/50=0.8</span>、非会員は <span class="inline-math" data-tex="10/50=0.2">10/50=0.2</span>。観測された再来場者をそれぞれ補正すると <span class="inline-math" data-tex="32/0.8+2/0.2=40+10=50">32/0.8+2/0.2=40+10=50</span> 人です。ここで掛けたのは会員資格ごとの<strong>回答しやすさ</strong>の逆数で、再来場率0.8・0.2の逆数ではありません。この例では二組の値がたまたま同じです。</p>
+    <details class="review"><summary>感度分析｜無回答者は、同じ資格の回答者より再来場が10ポイント少ないとしたら？</summary>
+      <p>無回答者の率だけを、会員 <span class="inline-math" data-tex="0.8-0.1=0.7">0.8-0.1=0.7</span>、非会員 <span class="inline-math" data-tex="0.2-0.1=0.1">0.2-0.1=0.1</span> に変えます。回答済みの再来場者34人は変えません。全体の率は <span class="inline-math" data-tex="(34+10\cdot0.7+40\cdot0.1)/100=45\%">(34+10\cdot0.7+40\cdot0.1)/100=45\%</span> です。仮定を10ポイントずらしたときの全体への影響は、ずらした人数が半分なので5ポイント。この計算は、45%が正しいという証明ではありません。</p>
+    </details>
     <p>平均値や回帰の予測値で一度だけ埋めて実測扱いすると、欠測部分の不確実性を落とします。例えば観測値0と2の不偏分散は <span class="inline-math" data-tex="(1+1)/1=2">(1+1)/1=2</span>。平均1を1個追加すると、偏差平方和は2のままで、不偏分散の式は <span class="inline-math" data-tex="2/2=1">2/2=1</span> になります。</p>
     <details>
       <summary>多重代入の分散推定</summary>
@@ -298,6 +393,7 @@
     <p>もし <span class="inline-math" data-tex="Z">Z</span> が分かれば、再来場は <span class="inline-math" data-tex="32+Z">32+Z</span> 人、非再来場は <span class="inline-math" data-tex="18-Z">18-Z</span> 人です。<span class="inline-math" data-tex="p">p</span> によらない項を省いた完全データの対数尤度は次の式です。</p>
     <div class="equation" data-tex="\begin{aligned}\ell_c(p)&amp;=(32+Z)\log p\\&amp;\quad+(18-Z)\log(1-p).\end{aligned}">\begin{aligned}\ell_c(p)&amp;=(32+Z)\log p\\&amp;\quad+(18-Z)\log(1-p).\end{aligned}</div>
     <p><strong>Eステップ</strong>：現在値 <span class="inline-math" data-tex="p_t">p_t</span> のもとで、観測データを条件とした完全データの対数尤度の期待値を取ります。今回は式が <span class="inline-math" data-tex="Z">Z</span> の一次式なので、<span class="inline-math" data-tex="Z">Z</span> を期待値 <span class="inline-math" data-tex="10p_t">10p_t</span> に置き換えれば十分です。</p>
+    <p>同じ資格の中では回答と再来場が独立なので、無回答10人も現在のモデルではそれぞれ確率 <span class="inline-math" data-tex="p_t">p_t</span> で再来場します。人数 <span class="inline-math" data-tex="Z">Z</span> はその10個の0・1の和、期待値は <span class="inline-math" data-tex="p_t">p_t</span> を10回足した値です。一方で、次に最大化する候補 <span class="inline-math" data-tex="p">p</span> はまだ変数のままです。</p>
     <div class="equation" data-tex="\begin{aligned}Q(p\mid p_t)&amp;=(32+10p_t)\log p\\&amp;\quad+(18-10p_t)\log(1-p).\end{aligned}">\begin{aligned}Q(p\mid p_t)&amp;=(32+10p_t)\log p\\&amp;\quad+(18-10p_t)\log(1-p).\end{aligned}</div>
     <p><strong>Mステップ</strong>：<span class="inline-math" data-tex="p_t">p_t</span> は固定し、<span class="inline-math" data-tex="Q">Q</span> を最大にする <span class="inline-math" data-tex="p">p</span> を次の値にします。期待再来場人数を <span class="inline-math" data-tex="s=32+10p_t">s=32+10p_t</span> と置くと、</p>
     <div class="equation" data-tex="\begin{aligned}\frac{\partial Q}{\partial p}&amp;=\frac{s}{p}-\frac{50-s}{1-p}\\&amp;=\frac{s(1-p)-(50-s)p}{p(1-p)}\\&amp;=\frac{s-sp-50p+sp}{p(1-p)}\\&amp;=\frac{s-50p}{p(1-p)}.\end{aligned}">\begin{aligned}\frac{\partial Q}{\partial p}&amp;=\frac{s}{p}-\frac{50-s}{1-p}\\&amp;=\frac{s(1-p)-(50-s)p}{p(1-p)}\\&amp;=\frac{s-sp-50p+sp}{p(1-p)}\\&amp;=\frac{s-50p}{p(1-p)}.\end{aligned}</div>
@@ -305,6 +401,7 @@
     <div class="equation" data-tex="\begin{aligned}p_{t+1}&amp;=\frac{32+10p_t}{50},\\p_1&amp;=(32+5)/50=0.74,\\p_2&amp;=(32+7.4)/50=0.788.\end{aligned}">\begin{aligned}p_{t+1}&amp;=\frac{32+10p_t}{50},\\p_1&amp;=(32+5)/50=0.74,\\p_2&amp;=(32+7.4)/50=0.788.\end{aligned}</div>
     <p>更新が止まる値は <span class="inline-math" data-tex="50p=32+10p">50p=32+10p</span> を解いて <span class="inline-math" data-tex="p=32/40=0.8">p=32/40=0.8</span>。毎回0.8との差が <span class="inline-math" data-tex="10/50">10/50</span> 倍に縮みます。この例では直接求めた回答者内の率と一致します。一般のEMでも正確な各更新で観測データの尤度は下がりませんが、常に大域的な最大点に届くとは限りません。</p>
     <p>固定点を更新式から引くと、無回答の多さと収束の速さが結びつきます。</p>
+    <p>会員の例で0.8を直接求められる理由は、無回答者1人分の観測尤度では「再来場した／しなかった」を足して <span class="inline-math" data-tex="p+(1-p)=1">p+(1-p)=1</span> となり、残るのが回答した40人の尤度だけだからです。EMはこの例では答えを反復で再現する練習です。</p>
     <div class="equation" data-tex="\begin{aligned}p_{t+1}-0.8&amp;=\frac{32+10p_t}{50}-\frac{32+10(0.8)}{50}\\&amp;=\frac{10}{50}(p_t-0.8).\end{aligned}">\begin{aligned}p_{t+1}-0.8&amp;=\frac{32+10p_t}{50}-\frac{32+10(0.8)}{50}\\&amp;=\frac{10}{50}(p_t-0.8).\end{aligned}</div>
     <p><strong>演習</strong>　同じ初期値で非会員だけにEMを適用すると、最初の更新値と収束先はどうなりますか。</p>
     <details class="review">
@@ -312,12 +409,13 @@
       <p>観測済みの再来場は2人、無回答は40人なので <span class="inline-math" data-tex="p_1=(2+40\times0.5)/50=0.44">p_1=(2+40\times0.5)/50=0.44</span>。固定点は <span class="inline-math" data-tex="50p=2+40p">50p=2+40p</span> より0.2です。差は毎回 <span class="inline-math" data-tex="40/50=0.8">40/50=0.8</span> 倍にしか縮まず、会員より収束が遅くなります。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="無回答を0人として扱わないの動画">
         <source src="media/missing.mp4" type="video/mp4">
+        <track kind="captions" src="media/missing.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/missing.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>百人に質問して、回答した五十人のうち三十四人が再来場しました。無回答が半数あるので、回答者の六十八パーセントを全員の率だとは決められません。</li><li>会員内の率は八割、非会員内は二割です。同じ資格内なら回答と再来場は独立と仮定します。無回答の会員十人から八人、非会員四十人から八人を見込み、三十四人に足すと百人中五十人です。</li><li>会員だけで計算するなら、最初は再来場率五割と仮に置き、無回答十人のうち五人を期待します。観測の三十二人に加え、五十人で割ると零点七四です。期待人数を作り直して更新すると、零点八に近づきます。</li></ol></details>
+      <p class="film-file"><a href="media/missing.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>百人に聞いて、答えたのは五十人。そのうち三十四人が再来場しました。回答者だけでは六十八パーセントですが、無回答の人も同じ割合だとはまだ言えません。</li><li>会員の中では、答えるかどうかと再来場は独立だと仮定します。非会員の中でも同じように仮定します。すると無回答の会員と非会員に、それぞれ再来場した人を八人ずつ見込めます。合わせて百人中五十人です。</li><li>会員だけで考え、最初は再来場率を五割と仮置きします。観測された三十二人に、無回答十人のうち期待する五人を足し、会員五十人で割ります。ゼロ点七四が新しい推定値です。これを使って、期待人数を作り直します。</li></ol></details>
     </details>
 </section>
   <section id="selection">
@@ -325,6 +423,7 @@
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/estimation/#model-evaluation">AICと交差検証</a>。</p>
     <p>次の来場者が再来場する確率を予測します。説明変数に案内の有無だけを使うか、会員資格も加えるか。変数を加えても、新しい係数を0にすれば元のモデルに戻れます。したがって、訓練データの最大尤度だけなら複雑な方が不利になることはありません。未知の人への予測でも有利かをどう判定するのでしょうか。</p>
     <h3>情報量規準：AICとBIC</h3>
+    <p class="reading"><strong>まず押さえる：</strong> AIC・BICは同じ応答・同じ観測データの候補モデル同士で比較し、小さい方を選びます。交差検証では「学習に使っていない観測」で損失を計算します。</p>
     <p>欠測のない独立な <span class="inline-math" data-tex="n">n</span> 人の同じ応答に、2つのロジスティック回帰を最尤法で当てはめます。各人 <span class="inline-math" data-tex="i">i</span> の再来場を <span class="inline-math" data-tex="y_i\in\{0,1\}">y_i\in\{0,1\}</span>、モデルが与える確率を <span class="inline-math" data-tex="p_i">p_i</span> とします。これらから対数尤度を作ります。</p>
     <p>再来場の有無を記したデータでは、<span class="inline-math" data-tex="y_i=1">y_i=1</span> なら <span class="inline-math" data-tex="p_i">p_i</span>、<span class="inline-math" data-tex="y_i=0">y_i=0</span> なら <span class="inline-math" data-tex="1-p_i">1-p_i</span> が尤度への寄与です。0乗が1になることを使えば、2通りをまとめて書けます。</p>
     <div class="equation" data-tex="L=\prod_{i=1}^n p_i^{y_i}(1-p_i)^{1-y_i}.">L=\prod_{i=1}^n p_i^{y_i}(1-p_i)^{1-y_i}.</div>
@@ -332,7 +431,7 @@
     <div class="equation" data-tex="\begin{aligned}\ell&amp;=\sum_{i=1}^n y_i\log p_i\\&amp;\quad+\sum_{i=1}^n(1-y_i)\log(1-p_i).\end{aligned}">\begin{aligned}\ell&amp;=\sum_{i=1}^n y_i\log p_i\\&amp;\quad+\sum_{i=1}^n(1-y_i)\log(1-p_i).\end{aligned}</div>
     <p>最大化した対数尤度を <span class="inline-math" data-tex="\hat\ell">\hat\ell</span>、独立に動かせるパラメータの数を <span class="inline-math" data-tex="k">k</span> とします。通常の正則な最尤モデルで使う赤池情報量規準（AIC）とベイズ情報量規準（BIC）は、どちらも<strong>小さい方</strong>を選びます。</p>
     <div class="equation" data-tex="\begin{aligned}\mathrm{AIC}&amp;=-2\hat\ell+2k,\\\mathrm{BIC}&amp;=-2\hat\ell+k\log n.\end{aligned}">\begin{aligned}\mathrm{AIC}&amp;=-2\hat\ell+2k,\\\mathrm{BIC}&amp;=-2\hat\ell+k\log n.\end{aligned}</div>
-    <p>AICは新しいデータでの対数損失を見積もるため、訓練データへの当てはまりの良さを補正します。BICは一定の正則条件のもとで周辺尤度に基づく比較を近似します。<span class="inline-math" data-tex="n">n</span> が8以上なら <span class="inline-math" data-tex="\log n&gt;2">\log n&gt;2</span> なので、同じ1係数に対する罰則はBICの方が大きくなります。</p>
+    <p>AICは新しいデータでの対数損失を見積もるため、訓練データへの当てはまりの良さを補正します。BICは一定の正則条件のもとで周辺尤度に基づく比較を近似します。<span class="inline-math" data-tex="n">n</span> が8以上なら <span class="inline-math" data-tex="\log n&gt;2">\log n&gt;2</span> なので、同じ1係数に対する罰則はBICの方が大きくなります。両者が違うモデルを選ぶことは、計算の矛盾ではなく、比べたい基準が違うためです。</p>
     <p>以下は前節の人数表とは別の、<span class="inline-math" data-tex="n=100">n=100</span> 人での架空の分析出力です。モデル1は切片と案内の係数、モデル2はさらに会員資格の係数を持ちます。交互作用は入れません。</p>
     <div class="table-wrap">
       <table>
@@ -352,10 +451,28 @@
       <summary>モデル比較の前提と自由度</summary>
       <p>通常の回帰では、切片を含む推定可能な係数を数えます。例えば3区分のカテゴリ変数を切片ありのモデルに加えるなら、基準以外の2係数が増えます。正規線形回帰で未知の共通分散も推定する場合は、独立な回帰係数が <span class="inline-math" data-tex="q">q</span> 個なら <span class="inline-math" data-tex="k=q+1">k=q+1</span>。誤差分散の不偏推定で使う残差自由度 <span class="inline-math" data-tex="n-q">n-q</span> とは別です。</p>
       <p>尤度を比較する応答、対象者、尤度に含めた定数の扱いを揃えます。欠測で対象者が変わったまま比べたり、異なる応答尺度の尤度を変数変換の補正なしで比べたりはできません。完全分離で有限の最尤推定値がない場合や、正則化で有効自由度が変わる場合にも、単純な係数の個数をそのまま代入できるとは限りません。</p>
+      <p>BICで <span class="inline-math" data-tex="k\log n">k\log n</span> が出る理由も、最尤点の近くで積分する場合を考えると分かります。<span class="inline-math" data-tex="k">k</span> 個のパラメータを動かせる正則モデルで、情報が各観測から同程度に加わるなら、対数尤度の峰の幅は各方向でおよそ <span class="inline-math" data-tex="n^{-1/2}">n^{-1/2}</span> に縮みます。事前密度が最尤点の近くで滑らかで正なら、周辺尤度は「峰の高さ <span class="inline-math" data-tex="e^{\hat\ell}">e^{\hat\ell}</span> × <span class="inline-math" data-tex="k">k</span> 方向の幅 <span class="inline-math" data-tex="n^{-k/2}">n^{-k/2}</span>」に、標本数で増えない因子を掛けた形です。</p>
+      <div class="equation" data-tex="-2\log\!\left(e^{\hat\ell}n^{-k/2}\right)
+        =-2\hat\ell+k\log n.">-2\log\!\left(e^{\hat\ell}n^{-k/2}\right)
+        =-2\hat\ell+k\log n.</div>
+      <p>ここでは標本数に対して増えない補正を省いています。有限標本で周辺尤度とBICが厳密に一致する式ではありません。</p>
     </details>
     <h3>交差検証</h3>
     <p>今回は確率の予測誤差を直接比べます。100人を20人ずつの5組に分け、1組を検証用に残し、他の80人で学習します。残す組を交代し、全員について本人を学習に使わなかった予測確率 <span class="inline-math" data-tex="\hat p_i^{(-)}">\hat p_i^{(-)}</span> を1つずつ得ます。これは5分割交差検証です。</p>
     <p>再来場なら1、そうでなければ0を正解とし、ブライアスコア（確率の二乗誤差の平均）を使います。例えば予測0.8で実際に再来場した人の損失は <span class="inline-math" data-tex="(1-0.8)^2=0.04">(1-0.8)^2=0.04</span> です。</p>
+    <p>なぜ確率を正しく予測するとこの損失が小さくなるか、新しい一人の実際の確率を <span class="inline-math" data-tex="q">q</span>、予測確率を <span class="inline-math" data-tex="p">p</span> として確認します。実際に起きれば損失は <span class="inline-math" data-tex="(1-p)^2">(1-p)^2</span>、起きなければ <span class="inline-math" data-tex="p^2">p^2</span> です。</p>
+    <div class="equation" data-tex="\begin{aligned}
+    E[(Y-p)^2]
+      &amp;=q(1-p)^2+(1-q)p^2\\
+      &amp;=q-2pq+p^2\\
+      &amp;=(p-q)^2+q(1-q).
+    \end{aligned}">\begin{aligned}
+    E[(Y-p)^2]
+      &amp;=q(1-p)^2+(1-q)p^2\\
+      &amp;=q-2pq+p^2\\
+      &amp;=(p-q)^2+q(1-q).
+    \end{aligned}</div>
+    <p><span class="inline-math" data-tex="q">q</span> を固定すると、最後の項はどんな予測でも同じ。予測によって変わる二乗項を0にする <span class="inline-math" data-tex="p=q">p=q</span> で最小です。</p>
     <div class="equation" data-tex="\mathrm{CV}=\frac{1}{n}\sum_{i=1}^n(y_i-\hat p_i^{(-)})^2.">\mathrm{CV}=\frac{1}{n}\sum_{i=1}^n(y_i-\hat p_i^{(-)})^2.</div>
     <p>仮に各組の平均損失が、モデル1で順に0.16、0.20、0.19、0.22、0.18、モデル2で0.20、0.16、0.18、0.17、0.19だったとします。5組の平均損失の合計はそれぞれ0.95と0.90です。各組が同人数なので、</p>
     <div class="equation" data-tex="\begin{aligned}\mathrm{CV}_1&amp;=0.95/5=0.19,\\\mathrm{CV}_2&amp;=0.90/5=0.18.\end{aligned}">\begin{aligned}\mathrm{CV}_1&amp;=0.95/5=0.19,\\\mathrm{CV}_2&amp;=0.90/5=0.18.\end{aligned}</div>
@@ -367,12 +484,13 @@
       <p><span class="inline-math" data-tex="-2\hat\ell">-2\hat\ell</span> の変化は <span class="inline-math" data-tex="-2\times2.5=-5">-2\times2.5=-5</span>。AICの差は <span class="inline-math" data-tex="-5+2=-3">-5+2=-3</span>、BICの差は <span class="inline-math" data-tex="-5+\log100\approx-0.39">-5+\log100\approx-0.39</span>。いずれも負なので、両規準とも係数を増やしたモデルを選びます。</p>
     </details>
   <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="情報量規準と交差検証でモデルを比べるの動画">
         <source src="media/selection.mp4" type="video/mp4">
+        <track kind="captions" src="media/selection.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/selection.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ百人について、会員資格も使うモデルと、案内だけを使うモデルを比べます。係数が一つ増えて、最大対数尤度は一点五改善しました。マイナス二倍すると、規準での当てはまり項は三だけ下がります。</li><li>エーアイシーでは係数一つに二の罰則を足すので、会員資格を加えるほうが有利です。ビーアイシーの罰則は百の自然対数、約四点六一なので、この例では加えないほうが有利です。</li><li>百人を五組に分け、八十人でモデルを作って残り二十人で確かめます。残す組を交代すると、全員について自分を学習に使わない予測が得られます。この例の平均二乗誤差は、会員資格なしで零点一九、ありで零点一八です。</li></ol></details>
+      <p class="film-file"><a href="media/selection.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ百人について、案内だけのモデルに、会員資格を追加します。最大対数尤度は一点五改善したので、そのマイナス二倍で表す当てはまりの項は、三だけ小さくなります。</li><li>係数が一つ増えます。エー・アイ・シーの罰則は二なので、改善の三のほうが大きくなります。ビー・アイ・シーの罰則は約四点六一なので、この例では反対の結論になります。</li><li>百人を五組に分け、四組でモデルを作り、残りの組で確かめます。この役割を交代すれば、全員が一度ずつ、学習に使っていないデータとして評価されます。平均した予測誤差は、この例では会員資格を入れると少し下がります。</li></ol></details>
     </details>
 </section>
   <footer>

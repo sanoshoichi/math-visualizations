@@ -10,102 +10,362 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第4章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第4章　データ解析法</h1><p class="lead">平均の違いから不完全データ、計算による推論まで、観測データをどう比較・解釈するかを学びます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#analysis-of-variance">分散分析・共分散分析・多重比較</a></li><li><a href="#linear-regression">線形回帰分析</a></li><li><a href="#contingency">分割表の解析</a></li><li><a href="#rank-tests">ノンパラメトリック検定と順位相関</a></li><li><a href="#incomplete-data">欠測・打ち切り・切断</a></li><li><a href="#simulation">シミュレーション・MCMC・ブートストラップ</a></li><li><a href="#bayesian">ベイズ法と階層ベイズモデル</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第4章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第4章　データ解析法</h1><p class="lead">同じ「差」でも、群平均、対応のあるデータ、推定量の揺れでは使う手法が違います。データの取り方を確認してから、何をどの分布と比べるかを決めます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#analysis-of-variance">分散分析・共分散分析・多重比較</a></li><li><a href="#linear-regression">線形回帰分析</a></li><li><a href="#contingency">分割表の解析</a></li><li><a href="#rank-tests">ノンパラメトリック検定と順位相関</a></li><li><a href="#incomplete-data">欠測・打ち切り・切断</a></li><li><a href="#simulation">シミュレーション・MCMC・ブートストラップ</a></li><li><a href="#bayesian">ベイズ法と階層ベイズモデル</a></li></ol></details>
 <section id="analysis-of-variance" data-topic="analysis-of-variance"><h2>4.1　分散分析・共分散分析・多重比較</h2><p class="topic-keywords">一元配置分散分析、二元配置分散分析、交互作用、共分散分析、多重比較</p>
-<p>処理ごとの平均差と、同じ処理内で自然に生じるばらつきを比べる。処理 <span class="inline-math" data-tex="g">g</span> の観測 <span class="inline-math" data-tex="y_{gi}">y_{gi}</span>、処理平均 <span class="inline-math" data-tex="\bar y_g">\bar y_g</span>、全体平均 <span class="inline-math" data-tex="\bar y">\bar y</span> に対し、<span class="inline-math" data-tex="y_{gi}-\bar y=(y_{gi}-\bar y_g)+(\bar y_g-\bar y)">y_{gi}-\bar y=(y_{gi}-\bar y_g)+(\bar y_g-\bar y)</span>。二乗して各群で足すと交差項は <span class="inline-math" data-tex="\sum_i(y_{gi}-\bar y_g)=0">\sum_i(y_{gi}-\bar y_g)=0</span> なので消え、全平方和は群内平方和と群間平方和に分かれる。</p>
-<p>2群が <span class="inline-math" data-tex="\{1,3\},\{4,6\}">\{1,3\},\{4,6\}</span> なら群平均は2と5、全平均は3.5。群間平方和は <span class="inline-math" data-tex="2(2-3.5)^2+2(5-3.5)^2=9">2(2-3.5)^2+2(5-3.5)^2=9</span>。群内平方和は <span class="inline-math" data-tex="1+1+1+1=4">1+1+1+1=4</span>。自由度は群間1、群内2なので一元配置の統計量は <span class="inline-math" data-tex="F=(9/1)/(4/2)=4.5">F=(9/1)/(4/2)=4.5</span>。独立・等分散の正規誤差を仮定すると、全群の母平均が同じ場合に <span class="inline-math" data-tex="F_{1,2}">F_{1,2}</span> と比較できる。</p>
-<p>二元配置では要因A・Bの主効果と交互作用を分ける。例えばBの水準が低・高のときAの効果が1・4なら、効果の差 <span class="inline-math" data-tex="4-1=3">4-1=3</span> が交互作用の対比。共分散分析は連続共変量を加えて調整する（共通傾きモデルでは処理ごとに傾きが同じかも検討）。全体の検定が有意でもどの組が異なるかは分からないので、多重比較では例えばボンフェローニ法で <span class="inline-math" data-tex="m">m</span> 個の比較をそれぞれ水準 <span class="inline-math" data-tex="\alpha/m">\alpha/m</span> にする。</p>
+<p class="reading"><strong>まず押さえる：</strong> 分散分析の分子は群平均のずれ、分母は同じ群の中でのばらつきです。何を自由度で割るかを確認しましょう。</p>
+<h3>一元配置分散分析：どの群の母平均も同じか</h3>
+<p>群 <span class="inline-math" data-tex="g">g</span> に <span class="inline-math" data-tex="n_g">n_g</span> 個の観測があり、第 <span class="inline-math" data-tex="i">i</span> 観測を <span class="inline-math" data-tex="y_{gi}">y_{gi}</span> とします。群の数は <span class="inline-math" data-tex="G">G</span>、全観測数は <span class="inline-math" data-tex="N=\sum_g n_g">N=\sum_g n_g</span>。群平均を <span class="inline-math" data-tex="\bar y_g">\bar y_g</span>、すべての観測を合わせた平均を <span class="inline-math" data-tex="\bar y">\bar y</span> とします。各点を全体平均から直接測る代わりに、群平均を経由して測ります。</p>
+<div class="equation" data-tex="y_{gi}-\bar y=(y_{gi}-\bar y_g)+(\bar y_g-\bar y).">y_{gi}-\bar y=(y_{gi}-\bar y_g)+(\bar y_g-\bar y).</div>
+<figure aria-label="2群の観測値と群平均、全体平均" style="max-width:26rem;margin-inline:auto">
+<svg viewBox="0 0 320 153" role="img" aria-label="横軸は観測値。群1の丸は1と3、群平均のひし形は2。群2の丸は4と6、群平均のひし形は5。両群をまたぐ破線は全平均3.5。">
+<path d="M160 16v107" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M60 48h200M60 91h200" stroke="var(--line)" stroke-width="2" fill="none"/>
+<path d="M60 121H260 M60 118v6 M100 118v6 M140 118v6 M180 118v6 M220 118v6 M260 118v6" stroke="var(--muted)" fill="none"/>
+<g fill="var(--blue)"><circle cx="60" cy="48" r="5"/><circle cx="140" cy="48" r="5"/><circle cx="180" cy="91" r="5"/><circle cx="260" cy="91" r="5"/></g>
+<path d="M100 41l7 7-7 7-7-7Z M220 84l7 7-7 7-7-7Z" fill="var(--green)"/>
+<g text-anchor="middle"><text x="160" y="13">全平均 3.5</text><text x="100" y="35">群平均 2</text><text x="220" y="78">群平均 5</text><text x="60" y="140">1</text><text x="100" y="140">2</text><text x="140" y="140">3</text><text x="180" y="140">4</text><text x="220" y="140">5</text><text x="260" y="140">6</text></g>
+<text x="8" y="52">群1</text><text x="8" y="95">群2</text><text x="273" y="125">観測値</text>
+</svg>
+<figcaption>●は観測値、◆は群平均、破線は全平均。群平均ではその群の人数、全平均では全員の人数で割ります。
+<div class="equation" data-tex="\begin{aligned}
+\bar y_g&amp;=\frac{\sum_i y_{gi}}{n_g},\\
+\bar y_1&amp;=(1+3)/2=2,\\
+\bar y_2&amp;=(4+6)/2=5,\\
+\bar y&amp;=\frac{\sum_{g,i} y_{gi}}{N}\\
+      &amp;=(1+3+4+6)/4=3.5.
+\end{aligned}">\begin{aligned}
+\bar y_g&amp;=\frac{\sum_i y_{gi}}{n_g},\\
+\bar y_1&amp;=(1+3)/2=2,\\
+\bar y_2&amp;=(4+6)/2=5,\\
+\bar y&amp;=\frac{\sum_{g,i} y_{gi}}{N}\\
+      &amp;=(1+3+4+6)/4=3.5.
+\end{aligned}</div>
+群内では●から同じ行の◆まで、群間では◆から破線までの横のずれを測ります。</figcaption>
+</figure>
+<p>各点の式を二乗して群 <span class="inline-math" data-tex="g">g</span> の中で足します。<span class="inline-math" data-tex="\bar y_g-\bar y">\bar y_g-\bar y</span> は群内では一定なので、交差項は次のとおり0です。</p>
+<div class="equation" data-tex="\begin{aligned}&amp;2(\bar y_g-\bar y)\sum_{i=1}^{n_g}(y_{gi}-\bar y_g)\\&amp;=2(\bar y_g-\bar y)(n_g\bar y_g-n_g\bar y_g)=0.\end{aligned}">\begin{aligned}&amp;2(\bar y_g-\bar y)\sum_{i=1}^{n_g}(y_{gi}-\bar y_g)\\&amp;=2(\bar y_g-\bar y)(n_g\bar y_g-n_g\bar y_g)=0.\end{aligned}</div>
+<p>全平方和を <span class="inline-math" data-tex="SS_T">SS_T</span>、群内平方和を <span class="inline-math" data-tex="SS_W">SS_W</span>、群間平方和を <span class="inline-math" data-tex="SS_B">SS_B</span> とします。群間のずれは群内の全員に共通なので、二乗したずれに人数 <span class="inline-math" data-tex="n_g">n_g</span> を掛けます。</p>
+<div class="equation" data-tex="\begin{aligned}SS_T&amp;=\sum_{g,i}(y_{gi}-\bar y)^2=SS_W+SS_B,\\SS_W&amp;=\sum_{g,i}(y_{gi}-\bar y_g)^2,\\SS_B&amp;=\sum_g n_g(\bar y_g-\bar y)^2.\end{aligned}">\begin{aligned}SS_T&amp;=\sum_{g,i}(y_{gi}-\bar y)^2=SS_W+SS_B,\\SS_W&amp;=\sum_{g,i}(y_{gi}-\bar y_g)^2,\\SS_B&amp;=\sum_g n_g(\bar y_g-\bar y)^2.\end{aligned}</div>
+<p>上の図の各観測と群平均を、群内・群間の平方和にそれぞれ入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+SS_W&amp;=(1-2)^2+(3-2)^2\\
+   &amp;\quad+(4-5)^2+(6-5)^2=4,\\
+SS_B&amp;=2(2-3.5)^2+2(5-3.5)^2=9.
+\end{aligned}">\begin{aligned}
+SS_W&amp;=(1-2)^2+(3-2)^2\\
+   &amp;\quad+(4-5)^2+(6-5)^2=4,\\
+SS_B&amp;=2(2-3.5)^2+2(5-3.5)^2=9.
+\end{aligned}</div>
+<p>群内は各群で残差の和が0なので自由度は <span class="inline-math" data-tex="\sum_g(n_g-1)=N-G">\sum_g(n_g-1)=N-G</span>。群間も人数を重みにしたずれの和が0なので、自由度は <span class="inline-math" data-tex="G-1">G-1</span> です。この例は <span class="inline-math" data-tex="G=2,N=4">G=2,N=4</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}F&amp;=\frac{SS_B/(G-1)}{SS_W/(N-G)}\\&amp;=\frac{9/(2-1)}{4/(4-2)}=4.5.\end{aligned}">\begin{aligned}F&amp;=\frac{SS_B/(G-1)}{SS_W/(N-G)}\\&amp;=\frac{9/(2-1)}{4/(4-2)}=4.5.\end{aligned}</div>
+<p>帰無仮説は「<span class="inline-math" data-tex="G">G</span> 群すべての母平均が等しい」。誤差が独立かつ同じ分散の正規分布なら、このとき2つの平方和は共通の誤差分散で割ると独立なカイ二乗変数になり、平均平方の比を <span class="inline-math" data-tex="F_{G-1,N-G}">F_{G-1,N-G}</span>、例では <span class="inline-math" data-tex="F_{1,2}">F_{1,2}</span> の上側と比べられます。<span class="inline-math" data-tex="F=4.5">F=4.5</span> だけでは有意かは決まりません。</p>
+<h3>二元配置の交互作用・共分散分析・多重比較</h3>
+<p>二元配置では、要因AとBそれぞれの平均的な効果（主効果）と、一方の効果が他方の水準によって変わること（交互作用）を分けます。Bの低水準でのAの高−低の差を <span class="inline-math" data-tex="D_{\mathrm L}">D_{\mathrm L}</span>、高水準での差を <span class="inline-math" data-tex="D_{\mathrm H}">D_{\mathrm H}</span> とします。交互作用の対比に例の差1、4を入れると、</p>
+<div class="equation" data-tex="D_{\mathrm H}-D_{\mathrm L}=4-1=3.">D_{\mathrm H}-D_{\mathrm L}=4-1=3.</div>
+<p>交互作用がある場合、主効果だけでどの条件でも同じ効果と読めません。</p>
+<p>共分散分析は、たとえば受講前得点のような連続共変量を回帰式に入れ、共変量を同じ値にそろえて群間を比べます。共通の傾きを置くモデルでは、群と共変量の交互作用を許すモデルも検討します。そもそも群同士で共変量の範囲が重ならない場合、比較が外挿に頼る点にも注意します。</p>
+<p>全体の検定が有意でもどの組が異なるかは不明です。事前に定めた <span class="inline-math" data-tex="m">m</span> 個の比較について、少なくとも1つ誤って棄却する確率を <span class="inline-math" data-tex="\alpha">\alpha</span> 以下にしたければ、ボンフェローニ法で各検定を水準 <span class="inline-math" data-tex="\alpha/m">\alpha/m</span> にします。少なくとも1つの誤棄却の確率は、個別の誤棄却確率を足した値以下だからです。例えば <span class="inline-math" data-tex="\alpha=0.05,\ m=5">\alpha=0.05,\ m=5</span> なら個別の水準は <span class="inline-math" data-tex="\alpha/m=0.05/5=0.01">\alpha/m=0.05/5=0.01</span> です。</p>
+<details class="review"><summary>確認｜すべての点に10を足すと、Fは変わる？</summary>
+<p>変わりません。群内平方和の元のずれは <span class="inline-math" data-tex="y_{gi}-\bar y_g">y_{gi}-\bar y_g</span>。全ての観測に10を足すと群平均も10増えるので、代入後のずれは</p>
+<div class="equation" data-tex="(y_{gi}+10)-(\bar y_g+10)=y_{gi}-\bar y_g.">(y_{gi}+10)-(\bar y_g+10)=y_{gi}-\bar y_g.</div>
+<p>群間のずれ <span class="inline-math" data-tex="\bar y_g-\bar y">\bar y_g-\bar y</span> でも同じように10が消え、平方和も自由度も変わりません。実験で群やブロックをどう設計するかは<a href="../../pre-1/regression/#design">回帰と実験計画</a>で確認できます。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="分散分析：複数のグループの平均を比べるの動画">
         <source src="media/analysis-of-variance.mp4" type="video/mp4">
+        <track kind="captions" src="media/analysis-of-variance.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/analysis-of-variance.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>処理の平均が違って見えても、同じ処理の中で大きくばらつけば、偶然かもしれません。二つの種類のばらつきを分けましょう。</li><li>群の平均は二と五です。群間平方和は九、群内平方和は四。それぞれ自由度で割って比を取ると、四点五です。</li><li>二つの要因があるなら、一方の効果が他方の条件で変わるかも見ます。どの組が違うかを調べるときは、多重比較の調整も必要です。</li></ol></details>
+      <p class="film-file"><a href="media/analysis-of-variance.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>群の平均が違っても、同じ群の中で大きくばらついていれば、偶然かもしれません。群と群の差を、群の中のばらつきと比べます。</li><li>群の間の平方和は九で、自由度は一。群の中の平方和は四で、自由度は二です。自由度で割った九と二の比を取るので、エフ統計量は四点五です。</li><li>一つの要因の効果が、もう一つの要因の条件によって変わることを、交互作用と呼びます。あとから多くの組を比べるなら、比較の回数にも注意します。</li></ol></details>
     </details>
 </section>
 
 <section id="linear-regression" data-topic="linear-regression"><h2>4.2　線形回帰分析</h2><p class="topic-keywords">線形単回帰、線形重回帰、最小二乗推定、回帰の分散分析、重相関係数、決定係数、残差、変数変換、平均への回帰</p>
-<p>説明変数 <span class="inline-math" data-tex="x_i">x_i</span> と応答 <span class="inline-math" data-tex="y_i">y_i</span> に対し、切片 <span class="inline-math" data-tex="a">a</span>、傾き <span class="inline-math" data-tex="b">b</span> を持つ直線の縦方向の残差 <span class="inline-math" data-tex="e_i=y_i-a-bx_i">e_i=y_i-a-bx_i</span> を考える。<span class="inline-math" data-tex="\sum_i e_i^2">\sum_i e_i^2</span> を <span class="inline-math" data-tex="a">a</span> で微分して0と置くと <span class="inline-math" data-tex="\sum_i e_i=0">\sum_i e_i=0</span>、つまり <span class="inline-math" data-tex="a=\bar y-b\bar x">a=\bar y-b\bar x</span>。これを残差に代入して <span class="inline-math" data-tex="b">b</span> で微分すると、<span class="inline-math" data-tex="\sum_i(x_i-\bar x)(y_i-\bar y)=b\sum_i(x_i-\bar x)^2">\sum_i(x_i-\bar x)(y_i-\bar y)=b\sum_i(x_i-\bar x)^2</span>。</p>
-<p>3点 <span class="inline-math" data-tex="(0,1),(1,3),(2,4)">(0,1),(1,3),(2,4)</span> では <span class="inline-math" data-tex="\bar x=1,\bar y=8/3">\bar x=1,\bar y=8/3</span>。傾き式の分子は <span class="inline-math" data-tex="5/3+0+4/3=3">5/3+0+4/3=3</span>、分母は <span class="inline-math" data-tex="1+0+1=2">1+0+1=2</span>。ゆえに <span class="inline-math" data-tex="\hat b=3/2,\hat a=8/3-3/2=7/6">\hat b=3/2,\hat a=8/3-3/2=7/6</span>。残差は <span class="inline-math" data-tex="-1/6,1/3,-1/6">-1/6,1/3,-1/6</span> なので残差平方和は <span class="inline-math" data-tex="1/36+1/9+1/36=1/6">1/36+1/9+1/36=1/6</span>。全平方和は <span class="inline-math" data-tex="14/3">14/3</span> で、<span class="inline-math" data-tex="R^2=1-(1/6)/(14/3)=27/28">R^2=1-(1/6)/(14/3)=27/28</span>。</p>
-<p>切片ありなら回帰の分散分析は全平方和を予測値による平方和と残差平方和に分け、説明変数の係数がすべて0か検定する。重回帰では他の変数を固定した効果として係数を読む。重相関係数は観測値と予測値の相関（予測値が定数でなければ <span class="inline-math" data-tex="\sqrt{R^2}">\sqrt{R^2}</span>）。変数変換は例えば <span class="inline-math" data-tex="y&gt;0">y&gt;0</span> に対する対数で、倍率の効果を足し算として表す。一方、標準化した再測定の相関が0.6なら、単回帰の予測線上では初回が平均より2標準偏差高くても次回は1.2標準偏差高い。これが平均への回帰で、介入の効果とは限らない。</p>
+<p class="reading"><strong>まず押さえる：</strong> 残差は観測値−予測値。決定係数は「平均だけで予測した場合の平方和から、残差平方和がどれだけ減ったか」です。</p>
+<h3>最小二乗法の正規方程式</h3>
+<p><span class="inline-math" data-tex="n">n</span> 個の点の横座標 <span class="inline-math" data-tex="x_i">x_i</span> を説明変数、縦座標 <span class="inline-math" data-tex="y_i">y_i</span> を応答とします。切片 <span class="inline-math" data-tex="a">a</span>、傾き <span class="inline-math" data-tex="b">b</span> を持つ直線の予測値は <span class="inline-math" data-tex="a+bx_i">a+bx_i</span>、縦方向の残差は <span class="inline-math" data-tex="e_i=y_i-a-bx_i">e_i=y_i-a-bx_i</span>。観測値は固定し、候補の <span class="inline-math" data-tex="a,b">a,b</span> を動かして、残差平方和 <span class="inline-math" data-tex="Q(a,b)=\sum_i e_i^2">Q(a,b)=\sum_i e_i^2</span> を最小にします。以下では <span class="inline-math" data-tex="x_i">x_i</span> がすべて同じではないとします。</p>
+<p>まず <span class="inline-math" data-tex="b">b</span> を固定します。<span class="inline-math" data-tex="\partial e_i/\partial a=-1">\partial e_i/\partial a=-1</span> なので、<span class="inline-math" data-tex="a">a</span> で微分して0と置くと次の式になります。<span class="inline-math" data-tex="\bar x,\bar y">\bar x,\bar y</span> はそれぞれ座標の標本平均です。</p>
+<div class="equation" data-tex="\begin{aligned}0&amp;=\frac{\partial Q}{\partial a}=-2\sum_i(y_i-a-bx_i),\\na&amp;=n\bar y-bn\bar x,\\a&amp;=\bar y-b\bar x.\end{aligned}">\begin{aligned}0&amp;=\frac{\partial Q}{\partial a}=-2\sum_i(y_i-a-bx_i),\\na&amp;=n\bar y-bn\bar x,\\a&amp;=\bar y-b\bar x.\end{aligned}</div>
+<p>この <span class="inline-math" data-tex="a">a</span> を残差に代入すると <span class="inline-math" data-tex="e_i=(y_i-\bar y)-b(x_i-\bar x)">e_i=(y_i-\bar y)-b(x_i-\bar x)</span>。中心化した座標を <span class="inline-math" data-tex="u_i=x_i-\bar x">u_i=x_i-\bar x</span> と <span class="inline-math" data-tex="v_i=y_i-\bar y">v_i=y_i-\bar y</span> と書きます。このとき <span class="inline-math" data-tex="Q=\sum_i(v_i-bu_i)^2">Q=\sum_i(v_i-bu_i)^2</span>。<span class="inline-math" data-tex="u_i,v_i">u_i,v_i</span> は固定なので、<span class="inline-math" data-tex="b">b</span> についての微分は</p>
+<div class="equation" data-tex="\begin{aligned}0&amp;=-2\sum_i u_i(v_i-bu_i),\\b\sum_i u_i^2&amp;=\sum_i u_iv_i,\\\hat b&amp;=\frac{\sum_i u_iv_i}{\sum_i u_i^2},\quad \hat a=\bar y-\hat b\bar x.\end{aligned}">\begin{aligned}0&amp;=-2\sum_i u_i(v_i-bu_i),\\b\sum_i u_i^2&amp;=\sum_i u_iv_i,\\\hat b&amp;=\frac{\sum_i u_iv_i}{\sum_i u_i^2},\quad \hat a=\bar y-\hat b\bar x.\end{aligned}</div>
+<p><span class="inline-math" data-tex="b">b</span> の二次係数が <span class="inline-math" data-tex="\sum_i u_i^2&gt;0">\sum_i u_i^2&gt;0</span> なので、求めた傾きは一意な最小点です。式を作るところまでは誤差が正規であるとは仮定していません。</p>
+<h3>3点の当てはめと決定係数</h3>
+<p>点 <span class="inline-math" data-tex="(0,1),(1,3),(2,4)">(0,1),(1,3),(2,4)</span> では、標本平均の式 <span class="inline-math" data-tex="\bar x=(\sum_i x_i)/n">\bar x=(\sum_i x_i)/n</span>、<span class="inline-math" data-tex="\bar y=(\sum_i y_i)/n">\bar y=(\sum_i y_i)/n</span> に <span class="inline-math" data-tex="n=3">n=3</span> と座標を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+\bar x&amp;=(0+1+2)/3=1,\\
+\bar y&amp;=(1+3+4)/3=8/3.
+\end{aligned}">\begin{aligned}
+\bar x&amp;=(0+1+2)/3=1,\\
+\bar y&amp;=(1+3+4)/3=8/3.
+\end{aligned}</div>
+<p>中心化 <span class="inline-math" data-tex="u_i=x_i-\bar x">u_i=x_i-\bar x</span>、<span class="inline-math" data-tex="v_i=y_i-\bar y">v_i=y_i-\bar y</span> により、<span class="inline-math" data-tex="(u_i)=(-1,0,1)">(u_i)=(-1,0,1)</span>、<span class="inline-math" data-tex="(v_i)=(-5/3,1/3,4/3)">(v_i)=(-5/3,1/3,4/3)</span> です。この値から、傾きの分子 <span class="inline-math" data-tex="\sum_i u_i v_i">\sum_i u_i v_i</span> と分母 <span class="inline-math" data-tex="\sum_i u_i^2">\sum_i u_i^2</span> を求めます。</p>
+<div class="equation" data-tex="\begin{aligned}\sum_i u_iv_i&amp;=(-1)(-5/3)+0\\&amp;\quad+1(4/3)=3,\\ \sum_i u_i^2&amp;=1+0+1=2,\\ \hat b&amp;=3/2,\\ \hat a&amp;=8/3-3/2=7/6.\end{aligned}">\begin{aligned}\sum_i u_iv_i&amp;=(-1)(-5/3)+0\\&amp;\quad+1(4/3)=3,\\ \sum_i u_i^2&amp;=1+0+1=2,\\ \hat b&amp;=3/2,\\ \hat a&amp;=8/3-3/2=7/6.\end{aligned}</div>
+<p>予測値 <span class="inline-math" data-tex="\hat y_i=\hat a+\hat b x_i">\hat y_i=\hat a+\hat b x_i</span> と残差 <span class="inline-math" data-tex="\hat e_i=y_i-\hat y_i">\hat e_i=y_i-\hat y_i</span> に、求めた <span class="inline-math" data-tex="\hat a=7/6,\hat b=3/2">\hat a=7/6,\hat b=3/2</span> を入れます。例えば1点目 <span class="inline-math" data-tex="(0,1)">(0,1)</span> では、</p>
+<div class="equation" data-tex="\begin{aligned}
+\hat y_1&amp;=7/6+(3/2)\cdot0=7/6,\\
+\hat e_1&amp;=1-7/6=-1/6.
+\end{aligned}">\begin{aligned}
+\hat y_1&amp;=7/6+(3/2)\cdot0=7/6,\\
+\hat e_1&amp;=1-7/6=-1/6.
+\end{aligned}</div>
+<p>残りも同様に、予測値は <span class="inline-math" data-tex="8/3,25/6">8/3,25/6</span>、残差は <span class="inline-math" data-tex="1/3,-1/6">1/3,-1/6</span> です。残差平方和 <span class="inline-math" data-tex="SS_E">SS_E</span> と、平均だけで予測したときの全平方和 <span class="inline-math" data-tex="SS_T">SS_T</span> の元の式は</p>
+<div class="equation" data-tex="\begin{aligned}
+SS_E&amp;=\sum_i(y_i-\hat y_i)^2,\\
+SS_T&amp;=\sum_i(y_i-\bar y)^2.
+\end{aligned}">\begin{aligned}
+SS_E&amp;=\sum_i(y_i-\hat y_i)^2,\\
+SS_T&amp;=\sum_i(y_i-\bar y)^2.
+\end{aligned}</div>
+<p>それぞれ、直線の残差 <span class="inline-math" data-tex="(-1/6,1/3,-1/6)">(-1/6,1/3,-1/6)</span> と、平均だけで予測した残差 <span class="inline-math" data-tex="(-5/3,1/3,4/3)">(-5/3,1/3,4/3)</span> を二乗して足します。決定係数は <span class="inline-math" data-tex="R^2=1-SS_E/SS_T">R^2=1-SS_E/SS_T</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}SS_E&amp;=1/36+1/9+1/36=1/6,\\SS_T&amp;=25/9+1/9+16/9=14/3,\\R^2&amp;=1-\frac{SS_E}{SS_T}=1-\frac{1/6}{14/3}=\frac{27}{28}.\end{aligned}">\begin{aligned}SS_E&amp;=1/36+1/9+1/36=1/6,\\SS_T&amp;=25/9+1/9+16/9=14/3,\\R^2&amp;=1-\frac{SS_E}{SS_T}=1-\frac{1/6}{14/3}=\frac{27}{28}.\end{aligned}</div>
+<details><summary>導出で確認｜なぜ回帰でも平方和が分かれるのか</summary>
+<p>切片を含む最小二乗法では、切片の正規方程式から <span class="inline-math" data-tex="\sum_i\hat e_i=0">\sum_i\hat e_i=0</span>、傾きの正規方程式から <span class="inline-math" data-tex="\sum_i x_i\hat e_i=0">\sum_i x_i\hat e_i=0</span>。予測値の元の式 <span class="inline-math" data-tex="\hat y_i=\hat a+\hat b x_i">\hat y_i=\hat a+\hat b x_i</span> を使うと、</p>
+<div class="equation" data-tex="\begin{gathered}
+\sum_i\hat e_i(\hat y_i-\bar y)\\
+= (\hat a-\bar y)\sum_i\hat e_i
+      +\hat b\sum_i x_i\hat e_i\\
+=0.
+\end{gathered}">\begin{gathered}
+\sum_i\hat e_i(\hat y_i-\bar y)\\
+= (\hat a-\bar y)\sum_i\hat e_i
+      +\hat b\sum_i x_i\hat e_i\\
+=0.
+\end{gathered}</div>
+<p><span class="inline-math" data-tex="y_i-\bar y=\hat e_i+(\hat y_i-\bar y)">y_i-\bar y=\hat e_i+(\hat y_i-\bar y)</span> を二乗して足すと交差項が消え、<span class="inline-math" data-tex="SS_T=SS_E+SS_R">SS_T=SS_E+SS_R</span> となります。ここで <span class="inline-math" data-tex="SS_R=\sum_i(\hat y_i-\bar y)^2">SS_R=\sum_i(\hat y_i-\bar y)^2</span> は回帰平方和です。この例では <span class="inline-math" data-tex="SS_R=14/3-1/6=9/2">SS_R=14/3-1/6=9/2</span>。説明変数を <span class="inline-math" data-tex="p">p</span> 個含み、切片と合わせた <span class="inline-math" data-tex="p+1">p+1</span> 列が独立なら、回帰と残差の自由度は <span class="inline-math" data-tex="p">p</span> と <span class="inline-math" data-tex="n-p-1">n-p-1</span> です。</p>
+<p>説明変数を固定し、誤差が独立・等分散の正規分布であると仮定すると、すべての傾きが0という帰無仮説のもとで <span class="inline-math" data-tex="(SS_R/p)/(SS_E/(n-p-1))">(SS_R/p)/(SS_E/(n-p-1))</span> を <span class="inline-math" data-tex="F_{p,n-p-1}">F_{p,n-p-1}</span> の上側と比較できます。切片も0かを調べる検定ではありません。</p>
+</details>
+<h3>線形重回帰・変数変換・平均への回帰</h3>
+<ul>
+<li><strong>線形重回帰：</strong> 他の説明変数を固定したとき、ある変数が1増えたときの予測値の差がその係数です。因果効果とは限りません。切片ありで観測値と予測値の両方が非定数なら、その2つの相関（重相関係数）は <span class="inline-math" data-tex="\sqrt{R^2}">\sqrt{R^2}</span> です。</li>
+<li><strong>変数変換：</strong> <span class="inline-math" data-tex="y&gt;0">y&gt;0</span> の対数を応答とする回帰で、当てはめた対数値を <span class="inline-math" data-tex="\hat z">\hat z</span> とします。説明変数が1増え、ほかを固定したとき、対数値に係数 <span class="inline-math" data-tex="b">b</span> を足します。元の尺度への変換は <span class="inline-math" data-tex="g(z)=e^z">g(z)=e^z</span> なので <span class="inline-math" data-tex="g(\hat z+b)=e^{\hat z+b}=g(\hat z)e^b">g(\hat z+b)=e^{\hat z+b}=g(\hat z)e^b</span>。その点での倍率は <span class="inline-math" data-tex="e^b">e^b</span> ですが、元の尺度の条件付き平均にそのまま戻せるとは限りません。</li>
+<li><strong>平均への回帰：</strong> 初回・再測定をともに標準化すると、予測式は <span class="inline-math" data-tex="\hat z_2=r z_1">\hat z_2=r z_1</span>です（<span class="inline-math" data-tex="z_1">z_1</span> は初回、<span class="inline-math" data-tex="\hat z_2">\hat z_2</span> は再測定の予測、切片0、傾きは相関 <span class="inline-math" data-tex="r">r</span>）。<span class="inline-math" data-tex="r=0.6">r=0.6</span> で初回が2標準偏差上なら、<span class="inline-math" data-tex="0.6\times2=1.2">0.6\times2=1.2</span> 標準偏差上と予測します。予測が平均に近づくこと自体は、介入が効いた証拠ではありません。</li>
+</ul>
+<p class="scope"><a href="../../pre-1/regression/#linear">補講の重回帰</a>では、説明変数が複数のときの推定と正則化を確認できます。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="回帰分析：残差の二乗和を最小にするの動画">
         <source src="media/linear-regression.mp4" type="video/mp4">
+        <track kind="captions" src="media/linear-regression.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/linear-regression.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>直線とデータのずれは、横ではなく縦に測ります。残差を二乗して足し、合計を最小にする直線を選びます。</li><li>三つの点の例では、中心からの横と縦のずれの積を足すと三、横のずれの二乗和は二。したがって傾きは一点五です。</li><li>初回に極端に高かった人の次回の値が平均に近づいても、介入が効いたとは限りません。再測定の相関が完全でなければ、予測値は中心に寄ります。</li></ol></details>
+      <p class="film-file"><a href="media/linear-regression.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>点から直線までのずれは、この例では縦に測ります。縦のずれが残差です。それぞれ二乗して足し、合計を最も小さくする直線を選びます。</li><li>まず、横と縦の、それぞれの平均からのずれを掛けて足すと三。横のずれを二乗して足すと二です。三を二で割るので傾きは一点五、残差を二乗した合計は六分の一です。</li><li>初回が極端に高かった人をもう一度測ると、次の予測値は平均に近づきます。この変化だけで、何かをした効果があったとは言えません。</li></ol></details>
     </details>
 </section>
 
 <section id="contingency" data-topic="contingency"><h2>4.3　分割表の解析</h2><p class="topic-keywords">分割表、カイ二乗検定、フィッシャーの正確検定、マクネマー検定、イェーツの補正</p>
-<p>二つのカテゴリが独立なら、列全体の比率を各行に適用できる。行が処理・対照、列が成功・失敗として <span class="inline-math" data-tex="(8,2),(2,8)">(8,2),(2,8)</span> なら、合計20、すべての周辺計が10なので各期待度数は <span class="inline-math" data-tex="10\cdot 10/20=5">10\cdot 10/20=5</span>。ピアソンの統計量は <span class="inline-math" data-tex="\sum(O-E)^2/E=4\cdot 9/5=7.2">\sum(O-E)^2/E=4\cdot 9/5=7.2</span>。十分な度数では独立性の帰無仮説のもとで自由度 <span class="inline-math" data-tex="(2-1)(2-1)=1">(2-1)(2-1)=1</span> のカイ二乗分布で近似する。</p>
-<p>2行2列で小標本なら、周辺計を固定してフィッシャーの正確検定を使える。上の例で処理群の成功数を <span class="inline-math" data-tex="K">K</span> とすると、独立性のもとで成功者10人と失敗者10人から10人を選ぶので <span class="inline-math" data-tex="P(K=8)=\binom{10}{8}\binom{10}{2}/\binom{20}{10}=2025/184756">P(K=8)=\binom{10}{8}\binom{10}{2}/\binom{20}{10}=2025/184756</span>。片側では <span class="inline-math" data-tex="K=8,9,10">K=8,9,10</span> の確率を足す。イェーツ補正は、2行2列のピアソン統計量で各 <span class="inline-math" data-tex="|O-E|">|O-E|</span> から0.5（ただし超えない）を引く連続性補正。この例では <span class="inline-math" data-tex="4(3-0.5)^2/5=5">4(3-0.5)^2/5=5</span>。</p>
-<p>同じ人の前後を測る場合は独立な2群ではない。改善を <span class="inline-math" data-tex="b=8">b=8</span> 人、悪化を <span class="inline-math" data-tex="c=2">c=2</span> 人とすれば、周辺比率が同じという帰無仮説の下で、変化した10人の改善数は二項分布 <span class="inline-math" data-tex="\operatorname{Bin}(10,1/2)">\operatorname{Bin}(10,1/2)</span> に従う（独立なペアを仮定）。マクネマー検定はこの不一致対だけを使い、漸近統計量は <span class="inline-math" data-tex="(b-c)^2/(b+c)=36/10=3.6">(b-c)^2/(b+c)=36/10=3.6</span>。</p>
+<p class="reading"><strong>まず押さえる：</strong> 2×2表を見たら、同じ人の前後か、別々の人かを先に確認します。見た目が同じ表でも、検定する帰無仮説が違います。</p>
+<h3>独立な観測：分割表とカイ二乗検定</h3>
+<div class="table-wrap"><table><caption>独立な20人の結果（人）</caption>
+<thead><tr><th scope="col">群</th><th scope="col">成功</th><th scope="col">失敗</th><th scope="col">計</th></tr></thead>
+<tbody><tr><th scope="row">処理</th><td>8</td><td>2</td><td>10</td></tr><tr><th scope="row">対照</th><td>2</td><td>8</td><td>10</td></tr></tbody>
+<tfoot><tr><th scope="row">計</th><td>10</td><td>10</td><td>20</td></tr></tfoot></table></div>
+<p>各群の成功率を <span class="inline-math" data-tex="p_{\mathrm T},p_{\mathrm C}">p_{\mathrm T},p_{\mathrm C}</span> と書きます。リスク比は <span class="inline-math" data-tex="p_{\mathrm T}/p_{\mathrm C}">p_{\mathrm T}/p_{\mathrm C}</span>。成功のオッズは <span class="inline-math" data-tex="p/(1-p)">p/(1-p)</span> で、オッズ比は処理群のオッズを対照群のオッズで割った値です。処理群が <span class="inline-math" data-tex="p_{\mathrm T}=8/10">p_{\mathrm T}=8/10</span>、対照群が <span class="inline-math" data-tex="p_{\mathrm C}=2/10">p_{\mathrm C}=2/10</span> なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+\text{リスク比}&amp;=(8/10)/(2/10)=4,\\
+\text{オッズ比}&amp;=(8/2)/(2/8)=16.
+\end{aligned}">\begin{aligned}
+\text{リスク比}&amp;=(8/10)/(2/10)=4,\\
+\text{オッズ比}&amp;=(8/2)/(2/8)=16.
+\end{aligned}</div>
+<p>16倍なのは成功の確率ではありません。<a href="../../pre-1/survey/#contingency">補講の分割表</a>ではリスク比とオッズ比の換算も扱います。</p>
+<p>差が偶然でも出るかを検定します。行 <span class="inline-math" data-tex="i">i</span> と列 <span class="inline-math" data-tex="j">j</span> のセルの観測度数を <span class="inline-math" data-tex="O_{ij}">O_{ij}</span>、独立のもとで当てはめた期待度数を <span class="inline-math" data-tex="E_{ij}">E_{ij}</span> とし、行合計を <span class="inline-math" data-tex="r_i">r_i</span>、列合計を <span class="inline-math" data-tex="c_j">c_j</span>、総数を <span class="inline-math" data-tex="n">n</span> とします。独立ならどの行でも成功の割合は同じなので、行人数に表全体の列の割合を掛けます。</p>
+<div class="equation" data-tex="\begin{aligned}E_{ij}&amp;=r_i(c_j/n),\\E_{11}&amp;=10(10/20)=5,\\ X^2&amp;=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\\&amp;=4\frac{(8-5)^2}{5}=7.2.\end{aligned}">\begin{aligned}E_{ij}&amp;=r_i(c_j/n),\\E_{11}&amp;=10(10/20)=5,\\ X^2&amp;=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\\&amp;=4\frac{(8-5)^2}{5}=7.2.\end{aligned}</div>
+<p>ここでは全セルの期待度数が5で、観測との差はすべて <span class="inline-math" data-tex="+3">+3</span> か <span class="inline-math" data-tex="-3">-3</span> です。周辺合計が固定されると、1つのセルを決めれば残り3つも決まるので自由度は1。期待度数が十分大きいとき、上の統計量を自由度 <span class="inline-math" data-tex="(I-1)(J-1)">(I-1)(J-1)</span> のカイ二乗分布と比較します。<span class="inline-math" data-tex="I,J">I,J</span> は行と列の数で、自由に決められるのが最後の行と列を除いた部分だからです。</p>
+<h3>フィッシャーの正確検定とイェーツの補正</h3>
+<p>2×2表の帰無仮説のもとで周辺合計を固定します。総人数を <span class="inline-math" data-tex="N">N</span>、そのうち成功した人数を <span class="inline-math" data-tex="M">M</span>、処理群の人数を <span class="inline-math" data-tex="n_1">n_1</span>、処理群の成功数を <span class="inline-math" data-tex="K">K</span> とします。帰無の下では、固定した周辺合計での処理群への割り当てを等確率とみなせます。<span class="inline-math" data-tex="K=k">K=k</span> なら成功者から <span class="inline-math" data-tex="k">k</span> 人、失敗者から <span class="inline-math" data-tex="n_1-k">n_1-k</span> 人を処理群に入れます。</p>
+<div class="equation" data-tex="P(K=k\mid\text{周辺合計})
+ =\frac{\binom M k\binom{N-M}{n_1-k}}{\binom N{n_1}}.">P(K=k\mid\text{周辺合計})
+ =\frac{\binom M k\binom{N-M}{n_1-k}}{\binom N{n_1}}.</div>
+<p>元の超幾何の式に <span class="inline-math" data-tex="N=20,M=10,n_1=10,k=8">N=20,M=10,n_1=10,k=8</span> を入れると、</p>
+<div class="equation" data-tex="\begin{aligned}&amp;P(K=8\mid\text{周辺合計})\\&amp;=\frac{\binom{10}{8}\binom{10}{2}}{\binom{20}{10}}\\&amp;=\frac{45^2}{184756}=\frac{2025}{184756}.\end{aligned}">\begin{aligned}&amp;P(K=8\mid\text{周辺合計})\\&amp;=\frac{\binom{10}{8}\binom{10}{2}}{\binom{20}{10}}\\&amp;=\frac{45^2}{184756}=\frac{2025}{184756}.\end{aligned}</div>
+<p>「処理群の成功率が高い」という片側対立なら、観測より極端な表も含めて <span class="inline-math" data-tex="K=8,9,10">K=8,9,10</span> の確率を足します。分子は <span class="inline-math" data-tex="45^2+10^2+1^2=2126">45^2+10^2+1^2=2126</span> なので、<span class="inline-math" data-tex="p">p</span> 値は <span class="inline-math" data-tex="2126/184756\approx0.0115">2126/184756\approx0.0115</span>。観測した表1枚の確率と <span class="inline-math" data-tex="p">p</span> 値は別です。</p>
+<p>近似の別案が<strong>イェーツの補正</strong>です。2×2表のカイ二乗近似で、各セルの絶対差を0.5だけ縮めます（差が0.5未満なら0まで）。この例では4セルすべての絶対差が3で、期待度数は5です。</p>
+<div class="equation" data-tex="\begin{gathered}
+X_{\mathrm Y}^2
+ =\sum_{i,j}\frac{\max(0,|O_{ij}-E_{ij}|-0.5)^2}{E_{ij}}\\
+ =4\cdot\frac{(3-0.5)^2}{5}=5.
+\end{gathered}">\begin{gathered}
+X_{\mathrm Y}^2
+ =\sum_{i,j}\frac{\max(0,|O_{ij}-E_{ij}|-0.5)^2}{E_{ij}}\\
+ =4\cdot\frac{(3-0.5)^2}{5}=5.
+\end{gathered}</div>
+<p>正確検定で表を数え直す操作ではありません。</p>
+<h3>対応のある二値データ：マクネマー検定</h3>
+<p>同じ人の前後なら、各人を1つのペアとして数えます。失敗→成功を <span class="inline-math" data-tex="b=8">b=8</span> 人、成功→失敗を <span class="inline-math" data-tex="c=2">c=2</span> 人とし、個人間のペアは独立とします。前後の母成功率が等しいことは、成功を増やすペアと減らすペアの確率が等しいことです。結果が不変のペアは前後の成功数の差に寄与しません。</p>
+<p>変化した <span class="inline-math" data-tex="b+c=10">b+c=10</span> 人に限ると、帰無仮説のもとで改善数 <span class="inline-math" data-tex="B">B</span> は <span class="inline-math" data-tex="\operatorname{Bin}(b+c,1/2)">\operatorname{Bin}(b+c,1/2)</span> に従います。大標本での統計量は <span class="inline-math" data-tex="(b-c)^2/(b+c)=(8-2)^2/10=3.6">(b-c)^2/(b+c)=(8-2)^2/10=3.6</span>。変化数が少ないなら元の確率 <span class="inline-math" data-tex="P(B=k)=\binom{b+c}{k}(1/2)^{b+c}">P(B=k)=\binom{b+c}{k}(1/2)^{b+c}</span> に <span class="inline-math" data-tex="b+c=10">b+c=10</span> を入れ、観測された8人以上の片側確率を足します。</p>
+<div class="equation" data-tex="\begin{aligned}
+P(B\ge8)
+ &amp;=\frac{\binom{10}{8}+\binom{10}{9}+\binom{10}{10}}{2^{10}}\\
+ &amp;=\frac{45+10+1}{2^{10}}\approx0.0547.
+\end{aligned}">\begin{aligned}
+P(B\ge8)
+ &amp;=\frac{\binom{10}{8}+\binom{10}{9}+\binom{10}{10}}{2^{10}}\\
+ &amp;=\frac{45+10+1}{2^{10}}\approx0.0547.
+\end{aligned}</div>
+<p>この対称な例の両側はその2倍の約0.109です。同じ8対2でも、独立な20人でのフィッシャー検定とは異なります。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="分割表の検定：独立な標本と対応のある標本の動画">
         <source src="media/contingency.mp4" type="video/mp4">
+        <track kind="captions" src="media/contingency.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/contingency.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二十人で両方の周辺度数が十なら、独立のもとでは各マスは五人です。観測が八人なら、五人との差を測ります。</li><li>フィッシャーの検定は、行と列の合計を固定し、あり得る表の確率を直接足します。連続分布への近似に頼りません。</li><li>同じ人を前後に測ったデータでは、二つの群は独立ではありません。マクネマー検定では改善と悪化の数だけを比べます。</li></ol></details>
+      <p class="film-file"><a href="media/contingency.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二十人の表で、行の合計も列の合計も十とします。独立なら、十と十を掛けて、総数の二十で割ります。期待度数は一マスにつき五人です。</li><li>フィッシャーの正確検定では、行と列の合計を固定します。その合計を変えずに作れる表のうち、極端な表の確率を足して、ピー値を求めます。</li><li>同じ人を前と後で測った場合は、二群を独立とは扱いません。マクネマー検定では、変化した人だけを残し、この例なら改善した八人と悪化した二人を比べます。</li></ol></details>
     </details>
 </section>
 
 <section id="rank-tests" data-topic="rank-tests"><h2>4.4　ノンパラメトリック検定と順位相関</h2><p class="topic-keywords">符号検定、ウィルコクソン順位和検定、マン・ホイットニーU検定、ウィルコクソン符号付き順位和検定、スピアマンの順位相関、ケンドールの順位相関</p>
-<p>対応差 <span class="inline-math" data-tex="d_i">d_i</span> の中心が0かを調べたい。符号検定ではゼロ差を除き、正負が同確率かを二項分布で検定する。差が <span class="inline-math" data-tex="+1,+2,+3,-8">+1,+2,+3,-8</span> なら正が3で、片側確率は <span class="inline-math" data-tex="P(B\ge3)=(4+1)/16=5/16">P(B\ge3)=(4+1)/16=5/16</span>、ここで <span class="inline-math" data-tex="B\sim\mathrm{Bin}(4,1/2)">B\sim\mathrm{Bin}(4,1/2)</span>。符号付き順位検定では <span class="inline-math" data-tex="|d_i|">|d_i|</span> の順位を使い、正側の順位和は <span class="inline-math" data-tex="1+2+3=6">1+2+3=6</span>、負側は4。こちらの帰無分布には、対応差の分布が0の周りで対称という前提が必要。</p>
-<p>独立な2群では全観測を一緒に並べ、片方の順位和を比べる。A=<span class="inline-math" data-tex="\{1,4\}">\{1,4\}</span>、B=<span class="inline-math" data-tex="\{2,3,5\}">\{2,3,5\}</span> ならAの順位和 <span class="inline-math" data-tex="R_A=1+4=5">R_A=1+4=5</span>。Aの標本数を <span class="inline-math" data-tex="n_A=2">n_A=2</span> とすると <span class="inline-math" data-tex="U_A=R_A-n_A(n_A+1)/2=5-3=2">U_A=R_A-n_A(n_A+1)/2=5-3=2</span>。実際に「AがBより大きい」組は <span class="inline-math" data-tex="4&gt;2,4&gt;3">4&gt;2,4&gt;3</span> の2組。ウィルコクソン順位和とマン・ホイットニーの <span class="inline-math" data-tex="U">U</span> は同じ情報を使う。同じ分布を帰無仮説とし、単なる中央値の比較と読むには分布形などの仮定がいる。</p>
-<p>順位相関は単調な関係に着目する。スピアマン係数は順位同士のピアソン相関。ケンドール係数は同順対 <span class="inline-math" data-tex="C">C</span> と異順対 <span class="inline-math" data-tex="D">D</span> の差を使う。同順位がないとき、順位列 <span class="inline-math" data-tex="(1,2,3)">(1,2,3)</span> と <span class="inline-math" data-tex="(1,3,2)">(1,3,2)</span> では同順2対、異順1対なので <span class="inline-math" data-tex="\tau=(C-D)/(C+D)=1/3">\tau=(C-D)/(C+D)=1/3</span>。</p>
+<p class="reading"><strong>まず押さえる：</strong> 同じ対象の前後なら差を作る。独立な2群なら全観測を一緒に順位付けする。2つの変数の単調な関連を見たいだけなら順位相関を使う。</p>
+<h3>対応あり：符号検定・ウィルコクソン符号付き順位和検定</h3>
+<p>対象 <span class="inline-math" data-tex="i">i</span> の後−前の差を <span class="inline-math" data-tex="d_i">d_i</span> とします。符号検定ではゼロ差を除いた <span class="inline-math" data-tex="n_0">n_0</span> 組について、正差の数を数えます。ペアが互いに独立で、非ゼロ差の正負が等確率なら、帰無仮説のもとで正差数 <span class="inline-math" data-tex="B">B</span> は <span class="inline-math" data-tex="\operatorname{Bin}(n_0,1/2)">\operatorname{Bin}(n_0,1/2)</span> です。差が連続ならこの帰無仮説は中央値0に対応します。</p>
+<p>差が <span class="inline-math" data-tex="+1,+2,+3,-8">+1,+2,+3,-8</span> なら、正差は4組中3組。二項分布の元の式 <span class="inline-math" data-tex="P(B=j)=\binom{n_0}{j}(1/2)^{n_0}">P(B=j)=\binom{n_0}{j}(1/2)^{n_0}</span> に <span class="inline-math" data-tex="n_0=4">n_0=4</span> を入れ、上側の <span class="inline-math" data-tex="j=3,4">j=3,4</span> を足して「正にずれた」を対立仮説とする片側確率を求めます。</p>
+<div class="equation" data-tex="P(B\ge3)=\frac{\binom43+\binom44}{2^4}=\frac5{16}.">P(B\ge3)=\frac{\binom43+\binom44}{2^4}=\frac5{16}.</div>
+<p>符号付き順位検定では、絶対値 <span class="inline-math" data-tex="|d_i|">|d_i|</span> の小さい順に1、2、3、4位を付けて、符号を戻します。絶対値の順位を <span class="inline-math" data-tex="r_i">r_i</span> とすると、正の順位和は <span class="inline-math" data-tex="W_+=\sum_{i:\,d_i&gt;0}r_i=1+2+3=6">W_+=\sum_{i:\,d_i&gt;0}r_i=1+2+3=6</span>、負の順位和は <span class="inline-math" data-tex="W_-=\sum_{i:\,d_i&lt;0}r_i=4">W_-=\sum_{i:\,d_i&lt;0}r_i=4</span>。例えば <span class="inline-math" data-tex="-8">-8</span> は符号検定では負の1件ですが、符号付き順位では最も大きい4位です。通常の帰無分布は独立な対応差が0を中心とする連続な対称分布を仮定し、絶対値を固定したとき符号を同確率で割り当てられることを使います。同順位やゼロがあるときは順位の付け方と帰無分布を確認します。</p>
+<h3>対応なし：順位和検定とマン・ホイットニーのU検定</h3>
+<p>A群 <span class="inline-math" data-tex="\{1,4\}">\{1,4\}</span>、B群 <span class="inline-math" data-tex="\{2,3,5\}">\{2,3,5\}</span> を合わせると、小さい順にA、B、B、A、B。Aの標本数は <span class="inline-math" data-tex="n_A=2">n_A=2</span>、順位和は <span class="inline-math" data-tex="R_A=1+4=5">R_A=1+4=5</span> です。同順位がない場合、Aの各値より小さい値の数は「順位−1」。そのうちA群内の比較は、Aの2人ごとに必ず1回ずつ数えるので差し引きます。</p>
+<div class="equation" data-tex="\begin{aligned}U_A&amp;=(R_A-n_A)-\binom{n_A}{2}\\&amp;=R_A-\frac{n_A(n_A+1)}2=5-3=2.\end{aligned}">\begin{aligned}U_A&amp;=(R_A-n_A)-\binom{n_A}{2}\\&amp;=R_A-\frac{n_A(n_A+1)}2=5-3=2.\end{aligned}</div>
+<p>残るのは <span class="inline-math" data-tex="4&gt;2">4&gt;2</span> と <span class="inline-math" data-tex="4&gt;3">4&gt;3</span> の2組です。この <span class="inline-math" data-tex="U_A">U_A</span> は「AがBを上回る組」を数える向きで、逆向きを <span class="inline-math" data-tex="U">U</span> と呼ぶ資料もあります。符号付き順位と名前は似ていますが、こちらは対応差を作りません。通常の順位和・U検定は独立標本で両群が同じ分布であることを帰無仮説とします。単に中央値が等しいかを調べる検定と読むには、分布の形が同じなどの追加条件がいります。</p>
+<h3>スピアマンとケンドールの順位相関</h3>
+<p>同じ対象に2つの順位があるとき、スピアマン係数は2つの順位列のピアソン相関です。ケンドールは対象のペアを取り、2つの順位で順番が同じ同順対 <span class="inline-math" data-tex="C">C</span>、逆の異順対 <span class="inline-math" data-tex="D">D</span> を数えます。同順位のない順位列 <span class="inline-math" data-tex="(1,2,3)">(1,2,3)</span> と <span class="inline-math" data-tex="(1,3,2)">(1,3,2)</span> なら、対象の組 <span class="inline-math" data-tex="(1,2),(1,3)">(1,2),(1,3)</span> が同順、<span class="inline-math" data-tex="(2,3)">(2,3)</span> が異順です。</p>
+<div class="equation" data-tex="\tau=\frac{C-D}{C+D}=\frac{2-1}{2+1}=\frac13.">\tau=\frac{C-D}{C+D}=\frac{2-1}{2+1}=\frac13.</div>
+<p>順位の差を使うか、組の順序だけを使うかが違うので、同じデータでも係数は同じになりません。スピアマン係数を出すには、中心化した順位を <span class="inline-math" data-tex="u_i=r_i-\bar r">u_i=r_i-\bar r</span>、<span class="inline-math" data-tex="v_i=s_i-\bar s">v_i=s_i-\bar s</span> として、順位のピアソン相関を計算します。この例では <span class="inline-math" data-tex="\bar r=\bar s=2">\bar r=\bar s=2</span> なので <span class="inline-math" data-tex="(u_i)=(-1,0,1)">(u_i)=(-1,0,1)</span>、<span class="inline-math" data-tex="(v_i)=(-1,1,0)">(v_i)=(-1,1,0)</span>。積の和が1、各二乗和が2です。</p>
+<div class="equation" data-tex="\rho_s=\frac{\sum_i u_iv_i}{\sqrt{\sum_i u_i^2\,\sum_i v_i^2}}
+       =\frac1{\sqrt{2\cdot2}}=\frac12.">\rho_s=\frac{\sum_i u_iv_i}{\sqrt{\sum_i u_i^2\,\sum_i v_i^2}}
+       =\frac1{\sqrt{2\cdot2}}=\frac12.</div>
+<p>同順位を含む場合は順位の扱いとケンドールの係数の種類を確認します。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="ノンパラメトリック検定：符号や順位を使って比べるの動画">
         <source src="media/rank-tests.mp4" type="video/mp4">
+        <track kind="captions" src="media/rank-tests.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/rank-tests.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>符号検定では、八だけ減った場合も、一だけ減った場合も、負の一件です。この例で正が三件以上となる確率は、十六分の五です。</li><li>符号付き順位では、差の大きさにも注目します。絶対値の順位をつけて、正の差だけの順位を足します。</li><li>独立な二群では、対応差を作れません。観測を一列に並べて、一方の群の順位和や、相手より大きい組の数を見ます。</li></ol></details>
+      <p class="film-file"><a href="media/rank-tests.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>符号検定では、八減っても、一減っても、どちらもマイナス一件です。四件中三件以上がプラスになる帰無の確率は、十六分の五です。</li><li>符号付き順位検定では、差の絶対値を小さい順に並べます。その順位に符号を戻し、ここでは、プラスになった差の順位を足します。</li><li>独立な二群なら、もともと一対一の対応がありません。二群の値を合わせて順位を付け、一方の群の順位の合計を使います。</li></ol></details>
     </details>
 </section>
 
 <section id="incomplete-data" data-topic="incomplete-data"><h2>4.5　欠測・打ち切り・切断</h2><p class="topic-keywords">欠測、欠損、MCAR、MAR、MNAR、打ち切り、トランケーション</p>
-<p>欠測は対象がいると分かるが値がないこと。例えば登録者の年収が未記入で、記入の有無が年収にも年齢にも依存しなければ完全ランダム欠測（MCAR）。観測済みの年齢を固定すれば未記入率が年収に依存しないならMAR、年齢を固定しても年収そのものに依存するならMNAR。完全ケースだけで平均を出すと年齢構成が変わることがあり、MARのもとでは観測変数を使う多重代入などを検討する。</p>
-<p>打ち切りでは結果を区間として観測する。追跡を時点 <span class="inline-math" data-tex="c">c</span> で終え、故障時刻 <span class="inline-math" data-tex="T">T</span> がまだ先なら <span class="inline-math" data-tex="T&gt;c">T&gt;c</span>。独立な右打ち切りを仮定し、指数分布 <span class="inline-math" data-tex="T\sim\mathrm{Exp}(\lambda)">T\sim\mathrm{Exp}(\lambda)</span> で、一台が時刻2で故障、別の一台は時刻3でまだ動いていれば、<span class="inline-math" data-tex="\lambda">\lambda</span> に関する尤度は <span class="inline-math" data-tex="f(2)S(3)=\lambda e^{-2\lambda} e^{-3\lambda}=\lambda e^{-5\lambda}">f(2)S(3)=\lambda e^{-2\lambda} e^{-3\lambda}=\lambda e^{-5\lambda}</span>。対数尤度を微分すると <span class="inline-math" data-tex="1/\lambda-5">1/\lambda-5</span> なので最尤値は <span class="inline-math" data-tex="1/5">1/5</span>。</p>
-<p>切断（トランケーション）では選抜条件に入らない対象はデータに登場しない。時刻 <span class="inline-math" data-tex="a">a</span> まで故障しなかった機械だけ入る左切断では、観測した故障時刻 <span class="inline-math" data-tex="t&gt;a">t&gt;a</span> の密度は <span class="inline-math" data-tex="f(t)/P(T&gt;a)=f(t)/S(a)">f(t)/P(T&gt;a)=f(t)/S(a)</span>。打ち切りのように生存確率を掛けるのではなく、選抜確率で割って条件付けする。</p>
+<p class="reading"><strong>まず押さえる：</strong> 対象は記録にいるが値がないのが欠測、範囲だけ分かるのが打ち切り、そもそも選抜条件の外にいる対象が記録に入らないのが切断です。</p>
+<h3>欠測の仕組みと、観測したデータだけで分かること</h3>
+<p>登録者の年齢 <span class="inline-math" data-tex="A">A</span> は全員分あり、年収 <span class="inline-math" data-tex="Y">Y</span> が未記入の人がいるとします。年収を記入したら <span class="inline-math" data-tex="R=1">R=1</span>、未記入なら <span class="inline-math" data-tex="R=0">R=0</span> とします。</p>
+<ul>
+<li><strong>MCAR：</strong> 年齢にも年収にも記入率が依存しない。年収が記入された人だけで全体の平均を推定しても、この仕組み自体では系統的な偏りは生じません。</li>
+<li><strong>MAR：</strong> 記入率は年齢で変わってよいが、同じ年齢内なら年収によらない。記入者だけをそのまま集計すると年齢構成が変わるため、全体の年収平均を推定するときは、年齢を使った調整や多重代入などを考えます。</li>
+<li><strong>MNAR：</strong> 年齢を同じにしても年収によって記入率が違う。記入のない人の真の年収は観測されず、一般に観測データだけでMARとMNARは判別できません。</li>
+</ul>
+<p class="scope">会員資格と回答率の関係から計算し直す例、およびEMと多重代入は<a href="../../pre-1/survey/#missing">補講の欠測データ</a>へ。</p>
+<h3>右打ち切りでは「まだ起きていない」を尤度に入れる</h3>
+<p>故障時刻を <span class="inline-math" data-tex="T">T</span>、追跡終了時刻を <span class="inline-math" data-tex="c">c</span> とします。時刻 <span class="inline-math" data-tex="c">c</span> で機械が動いていれば、記録は「故障時刻が <span class="inline-math" data-tex="c">c</span>」ではなく <span class="inline-math" data-tex="T&gt;c">T&gt;c</span> です。故障時刻の密度を <span class="inline-math" data-tex="f_\lambda(t)">f_\lambda(t)</span>、生存関数を <span class="inline-math" data-tex="S_\lambda(t)=P_\lambda(T&gt;t)">S_\lambda(t)=P_\lambda(T&gt;t)</span> とします。右打ち切りの時刻が固定、または故障と独立で <span class="inline-math" data-tex="\lambda">\lambda</span> と別に決まると仮定すると、正確に故障時刻が分かる機械は密度、打ち切った機械は生存確率が尤度に寄与します。</p>
+<p>機械は互いに独立、故障時刻は率 <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> の指数分布とします。時刻 <span class="inline-math" data-tex="t\ge0">t\ge0</span> での元の密度と生存関数は</p>
+<div class="equation" data-tex="\begin{aligned}
+ f_\lambda(t)&amp;=\lambda e^{-\lambda t},\\
+ S_\lambda(t)&amp;=\int_t^\infty f_\lambda(u)\,du
+   =e^{-\lambda t}.
+\end{aligned}">\begin{aligned}
+ f_\lambda(t)&amp;=\lambda e^{-\lambda t},\\
+ S_\lambda(t)&amp;=\int_t^\infty f_\lambda(u)\,du
+   =e^{-\lambda t}.
+\end{aligned}</div>
+<p>1台が時刻2に故障し、もう1台が時刻3まで動いていたなら、密度に <span class="inline-math" data-tex="t=2">t=2</span>、生存関数に <span class="inline-math" data-tex="t=3">t=3</span> を入れ、その積を尤度にします。</p>
+<div class="equation" data-tex="\begin{aligned}L(\lambda)&amp;=f_\lambda(2)S_\lambda(3)\\&amp;=(\lambda e^{-2\lambda})(e^{-3\lambda})\\&amp;=\lambda e^{-(2+3)\lambda},\\ \ell(\lambda)&amp;=\log\lambda-5\lambda,\quad \ell'(\lambda)=1/\lambda-5.\end{aligned}">\begin{aligned}L(\lambda)&amp;=f_\lambda(2)S_\lambda(3)\\&amp;=(\lambda e^{-2\lambda})(e^{-3\lambda})\\&amp;=\lambda e^{-(2+3)\lambda},\\ \ell(\lambda)&amp;=\log\lambda-5\lambda,\quad \ell'(\lambda)=1/\lambda-5.\end{aligned}</div>
+<p><span class="inline-math" data-tex="\ell'">\ell'</span> が正から負に変わる <span class="inline-math" data-tex="\hat\lambda=1/5">\hat\lambda=1/5</span> が最大点です。2台の合計観測時間は5、故障は1件だけなので「件数÷観測時間」の形です。打ち切った1台も時間3は情報として残ります。</p>
+<h3>左切断は「記録に入れた」を条件にする</h3>
+<p>時刻 <span class="inline-math" data-tex="a">a</span> まで生き残った機械だけを登録するなら、<span class="inline-math" data-tex="T\le a">T\le a</span> の機械の記録はありません。登録した機械の故障時刻 <span class="inline-math" data-tex="t&gt;a">t&gt;a</span> に関する密度は <span class="inline-math" data-tex="f_\lambda(t)/S_\lambda(a)">f_\lambda(t)/S_\lambda(a)</span>。<span class="inline-math" data-tex="a">a</span> を超えた部分の密度を、登録される確率 <span class="inline-math" data-tex="S_\lambda(a)">S_\lambda(a)</span> で割ります。指数分布の元の式は <span class="inline-math" data-tex="f_\lambda(t)=\lambda e^{-\lambda t}">f_\lambda(t)=\lambda e^{-\lambda t}</span>、<span class="inline-math" data-tex="S_\lambda(a)=e^{-\lambda a}">S_\lambda(a)=e^{-\lambda a}</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}\int_a^\infty\frac{f_\lambda(t)}{S_\lambda(a)}\,dt&amp;=\frac{P_\lambda(T&gt;a)}{S_\lambda(a)}=1,\\\frac{f_\lambda(t)}{S_\lambda(a)}&amp;=\frac{\lambda e^{-\lambda t}}{e^{-\lambda a}}=\lambda e^{-\lambda(t-a)}.\end{aligned}">\begin{aligned}\int_a^\infty\frac{f_\lambda(t)}{S_\lambda(a)}\,dt&amp;=\frac{P_\lambda(T&gt;a)}{S_\lambda(a)}=1,\\\frac{f_\lambda(t)}{S_\lambda(a)}&amp;=\frac{\lambda e^{-\lambda t}}{e^{-\lambda a}}=\lambda e^{-\lambda(t-a)}.\end{aligned}</div>
+<p>2行目は指数分布での代入です。右打ち切りでは観測内容「その時刻より後」を確率として<strong>掛け</strong>、左切断では観測対象の選ばれ方を条件にして<strong>割る</strong>。両方あるデータなら両方を区別して扱います。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="欠測・打ち切り・切断を区別するの動画">
         <source src="media/incomplete-data.mp4" type="video/mp4">
+        <track kind="captions" src="media/incomplete-data.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/incomplete-data.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>欠測では、誰の値がないかは分かります。未回答が観測した変数で説明できるかで、使える方法が変わります。</li><li>故障時刻は見えなくても、三までは故障していないと分かります。尤度には、三を超える確率を掛けます。</li><li>左切断では、登録前に故障したものは登場しません。登録されたという条件で密度を作り直します。</li></ol></details>
+      <p class="film-file"><a href="media/incomplete-data.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>調査に参加した人は分かるけれど、答えが空欄になっている。これが欠測の一例です。何が分かっていれば未回答を説明できるかで、対処が変わります。</li><li>観察は時点三で終わり、そこまでに故障は起きませんでした。いつ故障したかは未観測ですから、尤度には、三を超えて生き残る確率を入れます。</li><li>一方、登録より前に故障したものが最初から記録に現れない場合は、左切断です。登録時まで生き残った、という条件の下の密度を使います。</li></ol></details>
     </details>
 </section>
 
 <section id="simulation" data-topic="simulation"><h2>4.6　シミュレーション・MCMC・ブートストラップ</h2><p class="topic-keywords">乱数、モンテカルロシミュレーション、MCMC、メトロポリス法、ブートストラップ</p>
-<p>一様乱数 <span class="inline-math" data-tex="U\sim U(0,1)">U\sim U(0,1)</span> で <span class="inline-math" data-tex="U&lt;0.3">U&lt;0.3</span> のとき1、それ以外を0とすると、成功確率0.3のベルヌーイ乱数を作れる。一般に <span class="inline-math" data-tex="X=F^{-1}(U)">X=F^{-1}(U)</span> の分布関数は（連続で狭義単調な <span class="inline-math" data-tex="F">F</span> なら）<span class="inline-math" data-tex="P(X\le x)=P(U\le F(x))=F(x)">P(X\le x)=P(U\le F(x))=F(x)</span>。モンテカルロ法は乱数 <span class="inline-math" data-tex="X_b">X_b</span> の関数値 <span class="inline-math" data-tex="h(X_b)">h(X_b)</span> を平均して <span class="inline-math" data-tex="E[h(X)]">E[h(X)]</span> を近似する。独立乱数で成功割合0.3、試行数 <span class="inline-math" data-tex="B=10000">B=10000</span> なら、推定標準誤差は <span class="inline-math" data-tex="\sqrt{0.3(1-0.3)/10000}\simeq0.00458">\sqrt{0.3(1-0.3)/10000}\simeq0.00458</span>。</p>
-<p>直接生成が難しければMCMCでマルコフ連鎖を作る。対称な提案分布で現点 <span class="inline-math" data-tex="x">x</span> から候補 <span class="inline-math" data-tex="y">y</span> を出すメトロポリス法では、目標分布の未正規化密度を <span class="inline-math" data-tex="\pi">\pi</span> として <span class="inline-math" data-tex="\min\{1,\pi(y)/\pi(x)\}">\min\{1,\pi(y)/\pi(x)\}</span> の確率で移る。例えば密度比0.4なら候補を40%で採択し、不採択なら現点を繰り返す。連続した標本は依存するので、独立標本の標準誤差をそのまま使わない。</p>
-<p>ブートストラップは観測した標本に一様な確率を置き、同じサイズで復元抽出し、推定量を計算し直す。データ <span class="inline-math" data-tex="\{1,3\}">\{1,3\}</span> からサイズ2を取り直すと、平均は1・2・3にそれぞれ <span class="inline-math" data-tex="1/4,1/2,1/4">1/4,1/2,1/4</span>。平均2からの二乗偏差を重みづけすればブートストラップ分散は <span class="inline-math" data-tex="1/4+0+1/4=1/2">1/4+0+1/4=1/2</span>。依存データでは単純な復元抽出では依存を壊すので、必要に応じてブロック単位で再標本化する。</p>
+<p class="reading"><strong>まず押さえる：</strong> モンテカルロは指定したモデルの期待値を数値で求めること、ブートストラップは元の標本を取り直したときの推定量の揺れを近似すること。どちらも乱数を使いますが、変えたいものが違います。</p>
+<h3>一様乱数から目的の分布を作る</h3>
+<p><span class="inline-math" data-tex="U">U</span> を <span class="inline-math" data-tex="(0,1)">(0,1)</span> の一様乱数とします。その分布関数は <span class="inline-math" data-tex="F_U(u)=u">F_U(u)=u</span>（<span class="inline-math" data-tex="0\le u\le1">0\le u\le1</span>）。境目 <span class="inline-math" data-tex="p">p</span> を決め、<span class="inline-math" data-tex="U&lt;p">U&lt;p</span> なら <span class="inline-math" data-tex="X=1">X=1</span>、それ以外なら <span class="inline-math" data-tex="X=0">X=0</span> とすると、<span class="inline-math" data-tex="P(X=1)=P(U&lt;p)=F_U(p)=p">P(X=1)=P(U&lt;p)=F_U(p)=p</span> です。<span class="inline-math" data-tex="p=0.3">p=0.3</span> を入れれば、</p>
+<div class="equation" data-tex="P(X=1)=F_U(0.3)=0.3.">P(X=1)=F_U(0.3)=0.3.</div>
+<p>成功する領域の長さが0.3なので、成功確率0.3のベルヌーイ乱数です。</p>
+<p>連続分布でも、目標の累積分布関数 <span class="inline-math" data-tex="F">F</span> が台の上で連続かつ狭義単調なら、<span class="inline-math" data-tex="X=F^{-1}(U)">X=F^{-1}(U)</span> と置けます。<span class="inline-math" data-tex="x">x</span> を台の中で固定し、単調な <span class="inline-math" data-tex="F">F</span> を不等式の両辺に作用させると、</p>
+<div class="equation" data-tex="\begin{aligned}P(X\le x)&amp;=P(F^{-1}(U)\le x)\\&amp;=P(U\le F(x))\\&amp;=F(x).\end{aligned}">\begin{aligned}P(X\le x)&amp;=P(F^{-1}(U)\le x)\\&amp;=P(U\le F(x))\\&amp;=F(x).\end{aligned}</div>
+<p>最後は <span class="inline-math" data-tex="F(x)">F(x)</span> が0から1の間にあり、一様乱数でその値以下となる確率が <span class="inline-math" data-tex="F(x)">F(x)</span> だからです。離散分布も含めた分位点関数や、採択・棄却法は<a href="../../pre-1/computation/#simulation">補講の乱数生成</a>で扱います。</p>
+<h3>モンテカルロ法と近似誤差</h3>
+<p>同じ分布から独立に <span class="inline-math" data-tex="B">B</span> 回引いた乱数を <span class="inline-math" data-tex="X_1,\dots,X_B">X_1,\dots,X_B</span> とし、関数 <span class="inline-math" data-tex="h">h</span> の期待値 <span class="inline-math" data-tex="E[h(X)]">E[h(X)]</span> を <span class="inline-math" data-tex="h(X_b)">h(X_b)</span> の平均で近似します。各 <span class="inline-math" data-tex="h(X_b)">h(X_b)</span> の分散を有限な <span class="inline-math" data-tex="\sigma_h^2">\sigma_h^2</span> とすると、和の分散は独立性から <span class="inline-math" data-tex="B\sigma_h^2">B\sigma_h^2</span>。平均の分散はそれを <span class="inline-math" data-tex="B^2">B^2</span> で割った <span class="inline-math" data-tex="\sigma_h^2/B">\sigma_h^2/B</span> です。</p>
+<p>成功確率を推定するなら <span class="inline-math" data-tex="h(X)=X">h(X)=X</span>（0か1）です。独立な <span class="inline-math" data-tex="B">B</span> 回の標準誤差は、平均の分散の平方根 <span class="inline-math" data-tex="\sqrt{\sigma_h^2/B}">\sqrt{\sigma_h^2/B}</span>。ベルヌーイ分散 <span class="inline-math" data-tex="\sigma_h^2=p(1-p)">\sigma_h^2=p(1-p)</span> の <span class="inline-math" data-tex="p">p</span> に観測成功割合 <span class="inline-math" data-tex="\hat p=0.3">\hat p=0.3</span>、<span class="inline-math" data-tex="B">B</span> に1万を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}\widehat{\mathrm{SE}}&amp;=\sqrt{\frac{0.3(1-0.3)}{10000}}\\&amp;=\sqrt{0.000021}\approx0.00458.\end{aligned}">\begin{aligned}\widehat{\mathrm{SE}}&amp;=\sqrt{\frac{0.3(1-0.3)}{10000}}\\&amp;=\sqrt{0.000021}\approx0.00458.\end{aligned}</div>
+<p>確率の差で約0.46ポイントです。これは乱数の試行回数で減る誤差で、選んだ確率モデルそのものが現実と違うことは補えません。</p>
+<h3>メトロポリス法：棄却も1歩として記録する</h3>
+<p>目標分布から直接引くのが難しいときは、マルコフ連鎖モンテカルロ法（MCMC）を使えます。今の状態を <span class="inline-math" data-tex="x">x</span>、提案された候補を <span class="inline-math" data-tex="y">y</span>、目標分布に比例する非負の密度を <span class="inline-math" data-tex="\pi">\pi</span> とします。<span class="inline-math" data-tex="\pi(x)&gt;0">\pi(x)&gt;0</span> で、<span class="inline-math" data-tex="x">x</span> から <span class="inline-math" data-tex="y">y</span> を提案する密度と逆向きの密度が等しい（対称）場合、メトロポリス法の採択確率は <span class="inline-math" data-tex="\min\{1,\pi(y)/\pi(x)\}">\min\{1,\pi(y)/\pi(x)\}</span>。例えば密度比が0.4なら <span class="inline-math" data-tex="\min\{1,0.4\}=0.4">\min\{1,0.4\}=0.4</span> なので40%で進み、そうでなければ<strong>現点をもう一度記録</strong>します。</p>
+<p>正規化定数は密度の比で消えます。ただし提案が非対称なら逆向き／順向きの提案密度比も必要です。十分に混ざる条件のもとで連鎖の訪問頻度から目標分布を近似しますが、隣の標本は依存するので、先ほどの独立な標準誤差の式はそのまま使えません。<a href="../../pre-1/computation/#mcmc">補講のMH法</a>では対称でない場合の補正と詳細釣り合いを確かめます。</p>
+<h3>ブートストラップ：何を取り直すか</h3>
+<p>独立同分布とみなす元の標本 <span class="inline-math" data-tex="\{1,3\}">\{1,3\}</span> の各観測に確率 <span class="inline-math" data-tex="1/2">1/2</span> を置いて、同じ大きさ2で復元抽出します。順序を区別すると <span class="inline-math" data-tex="(1,1),(1,3),(3,1),(3,3)">(1,1),(1,3),(3,1),(3,3)</span> の4通りが等確率 <span class="inline-math" data-tex="(1/2)^2=1/4">(1/2)^2=1/4</span>。元の式 <span class="inline-math" data-tex="\bar X^*=(X_1^*+X_2^*)/2">\bar X^*=(X_1^*+X_2^*)/2</span> に各組を入れると平均は <span class="inline-math" data-tex="1,2,2,3">1,2,2,3</span>。したがって値 <span class="inline-math" data-tex="a=1,2,3">a=1,2,3</span> の確率 <span class="inline-math" data-tex="q(a)=P_*(\bar X^*=a)">q(a)=P_*(\bar X^*=a)</span> は <span class="inline-math" data-tex="1/4,1/2,1/4">1/4,1/2,1/4</span> です。ここで <span class="inline-math" data-tex="P_*">P_*</span> は元の標本を固定した取り直しの確率です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ E_*(\bar X^*)&amp;=\sum_a a\,q(a),\\
+ \operatorname{Var}_*(\bar X^*)&amp;=\sum_a (a-E_*(\bar X^*))^2 q(a).
+\end{aligned}">\begin{aligned}
+ E_*(\bar X^*)&amp;=\sum_a a\,q(a),\\
+ \operatorname{Var}_*(\bar X^*)&amp;=\sum_a (a-E_*(\bar X^*))^2 q(a).
+\end{aligned}</div>
+<p>この期待値と分散の式に、今求めた値と確率を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}E_*(\bar X^*)&amp;=1/4+2/2+3/4=2,\\\operatorname{Var}_*(\bar X^*)&amp;=\tfrac14(1-2)^2+\tfrac12(2-2)^2\\&amp;\quad+\tfrac14(3-2)^2\\&amp;=1/4+0+1/4=1/2.\end{aligned}">\begin{aligned}E_*(\bar X^*)&amp;=1/4+2/2+3/4=2,\\\operatorname{Var}_*(\bar X^*)&amp;=\tfrac14(1-2)^2+\tfrac12(2-2)^2\\&amp;\quad+\tfrac14(3-2)^2\\&amp;=1/4+0+1/4=1/2.\end{aligned}</div>
+<p><span class="inline-math" data-tex="E_*,\operatorname{Var}_*">E_*,\operatorname{Var}_*</span> は元の標本を固定して取り直すときの期待値・分散、<span class="inline-math" data-tex="\bar X^*">\bar X^*</span> は再標本の平均です。再標本の組数を増やすのはこの分布を精密に近似するためで、元のデータのばらつきを小さくするためではありません。時系列などでは単純に1点ずつ選ぶと依存を壊すので、ブロック単位などで再標本化します。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="シミュレーション：繰り返し抽出して期待値を近似するの動画">
         <source src="media/simulation.mp4" type="video/mp4">
+        <track kind="captions" src="media/simulation.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/simulation.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一の一様乱数を出します。ゼロ点三未満なら成功にすれば、成功確率が三割の試行を作れます。</li><li>候補を採択しないときは現点にとどまります。この繰り返しの訪問頻度で目標分布を近似します。連続する点は独立ではありません。</li><li>一と三から二回取り直すと、平均は一、二、三のいずれかです。平均がどれだけ揺れるかを再標本の分布で測ります。</li></ol></details>
+      <p class="film-file"><a href="media/simulation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一の間で、一様な乱数を一つ出します。ゼロ点三より小さいときだけ成功にすれば、成功確率が三割の試行を作れます。</li><li>この例の候補は、四割の確率で採択します。採択しなかったら、今いる点にとどまります。繰り返した点は独立ではありませんが、訪れる頻度で目標の分布を近似します。</li><li>元のデータは一と三です。選んだ値を戻しながら二回取ると、平均は一、二、三のどれか。取り直した平均のばらつきから、元の平均の不確かさを調べます。</li></ol></details>
     </details>
 </section>
 
 <section id="bayesian" data-topic="bayesian"><h2>4.7　ベイズ法と階層ベイズモデル</h2><p class="topic-keywords">事前分布、事後分布、階層ベイズモデル、ギブスサンプリング</p>
-<p>未知成功確率 <span class="inline-math" data-tex="p">p</span> に事前分布 <span class="inline-math" data-tex="\mathrm{Beta}(a,b)">\mathrm{Beta}(a,b)</span> を置く。<span class="inline-math" data-tex="n">n</span> 回中 <span class="inline-math" data-tex="x">x</span> 回成功なら、<span class="inline-math" data-tex="p">p</span> に関する尤度は <span class="inline-math" data-tex="p^x(1-p)^{n-x}">p^x(1-p)^{n-x}</span> に比例。これに事前密度 <span class="inline-math" data-tex="p^{a-1}(1-p)^{b-1}">p^{a-1}(1-p)^{b-1}</span> に比例する項を掛けると、<span class="inline-math" data-tex="p^{a+x-1}(1-p)^{b+n-x-1}">p^{a+x-1}(1-p)^{b+n-x-1}</span> が残る。したがって事後分布は <span class="inline-math" data-tex="\mathrm{Beta}(a+x,b+n-x)">\mathrm{Beta}(a+x,b+n-x)</span>。</p>
-<p>一様事前 <span class="inline-math" data-tex="a=b=1">a=b=1</span> と3成功・1失敗なら <span class="inline-math" data-tex="\mathrm{Beta}(4,2)">\mathrm{Beta}(4,2)</span> で、事後平均は <span class="inline-math" data-tex="4/(4+2)=2/3">4/(4+2)=2/3</span>。次の1回の成功の事後予測確率も <span class="inline-math" data-tex="\int_0^1 p\,\pi(p\mid x)\,dp=2/3">\int_0^1 p\,\pi(p\mid x)\,dp=2/3</span>。単に標本成功率 <span class="inline-math" data-tex="3/4">3/4</span> を代入したものではない。</p>
-<p>複数の施設 <span class="inline-math" data-tex="j">j</span> を比べる階層モデルなら各施設の成功率 <span class="inline-math" data-tex="p_j">p_j</span> は別々だが、共通の <span class="inline-math" data-tex="\operatorname{Beta}(a,b)">\operatorname{Beta}(a,b)</span> から生じるとする。さらに <span class="inline-math" data-tex="a,b">a,b</span> に事前分布を与えれば他施設の情報も共有され、件数の少ない施設の推定が全体傾向に寄る。ギブスサンプリングは今の <span class="inline-math" data-tex="a,b">a,b</span> の値に条件付けて各 <span class="inline-math" data-tex="p_j">p_j</span> を更新し、次に <span class="inline-math" data-tex="p_j">p_j</span> 全体と他の現在値に条件付けて <span class="inline-math" data-tex="a,b">a,b</span> を更新する。各完全条件付き分布からサンプル可能なら、その繰り返しで同時事後分布を近似する。</p>
+<p class="reading"><strong>まず押さえる：</strong> 事後密度は「尤度×事前密度」を積分1に戻したもの。次の観測を予測するには、各候補が与える予測を事後分布で平均します。</p>
+<h3>ベータ・二項モデルの事後分布</h3>
+<p>未知の成功確率を <span class="inline-math" data-tex="p">p</span> とします。<span class="inline-math" data-tex="p">p</span> を固定すると独立な <span class="inline-math" data-tex="n">n</span> 回の試行のうち、成功数 <span class="inline-math" data-tex="X">X</span> は二項分布です。観測した成功数 <span class="inline-math" data-tex="x">x</span> はここから固定し、<span class="inline-math" data-tex="p">p</span> を動かします。尤度 <span class="inline-math" data-tex="L(p)">L(p)</span> は <span class="inline-math" data-tex="\binom nx p^x(1-p)^{n-x}">\binom nx p^x(1-p)^{n-x}</span>。事前密度 <span class="inline-math" data-tex="\pi(p)">\pi(p)</span> を <span class="inline-math" data-tex="\mathrm{Beta}(a,b)">\mathrm{Beta}(a,b)</span>（<span class="inline-math" data-tex="a,b&gt;0">a,b&gt;0</span>）の密度とすると、<span class="inline-math" data-tex="p^{a-1}(1-p)^{b-1}">p^{a-1}(1-p)^{b-1}</span> に比例します。</p>
+<div class="equation" data-tex="\begin{aligned}\pi(p\mid x)&amp;=\frac{L(p)\pi(p)}{\int_0^1L(u)\pi(u)\,du}\\&amp;\propto p^x(1-p)^{n-x}\,p^{a-1}(1-p)^{b-1}\\&amp;=p^{a+x-1}(1-p)^{b+n-x-1}.\end{aligned}">\begin{aligned}\pi(p\mid x)&amp;=\frac{L(p)\pi(p)}{\int_0^1L(u)\pi(u)\,du}\\&amp;\propto p^x(1-p)^{n-x}\,p^{a-1}(1-p)^{b-1}\\&amp;=p^{a+x-1}(1-p)^{b+n-x-1}.\end{aligned}</div>
+<p>分母の積分変数は <span class="inline-math" data-tex="u">u</span> なので、積分した結果は比較する候補 <span class="inline-math" data-tex="p">p</span> によらない定数です。二項係数と事前密度の正規化定数も <span class="inline-math" data-tex="p">p</span> によらないので、比例式から省いています。ベータ密度の指数は形状パラメータより1小さいため、事後分布は <span class="inline-math" data-tex="\mathrm{Beta}(a+x,b+n-x)">\mathrm{Beta}(a+x,b+n-x)</span>。事後分布が事前と同じ分布族になる事前分布を<strong>共役事前分布</strong>といいます。</p>
+<h3>次の1回は、成功確率を事後分布で平均する</h3>
+<p>事後分布の形状は <span class="inline-math" data-tex="a+x,b+n-x">a+x,b+n-x</span>。一様事前 <span class="inline-math" data-tex="a=b=1">a=b=1</span> で3成功・1失敗なら、<span class="inline-math" data-tex="n=4,x=3">n=4,x=3</span> なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+(A,B)&amp;=(a+x,\ b+n-x)\\
+&amp;=(1+3,\ 1+4-3)=(4,2).
+\end{aligned}">\begin{aligned}
+(A,B)&amp;=(a+x,\ b+n-x)\\
+&amp;=(1+3,\ 1+4-3)=(4,2).
+\end{aligned}</div>
+<p>次の結果を <span class="inline-math" data-tex="Y">Y</span>（成功なら1）とします。<span class="inline-math" data-tex="p">p</span> が決まれば、次の試行はこれまでと独立で成功確率 <span class="inline-math" data-tex="p">p</span> です。予測ではまだ未知の <span class="inline-math" data-tex="p">p</span> を事後分布で平均します。これで事後分布は <span class="inline-math" data-tex="\operatorname{Beta}(4,2)">\operatorname{Beta}(4,2)</span> です。ベータ分布 <span class="inline-math" data-tex="\operatorname{Beta}(A,B)">\operatorname{Beta}(A,B)</span> の元の平均式は <span class="inline-math" data-tex="A/(A+B)">A/(A+B)</span> なので、今回は <span class="inline-math" data-tex="A=4,B=2">A=4,B=2</span> を入れます。</p>
+<div class="equation" data-tex="\begin{aligned}&amp;P(Y=1\mid X=x)\\&amp;=\int_0^1 p\,\pi(p\mid x)\,dp\\&amp;=E[p\mid X=x]=\frac4{4+2}=\frac23.\end{aligned}">\begin{aligned}&amp;P(Y=1\mid X=x)\\&amp;=\int_0^1 p\,\pi(p\mid x)\,dp\\&amp;=E[p\mid X=x]=\frac4{4+2}=\frac23.\end{aligned}</div>
+<p>最後はベータ分布の平均です。<a href="../../pre-1/computation/#bayes">補講のベータ・二項モデル</a>で密度から平均も導出できます。観測された標本成功率 <span class="inline-math" data-tex="3/4">3/4</span> の代入ではありません。また、次の2回が<strong>両方</strong>成功する確率は <span class="inline-math" data-tex="E[p^2\mid X=x]">E[p^2\mid X=x]</span> となり、同じ未知の <span class="inline-math" data-tex="p">p</span> を共有するので、一般に <span class="inline-math" data-tex="(2/3)^2">(2/3)^2</span> と等しくはありません。</p>
+<h3>階層ベイズとギブスサンプリング</h3>
+<p>施設 <span class="inline-math" data-tex="j">j</span> の成功確率を <span class="inline-math" data-tex="p_j">p_j</span>、試行数・成功数を <span class="inline-math" data-tex="n_j,x_j">n_j,x_j</span> とします。1つの <span class="inline-math" data-tex="p">p</span> を全施設に強制するのではなく、<span class="inline-math" data-tex="p_j">p_j</span> ごとに別の値を許して、共通の <span class="inline-math" data-tex="\operatorname{Beta}(a,b)">\operatorname{Beta}(a,b)</span> から生じるとします。さらに共通パラメータ <span class="inline-math" data-tex="a,b">a,b</span> も未知として事前分布を置くと、各施設の観測が <span class="inline-math" data-tex="a,b">a,b</span> の推定を通じて他施設の推定に効きます。</p>
+<p><span class="inline-math" data-tex="a,b">a,b</span> を固定した条件付き事後分布は <span class="inline-math" data-tex="\operatorname{Beta}(a+x_j,b+n_j-x_j)">\operatorname{Beta}(a+x_j,b+n_j-x_j)</span>。ベータ分布の平均 <span class="inline-math" data-tex="A/(A+B)">A/(A+B)</span> に二つの形状を入れ、<span class="inline-math" data-tex="n_j&gt;0">n_j&gt;0</span> として整理すると、</p>
+<div class="equation" data-tex="\begin{aligned}
+E[p_j\mid a,b,x_j]
+ &amp;=\frac{a+x_j}{a+b+n_j}\\
+ &amp;=\frac{a+b}{a+b+n_j}\frac{a}{a+b}\\
+ &amp;\quad+\frac{n_j}{a+b+n_j}\frac{x_j}{n_j}.
+\end{aligned}">\begin{aligned}
+E[p_j\mid a,b,x_j]
+ &amp;=\frac{a+x_j}{a+b+n_j}\\
+ &amp;=\frac{a+b}{a+b+n_j}\frac{a}{a+b}\\
+ &amp;\quad+\frac{n_j}{a+b+n_j}\frac{x_j}{n_j}.
+\end{aligned}</div>
+<p>1つ目は事前平均、2つ目は標本成功率へ掛かる項です。重みの比は <span class="inline-math" data-tex="(a+b):n_j">(a+b):n_j</span> だから、件数の少ない施設ほど共通の傾向に寄ります。</p>
+<p>同時事後分布を直接扱いにくいときは、ギブスサンプリングで、ある成分以外を現在値に固定した<strong>完全条件付き分布</strong>から順番に引き直します。例えばその時点の <span class="inline-math" data-tex="a,b">a,b</span> で各 <span class="inline-math" data-tex="p_j">p_j</span> を更新した後は、更新したばかりの全 <span class="inline-math" data-tex="p_j">p_j</span> と他の値を条件にして <span class="inline-math" data-tex="a,b">a,b</span> を更新します。完全条件付き分布が直接引けない成分には別の更新を組み合わせます。<a href="../../pre-1/computation/#hierarchical-bayes">補講の階層ベイズ</a>で人数に応じた重みと連鎖の条件を確認できます。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="ベイズ法：観測結果から事前分布を更新するの動画">
         <source src="media/bayesian.mp4" type="video/mp4">
+        <track kind="captions" src="media/bayesian.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/bayesian.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>データの前に想定した成功確率の分布に、観測データがどれほど出やすいかを掛けます。合計が一になるよう直したものが事後分布です。</li><li>一様な事前分布から始めると、三成功と一失敗でベータ四、二になります。次の成功確率は事後平均の三分の二です。</li><li>施設ごとに成功率は別です。ただし共通する母集団を仮定すると、観測の少ない施設にも、他の施設からの情報が届きます。</li></ol></details>
+      <p class="film-file"><a href="media/bayesian.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>データを見る前の分布に、各パラメータでそのデータが出やすい度合い、つまり尤度を掛けます。全体の面積が一になるように整えると、事後分布になります。</li><li>一様な事前分布で、三回成功し、一回失敗しました。ベータ分布の二つのパラメータは、四と二になります。次の一回の成功確率は、事後平均の三分の二です。</li><li>施設ごとに成功率は違うと考えます。ただし、同じ母集団から来たと仮定すれば、観測の少ない施設にも、ほかの施設のデータを推定に反映できます。</li></ol></details>
     </details>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../testing/">前の章：検定</a><a class="tree-next" href="../applied-common/">次の章：統計応用・共通 →</a><a href="../">1級の目次</a></nav>

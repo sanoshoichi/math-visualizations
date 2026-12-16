@@ -7,111 +7,518 @@
 <link rel="stylesheet" href="../../../assets/lesson.css">
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+<link rel="stylesheet" href="../specialty.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第8章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第8章　理工学</h1><p class="lead">測定値の共変動と時系列から、工程の監視と実験の設計へ進む。数理で学んだ分布・推定を、工学で何を判断するために使うかに結び付ける。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#multivariate-normal">多変量正規分布と共分散行列</a></li><li><a href="#stochastic-models">ランダムウォーク・マルコフ過程・ポアソン過程</a></li><li><a href="#time-series">時系列解析：AR・MA・ARIMA</a></li><li><a href="#linear-inference">線形モデル・線形対比・線形制約</a></li><li><a href="#large-sample">推定量の漸近理論</a></li><li><a href="#quality">品質管理・信頼性・保全性</a></li><li><a href="#experimental-design">実験計画：固定効果・変量効果・交絡</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第8章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第8章　理工学</h1><p class="lead">製品の寸法・合否をどう測り、工程の変化と偶然のばらつきをどう区別するか。測定値の分布から出発し、時系列・推定を経て、工程管理と実験計画へ進みます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#multivariate-normal">多変量正規分布と共分散行列</a></li><li><a href="#stochastic-models">ランダムウォーク・マルコフ過程・ポアソン過程</a></li><li><a href="#time-series">時系列解析：AR・MA・ARIMA</a></li><li><a href="#linear-inference">線形モデル・線形対比・線形制約</a></li><li><a href="#large-sample">推定量の漸近理論</a></li><li><a href="#quality">品質管理・信頼性・保全性</a></li><li><a href="#experimental-design">実験計画：固定効果・変量効果・交絡</a></li></ol></details>
 <section id="multivariate-normal" data-topic="multivariate-normal"><h2>8.1　多変量正規分布と共分散行列</h2><p class="topic-keywords">多変量正規分布、平均ベクトル、分散共分散行列、相関行列、固有値・固有ベクトル</p>
-<p>同じ部品について縦と横の寸法の基準値からのずれを測り、縦を <span class="inline-math" data-tex="X_1">X_1</span>、横を <span class="inline-math" data-tex="X_2">X_2</span> とする。ベクトル <span class="inline-math" data-tex="X=(X_1,X_2)^\mathsf{T}">X=(X_1,X_2)^\mathsf{T}</span> が多変量正規分布に従うとは、任意の重み <span class="inline-math" data-tex="a">a</span> に対し <span class="inline-math" data-tex="a^\mathsf{T}X">a^\mathsf{T}X</span> が正規分布（分散ゼロの場合は定数）になること。中心は平均ベクトル <span class="inline-math" data-tex="\mu=E[X]">\mu=E[X]</span>、散らばりは <span class="inline-math" data-tex="\Sigma=E[(X-\mu)(X-\mu)^\mathsf{T}]">\Sigma=E[(X-\mu)(X-\mu)^\mathsf{T}]</span> で表す。</p>
-<p>例として <span class="inline-math" data-tex="\mu=(0,0)^\mathsf{T}">\mu=(0,0)^\mathsf{T}</span>、両成分の分散は <span class="inline-math" data-tex="4">4</span>、共分散は <span class="inline-math" data-tex="3">3</span> とする。相関行列は対角が <span class="inline-math" data-tex="1">1</span>、非対角が <span class="inline-math" data-tex="3/(\sqrt4\sqrt4)=0.75">3/(\sqrt4\sqrt4)=0.75</span> となる。元の共分散行列は <span class="inline-math" data-tex="(1,1)^\mathsf{T}">(1,1)^\mathsf{T}</span> を <span class="inline-math" data-tex="(4+3,3+4)^\mathsf{T}=7(1,1)^\mathsf{T}">(4+3,3+4)^\mathsf{T}=7(1,1)^\mathsf{T}</span> に移し、<span class="inline-math" data-tex="(1,-1)^\mathsf{T}">(1,-1)^\mathsf{T}</span> を <span class="inline-math" data-tex="(4-3,3-4)^\mathsf{T}=(1,-1)^\mathsf{T}">(4-3,3-4)^\mathsf{T}=(1,-1)^\mathsf{T}</span> に移す。</p>
-<p>したがって固有値は <span class="inline-math" data-tex="7,1">7,1</span>。単位ベクトルに直して射影すると、和方向 <span class="inline-math" data-tex="U=(X_1+X_2)/\sqrt2">U=(X_1+X_2)/\sqrt2</span> の分散は <span class="inline-math" data-tex="(4+2\cdot3+4)/2=7">(4+2\cdot3+4)/2=7</span>、差方向 <span class="inline-math" data-tex="V=(X_1-X_2)/\sqrt2">V=(X_1-X_2)/\sqrt2</span> は <span class="inline-math" data-tex="(4-2\cdot3+4)/2=1">(4-2\cdot3+4)/2=1</span>。同じ分散の二つの測定値でも、同方向のばらつきは差方向より大きい。正規密度の等高線を描けば、長軸と短軸の長さの比は標準偏差の比 <span class="inline-math" data-tex="\sqrt7:1">\sqrt7:1</span> になる。</p>
+<p class="section-question">同じ部品の縦と横を測ったとき、どの方向にいちばんばらつくでしょうか。</p>
+<h3>多変量正規分布の線形結合</h3>
+<p>縦・横の基準からのずれをそれぞれ <span class="inline-math" data-tex="X_1,X_2">X_1,X_2</span>（mm）、それを並べた列ベクトルを <span class="inline-math" data-tex="X=(X_1,X_2)^\mathsf T">X=(X_1,X_2)^\mathsf T</span> とします。どんな固定ベクトル <span class="inline-math" data-tex="a=(a_1,a_2)^\mathsf T">a=(a_1,a_2)^\mathsf T</span> でも、線形結合 <span class="inline-math" data-tex="a^\mathsf TX=a_1X_1+a_2X_2">a^\mathsf TX=a_1X_1+a_2X_2</span> が正規分布（分散0なら定数）になるのが多変量正規分布です。中心は平均ベクトル <span class="inline-math" data-tex="\mu=E[X]">\mu=E[X]</span>。中心からのずれの積を平均して、共分散行列 <span class="inline-math" data-tex="\Sigma">\Sigma</span> を作ります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \Sigma&amp;=E[(X-\mu)(X-\mu)^\mathsf T]\\
+ &amp;=\begin{pmatrix}
+ \operatorname{Var}(X_1)&amp;\operatorname{Cov}(X_1,X_2)\\
+ \operatorname{Cov}(X_1,X_2)&amp;\operatorname{Var}(X_2)
+ \end{pmatrix}.
+ \end{aligned}">\begin{aligned}
+ \Sigma&amp;=E[(X-\mu)(X-\mu)^\mathsf T]\\
+ &amp;=\begin{pmatrix}
+ \operatorname{Var}(X_1)&amp;\operatorname{Cov}(X_1,X_2)\\
+ \operatorname{Cov}(X_1,X_2)&amp;\operatorname{Var}(X_2)
+ \end{pmatrix}.
+ \end{aligned}</div>
+<p>この部品の例では平均は <span class="inline-math" data-tex="\mu=(0,0)^\mathsf T">\mu=(0,0)^\mathsf T</span>。縦・横の分散をそれぞれ <span class="inline-math" data-tex="s_1^2,s_2^2">s_1^2,s_2^2</span>、共分散を <span class="inline-math" data-tex="c_{12}">c_{12}</span> と書くと、<span class="inline-math" data-tex="s_1^2=s_2^2=4">s_1^2=s_2^2=4</span>、<span class="inline-math" data-tex="c_{12}=3">c_{12}=3</span>（単位はすべて mm²）です。縦・横の相関係数 <span class="inline-math" data-tex="\rho_{12}">\rho_{12}</span> は、共分散に付いた mm² を二つの標準偏差の積で取り除きます。</p>
+<div class="equation" data-tex="\rho_{12}=\frac{c_{12}}{s_1s_2}
+ =\frac{3}{\sqrt4\sqrt4}=\frac34=0.75.">\rho_{12}=\frac{c_{12}}{s_1s_2}
+ =\frac{3}{\sqrt4\sqrt4}=\frac34=0.75.</div>
+<p>相関行列の対角は各変数と自分自身の相関なので1、非対角は0.75です。共分散行列の話に戻ると、ベクトル <span class="inline-math" data-tex="v\ne0">v\ne0</span> に対して <span class="inline-math" data-tex="\Sigma v=\lambda v">\Sigma v=\lambda v</span> となるなら、その向きは固有ベクトル、何倍になったかを表す <span class="inline-math" data-tex="\lambda">\lambda</span> が固有値です。<span class="inline-math" data-tex="\Sigma">\Sigma</span> の対角に4、非対角に3を入れ、和方向と差方向のベクトルを掛けます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \begin{pmatrix}4&amp;3\\3&amp;4\end{pmatrix}\binom{1}{1}
+   &amp;=\binom{4+3}{3+4}\\
+   &amp;=7\binom{1}{1},\\[.35em]
+ \begin{pmatrix}4&amp;3\\3&amp;4\end{pmatrix}\binom{1}{-1}
+   &amp;=\binom{4-3}{3-4}\\
+   &amp;=1\binom{1}{-1}.
+ \end{aligned}">\begin{aligned}
+ \begin{pmatrix}4&amp;3\\3&amp;4\end{pmatrix}\binom{1}{1}
+   &amp;=\binom{4+3}{3+4}\\
+   &amp;=7\binom{1}{1},\\[.35em]
+ \begin{pmatrix}4&amp;3\\3&amp;4\end{pmatrix}\binom{1}{-1}
+   &amp;=\binom{4-3}{3-4}\\
+   &amp;=1\binom{1}{-1}.
+ \end{aligned}</div>
+<h3>固有値と分散：共分散の符号</h3>
+<p>二つの固有ベクトルは長さが <span class="inline-math" data-tex="\sqrt{1^2+1^2}=\sqrt2">\sqrt{1^2+1^2}=\sqrt2</span> です。同じ長さの物差しで比べるため両方を <span class="inline-math" data-tex="\sqrt2">\sqrt2</span> で割り、和方向の位置を <span class="inline-math" data-tex="U=(X_1+X_2)/\sqrt2">U=(X_1+X_2)/\sqrt2</span>、差方向の位置を <span class="inline-math" data-tex="V=(X_1-X_2)/\sqrt2">V=(X_1-X_2)/\sqrt2</span> とします。和・差の分散は、中心からのずれの和・差を二乗して平均します。二乗の展開から出る交差項が <span class="inline-math" data-tex="\pm2c_{12}">\pm2c_{12}</span>、外に出る係数は <span class="inline-math" data-tex="(1/\sqrt2)^2=1/2">(1/\sqrt2)^2=1/2</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \operatorname{Var}(U)&amp;=\frac{s_1^2+2c_{12}+s_2^2}{2}\\
+ &amp;=\frac{4+2\cdot3+4}{2}=7,\\
+ \operatorname{Var}(V)&amp;=\frac{s_1^2-2c_{12}+s_2^2}{2}\\
+ &amp;=\frac{4-2\cdot3+4}{2}=1.
+ \end{aligned}">\begin{aligned}
+ \operatorname{Var}(U)&amp;=\frac{s_1^2+2c_{12}+s_2^2}{2}\\
+ &amp;=\frac{4+2\cdot3+4}{2}=7,\\
+ \operatorname{Var}(V)&amp;=\frac{s_1^2-2c_{12}+s_2^2}{2}\\
+ &amp;=\frac{4-2\cdot3+4}{2}=1.
+ \end{aligned}</div>
+<p>この二方向が最大・最小になることも確かめます。積 <span class="inline-math" data-tex="UV=(X_1+X_2)(X_1-X_2)/2">UV=(X_1+X_2)(X_1-X_2)/2</span> を展開すると交差項が打ち消し合います。両成分は平均0なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \operatorname{Cov}(U,V)&amp;=E[UV]\\
+ &amp;=\{E[X_1^2]-E[X_2^2]\}/2\\
+ &amp;=(s_1^2-s_2^2)/2\\
+ &amp;=(4-4)/2=0.
+ \end{aligned}">\begin{aligned}
+ \operatorname{Cov}(U,V)&amp;=E[UV]\\
+ &amp;=\{E[X_1^2]-E[X_2^2]\}/2\\
+ &amp;=(s_1^2-s_2^2)/2\\
+ &amp;=(4-4)/2=0.
+ \end{aligned}</div>
+<p>どの単位方向も、この直交する二方向に対する重み <span class="inline-math" data-tex="a,b">a,b</span>（<span class="inline-math" data-tex="a^2+b^2=1">a^2+b^2=1</span>）で表せます。共分散0なので分散の交差項はなく、<span class="inline-math" data-tex="\operatorname{Var}(aU+bV)=7a^2+b^2">\operatorname{Var}(aU+bV)=7a^2+b^2</span>。<span class="inline-math" data-tex="b^2=1-a^2">b^2=1-a^2</span> を代入すると <span class="inline-math" data-tex="1+6a^2">1+6a^2</span> です。したがって <span class="inline-math" data-tex="a^2=0">a^2=0</span> の差方向で最小1、<span class="inline-math" data-tex="a^2=1">a^2=1</span> の和方向で最大7になります。</p>
+<p>この例では <span class="inline-math" data-tex="U,V">U,V</span> は同時正規かつ共分散0なので独立です。和方向・差方向の座標を <span class="inline-math" data-tex="u,v">u,v</span> と書くと、どちらも平均0、分散は7と1なので、同時密度のうち <span class="inline-math" data-tex="u,v">u,v</span> によって変わる部分は次の積です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;e^{-u^2/(2\cdot7)}e^{-v^2/(2\cdot1)}\\
+ &amp;\qquad=\exp\{-\tfrac12(u^2/7+v^2)\}.
+ \end{aligned}">\begin{aligned}
+ &amp;e^{-u^2/(2\cdot7)}e^{-v^2/(2\cdot1)}\\
+ &amp;\qquad=\exp\{-\tfrac12(u^2/7+v^2)\}.
+ \end{aligned}</div>
+<p>定数倍はどの点でも同じなので、<span class="inline-math" data-tex="u^2/7+v^2=1">u^2/7+v^2=1</span> を満たす点は同じ密度の等高線に並びます。和方向で <span class="inline-math" data-tex="v=0">v=0</span> を代入すると <span class="inline-math" data-tex="u^2/7=1">u^2/7=1</span> より <span class="inline-math" data-tex="u=\pm\sqrt7">u=\pm\sqrt7</span>。差方向で <span class="inline-math" data-tex="u=0">u=0</span> を代入すると <span class="inline-math" data-tex="v^2=1">v^2=1</span> より <span class="inline-math" data-tex="v=\pm1">v=\pm1</span>。半軸の長さの比は分散の比 <span class="inline-math" data-tex="7:1">7:1</span> でなく、標準偏差の比 <span class="inline-math" data-tex="\sqrt7:1">\sqrt7:1</span> です。</p>
+<figure class="specialty-figure">
+  <svg viewBox="0 0 380 263" role="img" aria-labelledby="science-ellipse-title science-ellipse-desc">
+    <title id="science-ellipse-title">多変量正規分布の等高線と、和・差方向の標準偏差</title>
+    <desc id="science-ellipse-desc">横軸は縦寸法のずれ、縦軸は横寸法のずれで、両軸の目盛りは同じ。右上がりの和方向の半径はルート7 mm、右下がりの差方向は1 mm。</desc>
+    <path class="plot-axis" d="M36 134H338M180 242V21M90 130v8M270 130v8M176 44h8M176 224h8"/>
+    <ellipse class="plot-ellipse" cx="180" cy="134" rx="119.058809" ry="45" transform="rotate(-45 180 134)"/>
+    <path class="plot-primary" d="M95.812709 218.187291L264.187291 49.812709"/>
+    <path class="plot-secondary" d="M148.180195 102.180195L211.819805 165.819805"/>
+    <text x="90" y="151" text-anchor="middle">−2</text><text x="270" y="151" text-anchor="middle">2</text>
+    <text x="170" y="48" text-anchor="end">2</text><text x="170" y="228" text-anchor="end">−2</text>
+    <text x="260" y="32">和方向：√7 mm</text><text x="219" y="183">差方向：1 mm</text>
+    <text x="187" y="18">X₂ (mm)</text><text x="300" y="155">X₁ (mm)</text>
+  </svg>
+  <figcaption>同じ目盛りで比較。和方向の分散は <span class="inline-math" data-tex="(4+6+4)/2=7">(4+6+4)/2=7</span> mm² なので半径 <span class="inline-math" data-tex="\sqrt7">\sqrt7</span> mm。差方向は <span class="inline-math" data-tex="(4-6+4)/2=1">(4-6+4)/2=1</span> mm² なので半径1 mm。</figcaption>
+</figure>
+<details class="specialty-check"><summary>確認：共分散が −3 なら？</summary><p>元の式 <span class="inline-math" data-tex="(s_1^2+s_2^2\pm2c_{12})/2">(s_1^2+s_2^2\pm2c_{12})/2</span> の <span class="inline-math" data-tex="c_{12}">c_{12}</span> だけを <span class="inline-math" data-tex="-3">-3</span> に替えます。和方向は <span class="inline-math" data-tex="(4+4+2(-3))/2=1">(4+4+2(-3))/2=1</span>、差方向は <span class="inline-math" data-tex="(4+4-2(-3))/2=7">(4+4-2(-3))/2=7</span>。楕円の長軸が差方向に移ります。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="多変量正規分布：測定値が一緒に変化する方向の動画">
         <source src="media/multivariate-normal.mp4" type="video/mp4">
+        <track kind="captions" src="media/multivariate-normal.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/multivariate-normal.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ部品の縦と横を測ります。どちらの分散も四ですが、共分散が三なので、片方が大きいともう片方も大きい傾向があります。</li><li>右上がりの方向では、四と四に、共分散の二倍の六が加わります。長さをそろえるため二で割ると七。右下がりでは六を引くので、一です。</li><li>この二方向が固有ベクトルで、七と一が固有値です。軸の長さは分散ではなく標準偏差に対応します。</li></ol></details>
+      <p class="film-file"><a href="media/multivariate-normal.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ部品の縦と横を測ります。どちらの分散も四です。共分散は三なので、縦が大きい部品は、横も大きくなりやすいのです。</li><li>右上がりの向きに投影すると、二つの分散を足した八に、共分散の二倍の六を足します。方向の長さをそろえるため、二で割ると分散は七。右下がりでは、六を引くので分散は一です。</li><li>この二つの向きが固有ベクトルです。等高線の長さを比べるときは、分散ではなく、その平方根。右上がりの長さは、右下がりのルート七倍です。</li></ol></details>
     </details>
 </section>
 
 <section id="stochastic-models" data-topic="stochastic-models"><h2>8.2　ランダムウォーク・マルコフ過程・ポアソン過程</h2>
     <p class="topic-keywords">基本の説明：<a href="../applied-common/#stochastic-processes">確率過程の共通事項</a>。</p><p class="topic-keywords">ランダムウォーク、マルコフ過程、マルコフ連鎖、ポアソン過程</p>
-<p>ここでは、離散時刻の確率過程を具体的に計算する。独立な増分 <span class="inline-math" data-tex="Z_i=\pm1">Z_i=\pm1</span> を等確率で取るランダムウォーク <span class="inline-math" data-tex="S_n=\sum_{i=1}^nZ_i">S_n=\sum_{i=1}^nZ_i</span> では、現在値 <span class="inline-math" data-tex="S_n">S_n</span> と次の独立な増分だけで <span class="inline-math" data-tex="S_{n+1}">S_{n+1}</span> が決まる。</p>
-<p>原点から2歩で原点にいるのは「右、左」か「左、右」。それぞれ <span class="inline-math" data-tex="(1/2)^2=1/4">(1/2)^2=1/4</span> なので、確率は <span class="inline-math" data-tex="1/4+1/4=1/2">1/4+1/4=1/2</span> となる。各増分の平均はゼロ、分散は <span class="inline-math" data-tex="1">1</span>。独立なので <span class="inline-math" data-tex="\operatorname{Var}(S_n)=n">\operatorname{Var}(S_n)=n</span> であり、平均が動かないことと散らばりが増えないことは別である。</p>
-<p>ポアソン過程では連続時刻 <span class="inline-math" data-tex="t">t</span> までの件数を <span class="inline-math" data-tex="N(t)">N(t)</span> とする。互いに重ならない時間区間の件数は独立、長さ <span class="inline-math" data-tex="u">u</span> の区間の件数はポアソン分布 <span class="inline-math" data-tex="\operatorname{Pois}(\lambda u)">\operatorname{Pois}(\lambda u)</span> に従う。平均が毎分 <span class="inline-math" data-tex="2">2</span> 件なら、30秒で件数ゼロの確率は <span class="inline-math" data-tex="\lambda u=2\times0.5=1">\lambda u=2\times0.5=1</span> を代入して <span class="inline-math" data-tex="e^{-1}\approx0.368">e^{-1}\approx0.368</span>。区間を重ねると件数は一般には独立ではない。</p>
+<p class="section-question">位置の「次はどこか」と、時間内に「何件起こるか」はそれぞれどんなモデルで表せるでしょうか。</p>
+<h3>ランダムウォークの推移と分散</h3>
+<p>原点 <span class="inline-math" data-tex="S_0=0">S_0=0</span> から始め、<span class="inline-math" data-tex="i">i</span> 歩目の増分 <span class="inline-math" data-tex="Z_i">Z_i</span> は独立に <span class="inline-math" data-tex="+1,-1">+1,-1</span> を確率1/2ずつ取るとします。位置は <span class="inline-math" data-tex="S_n=\sum_{i=1}^{n}Z_i">S_n=\sum_{i=1}^{n}Z_i</span>、次の位置は <span class="inline-math" data-tex="S_{n+1}=S_n+Z_{n+1}">S_{n+1}=S_n+Z_{n+1}</span>。次の増分は履歴と独立なので、今 <span class="inline-math" data-tex="S_n=s">S_n=s</span> と分かれば、過去の位置を追加で知っても次が <span class="inline-math" data-tex="s+1">s+1</span> となる確率は1/2のままです。この性質をマルコフ性と呼び、時刻・状態が離散的なこの例はマルコフ連鎖です。位置どうしが独立という意味ではありません。</p>
+<p>2歩で原点に戻るのは、<span class="inline-math" data-tex="S_2=Z_1+Z_2=0">S_2=Z_1+Z_2=0</span>、つまり「右・左」と「左・右」のどちらかです。二つの並びは同時には起きないので確率を足し、各並びの中では歩が独立なので確率を掛けます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P(S_2=0)\\
+ &amp;\quad=P(Z_1=1,Z_2=-1)\\
+ &amp;\qquad+P(Z_1=-1,Z_2=1)\\
+ &amp;\quad=(1/2)(1/2)+(1/2)(1/2)\\
+ &amp;\quad=1/2.
+ \end{aligned}">\begin{aligned}
+ &amp;P(S_2=0)\\
+ &amp;\quad=P(Z_1=1,Z_2=-1)\\
+ &amp;\qquad+P(Z_1=-1,Z_2=1)\\
+ &amp;\quad=(1/2)(1/2)+(1/2)(1/2)\\
+ &amp;\quad=1/2.
+ \end{aligned}</div>
+<p>一歩の位置の変化 <span class="inline-math" data-tex="Z_i">Z_i</span> は <span class="inline-math" data-tex="+1,-1">+1,-1</span> のどちらでも二乗すると1です。平均と二乗の平均を分けると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ E[Z_i]&amp;=1\cdot\tfrac12+(-1)\cdot\tfrac12=0,\\
+ E[Z_i^2]&amp;=1^2\cdot\tfrac12+(-1)^2\cdot\tfrac12=1,\\
+ \operatorname{Var}(Z_i)&amp;=E[Z_i^2]-E[Z_i]^2\\
+ &amp;=1-0^2=1.
+ \end{aligned}">\begin{aligned}
+ E[Z_i]&amp;=1\cdot\tfrac12+(-1)\cdot\tfrac12=0,\\
+ E[Z_i^2]&amp;=1^2\cdot\tfrac12+(-1)^2\cdot\tfrac12=1,\\
+ \operatorname{Var}(Z_i)&amp;=E[Z_i^2]-E[Z_i]^2\\
+ &amp;=1-0^2=1.
+ \end{aligned}</div>
+<p>位置 <span class="inline-math" data-tex="S_n=\sum_{i=1}^n Z_i">S_n=\sum_{i=1}^n Z_i</span> の平均は、歩の平均を足して0です。別々の歩の増分は独立なので分散の交差項は消え、<span class="inline-math" data-tex="\operatorname{Var}(S_n)=\sum_{i=1}^n\operatorname{Var}(Z_i)=n\cdot1=n">\operatorname{Var}(S_n)=\sum_{i=1}^n\operatorname{Var}(Z_i)=n\cdot1=n</span>。標準偏差はその平方根 <span class="inline-math" data-tex="\sqrt n">\sqrt n</span> です。</p>
+<h3>ポアソン過程の増分と待ち時間</h3>
+<p>連続時刻 <span class="inline-math" data-tex="t\ge0">t\ge0</span> までの発生件数を <span class="inline-math" data-tex="N(t)">N(t)</span>、発生率を <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span>（件/分）とします。定常なポアソン過程では <span class="inline-math" data-tex="N(0)=0">N(0)=0</span>、重ならない時間区間の件数は独立です。長さ <span class="inline-math" data-tex="u">u</span> 分の区間で増えた件数 <span class="inline-math" data-tex="K=N(t+u)-N(t)">K=N(t+u)-N(t)</span> は平均 <span class="inline-math" data-tex="\lambda u">\lambda u</span> のポアソン分布なので、件数 <span class="inline-math" data-tex="k=0,1,\ldots">k=0,1,\ldots</span> の確率は次の式です。</p>
+<div class="equation" data-tex="P(K=k)=e^{-\lambda u}\frac{(\lambda u)^k}{k!}.">P(K=k)=e^{-\lambda u}\frac{(\lambda u)^k}{k!}.</div>
+<p>毎分2件なら <span class="inline-math" data-tex="\lambda=2">\lambda=2</span>、30秒は <span class="inline-math" data-tex="u=0.5">u=0.5</span> 分。ポアソン分布の平均は <span class="inline-math" data-tex="\lambda u=2\cdot0.5=1">\lambda u=2\cdot0.5=1</span> 件です。0件の確率は、この平均と <span class="inline-math" data-tex="k=0">k=0</span> を元の確率質量関数へ入れます。<span class="inline-math" data-tex="0!=1">0!=1</span> で、<span class="inline-math" data-tex="1^0=1">1^0=1</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;P\{N(t+0.5)-N(t)=0\}\\
+ &amp;\quad=e^{-(2\cdot0.5)}
+          \frac{(2\cdot0.5)^0}{0!}\\
+ &amp;\quad=e^{-1}\frac{1}{1}\simeq0.368.
+ \end{aligned}">\begin{aligned}
+ &amp;P\{N(t+0.5)-N(t)=0\}\\
+ &amp;\quad=e^{-(2\cdot0.5)}
+          \frac{(2\cdot0.5)^0}{0!}\\
+ &amp;\quad=e^{-1}\frac{1}{1}\simeq0.368.
+ \end{aligned}</div>
+<p>時刻 <span class="inline-math" data-tex="t">t</span> から次の発生までの待ち時間を <span class="inline-math" data-tex="W">W</span> とします。<span class="inline-math" data-tex="W&gt;u">W&gt;u</span> は、その長さ <span class="inline-math" data-tex="u">u</span> の区間に0件ということです。したがって生存関数は同じ質量関数の <span class="inline-math" data-tex="k=0">k=0</span> の値 <span class="inline-math" data-tex="P(W&gt;u)=P(K=0)=e^{-\lambda u}">P(W&gt;u)=P(K=0)=e^{-\lambda u}</span> で、率 <span class="inline-math" data-tex="\lambda">\lambda</span> の指数分布です。</p>
+<details class="specialty-check"><summary>確認：件数が独立なのはどの二つ？</summary><p>最初の30秒の件数を <span class="inline-math" data-tex="K_1">K_1</span>、次の30秒の件数を <span class="inline-math" data-tex="K_2">K_2</span> とすると、区間が重ならないので独立です。一方、最初の1分の合計は <span class="inline-math" data-tex="K_1+K_2">K_1+K_2</span>。最初の件数と合計の共分散は、和について展開して <span class="inline-math" data-tex="\operatorname{Cov}(K_1,K_1+K_2)=\operatorname{Var}(K_1)+0=2\cdot0.5=1">\operatorname{Cov}(K_1,K_1+K_2)=\operatorname{Var}(K_1)+0=2\cdot0.5=1</span>。ポアソン分布では分散は平均と同じで、共分散が0でないので、この二つは独立ではありません。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="確率過程：次の状態と、一定時間内の発生件数の動画">
         <source src="media/stochastic-models.mp4" type="video/mp4">
+        <track kind="captions" src="media/stochastic-models.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/stochastic-models.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ランダムウォークで最初に右へ行く確率は二分の一。次に左へ行く確率も二分の一。順序を逆にした場合もあるので、原点に戻る確率は二分の一です。</li><li>両モデルとも現在の状態から未来を計算できます。ただし前者の位置は上下し、後者の件数は増えるだけです。</li><li>三十秒は半分の一分なので期待件数は一件です。一件は平均であって約束ではありません。実際にゼロ件である確率はおよそ三十七パーセントです。</li></ol></details>
+      <p class="film-file"><a href="media/stochastic-models.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一歩ずつ、右と左を同じ確率で選びます。二歩で元に戻るのは、右、左の順か、左、右の順です。一通りが四分の一なので、合わせて二分の一です。</li><li>次に何が起きるかを考えるとき、ランダムウォークでは今いる位置、ポアソン過程ではそれまでの件数を状態として使います。位置は上下しますが、件数は増えるだけです。</li><li>毎分平均二件なら、三十秒は一分の半分なので、期待件数は一件です。でも、一件起きると決まってはいません。三十秒間にゼロ件の確率は、およそ三十七パーセントです。</li></ol></details>
     </details>
 </section>
 
 <section id="time-series" data-topic="time-series"><h2>8.3　時系列解析：AR・MA・ARIMA</h2>
     <p class="topic-keywords">基本の説明：<a href="../applied-common/#time-series">時系列解析の共通事項</a>。</p><p class="topic-keywords">時系列解析、自己回帰過程、移動平均過程、ARIMA過程</p>
-<p>時刻 <span class="inline-math" data-tex="t">t</span> の観測値を <span class="inline-math" data-tex="Y_t">Y_t</span>、時刻間で無相関かつ平均ゼロ、共通分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> を持つ攪乱を <span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> とする。自己回帰 AR(1) の <span class="inline-math" data-tex="Y_t=0.6Y_{t-1}+\varepsilon_t">Y_t=0.6Y_{t-1}+\varepsilon_t</span> では、時点ゼロに大きさ <span class="inline-math" data-tex="10">10</span> の攪乱があれば、そのショック単独の効果は時点 <span class="inline-math" data-tex="0,1,2">0,1,2</span> で <span class="inline-math" data-tex="10,6,3.6">10,6,3.6</span>。毎回 <span class="inline-math" data-tex="0.6">0.6</span> 倍され、次第に消える。一般に AR(1) の係数の絶対値が <span class="inline-math" data-tex="1">1</span> 未満なら、定常解を構成できる。</p>
-<p>移動平均 MA(1) の <span class="inline-math" data-tex="Y_t=\varepsilon_t+0.6\varepsilon_{t-1}">Y_t=\varepsilon_t+0.6\varepsilon_{t-1}</span> では、同じショックの影響は <span class="inline-math" data-tex="10,6,0">10,6,0</span>。ここでいう移動平均は観測値を窓で平均して平滑化する操作ではなく、過去の攪乱の線形結合を指す。</p>
-<p>水準の非定常な系列には、差分 <span class="inline-math" data-tex="W_t=Y_t-Y_{t-1}">W_t=Y_t-Y_{t-1}</span> をとってから ARMA を当てる ARIMA を考える。記号 <span class="inline-math" data-tex="\mathrm{ARIMA}(p,d,q)">\mathrm{ARIMA}(p,d,q)</span> は自己回帰次数 <span class="inline-math" data-tex="p">p</span>、差分回数 <span class="inline-math" data-tex="d">d</span>、移動平均次数 <span class="inline-math" data-tex="q">q</span>。例えば値が <span class="inline-math" data-tex="10,13,17">10,13,17</span> なら1階差分は <span class="inline-math" data-tex="3,4">3,4</span>。差分が白色雑音なら水準は <span class="inline-math" data-tex="\mathrm{ARIMA}(0,1,0)">\mathrm{ARIMA}(0,1,0)</span> だが、差分を取っただけで白色雑音になるわけではなく、残差の自己相関も確認する。</p>
+<p class="section-question">装置に一度だけ変化を加えたとき、その影響は次の測定に何回残るでしょうか。</p>
+<h3>AR(1) と MA(1) のインパルス応答</h3>
+<p>時刻 <span class="inline-math" data-tex="t">t</span> の観測値を <span class="inline-math" data-tex="Y_t">Y_t</span>、攪乱を <span class="inline-math" data-tex="\varepsilon_t">\varepsilon_t</span> とします。攪乱は平均0、すべての時刻で共通の分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span>、異なる時刻どうしは無相関とします。ここで比べるのは同じ系列に、時点0で大きさ10の攪乱を一度だけ足した場合と足さない場合の差（インパルス応答）です。他の攪乱も時点−1の値も変えません。</p>
+<p>追加した場合としなかった場合の観測値の差を <span class="inline-math" data-tex="\delta_t">\delta_t</span>、攪乱の差を <span class="inline-math" data-tex="a_t">a_t</span> とします。<span class="inline-math" data-tex="a_0=10">a_0=10</span>、ほかの時点では <span class="inline-math" data-tex="a_t=0">a_t=0</span>、追加前の観測値の差は <span class="inline-math" data-tex="\delta_{-1}=0">\delta_{-1}=0</span> です。</p>
+<p><strong>AR(1)</strong> <span class="inline-math" data-tex="Y_t=0.6Y_{t-1}+\varepsilon_t">Y_t=0.6Y_{t-1}+\varepsilon_t</span> では、二つの場合の右辺どうしを引くと <span class="inline-math" data-tex="\delta_t=0.6\delta_{t-1}+a_t">\delta_t=0.6\delta_{t-1}+a_t</span>。一つ前の差が次の式の入力になります。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \delta_0&amp;=0.6\cdot0+10=10,\\
+ \delta_1&amp;=0.6\cdot10+0=6,\\
+ \delta_2&amp;=0.6\cdot6+0=3.6,\\
+ \delta_3&amp;=0.6\cdot3.6+0=2.16.
+ \end{aligned}">\begin{aligned}
+ \delta_0&amp;=0.6\cdot0+10=10,\\
+ \delta_1&amp;=0.6\cdot10+0=6,\\
+ \delta_2&amp;=0.6\cdot6+0=3.6,\\
+ \delta_3&amp;=0.6\cdot3.6+0=2.16.
+ \end{aligned}</div>
+<p><strong>MA(1)</strong> <span class="inline-math" data-tex="Y_t=\varepsilon_t+0.6\varepsilon_{t-1}">Y_t=\varepsilon_t+0.6\varepsilon_{t-1}</span> では、二つの場合の右辺の差は <span class="inline-math" data-tex="\delta_t=a_t+0.6a_{t-1}">\delta_t=a_t+0.6a_{t-1}</span> です。使うのは観測値の差ではなく、攪乱の差です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \delta_0&amp;=10+0.6\cdot0=10,\\
+ \delta_1&amp;=0+0.6\cdot10=6,\\
+ \delta_2&amp;=0+0.6\cdot0=0,\qquad \delta_3=0.
+ \end{aligned}">\begin{aligned}
+ \delta_0&amp;=10+0.6\cdot0=10,\\
+ \delta_1&amp;=0+0.6\cdot10=6,\\
+ \delta_2&amp;=0+0.6\cdot0=0,\qquad \delta_3=0.
+ \end{aligned}</div>
+<p>時点2以降の右辺には時点0の項がありません。ここでいう移動平均は観測値の窓平均ではなく、攪乱の線形結合です。</p>
+<figure class="specialty-figure">
+  <svg viewBox="0 0 380 257" role="img" aria-labelledby="science-shock-title science-shock-desc">
+    <title id="science-shock-title">同じ一回の攪乱を加えたときの AR(1)・MA(1) の応答</title>
+    <desc id="science-shock-desc">縦軸は攪乱を加えた場合と加えない場合の観測値の差。時点0で10、時点1で6と両モデルが重なる。時点2でARは3.6、MAは0。時点3でARは2.16、MAは0。</desc>
+    <path class="plot-axis" d="M55 200H348M65 207V42M61 70h8M61 122h8M61 153.2h8M65 201v6M145 201v6M225 201v6M305 201v6"/>
+    <path class="plot-primary" d="M65 70L145 122L225 153.2L305 171.92"/>
+    <path class="plot-secondary" d="M65 70L145 122L225 200L305 200"/>
+    <g class="plot-dot"><circle cx="65" cy="70" r="3"/><circle cx="145" cy="122" r="3"/><circle cx="225" cy="153.2" r="3"/><circle cx="305" cy="171.92" r="3"/></g>
+    <text x="47" y="74" text-anchor="end">10</text><text x="50" y="126" text-anchor="end">6</text>
+    <text x="50" y="157" text-anchor="end">3.6</text><text x="50" y="204" text-anchor="end">0</text>
+    <text x="65" y="222" text-anchor="middle">0</text><text x="145" y="222" text-anchor="middle">1</text><text x="225" y="222" text-anchor="middle">2</text><text x="305" y="222" text-anchor="middle">3</text>
+    <text x="15" y="25">観測値の差</text><text x="326" y="222">時刻</text>
+    <text x="259" y="144">実線：AR</text><text x="259" y="194">破線：MA</text><text x="79" y="61">時点0・1は重なる</text>
+  </svg>
+  <figcaption>横軸は追加した攪乱から数えた時刻、縦軸は観測値の差。時点2のARは <span class="inline-math" data-tex="0.6\cdot(0.6\cdot10)=3.6">0.6\cdot(0.6\cdot10)=3.6</span>、MAは時点0の項がなく0。折れ線は離散時点の値を結んだものです。</figcaption>
+</figure>
+<details class="specialty-check"><summary>AR(1) の定常条件：なぜ係数の絶対値が1未満か</summary>
+<p>係数を <span class="inline-math" data-tex="\phi">\phi</span> として <span class="inline-math" data-tex="Y_t=\phi Y_{t-1}+\varepsilon_t">Y_t=\phi Y_{t-1}+\varepsilon_t</span> に、<span class="inline-math" data-tex="Y_{t-1}=\phi Y_{t-2}+\varepsilon_{t-1}">Y_{t-1}=\phi Y_{t-2}+\varepsilon_{t-1}</span> を代入します。<span class="inline-math" data-tex="Y_t=\varepsilon_t+\phi\varepsilon_{t-1}+\phi^2Y_{t-2}">Y_t=\varepsilon_t+\phi\varepsilon_{t-1}+\phi^2Y_{t-2}</span> となり、以降も同様に遡ると、攪乱 <span class="inline-math" data-tex="\varepsilon_{t-j}">\varepsilon_{t-j}</span> の係数は <span class="inline-math" data-tex="\phi^j">\phi^j</span> です。</p>
+<p>異なる時刻の攪乱どうしは無相関で、どの分散も <span class="inline-math" data-tex="\sigma^2">\sigma^2</span>。無限に遡る解が収束するとき、分散を計算するには各係数を二乗して個々の分散に掛け、足します。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \operatorname{Var}(Y_t)&amp;=\sum_{j=0}^{\infty}(\phi^j)^2\sigma^2\\
+ &amp;=\sigma^2\sum_{j=0}^{\infty}(\phi^2)^j\\
+ &amp;=\frac{\sigma^2}{1-\phi^2}.
+ \end{aligned}">\begin{aligned}
+ \operatorname{Var}(Y_t)&amp;=\sum_{j=0}^{\infty}(\phi^j)^2\sigma^2\\
+ &amp;=\sigma^2\sum_{j=0}^{\infty}(\phi^2)^j\\
+ &amp;=\frac{\sigma^2}{1-\phi^2}.
+ \end{aligned}</div>
+<p>最後は等比級数で、比 <span class="inline-math" data-tex="\phi^2">\phi^2</span> が1未満、つまり <span class="inline-math" data-tex="|\phi|&lt;1">|\phi|&lt;1</span> のときに有限になります。この解なら異なる時刻の共分散も時刻そのものではなく時間差だけに依存し、弱定常になります。</p>
+</details>
+<h3>ARIMA の差分次数</h3>
+<p>水準 <span class="inline-math" data-tex="Y_t">Y_t</span> が非定常でも、一階差分 <span class="inline-math" data-tex="W_t=Y_t-Y_{t-1}">W_t=Y_t-Y_{t-1}</span> を定常なARMA過程で表せることがあります。たとえば <span class="inline-math" data-tex="Y_0=10,Y_1=13,Y_2=17">Y_0=10,Y_1=13,Y_2=17</span> をこの式に入れると、<span class="inline-math" data-tex="W_1=Y_1-Y_0=13-10=3">W_1=Y_1-Y_0=13-10=3</span>、<span class="inline-math" data-tex="W_2=Y_2-Y_1=17-13=4">W_2=Y_2-Y_1=17-13=4</span> です。</p>
+<p><span class="inline-math" data-tex="\operatorname{ARIMA}(p,d,q)">\operatorname{ARIMA}(p,d,q)</span> の <span class="inline-math" data-tex="p,d,q">p,d,q</span> はそれぞれ自己回帰の次数、差分の回数、移動平均の次数です。定数項なしで一階差分 <span class="inline-math" data-tex="W_t">W_t</span> が白色雑音のランダムウォークなら、差分後の自己回帰項と移動平均項が両方0次なので <span class="inline-math" data-tex="\operatorname{ARIMA}(0,1,0)">\operatorname{ARIMA}(0,1,0)</span>。差分を取っただけで白色雑音になるとは限りません。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="時系列解析：一時的な変化の影響はいつまで残るかの動画">
         <source src="media/time-series.mp4" type="video/mp4">
+        <track kind="captions" src="media/time-series.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>自己回帰では、前の観測値の影響が次の観測値へ受け渡されます。係数が零点六なら、十のショックは翌日六、二日後は三点六です。</li><li>移動平均のモデルでは、観測値でなく攪乱の履歴を使います。一期前の攪乱までしか式にないため、二日後にこのショックの効果は残りません。</li><li>水準が安定しないとき、変化量をモデル化する選択肢があります。エーアールアイエムエーの真ん中の数字が差分の回数です。</li></ol></details>
+      <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一度だけ、大きさ十の変化を加えます。自己回帰では、その影響が次の時点にも伝わります。係数がゼロ点六なら、次は六。その次は三点六です。</li><li>移動平均モデルが使うのは、前の観測値ではなく、直近のショックです。一期前までしか式に入らないので、二期後には、このショックの影響は残りません。</li><li>値が十、十三、十七なら、前の時点との差は三、四です。水準が安定しないとき、差を取ってからモデルを当てられます。エーアールアイエムエーの真ん中の数字が、何回差を取るかです。</li></ol></details>
     </details>
 </section>
 
 <section id="linear-inference" data-topic="linear-inference"><h2>8.4　線形モデル・線形対比・線形制約</h2><p class="topic-keywords">線形モデル、一般化線形モデル、線形結合の分布、線形対比、線形制約</p>
-<p>温度をそろえた三つの製法で製品の寸法を比較する。製法ごとの平均を <span class="inline-math" data-tex="\mu_A,\mu_B,\mu_C">\mu_A,\mu_B,\mu_C</span> として、AとBの平均をCと比較したければ、対比 <span class="inline-math" data-tex="L=(\mu_A+\mu_B)/2-\mu_C">L=(\mu_A+\mu_B)/2-\mu_C</span> を使う。重みの合計が <span class="inline-math" data-tex="1/2+1/2-1=0">1/2+1/2-1=0</span> なので、全製法の値に同じ基準値を足しても差は変わらない。</p>
-<p>各群の標本平均が独立な正規分布で、推定値が <span class="inline-math" data-tex="11,13,10">11,13,10</span>、各標本平均の既知の分散が <span class="inline-math" data-tex="1">1</span> なら、線形結合 <span class="inline-math" data-tex="\widehat L">\widehat L</span> も正規分布になる。観測値は <span class="inline-math" data-tex="(11+13)/2-10=2">(11+13)/2-10=2</span>、分散は独立性により <span class="inline-math" data-tex="(1/2)^2+(1/2)^2+(-1)^2=1.5">(1/2)^2+(1/2)^2+(-1)^2=1.5</span>。線形制約 <span class="inline-math" data-tex="L=0">L=0</span> の下の標準化値は <span class="inline-math" data-tex="2/\sqrt{1.5}\approx1.63">2/\sqrt{1.5}\approx1.63</span>。一般の線形モデル <span class="inline-math" data-tex="E[Y]=X\beta">E[Y]=X\beta</span> では、同様に <span class="inline-math" data-tex="C\beta=d">C\beta=d</span> で複数の線形制約を書ける。</p>
-<p>寸法ではなく合格の有無を答えにすると、正規誤差の線形モデルではなく二項誤差とロジットを使った一般化線形モデルが自然。合格確率を <span class="inline-math" data-tex="\pi">\pi</span> とし、<span class="inline-math" data-tex="\log\{\pi/(1-\pi)\}=X\beta">\log\{\pi/(1-\pi)\}=X\beta</span> とすれば、同じ設計行列でも線形になるのは確率そのものではなく対数オッズである。</p>
+<p class="section-question">三つの製法を一度に比べたいとき、「AとBの平均がCと等しい」という仮説をどう書けばよいでしょうか。</p>
+<h3>線形対比の推定量と分散</h3>
+<p>製法 A、B、C の母平均を <span class="inline-math" data-tex="\mu_A,\mu_B,\mu_C">\mu_A,\mu_B,\mu_C</span> とします。AとBの平均とCの差は線形対比 <span class="inline-math" data-tex="L=(\mu_A+\mu_B)/2-\mu_C">L=(\mu_A+\mu_B)/2-\mu_C</span> です。重み <span class="inline-math" data-tex="(1/2,1/2,-1)">(1/2,1/2,-1)</span> の和は0。三つの母平均に共通の値 <span class="inline-math" data-tex="c">c</span> を足したときに増える量は、元の対比と同じ重みで <span class="inline-math" data-tex="(1/2)c+(1/2)c-c=0">(1/2)c+(1/2)c-c=0</span> なので、基準の取り方に左右されません。</p>
+<p>それぞれの標本平均 <span class="inline-math" data-tex="\bar Y_A,\bar Y_B,\bar Y_C">\bar Y_A,\bar Y_B,\bar Y_C</span> は独立な正規分布で、各母平均を平均に持ち、既知の分散がすべて1（測定単位の二乗）とします。母平均を標本平均に置き換えた <span class="inline-math" data-tex="\widehat L">\widehat L</span> も正規分布です。観測平均11、13、10を入れると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \widehat L&amp;=(\bar Y_A+\bar Y_B)/2-\bar Y_C,\\
+ \widehat L_{\rm obs}&amp;=(11+13)/2-10=2.
+ \end{aligned}">\begin{aligned}
+ \widehat L&amp;=(\bar Y_A+\bar Y_B)/2-\bar Y_C,\\
+ \widehat L_{\rm obs}&amp;=(11+13)/2-10=2.
+ \end{aligned}</div>
+<p>一般に独立な確率変数の線形結合では、分散に重みの二乗を掛け、交差項は0です。この対比では3つの重みと、3つの既知の分散1を使います。</p>
+<div class="equation" data-tex="\begin{aligned}
+ &amp;\operatorname{Var}(\widehat L)\\
+ &amp;\quad=\tfrac14\operatorname{Var}(\bar Y_A)
+       +\tfrac14\operatorname{Var}(\bar Y_B)\\
+ &amp;\qquad+\operatorname{Var}(\bar Y_C)\\
+ &amp;\quad=\tfrac14\cdot1+\tfrac14\cdot1+1\cdot1
+  =1.5.
+ \end{aligned}">\begin{aligned}
+ &amp;\operatorname{Var}(\widehat L)\\
+ &amp;\quad=\tfrac14\operatorname{Var}(\bar Y_A)
+       +\tfrac14\operatorname{Var}(\bar Y_B)\\
+ &amp;\qquad+\operatorname{Var}(\bar Y_C)\\
+ &amp;\quad=\tfrac14\cdot1+\tfrac14\cdot1+1\cdot1
+  =1.5.
+ \end{aligned}</div>
+<p>帰無仮説 <span class="inline-math" data-tex="L=L_0=0">L=L_0=0</span> の下では、<span class="inline-math" data-tex="\widehat L">\widehat L</span> からその平均 <span class="inline-math" data-tex="L_0">L_0</span> を引き、標準偏差 <span class="inline-math" data-tex="\mathrm{SE}(\widehat L)=\sqrt{\operatorname{Var}(\widehat L)}">\mathrm{SE}(\widehat L)=\sqrt{\operatorname{Var}(\widehat L)}</span> で割ると標準正規分布です。</p>
+<div class="equation" data-tex="Z_{\rm obs}=\frac{\widehat L_{\rm obs}-L_0}{\mathrm{SE}(\widehat L)}
+ =\frac{2-0}{\sqrt{1.5}}\simeq1.63.">Z_{\rm obs}=\frac{\widehat L_{\rm obs}-L_0}{\mathrm{SE}(\widehat L)}
+ =\frac{2-0}{\sqrt{1.5}}\simeq1.63.</div>
+<p>両側5%なら、標準正規の上側と下側にそれぞれ2.5%を取ります。境界の絶対値は97.5%点の約1.96なので、<span class="inline-math" data-tex="|1.63|&lt;1.96">|1.63|&lt;1.96</span> のこの例では棄却しません。</p>
+<h3>線形制約と一般化線形モデル</h3>
+<p>応答ベクトルを <span class="inline-math" data-tex="Y">Y</span>、設計行列を <span class="inline-math" data-tex="X">X</span>、係数ベクトルを <span class="inline-math" data-tex="\beta">\beta</span> とする線形モデル <span class="inline-math" data-tex="E[Y]=X\beta">E[Y]=X\beta</span> では、制約行列 <span class="inline-math" data-tex="C">C</span> の1行が1個の線形結合を取り出し、制約値ベクトル <span class="inline-math" data-tex="d">d</span> に対して <span class="inline-math" data-tex="C\beta=d">C\beta=d</span> と書けます。この例で <span class="inline-math" data-tex="\beta=(\mu_A,\mu_B,\mu_C)^\mathsf T">\beta=(\mu_A,\mu_B,\mu_C)^\mathsf T</span> を使うと、<span class="inline-math" data-tex="C=(1/2,1/2,-1)">C=(1/2,1/2,-1)</span> を左から掛けた値は <span class="inline-math" data-tex="C\beta=(\mu_A+\mu_B)/2-\mu_C=L">C\beta=(\mu_A+\mu_B)/2-\mu_C=L</span>。仮説 <span class="inline-math" data-tex="L=0">L=0</span> なら <span class="inline-math" data-tex="d=0">d=0</span> です。</p>
+<p>寸法でなく一個ごとの合否を応答にすると、観測 <span class="inline-math" data-tex="i">i</span> の合格確率 <span class="inline-math" data-tex="\pi_i">\pi_i</span> は0と1の間にある必要があります。設計行列 <span class="inline-math" data-tex="X">X</span> の第 <span class="inline-math" data-tex="i">i</span> 行を <span class="inline-math" data-tex="x_i^\mathsf T">x_i^\mathsf T</span>、線形予測子を <span class="inline-math" data-tex="z_i=x_i^\mathsf T\beta">z_i=x_i^\mathsf T\beta</span> とします。ベルヌーイ応答のロジスティック回帰で線形とするのは確率そのものではなく対数オッズです。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \log\frac{\pi_i}{1-\pi_i}&amp;=z_i,\\
+ \frac{\pi_i}{1-\pi_i}&amp;=e^{z_i},\\
+ \pi_i(1+e^{z_i})&amp;=e^{z_i}.
+ \end{aligned}">\begin{aligned}
+ \log\frac{\pi_i}{1-\pi_i}&amp;=z_i,\\
+ \frac{\pi_i}{1-\pi_i}&amp;=e^{z_i},\\
+ \pi_i(1+e^{z_i})&amp;=e^{z_i}.
+ \end{aligned}</div>
+<p>2行目は両辺の指数を取り、3行目は両辺に <span class="inline-math" data-tex="1-\pi_i">1-\pi_i</span> を掛けて <span class="inline-math" data-tex="\pi_i">\pi_i</span> を左へ集めたものです。<span class="inline-math" data-tex="\pi_i=e^{z_i}/(1+e^{z_i})">\pi_i=e^{z_i}/(1+e^{z_i})</span> へ戻せるので、たとえば <span class="inline-math" data-tex="z_i=\log 2">z_i=\log 2</span> なら <span class="inline-math" data-tex="\pi_i=2/(1+2)=2/3">\pi_i=2/(1+2)=2/3</span> です。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="線形モデル：条件間の差を対比で表し、検定するの動画">
         <source src="media/linear-inference.mp4" type="video/mp4">
+        <track kind="captions" src="media/linear-inference.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/linear-inference.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>三つの平均に同じ値を足しても比較結果は変わりません。重みの和がゼロになるこの線形結合を対比と呼びます。</li><li>平均の十一と十三を足して二で割り、十を引くと二です。分散には重みの二乗をかけるので、四分の一、四分の一、一を足して一点五です。</li><li>応答が合格か不合格なら、確率に直接直線を当てるのでなく、対数オッズを説明変数の線形結合にします。</li></ol></details>
+      <p class="film-file"><a href="media/linear-inference.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとビーを平均して、シーを引きます。三つの平均が一斉に同じだけ上がっても、この差は変わりません。重みが足してゼロになる比較を、対比と呼びます。</li><li>十一と十三の平均は十二。シーの十を引くと対比は二です。各平均の分散が一で、それぞれが独立なら、ばらつきは重みを二乗して足します。結果は一点五です。</li><li>合格か不合格かを予測するとき、確率にそのまま直線を当てると、ゼロから一の範囲を外れることがあります。ロジスティック回帰では、オッズの対数を説明変数の線形結合にします。</li></ol></details>
     </details>
 </section>
 
 <section id="large-sample" data-topic="large-sample"><h2>8.5　推定量の漸近理論</h2>
     <p class="topic-keywords">基本の説明：<a href="../estimation/#information">漸近理論とデルタ法</a>。</p><p class="topic-keywords">大数の法則、中心極限定理、最尤推定量の漸近正規性、漸近分散、一致性、デルタ法</p>
-<p>製品が不合格なら <span class="inline-math" data-tex="X_i=1">X_i=1</span>、合格なら <span class="inline-math" data-tex="X_i=0">X_i=0</span> とし、同じ不合格率 <span class="inline-math" data-tex="p\in(0,1)">p\in(0,1)</span> で独立に検査する。不合格率の最尤推定量（閉区間 <span class="inline-math" data-tex="[0,1]">[0,1]</span> で最大化）は <span class="inline-math" data-tex="\widehat p=\sum_i X_i/n">\widehat p=\sum_i X_i/n</span>。大数の法則は <span class="inline-math" data-tex="\widehat p\xrightarrow{P}p">\widehat p\xrightarrow{P}p</span>、つまり一致性を与えるが、誤差がどれくらい残るかはこの式だけでは分からない。</p>
-<p>中心極限定理は <span class="inline-math" data-tex="\sqrt n(\widehat p-p)">\sqrt n(\widehat p-p)</span> が平均ゼロ、分散 <span class="inline-math" data-tex="p(1-p)">p(1-p)</span> の正規分布に近づくという結果を与える。この例ではこれが最尤推定量の漸近正規性そのもの。漸近分散 <span class="inline-math" data-tex="p(1-p)">p(1-p)</span> は <span class="inline-math" data-tex="\sqrt n">\sqrt n</span> で拡大した誤差に対する量なので、元の推定量の分散は <span class="inline-math" data-tex="p(1-p)/n">p(1-p)/n</span>（この例では有限標本でも正確）。例えば <span class="inline-math" data-tex="p=0.2,n=100">p=0.2,n=100</span> なら標準誤差は <span class="inline-math" data-tex="\sqrt{0.2\cdot0.8/100}=0.04">\sqrt{0.2\cdot0.8/100}=0.04</span>。</p>
-<p>対数オッズ <span class="inline-math" data-tex="g(p)=\log p-\log(1-p)">g(p)=\log p-\log(1-p)</span> に変換すると、<span class="inline-math" data-tex="g&#x27;(p)=1/p+1/(1-p)=1/\{p(1-p)\}">g&#x27;(p)=1/p+1/(1-p)=1/\{p(1-p)\}</span>。一次近似 <span class="inline-math" data-tex="g(\widehat p)-g(p)\approx g&#x27;(p)(\widehat p-p)">g(\widehat p)-g(p)\approx g&#x27;(p)(\widehat p-p)</span> より、デルタ法で標準誤差は <span class="inline-math" data-tex="p=0.2,n=100">p=0.2,n=100</span> なら <span class="inline-math" data-tex="0.04/0.16=0.25">0.04/0.16=0.25</span>。<span class="inline-math" data-tex="\widehat p=0">\widehat p=0</span> または <span class="inline-math" data-tex="1">1</span> では素の対数オッズは有限に定義されず、この内部点での大標本近似をそのまま使えない。</p>
+<p class="section-question">検査を増やしたとき、不合格率の推定が真値に近づくことと、誤差がどれくらいかを分けて考えます。</p>
+<h3>不合格率の最尤推定と一致性</h3>
+<p>製品 <span class="inline-math" data-tex="i">i</span> が不合格なら <span class="inline-math" data-tex="X_i=1">X_i=1</span>、合格なら <span class="inline-math" data-tex="X_i=0">X_i=0</span> とし、各製品は独立で、真の不合格率は共通の <span class="inline-math" data-tex="p\in(0,1)">p\in(0,1)</span> とします。検査数を <span class="inline-math" data-tex="n">n</span>、個々の観測値を <span class="inline-math" data-tex="x_i">x_i</span>、不合格の観測数を <span class="inline-math" data-tex="k=\sum_i x_i">k=\sum_i x_i</span> とします。1件分の確率 <span class="inline-math" data-tex="q^{x_i}(1-q)^{1-x_i}">q^{x_i}(1-q)^{1-x_i}</span> を独立性で掛けると、候補値 <span class="inline-math" data-tex="q">q</span> についての尤度 <span class="inline-math" data-tex="L(q)">L(q)</span> です。</p>
+<div class="equation" data-tex="\begin{aligned}
+ L(q)&amp;=\prod_{i=1}^n q^{x_i}(1-q)^{1-x_i}\\
+ &amp;=q^k(1-q)^{n-k},\\
+ \ell(q)&amp;=\log L(q)\\
+ &amp;=k\log q+(n-k)\log(1-q).
+ \end{aligned}">\begin{aligned}
+ L(q)&amp;=\prod_{i=1}^n q^{x_i}(1-q)^{1-x_i}\\
+ &amp;=q^k(1-q)^{n-k},\\
+ \ell(q)&amp;=\log L(q)\\
+ &amp;=k\log q+(n-k)\log(1-q).
+ \end{aligned}</div>
+<p>真値 <span class="inline-math" data-tex="p">p</span> と観測値 <span class="inline-math" data-tex="x_i">x_i</span> は固定し、微分で動かすのは <span class="inline-math" data-tex="q">q</span> です。<span class="inline-math" data-tex="\log(1-q)">\log(1-q)</span> の微分は、中身の微分 <span class="inline-math" data-tex="-1">-1</span> を掛けて <span class="inline-math" data-tex="-1/(1-q)">-1/(1-q)</span>。通分すると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \frac{\mathrm d\ell(q)}{\mathrm dq}
+ &amp;=\frac{k}{q}-\frac{n-k}{1-q}\\
+ &amp;=\frac{k(1-q)-q(n-k)}{q(1-q)}\\
+ &amp;=\frac{k-nq}{q(1-q)}.
+ \end{aligned}">\begin{aligned}
+ \frac{\mathrm d\ell(q)}{\mathrm dq}
+ &amp;=\frac{k}{q}-\frac{n-k}{1-q}\\
+ &amp;=\frac{k(1-q)-q(n-k)}{q(1-q)}\\
+ &amp;=\frac{k-nq}{q(1-q)}.
+ \end{aligned}</div>
+<p><span class="inline-math" data-tex="0&lt;k&lt;n">0&lt;k&lt;n</span> では内部の分母が正なので、導関数は <span class="inline-math" data-tex="q=k/n">q=k/n</span> で正から負に変わります。<span class="inline-math" data-tex="k=0">k=0</span> なら元の尤度は <span class="inline-math" data-tex="{(1-q)}^n">{(1-q)}^n</span> で最大は <span class="inline-math" data-tex="q=0">q=0</span>、<span class="inline-math" data-tex="k=n">k=n</span> なら <span class="inline-math" data-tex="q^n">q^n</span> で最大は <span class="inline-math" data-tex="q=1">q=1</span>（候補を閉区間 <span class="inline-math" data-tex="[0,1]">[0,1]</span> とした場合）。観測する前の最尤推定量は <span class="inline-math" data-tex="\widehat p=(X_1+\cdots+X_n)/n">\widehat p=(X_1+\cdots+X_n)/n</span> です。大数の法則で <span class="inline-math" data-tex="\widehat p\xrightarrow{P}p">\widehat p\xrightarrow{P}p</span>、つまり確率収束するので一致性があります。</p>
+<h3>中心極限定理とデルタ法</h3>
+<p><span class="inline-math" data-tex="X_i">X_i</span> は0か1なので <span class="inline-math" data-tex="X_i^2=X_i">X_i^2=X_i</span>。平均と二乗の平均がともに <span class="inline-math" data-tex="p">p</span> だから、<span class="inline-math" data-tex="\operatorname{Var}(X_i)=E[X_i^2]-E[X_i]^2=p-p^2=p(1-p)">\operatorname{Var}(X_i)=E[X_i^2]-E[X_i]^2=p-p^2=p(1-p)</span>。独立な和の分散を足し、平均の係数 <span class="inline-math" data-tex="1/n">1/n</span> を二乗します。</p>
+<div class="equation" data-tex="\begin{aligned}
+ \operatorname{Var}(\widehat p)
+ &amp;=\frac{1}{n^2}\sum_{i=1}^n\operatorname{Var}(X_i)\\
+ &amp;=\frac{np(1-p)}{n^2}=\frac{p(1-p)}n.
+ \end{aligned}">\begin{aligned}
+ \operatorname{Var}(\widehat p)
+ &amp;=\frac{1}{n^2}\sum_{i=1}^n\operatorname{Var}(X_i)\\
+ &amp;=\frac{np(1-p)}{n^2}=\frac{p(1-p)}n.
+ \end{aligned}</div>
+<p>中心極限定理は、標準化した誤差 <span class="inline-math" data-tex="\sqrt n(\widehat p-p)/\sqrt{p(1-p)}">\sqrt n(\widehat p-p)/\sqrt{p(1-p)}</span> が標準正規分布に分布収束することを教えます。分母 <span class="inline-math" data-tex="\sqrt{p(1-p)}">\sqrt{p(1-p)}</span> を戻せば、<span class="inline-math" data-tex="\sqrt n(\widehat p-p)\xrightarrow{d}N(0,p(1-p))">\sqrt n(\widehat p-p)\xrightarrow{d}N(0,p(1-p))</span>。右の分散は <strong>拡大した</strong>誤差のものです。元の推定量の標準誤差は分散の平方根なので、<span class="inline-math" data-tex="p=0.2,n=100">p=0.2,n=100</span> なら、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \mathrm{SE}(\widehat p)
+ &amp;=\sqrt{p(1-p)/n}\\
+ &amp;=\sqrt{0.2(1-0.2)/100}=0.04.
+ \end{aligned}">\begin{aligned}
+ \mathrm{SE}(\widehat p)
+ &amp;=\sqrt{p(1-p)/n}\\
+ &amp;=\sqrt{0.2(1-0.2)/100}=0.04.
+ \end{aligned}</div>
+<p>次に対数オッズを表す <span class="inline-math" data-tex="g(q)=\log q-\log(1-q)">g(q)=\log q-\log(1-q)</span> へ変換します。微分の引数は候補値 <span class="inline-math" data-tex="q">q</span> です。先に微分し、真値 <span class="inline-math" data-tex="p">p</span> で評価した傾きを一次近似に使います。</p>
+<div class="equation" data-tex="\begin{aligned}
+ g&#x27;(p)&amp;=\frac{1}{p}+\frac{1}{1-p}\\
+ &amp;=\frac{(1-p)+p}{p(1-p)}=\frac1{p(1-p)},\\
+ g(\widehat p)-g(p)&amp;\simeq g&#x27;(p)(\widehat p-p).
+ \end{aligned}">\begin{aligned}
+ g'(p)&amp;=\frac{1}{p}+\frac{1}{1-p}\\
+ &amp;=\frac{(1-p)+p}{p(1-p)}=\frac1{p(1-p)},\\
+ g(\widehat p)-g(p)&amp;\simeq g'(p)(\widehat p-p).
+ \end{aligned}</div>
+<p>定数を掛けたとき、分散はその定数の二乗、標準偏差は絶対値倍です。したがって対数オッズの<strong>漸近近似での</strong>標準誤差は、同じ <span class="inline-math" data-tex="p=0.2,n=100">p=0.2,n=100</span> を使って、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \mathrm{SE}_{\rm approx}
+ &amp;=|g&#x27;(p)|\,\mathrm{SE}(\widehat p)\\
+ &amp;=\frac{1}{0.2(1-0.2)}\cdot0.04=0.25.
+ \end{aligned}">\begin{aligned}
+ \mathrm{SE}_{\rm approx}
+ &amp;=|g'(p)|\,\mathrm{SE}(\widehat p)\\
+ &amp;=\frac{1}{0.2(1-0.2)}\cdot0.04=0.25.
+ \end{aligned}</div>
+<p><span class="inline-math" data-tex="\widehat p=0,1">\widehat p=0,1</span> では対数オッズが有限に定まらないため、観測値にこの計算をそのまま適用できません。真値 <span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> を固定すると、この端点が出る確率は <span class="inline-math" data-tex="(1-p)^n+p^n">(1-p)^n+p^n</span> で、<span class="inline-math" data-tex="n">n</span> が増えると0に近づきます。</p>
+<details class="specialty-check"><summary>確認：標準誤差を半分にするには？</summary><p>真の <span class="inline-math" data-tex="p">p</span> を変えず、検査数を <span class="inline-math" data-tex="n">n</span> から <span class="inline-math" data-tex="m">m</span> にすると、元の式 <span class="inline-math" data-tex="\sqrt{p(1-p)/n}">\sqrt{p(1-p)/n}</span> の分子は同じ。新旧の標準誤差の比は <span class="inline-math" data-tex="\sqrt{n/m}">\sqrt{n/m}</span> なので、これを <span class="inline-math" data-tex="1/2">1/2</span> にするには <span class="inline-math" data-tex="n/m=1/4">n/m=1/4</span>、つまり <span class="inline-math" data-tex="m=4n">m=4n</span> が必要です。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="漸近理論：一致性と推定誤差の大きさの違いの動画">
         <source src="media/large-sample.mp4" type="video/mp4">
+        <track kind="captions" src="media/large-sample.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/large-sample.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>検査回数を増やすと、不合格になった割合は、真の不合格率へ近づきます。これがこの最尤推定量の一致性です。</li><li>割合の分散は、零点二かける零点八を百で割った値。平方根を取ると零点零四です。中心極限定理は誤差の形まで教えます。</li><li>対数オッズに変換すると、零点二付近では誤差が約六点二五倍に拡大されます。零点零四に掛けると零点二五になります。</li></ol></details>
+      <p class="film-file"><a href="media/large-sample.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>検査回数を増やすと、不合格の割合は真の不合格率に近づきます。推定値が真の値に近づくことを、一致性と呼びます。</li><li>真の不合格率が二割なら、一回の分散はゼロ点二掛けるゼロ点八です。独立な百回の平均の分散は、そこから百で割ります。その平方根、ゼロ点ゼロ四が標準誤差です。</li><li>割合を対数オッズに変えると、ゼロ点二の近くでは、誤差が六点二五倍に広がります。元の標準誤差、ゼロ点ゼロ四にこの傾きを掛けると、近似でゼロ点二五です。</li></ol></details>
     </details>
 </section>
 
 <section id="quality" data-topic="quality"><h2>8.6　品質管理・信頼性・保全性</h2><p class="topic-keywords">管理図、信頼性、保全性、プロセス管理、工程能力指数</p>
-<p>工程を監視するとき、「工程が変化したか」と「製品が仕様を満たすか」は別の問いである。安定時の測定値の平均が <span class="inline-math" data-tex="10">10</span>、標準偏差が <span class="inline-math" data-tex="0.1">0.1</span>、一組の独立な測定が <span class="inline-math" data-tex="4">4</span> 個なら、組平均の標準偏差は <span class="inline-math" data-tex="0.1/\sqrt4=0.05">0.1/\sqrt4=0.05</span>。中心線から3標準偏差を管理限界とする <span class="inline-math" data-tex="\bar X">\bar X</span> 管理図なら範囲は <span class="inline-math" data-tex="10\pm3\cdot0.05=[9.85,10.15]">10\pm3\cdot0.05=[9.85,10.15]</span>。組平均 <span class="inline-math" data-tex="10.17">10.17</span> は工程を調べる合図であり、全製品が不良だという判定ではない。</p>
-<p>個々の製品の規格が <span class="inline-math" data-tex="[9.6,10.4]">[9.6,10.4]</span> で工程が安定しているなら、工程能力指数 <span class="inline-math" data-tex="C_p=(\mathrm{USL}-\mathrm{LSL})/(6\sigma)">C_p=(\mathrm{USL}-\mathrm{LSL})/(6\sigma)</span> は <span class="inline-math" data-tex="0.8/(6\cdot0.1)=1.33">0.8/(6\cdot0.1)=1.33</span>。工程平均が <span class="inline-math" data-tex="10.1">10.1</span> にずれたまま安定すれば、近い規格境界までの幅を使う <span class="inline-math" data-tex="C_{pk}=\min(10.4-10.1,10.1-9.6)/(3\cdot0.1)=1.00">C_{pk}=\min(10.4-10.1,10.1-9.6)/(3\cdot0.1)=1.00</span>。幅だけの <span class="inline-math" data-tex="C_p">C_p</span> と違って中心のずれを反映する。</p>
-<p>信頼性は故障までの時刻 <span class="inline-math" data-tex="T">T</span> を使い <span class="inline-math" data-tex="R(t)=P(T&gt;t)">R(t)=P(T&gt;t)</span> で表せる。故障率が一定で毎時 <span class="inline-math" data-tex="0.01">0.01</span> なら、100時間後の信頼度は <span class="inline-math" data-tex="e^{-0.01\cdot100}=e^{-1}">e^{-0.01\cdot100}=e^{-1}</span>。一方、保全性は故障後の修理時間 <span class="inline-math" data-tex="D">D</span> に対する <span class="inline-math" data-tex="P(D\le d)">P(D\le d)</span> などで表す。例えば平均2時間の指数修理時間なら、2時間以内の復旧確率は <span class="inline-math" data-tex="1-e^{-1}">1-e^{-1}</span>。壊れにくさと直しやすさを分けて改善する。</p>
+<p class="section-question">測定値が普段と違うとき、「不良品が出た」のか「工程を調べるべき」なのかを区別します。</p>
+<h3>管理限界と規格限界</h3>
+<p>安定時の個々の製品の寸法を <span class="inline-math" data-tex="X_i">X_i</span> とし、平均 <span class="inline-math" data-tex="\mu">\mu</span>、分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> の独立な測定を、一組 <span class="inline-math" data-tex="n">n</span> 個ずつ集めます。組平均 <span class="inline-math" data-tex="\bar X=\sum_i X_i/n">\bar X=\sum_i X_i/n</span> の分散は、独立な和の分散を足し、係数 <span class="inline-math" data-tex="1/n">1/n</span> を二乗するので、<span class="inline-math" data-tex="\operatorname{Var}(\bar X)=n\sigma^2/n^2=\sigma^2/n">\operatorname{Var}(\bar X)=n\sigma^2/n^2=\sigma^2/n</span>。したがって組平均の標準偏差は <span class="inline-math" data-tex="\sigma/\sqrt n">\sigma/\sqrt n</span> です。</p>
+<p>組平均が普段の範囲かを見るため、中心線 <span class="inline-math" data-tex="\mu">\mu</span> の上下に組平均の標準偏差を3つ分取ります。<span class="inline-math" data-tex="\mu=10">\mu=10</span> mm、個体の標準偏差 <span class="inline-math" data-tex="\sigma=0.1">\sigma=0.1</span> mm、<span class="inline-math" data-tex="n=4">n=4</span> なら、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \operatorname{SD}(\bar X)
+ &amp;=\sigma/\sqrt n=0.1/\sqrt4=0.05,\\
+ \text{管理限界}&amp;=\mu\pm3\sigma/\sqrt n\\
+ &amp;=10\pm3\cdot0.05\\
+ &amp;=10\pm0.15 \quad\text{(mm)}.
+ \end{aligned}">\begin{aligned}
+ \operatorname{SD}(\bar X)
+ &amp;=\sigma/\sqrt n=0.1/\sqrt4=0.05,\\
+ \text{管理限界}&amp;=\mu\pm3\sigma/\sqrt n\\
+ &amp;=10\pm3\cdot0.05\\
+ &amp;=10\pm0.15 \quad\text{(mm)}.
+ \end{aligned}</div>
+<p>下側は <span class="inline-math" data-tex="10-0.15=9.85">10-0.15=9.85</span> mm、上側は <span class="inline-math" data-tex="10+0.15=10.15">10+0.15=10.15</span> mmです。</p>
+<p>組平均10.17 mmは上側管理限界10.15 mmを越えるため工程を調べる合図です。一方、個々の製品の規格を9.60〜10.40 mmとすると、同じ10.17 mmでも個別の測定値なら規格内です。比べている量が違うので、一組の平均だけを見て組内の個々の製品を合格・不合格とは判定できません。</p>
+<figure class="specialty-figure">
+  <svg viewBox="0 0 380 226" role="img" aria-labelledby="science-limits-title science-limits-desc">
+    <title id="science-limits-title">組平均の管理限界と、個々の製品の規格限界</title>
+    <desc id="science-limits-desc">同じ寸法目盛りで、組平均の管理範囲は9.85から10.15 mm、個々の製品の規格範囲は9.60から10.40 mm。10.17 mmは前者の外、後者の内。</desc>
+    <path class="plot-axis" d="M55 183H329M82 179v8M190 179v8M298 179v8"/>
+    <path class="plot-muted" stroke-dasharray="2 4" d="M235.9 42V183"/>
+    <path class="plot-primary" d="M149.5 82H230.5M149.5 76v12M230.5 76v12"/>
+    <path class="plot-secondary" d="M82 140H298M82 133v14M298 133v14"/>
+    <circle class="plot-dot" cx="235.9" cy="67" r="4"/>
+    <text x="17" y="61">組平均　管理限界</text><text x="17" y="123">個々の製品　規格限界</text>
+    <text x="149.5" y="104" text-anchor="middle">9.85</text><text x="224" y="104" text-anchor="middle">10.15</text>
+    <text x="245" y="44">組平均 10.17 mm</text>
+    <text x="82" y="162" text-anchor="middle">9.60</text><text x="298" y="162" text-anchor="middle">10.40</text>
+    <text x="190" y="203" text-anchor="middle">10.00</text><text x="320" y="203">mm</text>
+  </svg>
+  <figcaption>組平均の管理限界は <span class="inline-math" data-tex="\mu\pm3\sigma/\sqrt n">\mu\pm3\sigma/\sqrt n</span>。この図では <span class="inline-math" data-tex="10\pm3(0.1/\sqrt4)">10\pm3(0.1/\sqrt4)</span> なので9.85、10.15。個体の規格限界は仕様で決まる9.60、10.40。両者は同じ寸法単位でも別の量に使う境界です。</figcaption>
+</figure>
+<h3>工程能力指数・信頼性・保全性</h3>
+<p>下限規格を <span class="inline-math" data-tex="\mathrm{LSL}=9.60">\mathrm{LSL}=9.60</span>、上限規格を <span class="inline-math" data-tex="\mathrm{USL}=10.40">\mathrm{USL}=10.40</span>、安定した工程の個体の標準偏差を <span class="inline-math" data-tex="\sigma=0.10">\sigma=0.10</span> mm とします。<span class="inline-math" data-tex="C_p">C_p</span> は規格の幅を個体の <span class="inline-math" data-tex="6\sigma">6\sigma</span> と比べる指標。<span class="inline-math" data-tex="C_{pk}">C_{pk}</span> は安定時の中心を <span class="inline-math" data-tex="\mu">\mu</span> とし、近い規格境界までの距離を <span class="inline-math" data-tex="3\sigma">3\sigma</span> で割ります。工程が <span class="inline-math" data-tex="\mu=10.10">\mu=10.10</span> へずれて同じ分散のまま安定した場合を考えます。</p>
+<p>上側の規格まで <span class="inline-math" data-tex="\mathrm{USL}-\mu=10.40-10.10=0.30">\mathrm{USL}-\mu=10.40-10.10=0.30</span> mm、下側までは <span class="inline-math" data-tex="\mu-\mathrm{LSL}=10.10-9.60=0.50">\mu-\mathrm{LSL}=10.10-9.60=0.50</span> mm です。これらと元の規格幅 <span class="inline-math" data-tex="10.40-9.60=0.80">10.40-9.60=0.80</span> mm を、用途の違う二つの式に入れます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ C_p&amp;=\frac{\mathrm{USL}-\mathrm{LSL}}{6\sigma}\\
+ &amp;=\frac{0.80}{6\cdot0.10}=\frac{0.80}{0.60}\simeq1.33,\\[.25em]
+ C_{pk}&amp;=\frac{\min\{\mathrm{USL}-\mu,\,\mu-\mathrm{LSL}\}}{3\sigma}\\
+ &amp;=\frac{\min(0.30,0.50)}{3\cdot0.10}
+ =\frac{0.30}{0.30}=1.00.
+ \end{aligned}">\begin{aligned}
+ C_p&amp;=\frac{\mathrm{USL}-\mathrm{LSL}}{6\sigma}\\
+ &amp;=\frac{0.80}{6\cdot0.10}=\frac{0.80}{0.60}\simeq1.33,\\[.25em]
+ C_{pk}&amp;=\frac{\min\{\mathrm{USL}-\mu,\,\mu-\mathrm{LSL}\}}{3\sigma}\\
+ &amp;=\frac{\min(0.30,0.50)}{3\cdot0.10}
+ =\frac{0.30}{0.30}=1.00.
+ \end{aligned}</div>
+<p>規格幅と標準偏差は同じなので <span class="inline-math" data-tex="C_p">C_p</span> は変わらず、中心のずれは <span class="inline-math" data-tex="C_{pk}">C_{pk}</span> だけに現れます。不良率に換算するには分布の形の仮定が別に必要です。</p>
+<p>故障までの時間を <span class="inline-math" data-tex="T">T</span>、修理を始めてから直るまでの時間を <span class="inline-math" data-tex="D">D</span>（ともに時間）とします。率 <span class="inline-math" data-tex="\lambda">\lambda</span> が一定の場合の指数分布では、時刻 <span class="inline-math" data-tex="t">t</span> でまだ事象がない確率は <span class="inline-math" data-tex="e^{-\lambda t}">e^{-\lambda t}</span> です。故障率を <span class="inline-math" data-tex="\lambda_T=0.01">\lambda_T=0.01</span>（毎時）とすると、100時間後に壊れていない確率（信頼度）は、</p>
+<div class="equation" data-tex="\begin{aligned}
+ R(t)&amp;=P(T&gt;t)=e^{-\lambda_T t},\\
+ R(100)&amp;=e^{-0.01\cdot100}=e^{-1}\simeq0.368.
+ \end{aligned}">\begin{aligned}
+ R(t)&amp;=P(T&gt;t)=e^{-\lambda_T t},\\
+ R(100)&amp;=e^{-0.01\cdot100}=e^{-1}\simeq0.368.
+ \end{aligned}</div>
+<p>修理時間の例では、指数分布の平均が <span class="inline-math" data-tex="E[D]=1/\lambda_D">E[D]=1/\lambda_D</span> であることを使います。平均2時間を代入すれば修理完了の率は <span class="inline-math" data-tex="\lambda_D=1/2">\lambda_D=1/2</span>（毎時）。「時間内に直った」は「その時点でまだ直っていない」の補集合なので、</p>
+<div class="equation" data-tex="\begin{aligned}
+ P(D\le d)&amp;=1-P(D&gt;d)\\
+ &amp;=1-e^{-\lambda_D d},\\
+ P(D\le2)&amp;=1-e^{-(1/2)\cdot2}\\
+ &amp;=1-e^{-1}\simeq0.632.
+ \end{aligned}">\begin{aligned}
+ P(D\le d)&amp;=1-P(D&gt;d)\\
+ &amp;=1-e^{-\lambda_D d},\\
+ P(D\le2)&amp;=1-e^{-(1/2)\cdot2}\\
+ &amp;=1-e^{-1}\simeq0.632.
+ \end{aligned}</div>
+<p>壊れにくさは前者、直しやすさ（保全性）は後者で表します。</p>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="品質管理：管理限界と規格限界の違いの動画">
         <source src="media/quality.mp4" type="video/mp4">
+        <track kind="captions" src="media/quality.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/quality.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一組四個の平均は、個々のばらつきの半分です。その三倍を平均十の上下に取ると、管理限界は九点八五と十点一五です。</li><li>規格は個々の製品に対する幅です。平均が十点一なら近い境界まで零点三。これを標準偏差の三倍で割ると一です。</li><li>百時間壊れない確率と、壊れてから二時間以内に直る確率は違います。管理の目的に応じて別々に測ります。</li></ol></details>
+      <p class="film-file"><a href="media/quality.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一組に四個あるので、個々の測定値の標準偏差をルート四で割ります。組平均の標準偏差は、元の半分、ゼロ点ゼロ五ミリ。その三倍を、中心の十ミリの上下に取ります。</li><li>規格の境界は、一個ずつの合否に使う別の幅です。中心が十点一ミリなら、近い規格までゼロ点三ミリ。標準偏差の三倍で割ると、ずれも考慮した工程能力指数は一です。</li><li>百時間、壊れずに使えるか。壊れた後に、二時間以内で直せるか。前者は信頼性、後者は保全性です。何を管理したいかで、使う指標が変わります。</li></ol></details>
     </details>
 </section>
 
 <section id="experimental-design" data-topic="experimental-design"><h2>8.7　実験計画：固定効果・変量効果・交絡</h2>
     <p class="topic-keywords">基本の説明：<a href="../applied-common/#experimental-design">実験計画の共通事項</a>。</p><p class="topic-keywords">実験の計画と実施、固定効果、変量効果、交絡因子、ブロック化、直交表、交絡法</p>
-<p>炉の設定Aと冷却条件Bが強度に効くか調べる。試したい設定そのものの平均差を推定するなら固定効果。実験に使う日が多くの日の一部で、日ごとの変動への一般化をしたいなら、日を変量効果（例えば独立に平均ゼロ、分散 <span class="inline-math" data-tex="\tau^2">\tau^2</span> の日効果）として表す。同じ因子の低設定を全て初日、高設定を全て翌日に測ると、設定の効果と日の効果が交絡する。</p>
-<p>同じ日の中に両設定を入れ、測定順を日内で無作為化するブロック化を行う。2日間の設定AとBの測定がそれぞれ <span class="inline-math" data-tex="(10,12)">(10,12)</span>、<span class="inline-math" data-tex="(15,17)">(15,17)</span> なら、日内のBとAの差は両日 <span class="inline-math" data-tex="2">2</span>。日をまたいだ原点の <span class="inline-math" data-tex="5">5</span> の差があっても、加法的な日効果は日内差で相殺される。反復は差のばらつきを評価するために別途確保する。</p>
-<p>二水準の因子を <span class="inline-math" data-tex="-1,+1">-1,+1</span> で符号化する。4通りを全部行うとAの列 <span class="inline-math" data-tex="(-1,-1,+1,+1)">(-1,-1,+1,+1)</span> とBの列 <span class="inline-math" data-tex="(-1,+1,-1,+1)">(-1,+1,-1,+1)</span> の内積は <span class="inline-math" data-tex="1-1-1+1=0">1-1-1+1=0</span>。この直交性により主効果を分けられる。一方、実験回数を抑えるために第3因子Cの列を積 <span class="inline-math" data-tex="AB">AB</span> に置いた直交表ではCと交互作用 <span class="inline-math" data-tex="AB">AB</span> の列は同一。交絡法では重要な効果を分離できるよう、どの効果を論理的に区別できなくしてよいか選ぶ。</p>
+<p class="section-question">日ごとに測定の水準が違うとき、設定の効果を日付の違いと見分けられる実験を作ります。</p>
+<h3>ブロック内比較と固定・変量効果</h3>
+<p>炉の低設定・高設定という二つの<strong>水準そのもの</strong>を比較するのが固定効果です。一方、実験日は多くの候補日のうちの一部で、日ごとの変動も将来に一般化したいなら、日効果を平均0、分散 <span class="inline-math" data-tex="\tau^2">\tau^2</span> の独立な変量効果として表せます。初日に低設定だけ、翌日に高設定だけ測れば、設定差と日差が交絡して分かれません。</p>
+<p>日を <span class="inline-math" data-tex="j">j</span>、設定を <span class="inline-math" data-tex="\ell=0">\ell=0</span>（低）または <span class="inline-math" data-tex="\ell=1">\ell=1</span>（高）とします。測定値 <span class="inline-math" data-tex="Y_{j,\ell}">Y_{j,\ell}</span> を、基準平均 <span class="inline-math" data-tex="\mu">\mu</span>、高設定の効果 <span class="inline-math" data-tex="\delta">\delta</span>、日効果 <span class="inline-math" data-tex="B_j">B_j</span>、平均0の測定誤差 <span class="inline-math" data-tex="\varepsilon_{j,\ell}">\varepsilon_{j,\ell}</span> を使って <span class="inline-math" data-tex="Y_{j,\ell}=\mu+\delta\ell+B_j+\varepsilon_{j,\ell}">Y_{j,\ell}=\mu+\delta\ell+B_j+\varepsilon_{j,\ell}</span> と表します。日内の差 <span class="inline-math" data-tex="D_j=Y_{j,1}-Y_{j,0}">D_j=Y_{j,1}-Y_{j,0}</span> を取れば、同じ日の <span class="inline-math" data-tex="B_j">B_j</span> は両方に入るので引き算で消えます。</p>
+<div class="equation" data-tex="\begin{aligned}
+ D_j&amp;=(\mu+\delta+B_j+\varepsilon_{j,1})\\
+    &amp;\quad-(\mu+B_j+\varepsilon_{j,0})\\
+    &amp;=\delta+\varepsilon_{j,1}-\varepsilon_{j,0}.
+ \end{aligned}">\begin{aligned}
+ D_j&amp;=(\mu+\delta+B_j+\varepsilon_{j,1})\\
+    &amp;\quad-(\mu+B_j+\varepsilon_{j,0})\\
+    &amp;=\delta+\varepsilon_{j,1}-\varepsilon_{j,0}.
+ \end{aligned}</div>
+<div class="specialty-table" tabindex="0"><table><caption>各日をブロックにして、両設定を入れる</caption><thead><tr><th scope="col">日</th><th scope="col">低設定</th><th scope="col">高設定</th><th scope="col">日内差</th></tr></thead><tbody><tr><th scope="row">1日目</th><td>10</td><td>12</td><td>12−10 = 2</td></tr><tr><th scope="row">2日目</th><td>15</td><td>17</td><td>17−15 = 2</td></tr></tbody></table></div>
+<p>表の二日を等しく使った効果の推定値は、日内差の平均 <span class="inline-math" data-tex="\widehat\delta=(D_1+D_2)/2=(2+2)/2=2">\widehat\delta=(D_1+D_2)/2=(2+2)/2=2</span> です。日ごとに測定順を無作為化し、差のばらつきが推定できるよう反復を取ります。日と設定の交互作用があると、日によって設定効果そのものが違うので、加法的な日効果だけのこの式では表せません。</p>
+<h3>直交表と部分実施での交絡</h3>
+<p>別の実験で、因子 <span class="inline-math" data-tex="A">A</span>（炉）と <span class="inline-math" data-tex="B">B</span>（冷却）がそれぞれ低水準−1と高水準+1を取るとします。4通りをすべて試し、因子の列 <span class="inline-math" data-tex="A,B">A,B</span> と、行ごとに値を掛けた交互作用列 <span class="inline-math" data-tex="AB">AB</span> を並べます。</p>
+<div class="specialty-table" tabindex="0"><table><caption>二因子・二水準の4通り</caption><thead><tr><th scope="col">行</th><th scope="col">A</th><th scope="col">B</th><th scope="col">AB</th></tr></thead><tbody><tr><th scope="row">1</th><td>−1</td><td>−1</td><td>+1</td></tr><tr><th scope="row">2</th><td>−1</td><td>+1</td><td>−1</td></tr><tr><th scope="row">3</th><td>+1</td><td>−1</td><td>−1</td></tr><tr><th scope="row">4</th><td>+1</td><td>+1</td><td>+1</td></tr></tbody></table></div>
+<p>行番号を <span class="inline-math" data-tex="i=1,\ldots,4">i=1,\ldots,4</span>、行 <span class="inline-math" data-tex="i">i</span> での因子の符号を <span class="inline-math" data-tex="A_i,B_i">A_i,B_i</span> とします。列の内積は <span class="inline-math" data-tex="\sum_{i=1}^4 A_iB_i">\sum_{i=1}^4 A_iB_i</span>。表の各行で実際に掛けると、</p>
+<div class="equation" data-tex="\begin{aligned}
+ \sum_{i=1}^4 A_iB_i
+ &amp;=(-1)(-1)+(-1)(+1)\\
+ &amp;\quad+(+1)(-1)+(+1)(+1)\\
+ &amp;=1-1-1+1=0.
+ \end{aligned}">\begin{aligned}
+ \sum_{i=1}^4 A_iB_i
+ &amp;=(-1)(-1)+(-1)(+1)\\
+ &amp;\quad+(+1)(-1)+(+1)(+1)\\
+ &amp;=1-1-1+1=0.
+ \end{aligned}</div>
+<p>この直交性が、A列の方向に沿った変化にB列の効果が入り込まない理由です。一方、3因子を8回でなく4回で調べるために、第3因子 <span class="inline-math" data-tex="C">C</span> を各行で <span class="inline-math" data-tex="C_i=A_iB_i">C_i=A_iB_i</span> として選ぶと、C列とAB列が同じになります。Cの係数 <span class="inline-math" data-tex="\beta_C">\beta_C</span> とAB交互作用の係数 <span class="inline-math" data-tex="\beta_{AB}">\beta_{AB}</span> が予測にどう入るかを見ると、</p>
+<div class="equation" data-tex="\beta_C C_i+\beta_{AB}(A_iB_i)
+ =(\beta_C+\beta_{AB})C_i.">\beta_C C_i+\beta_{AB}(A_iB_i)
+ =(\beta_C+\beta_{AB})C_i.</div>
+<p>観測から見えるのは二つの係数の和だけで、別々の係数には一意に決められません。</p>
+<details class="specialty-check"><summary>確認：同じ4行で A と分離できない交互作用は？</summary><p>設計の条件 <span class="inline-math" data-tex="C_i=A_iB_i">C_i=A_iB_i</span> の両辺に <span class="inline-math" data-tex="B_i">B_i</span> を掛けると、各行で <span class="inline-math" data-tex="B_i^2=1">B_i^2=1</span> なので <span class="inline-math" data-tex="B_iC_i=A_iB_i^2=A_i">B_iC_i=A_iB_i^2=A_i</span>。同じように <span class="inline-math" data-tex="A_iC_i=A_i^2B_i=B_i">A_iC_i=A_i^2B_i=B_i</span> です。どの交互作用を無視できると見込むかを、実験を始める前に決めます。</p></details>
 <details class="topic-film">
-      <summary>解説動画（日本語音声）</summary>
+      <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="実験計画：どの要因の効果を個別に推定できるかの動画">
         <source src="media/experimental-design.mp4" type="video/mp4">
+        <track kind="captions" src="media/experimental-design.ja.vtt" srclang="ja" label="日本語">
       </video>
-      <p class="film-file"><a href="media/experimental-design.mp4">MP4を開く</a></p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一日目は十と十二、二日目は十五と十七。日が変わると全体は五上がりましたが、同じ日で差を取れば両方とも二です。</li><li>直交表では、二つの因子の組み合わせが偏りません。今回の列の内積はゼロなので、主効果を分けて計算できます。</li><li>Cの列とA掛けるBの列が同じなら、観測結果だけではどちらが効いたか分かりません。少ない実験で何を諦めるかを先に決めます。</li></ol></details>
+      <p class="film-file"><a href="media/experimental-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>測定値は日によって全体がずれます。そこで毎日、低い設定と高い設定を両方で試します。初日は十二から十を引いて二。二日目も十七から十五を引いて二です。</li><li>この直交表では、二つの因子のプラスとマイナスの組み合わせが、同じ回数ずつ現れます。対応する列を掛けて足すとゼロ。こうして主効果を分けて計算できます。</li><li>シーの列が、エーとビーの交互作用の列と同じなら、二つの効果は分けられません。少ない実験で何を分けて見たいかを、設計の段階で決めます。</li></ol></details>
     </details>
 </section>
-<nav class="tree-steps" aria-label="学習順"><a href="../applied-common/">共通編に戻る</a><a href="../">1級の目次</a></nav>
+<details class="specialty-sources"><summary>定義や方法の参照資料</summary><ul><li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm">NIST：工程能力指数</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm">NIST：部分実施要因計画</a></li></ul></details>
+<nav class="tree-steps" aria-label="上位の目次"><a href="../applied/">統計応用の目次へ</a></nav>
 </main></body>
 </html>
