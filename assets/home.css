@@ -1,0 +1,42 @@
+/* The homepage is a single decision: choose a field, then open its lessons. */
+.home-intro { padding: 1.5rem 0 1.15rem; }
+.home-intro .eyebrow { margin: 0 0 .35rem; }
+.home-intro h1 { margin: 0 0 .45rem; }
+.home-intro p:not(.eyebrow) { margin: 0; color: var(--muted); }
+.home .home-heading {
+  font-size: .9rem; color: var(--muted); font-weight: 650;
+  margin: .45rem 0 .65rem;
+}
+.home .fields { gap: .85rem; }
+.home .fields article {
+  box-sizing: border-box; position: relative; isolation: isolate;
+  min-width: 0; width: 100%; max-width: none; height: 100%;
+  border: 1px solid var(--line); border-radius: .7rem;
+  background: var(--wash); padding: .85rem 1rem;
+}
+.home .fields article:hover, .home .fields article:focus-within { border-color: var(--blue); }
+.home .fields h2 { margin: 0; font-size: 1.15rem; }
+.home .fields h2 a {
+  display: flex; justify-content: space-between; gap: .5rem;
+  padding: .2rem 0; text-underline-offset: .22em; text-decoration-thickness: 1px;
+}
+.home .fields h2 a::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: .7rem; }
+.home .fields h2 a::after { content: ""; inline-size: .48rem; block-size: .48rem; align-self: center; flex: 0 0 auto; margin: 0 .2rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.home .fields p { color: var(--muted); margin: .28rem 0 0; font-size: .9rem; line-height: 1.6; }
+.home .fields svg { display:block; max-width:23rem; width:100%; margin:.45rem auto .35rem; }
+@media(max-width:860px) and (min-width:601px) {
+  .home .fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .home-intro { padding: .85rem 0 .8rem; }
+  .home .fields { gap: .55rem; }
+  .home .fields article {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(74px,29%);
+    align-items:center; column-gap:.65rem; padding:.62rem .75rem;
+  }
+  .home .fields h2, .home .fields p { grid-column:1; }
+  .home .fields h2 { grid-row:1; font-size: 1.07rem; }
+  .home .fields p { grid-row:2; font-size:.83rem; margin:.12rem 0 0; }
+  .home .fields svg { grid-column:2; grid-row:1 / span 2; margin:0; }
+  .home .fields svg text { display:none; }
+}

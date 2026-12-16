@@ -426,7 +426,7 @@ test('the ten geometry figures show the calculation beside each reading', () =>
   }));
 
 test('statistics: binomial bar, CDF jump and worked substitution move together', () =>
-  runPage('statistics/index.html', window => {
+  runPage('statistics/probability/index.html', window => {
     // Enumerate the 256 actual sequences, not the recurrence used by the plot.
     const probability = (p, k) => {
       let equal = 0, below = 0;
@@ -466,7 +466,7 @@ test('statistics: binomial bar, CDF jump and worked substitution move together',
   }));
 
 test('statistics: exponential density, area endpoint and CDF share the same time', () =>
-  runPage('statistics/index.html', window => {
+  runPage('statistics/probability/index.html', window => {
     assert.equal(get(window, '#density-value').value, 'f(1.0) ≈ 0.3679');
     assert.equal(get(window, '#cdf-value').value, 'F(1.0) ≈ 0.6321');
     for (const [rate, time] of [[.25,4], [2,0], [2,4], [.75,2.3]]) {
@@ -486,7 +486,7 @@ test('statistics: exponential density, area endpoint and CDF share the same time
   }));
 
 test('statistics: chapter links expose derivations, distribution entries and exercise solutions', () =>
-  runPage('statistics/index.html', window => {
+  runPage('statistics/probability/index.html', window => {
     const picker = get(window, '#chapter-select');
     for (const option of picker.options) {
       if (option.value) assert.ok(window.document.getElementById(option.value), option.value);
@@ -501,3 +501,56 @@ test('statistics: chapter links expose derivations, distribution entries and exe
     assert.equal(window.document.querySelectorAll('#problems details').length, 3);
     assert.equal(window.document.querySelectorAll('.math-error').length, 0);
   }));
+
+test('statistics hub reaches six pre-1 chapters and maps all 39 syllabus rows to a lesson section', () => {
+  const {document} = pages.get('statistics/index.html').window;
+  const cards = [...document.querySelectorAll('[data-course]')];
+  assert.deepEqual(cards.map(a => a.dataset.course),
+    ['probability','inference','regression','multivariate','survey','computation']);
+  for (const card of cards) {
+    const path = relative(root, localPath(new URL(card.href)));
+    const lesson = pages.get(path).window.document;
+    const anchors = [...lesson.querySelectorAll('section[id]')];
+    const values = [...lesson.querySelectorAll('#chapter-select option')].map(o=>o.value).filter(Boolean);
+    assert.deepEqual(values, anchors.map(s=>s.id), path);
+    assert.ok(anchors.length >= 4, path);
+    assert.ok(lesson.querySelectorAll('[data-tex]').length >= 12, path);
+    assert.ok(lesson.querySelector('a[href="../../#coverage"]'));
+  }
+  const syllabus = [...document.querySelectorAll('[data-syllabus]')];
+  const officialRows = [
+    'events','distributions','moments','transformation','limits','discrete','continuous','sampling-distributions',
+    'statistics','estimating-methods','estimating-properties','estimating-asymptotics','intervals','testing',
+    'test-derivations','normal-tests','other-tests','nonparametric','multiple-regression','regression-diagnostics',
+    'qualitative-regression','other-regression','design','survey','contingency','loglinear','missing','model-selection',
+    'markov','processes','pca','discrimination','clustering','factor','other-multivariate','time-series','bayes','simulation','causal'
+  ];
+  assert.deepEqual(syllabus.map(item=>item.dataset.syllabus), officialRows);
+  for (const row of syllabus) {
+    for (const a of row.querySelectorAll('a[href]')) {
+      const url = new URL(a.href);
+      assert.ok(url.hash && targetExists(relative(root, localPath(url)), url.hash.slice(1)), a.href);
+    }
+  }
+  assert.ok(document.querySelector('a[href*="grade1semi_hani_20270101.pdf"]'));
+});
+
+test('old statistics section URLs keep their anchor but course links stay on the hub', () => {
+  const script = readFileSync(join(root,'statistics/legacy-probability.js'),'utf8');
+  const { document } = pages.get('statistics/probability/index.html').window;
+  for (const id of [...document.querySelectorAll('[id]')].map(el=>el.id)) {
+    for (const path of ['statistics/','statistics/index.html']) {
+      const location = new URL(path+'?q=review#'+id, base);
+      const calls = [];
+      location.replace = (...args) => calls.push(args);
+      vm.runInNewContext(script,{ URL, location, window:{addEventListener(){}} });
+      const target = new URL('statistics/probability/?q=review#'+id,base);
+      assert.deepEqual(calls, [[target.href]], id);
+    }
+  }
+  for (const suffix of ['', '#coverage', '#pre-1', '#grade-1']) {
+    const location = new URL('statistics/'+suffix,base);
+    location.replace = () => { throw new Error('hub redirected: '+suffix); };
+    vm.runInNewContext(script,{ URL, location, window:{addEventListener(){}} });
+  }
+});

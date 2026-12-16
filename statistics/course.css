@@ -1,0 +1,27 @@
+/* Statistics course: keep the main route readable at a glance before opening the syllabus. */
+.course-intro { margin: .8rem 0 1.3rem; }
+.course-cards {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem;
+  padding: 0; list-style: none; margin: 1.05rem 0 1.35rem;
+}
+.course-cards li { min-width: 0; }
+.course-cards .path-card { height: 100%; box-sizing: border-box; padding: .85rem 1rem; }
+.course-cards p { margin: .25rem 0; line-height: 1.65; color:var(--muted); }
+.course-cards .path-card:hover { border-color:var(--blue); }
+.course-frame :is(section, h2, h3, details)[id] { scroll-margin-top:4.25rem; }
+.course-frame .inline-math { max-width:100%; overflow-x:auto; display:inline-block; vertical-align:middle; }
+.course-frame .chapter-bar { margin: .85rem 0 0; }
+.course-frame table { margin: .65rem 0 1.1rem; }
+.course-frame .table-wrap { max-width:100%; overflow-x:auto; }
+.course-frame .equation { max-width:100%; }
+.syllabus-list { padding-left:1.1rem; }
+.syllabus-list li { margin:.4rem 0; line-height:1.65; }
+.syllabus-list li span { color:var(--muted); }
+.lesson-next { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 1.1rem;}
+@media(max-width:650px) {
+ .course-cards { grid-template-columns: 1fr; gap:.55rem; }
+ .course-cards .path-card { padding:.65rem .85rem; }
+ .course-frame .katex { font-size:1.02em!important; }
+}
+.course-cards .path-card b { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+.course-cards .path-card b::after { content:""; inline-size:.45rem; block-size:.45rem; flex:0 0 auto; margin-right:.2rem; border:solid var(--blue); border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }

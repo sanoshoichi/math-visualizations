@@ -6,11 +6,17 @@
   <title>数学の可視化</title>
   <link rel="stylesheet" href="assets/lesson.css">
   <link rel="stylesheet" href="assets/figure-theme.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-<main>
-  <h1>数学の可視化</h1>
-  <div class="routes fields">
+<main class="home">
+  <header class="home-intro">
+    <p class="eyebrow">図と数式で学ぶ</p>
+    <h1>数学の可視化</h1>
+    <p>分野を選ぶと、学ぶ順番と教材が分かります。</p>
+  </header>
+  <h2 class="home-heading" id="fields-heading">分野から選ぶ</h2>
+  <div class="routes fields" role="region" aria-labelledby="fields-heading">
     <article>
       <h2><a href="differential-geometry/">微分幾何学</a></h2>
       <svg viewBox="0 0 320 136" role="img" aria-label="同じ曲線でも、進むにつれて接線の向きが変わる。どの部分が面に沿った変化だろう。">
@@ -24,7 +30,7 @@
 <text x="233" y="41" text-anchor="middle" style="fill:var(--ink)">途中</text>
 
 </svg>
-      <p>曲線に沿って進むと、接線の向きはどう変わる？ 曲線や曲面の曲がり方を図で追います。</p>
+      <p>曲線・曲面の曲がり方と、向きがどう変わるかを図で追います。</p>
     </article>
     <article>
       <h2><a href="relativity/">相対性理論</a></h2>
@@ -39,7 +45,7 @@
 <text x="28" y="18" text-anchor="middle" style="fill:var(--ink)">時刻</text>
 
 </svg>
-      <p>離れた場所で光る二つの光。その前後関係は、地上と走る列車から見て同じでしょうか。</p>
+      <p>地上と走る列車で、時計の進み方や出来事の順番を比べます。</p>
     </article>
     <article>
       <h2><a href="information-geometry/">情報幾何学</a></h2>
@@ -51,7 +57,7 @@
 <text x="22" y="22" text-anchor="middle" style="fill:var(--ink)">損失差</text>
 
 </svg>
-      <p>コインの表が出る確率を変えると、予測の損失はどう変わる？ ここから分布間の距離を考えます。</p>
+      <p>予測のずれから損失を測り、確率分布どうしの距離へ進みます。</p>
     </article>
     <article>
       <h2><a href="statistics/">統計学</a></h2>
@@ -72,7 +78,7 @@
         <text x="96" y="31" text-anchor="middle" style="fill:var(--green)">3回以下</text>
         <path d="M52 44V38H142V41" stroke="var(--green)" fill="none"/>
       </svg>
-      <p>コインを8回投げたとき、表がちょうど3回と、3回以下の確率はどう違う？ 棒の高さと面積から分布を読みます。</p>
+      <p>確率・分布から推定・検定、データ分析へ。統計検定準1級・1級向けの教材があります。</p>
     </article>
   </div>
 </main>
