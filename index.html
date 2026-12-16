@@ -10,7 +10,7 @@
 <body>
 <main>
   <h1>数学の可視化</h1>
-  <div class="routes">
+  <div class="routes fields">
     <article>
       <h2><a href="differential-geometry/">微分幾何学</a></h2>
       <svg viewBox="0 0 320 136" role="img" aria-label="同じ曲線でも、進むにつれて接線の向きが変わる。どの部分が面に沿った変化だろう。">
@@ -52,6 +52,27 @@
 
 </svg>
       <p>コインの表が出る確率を変えると、予測の損失はどう変わる？ ここから分布間の距離を考えます。</p>
+    </article>
+    <article>
+      <h2><a href="statistics/">統計学</a></h2>
+      <svg viewBox="0 0 320 136" role="img" aria-label="公平なコインを8回投げたときの表の回数。0回から3回までの棒を足すと3回以下の確率になる。">
+        <path d="M34 110H297M45 110V17" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+        <g fill="var(--green)">
+          <rect x="52" y="108.8" width="18" height="1.2"/>
+          <rect x="79" y="100.4" width="18" height="9.6"/>
+          <rect x="106" y="76.4" width="18" height="33.6"/>
+          <rect x="133" y="42.8" width="18" height="67.2" fill="var(--gold)"/>
+        </g>
+        <path d="M160 110V26h18v84M187 110V42.8h18V110M214 110V76.4h18V110M241 110V100.4h18V110M268 110V108.8h18V110" fill="none" stroke="var(--blue)" stroke-width="1.7"/>
+        <text x="25" y="16" text-anchor="middle">確率</text>
+        <text x="61" y="127" text-anchor="middle">0</text>
+        <text x="142" y="127" text-anchor="middle">3</text>
+        <text x="277" y="127" text-anchor="middle">8</text>
+        <text x="208" y="127" text-anchor="middle">表の回数</text>
+        <text x="96" y="31" text-anchor="middle" style="fill:var(--green)">3回以下</text>
+        <path d="M52 44V38H142V41" stroke="var(--green)" fill="none"/>
+      </svg>
+      <p>コインを8回投げたとき、表がちょうど3回と、3回以下の確率はどう違う？ 棒の高さと面積から分布を読みます。</p>
     </article>
   </div>
 </main>

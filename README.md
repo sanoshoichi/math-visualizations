@@ -1,6 +1,6 @@
 # 数学の可視化
 
-微分幾何学、相対論、情報幾何学を図と数式で学ぶ静的サイトです。[公開サイト](https://sanoshoichi.github.io/math-visualizations/)
+微分幾何学、相対論、情報幾何学、[統計学（確率・分布）](statistics/)を図と数式で学ぶ静的サイトです。[公開サイト](https://sanoshoichi.github.io/math-visualizations/)
 
 ## 教材の編集と確認
 

@@ -319,6 +319,7 @@ test('home lists only fields and each lesson is at most two clicks away', () => 
     ['微分幾何学', 'differential-geometry/index.html'],
     ['相対性理論', 'relativity/index.html'],
     ['情報幾何学', 'information-geometry/index.html'],
+    ['統計学', 'statistics/index.html'],
   ]);
   const fields = home.map(target);
   for (const [name, dom] of pages) {
@@ -422,4 +423,81 @@ test('the ten geometry figures show the calculation beside each reading', () =>
     setRange(window, get(window, '#slider-ricci'), 2);
     const scalar = get(window, '[data-gr-lab=ricci] dd:last-child');
     assert.equal(scalar.textContent, (2 / (2**2)).toFixed(3));
+  }));
+
+test('statistics: binomial bar, CDF jump and worked substitution move together', () =>
+  runPage('statistics/index.html', window => {
+    // Enumerate the 256 actual sequences, not the recurrence used by the plot.
+    const probability = (p, k) => {
+      let equal = 0, below = 0;
+      for (let row = 0; row < 256; row++) {
+        let heads = 0, weight = 1;
+        for (let bit = 0; bit < 8; bit++) {
+          if (row & (1 << bit)) { heads++; weight *= p; }
+          else weight *= 1-p;
+        }
+        if (heads === k) equal += weight;
+        if (heads <= k) below += weight;
+      }
+      return {equal, below};
+    };
+    assert.equal(get(window, '#mass-value').value, 'P(X = 3) ≈ 0.2188');
+    assert.equal(get(window, '#step-value').value, 'P(X ≤ 3) ≈ 0.3633');
+    for (const [p, k] of [[.5,3], [.1,0], [.9,8], [.25,2], [.1,8], [.9,0]]) {
+      setRange(window, get(window, '#coin-p'), p);
+      setRange(window, get(window, '#coin-k'), k);
+      const {equal, below} = probability(p,k);
+      const bars = window.document.querySelectorAll('#mass rect');
+      assert.equal(bars.length, 9);
+      assert.equal(bars[k].getAttribute('class'), 'current');
+      const mark = get(window, '#step .point');
+      const jump = get(window, '#step line.current');
+      assert.ok(Math.abs(Number(bars[k].getAttribute('height'))/236 - equal) < 1e-12);
+      assert.ok(Math.abs((130 - Number(mark.getAttribute('cy')))/118 - below) < 1e-12);
+      assert.ok(Math.abs((jump.getAttribute('y1')-jump.getAttribute('y2'))/118 - equal) < 1e-12);
+      const terms = get(window, '#coin-work');
+      assert.ok(terms.textContent.includes('P(X = '+k+')'));
+      assert.ok(terms.textContent.includes(p.toFixed(2)));
+      assert.equal(get(window, '#coin-k').getAttribute('aria-valuetext'), k + '回');
+      assert.equal(get(window, '#coin-work sup').textContent, String(k));
+      assert.equal(get(window, '#coin-work sup:last-child').textContent, String(8-k));
+    }
+    assert.match(get(window, '#mass-value').value, /1\.00e-8$/);
+  }));
+
+test('statistics: exponential density, area endpoint and CDF share the same time', () =>
+  runPage('statistics/index.html', window => {
+    assert.equal(get(window, '#density-value').value, 'f(1.0) ≈ 0.3679');
+    assert.equal(get(window, '#cdf-value').value, 'F(1.0) ≈ 0.6321');
+    for (const [rate, time] of [[.25,4], [2,0], [2,4], [.75,2.3]]) {
+      setRange(window, get(window, '#rate'), rate);
+      setRange(window, get(window, '#time'), time);
+      const survival = Math.exp(-rate*time);
+      assert.ok(get(window, '#density-value').value.endsWith((rate*survival).toFixed(4)));
+      assert.ok(get(window, '#cdf-value').value.endsWith((1-survival).toFixed(4)));
+      const density = get(window, '#density .point');
+      const cdf = get(window, '#cdf .point');
+      assert.equal(density.getAttribute('cx'), cdf.getAttribute('cx'));
+      assert.ok(get(window, '#density .area').getAttribute('d').endsWith(
+        'L'+density.getAttribute('cx')+' '+density.getAttribute('cy')+'V130H34Z'));
+      assert.ok(Math.abs((130 - cdf.getAttribute('cy'))/118 - (1-survival)) < 1e-12);
+      assert.ok(get(window, '#wait-work').textContent.includes(rate.toFixed(2)+' × '+time.toFixed(1)));
+    }
+  }));
+
+test('statistics: chapter links expose derivations, distribution entries and exercise solutions', () =>
+  runPage('statistics/index.html', window => {
+    const picker = get(window, '#chapter-select');
+    for (const option of picker.options) {
+      if (option.value) assert.ok(window.document.getElementById(option.value), option.value);
+    }
+    for (const [hash, chapter] of [['gamma','moments'], ['geometric','moments'],
+      ['fisher-f','guide'], ['answer-2','problems']]) {
+      changeHash(window, hash);
+      assert.ok(get(window, '#'+hash).open);
+      assert.equal(picker.value, chapter);
+    }
+    assert.equal(window.document.querySelectorAll('#guide details').length, 21);
+    assert.equal(window.document.querySelectorAll('#problems details').length, 3);
+    assert.equal(window.document.querySelectorAll('.math-error').length, 0);
   }));

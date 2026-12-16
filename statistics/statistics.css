@@ -1,0 +1,77 @@
+/* The first row compares heights or areas with a cumulative probability. */
+h1 { margin: .25rem 0 .65rem }
+.eyebrow { margin: 1.25rem 0 .2rem }
+.chapter-bar { margin-top: 1.1rem }
+.chapter-bar + section { border: 0; margin-top: 0; padding-top: 0 }
+.chapter-bar + section h2 { margin-top: 1rem }
+.chapter-bar select { font-size: 1rem; min-height: 42px }
+figure.lab { margin: 1.2rem 0; border-block: 1px solid var(--line); padding: .8rem 0 }
+.parameters, .plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 1.25rem;
+}
+.parameters label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: .3rem;
+  font-size: .95rem;
+}
+.parameters [data-reading] { color: var(--gold); font-weight: 650; font-variant-numeric: tabular-nums }
+.parameters input { grid-column: span 2; width: 100%; margin: 0; min-height: 40px; accent-color: var(--gold) }
+.plots { margin: .65rem 0 }
+.plots h3 {
+  font-size: .9rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .2rem;
+}
+.plots output { color: var(--ink); font-size: 1.15rem; font-weight: 650; font-variant-numeric: tabular-nums }
+.plots output b { color: var(--gold); font-weight: inherit }
+.lab .substitution { margin-bottom: .2rem; white-space: normal }
+.lab .substitution p { margin: .2rem 0 }
+.lab .substitution sup { line-height: 0 }
+.lab svg:not(.katex svg) { margin: .3rem 0; max-width: 27rem }
+.lab svg:not(.katex svg) text { fill: var(--muted); font: 13px system-ui, sans-serif }
+.lab svg:not(.katex svg) text.selected { fill: var(--gold); font-weight: 700 }
+.lab .grid { stroke: var(--line); stroke-dasharray: 3 4 }
+.lab .axis { stroke: var(--muted) }
+.lab .guide { stroke: var(--gold); stroke-dasharray: 3 3 }
+.lab .curve { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round }
+.lab .mass { fill: var(--green) }
+.lab .current { fill: var(--gold) }
+.lab .later { fill: transparent; stroke: var(--blue); stroke-width: 1.5 }
+.lab .area { fill: var(--green); fill-opacity: .42 }
+.lab .point { fill: var(--gold); stroke: var(--paper); stroke-width: 1.5 }
+.lab noscript { color: var(--gold) }
+.lab figcaption { margin-top: 0 }
+.equation { font-size: 1rem }
+.summary-list { margin: .6rem 0 1.5rem; padding-left: 1.25rem }
+.summary-list li { margin: .55rem 0 }
+summary { color: var(--blue); line-height: 1.6 }
+.guide details { border-inline: none; border-bottom: none; padding: .6rem .2rem; margin: 0; border-radius: 0 }
+.guide summary { font-weight: 600 }
+.guide summary span { color: var(--muted); font-weight: 400; font-size: .9em; margin-left: .55rem }
+.guide details[open] { border-top-color: var(--blue) }
+table { font-variant-numeric: tabular-nums }
+table :is(td,th):not(:first-child) { text-align: right }
+th[scope=col] { background: var(--wash) }
+tfoot { font-weight: 650 }
+caption { color: var(--muted); text-align: left; font-size: .9rem; margin-block: .7rem .25rem }
+@media(max-width:620px) {
+  .plots { grid-template-columns: 1fr; gap: .5rem }
+  .plots > div { width: 100%; max-width: 25rem; margin-inline: auto }
+  .parameters { gap: .8rem }
+  .parameters label { font-size: .85rem }
+  .equation { font-size: .89rem }
+  .chapter-bar select { font-size: .95rem }
+  .guide summary span { display: block; margin-left: 1.3em }
+  h2 { text-wrap: pretty }
+}
+.lab line.current { stroke: var(--gold); stroke-width: 3 }
