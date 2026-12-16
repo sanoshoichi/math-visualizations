@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第6章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第6章　人文科学</h1><p class="lead">教育・心理などの問いを、データをどう集めるか、何を測るか、どこまで解釈できるかの順に読み解きます。統計応用の共通事項を読んだ後で進む章です。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">人文科学の研究方法：実験・準実験・質問紙調査</a></li><li><a href="#cross-tab">クロス集計：回答の割合と項目どうしの関係を調べる</a></li><li><a href="#categorical-maps">数量化理論と対応分析：回答の傾向を図にする</a></li><li><a href="#mds">多次元尺度構成法：似ている対象を近くに配置する</a></li><li><a href="#sem">パス解析：直接効果と間接効果を分ける</a></li><li><a href="#factor">探索的・確証的因子分析：複数の質問に共通する因子を調べる</a></li><li><a href="#latent">連続的な潜在特性と潜在クラスを区別する</a></li><li><a href="#reliability">テストの信頼性と妥当性を分ける</a></li><li><a href="#irt">項目反応理論：問題の難しさと識別力を調べる</a></li></ol></details>
-<section id="design" data-topic="design"><h2>6.1　人文科学の研究方法：実験・準実験・質問紙調査</h2>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第6章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第6章　人文科学</h1><p class="lead">教育・心理などの問いを、データをどう集めるか、何を測るか、どこまで解釈できるかの順に読み解きます。統計応用の共通事項を読んだ後で進む章です。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">実験・準実験・質問紙調査</a></li><li><a href="#cross-tab">クロス集計・独立性の検定・連関</a></li><li><a href="#categorical-maps">数量化理論とコレスポンデンス分析</a></li><li><a href="#mds">多次元尺度構成法</a></li><li><a href="#sem">パス解析と構造方程式モデル</a></li><li><a href="#factor">探索的・確証的因子分析</a></li><li><a href="#latent">潜在特性モデルと潜在クラス分析</a></li><li><a href="#reliability">テストの信頼性と妥当性</a></li><li><a href="#irt">項目反応理論</a></li></ol></details>
+<section id="design" data-topic="design"><h2>6.1　実験・準実験・質問紙調査</h2>
     <p class="topic-keywords">基本の説明：<a href="../applied-common/#research-design">研究方法の共通事項</a>。</p><p class="topic-keywords">実験、準実験、アンケート調査の設計と実践</p>
 <p>教材が成績を上げるかを知りたいとき、無作為割付の実験では割付前の理解度などが群間で平均的に釣り合う。割付ができない準実験では、制度変更や導入時期の差を利用するが、比較の仮定を明示しなければならない。</p>
 <p>ある学校は教材導入前後で平均が60点から72点、未導入校は58点から64点だった。差の差は <span class="inline-math" data-tex="(72-60)-(64-58)=12-6=6">(72-60)-(64-58)=12-6=6</span> 点。導入がなければ両校が同じ幅だけ変化したという平行トレンドを仮定すると、共通の6点上昇を除いた差を教材の効果として解釈できる。同時期に一校だけ別の教育改革があれば、この解釈は崩れる。</p>
@@ -26,7 +26,7 @@
     </details>
 </section>
 
-<section id="cross-tab" data-topic="cross-tab"><h2>6.2　クロス集計：回答の割合と項目どうしの関係を調べる</h2>
+<section id="cross-tab" data-topic="cross-tab"><h2>6.2　クロス集計・独立性の検定・連関</h2>
     <p class="topic-keywords">基本の説明：<a href="../methods/#contingency">分割表の検定</a>。</p><p class="topic-keywords">クロス集計、独立性の検定、連関の指標、四分相関</p>
 <p>学習会の参加／不参加別に、合格・不合格がそれぞれ <span class="inline-math" data-tex="(30,20)">(30,20)</span>、<span class="inline-math" data-tex="(20,30)">(20,30)</span> 人だった。参加群の合格率は <span class="inline-math" data-tex="30/50=0.60">30/50=0.60</span>、不参加群は <span class="inline-math" data-tex="20/50=0.40">20/50=0.40</span>。合格のオッズ比は <span class="inline-math" data-tex="(30/20)/(20/30)=900/400=2.25">(30/20)/(20/30)=900/400=2.25</span> である。比率は各群の人数を分母にして比べる。</p>
 <p>独立なら各セルの期待度数は行合計と列合計を掛けて全体数で割り、 <span class="inline-math" data-tex="50\times50/100=25">50\times50/100=25</span> 人ずつ。ピアソン統計量は差の二乗を期待度数で割って足し、 <span class="inline-math" data-tex="\chi^2=4\times5^2/25=4">\chi^2=4\times5^2/25=4</span>（自由度1）。符号付きのファイ係数は対角積の差を使い、 <span class="inline-math" data-tex="(30\times30-20\times20)/\sqrt{50^4}=0.20">(30\times30-20\times20)/\sqrt{50^4}=0.20</span>。検定結果と連関の大きさは別に報告する。</p>
@@ -41,7 +41,7 @@
     </details>
 </section>
 
-<section id="categorical-maps" data-topic="categorical-maps"><h2>6.3　数量化理論と対応分析：回答の傾向を図にする</h2><p class="topic-keywords">数量化理論、コレスポンデンス分析</p>
+<section id="categorical-maps" data-topic="categorical-maps"><h2>6.3　数量化理論とコレスポンデンス分析</h2><p class="topic-keywords">数量化理論、コレスポンデンス分析</p>
 <p>通学方法から勉強時間を予測するとする。数量化Ⅰ類では、数値目的変数をカテゴリの指示変数で回帰する。徒歩の2人が30分・50分、電車の2人が50分・70分なら、カテゴリ内の残差平方和を最小にする予測は徒歩 <span class="inline-math" data-tex="(30+50)/2=40">(30+50)/2=40</span> 分、電車 <span class="inline-math" data-tex="(50+70)/2=60">(50+70)/2=60</span> 分。切片と全カテゴリの指示変数を同時に入れると列が従属するので、基準カテゴリを決める。</p>
 <p>数量化Ⅱ類は外的な分類ラベルをカテゴリ変数で判別する。Ⅲ類では目的変数を設定せず、反応パターンから人とカテゴリに得点を割り当てる。Ⅳ類は対象間の親近度を低次元配置で表す。どの類かは、予測対象や外部基準を持つかで選ぶ。</p>
 <p>コレスポンデンス分析は、分割表の行プロファイル（各行内のカテゴリ比率）の違いを、列の周辺比率で重み付けして表す。二行のプロファイルが <span class="inline-math" data-tex="(0.7,0.3)">(0.7,0.3)</span>、<span class="inline-math" data-tex="(0.3,0.7)">(0.3,0.7)</span>、列周辺比率が <span class="inline-math" data-tex="(0.5,0.5)">(0.5,0.5)</span> なら、行の距離の二乗は <span class="inline-math" data-tex="(0.7-0.3)^2/0.5+(0.3-0.7)^2/0.5=0.64">(0.7-0.3)^2/0.5+(0.3-0.7)^2/0.5=0.64</span>。この二行二列の例では一軸に配置すれば行間距離の <span class="inline-math" data-tex="0.8">0.8</span> を保てる。多次元ではどれだけの慣性（重み付き分散）が表示軸に残ったかも確かめる。</p>
@@ -55,7 +55,7 @@
     </details>
 </section>
 
-<section id="mds" data-topic="mds"><h2>6.4　多次元尺度構成法：似ている対象を近くに配置する</h2><p class="topic-keywords">多次元尺度構成法、ストレス、古典的尺度構成法</p>
+<section id="mds" data-topic="mds"><h2>6.4　多次元尺度構成法</h2><p class="topic-keywords">多次元尺度構成法、ストレス、古典的尺度構成法</p>
 <p>三つの文学作品の類似性を、調査結果から地図のように見たい。多次元尺度構成法（MDS）は、作品間の非類似度に近い距離を持つ点を探す。古典的MDSでは距離の二乗を二重中心化して内積行列とし、正の固有値と固有ベクトルから座標を構成する。</p>
 <p>作品を A、B、C とし、非類似度が <span class="inline-math" data-tex="d_{AB}=1,d_{AC}=3,d_{BC}=2">d_{AB}=1,d_{AC}=3,d_{BC}=2</span> なら、座標 <span class="inline-math" data-tex="x_A=0,x_B=1,x_C=3">x_A=0,x_B=1,x_C=3</span> に置くと距離は順に <span class="inline-math" data-tex="1,3,2">1,3,2</span>。中心を平均 <span class="inline-math" data-tex="(0+1+3)/3=4/3">(0+1+3)/3=4/3</span> だけずらしても距離は変わらない。この例では一次元ですべてを再現できる。</p>
 <p>非計量MDSは非類似度の値そのものより順位を保つ。ストレス（距離と目標のずれ）を次元別に比較する。回転・反転で距離が同じなら軸の向きは任意であり、図だけから「横軸＝難しさ」のように断定せず、外部情報と照合して解釈する。</p>
@@ -69,7 +69,7 @@
     </details>
 </section>
 
-<section id="sem" data-topic="sem"><h2>6.5　パス解析：直接効果と間接効果を分ける</h2><p class="topic-keywords">パス解析、構造方程式モデル、共分散構造分析</p>
+<section id="sem" data-topic="sem"><h2>6.5　パス解析と構造方程式モデル</h2><p class="topic-keywords">パス解析、構造方程式モデル、共分散構造分析</p>
 <p>授業時間 <span class="inline-math" data-tex="X">X</span> が学習意欲 <span class="inline-math" data-tex="M">M</span> を高め、意欲が成績 <span class="inline-math" data-tex="Y">Y</span> に関係すると仮定する。すべて中心化した量として、 <span class="inline-math" data-tex="M=aX+u,\,Y=cX+bM+v">M=aX+u,\,Y=cX+bM+v</span> と置く。 <span class="inline-math" data-tex="a,b,c">a,b,c</span> はパス係数、 <span class="inline-math" data-tex="u,v">u,v</span> は各式の誤差である。</p>
 <p>一式目を二式目に代入すると <span class="inline-math" data-tex="Y=(c+ab)X+bu+v">Y=(c+ab)X+bu+v</span>。 <span class="inline-math" data-tex="a=0.5,b=0.6,c=0.2">a=0.5,b=0.6,c=0.2</span> なら間接パスは <span class="inline-math" data-tex="ab=0.30">ab=0.30</span>、直接分と合わせて <span class="inline-math" data-tex="0.2+0.30=0.50">0.2+0.30=0.50</span> になる。これは仮定した線形モデル内の分解であり、交絡や逆因果があれば観測データの係数を因果効果とは呼べない。</p>
 <p>構造方程式モデル（SEM）は観測／潜在変数を含めた連立モデル。共分散構造分析ではモデルが予測する共分散行列を標本共分散行列に合わせる。例えば上のモデルで <span class="inline-math" data-tex="\operatorname{Var}(X)=1">\operatorname{Var}(X)=1</span> かつ <span class="inline-math" data-tex="X">X</span> と各誤差が無相関なら、 <span class="inline-math" data-tex="\operatorname{Cov}(X,Y)=(c+ab)\operatorname{Var}(X)=0.50">\operatorname{Cov}(X,Y)=(c+ab)\operatorname{Var}(X)=0.50</span> を予測する。適合度がよくても、別のモデルが同じ共分散を生成する可能性がある。</p>
@@ -83,7 +83,7 @@
     </details>
 </section>
 
-<section id="factor" data-topic="factor"><h2>6.6　探索的・確証的因子分析：複数の質問に共通する因子を調べる</h2><p class="topic-keywords">探索的因子分析、確証的因子分析、因子負荷、共通性</p>
+<section id="factor" data-topic="factor"><h2>6.6　探索的・確証的因子分析</h2><p class="topic-keywords">探索的因子分析、確証的因子分析、因子負荷、共通性</p>
 <p>二つの読解項目に相関があるとき、同じ潜在能力を測っているためと考える。標準化した得点を <span class="inline-math" data-tex="X_1=0.8F+e_1, X_2=0.6F+e_2">X_1=0.8F+e_1, X_2=0.6F+e_2</span> とし、因子 <span class="inline-math" data-tex="F">F</span> の分散は1、誤差同士と因子・誤差は無相関とする。</p>
 <p>項目1の共通性（因子で説明される分散）は <span class="inline-math" data-tex="0.8^2=0.64">0.8^2=0.64</span>、残りの独自分散は <span class="inline-math" data-tex="1-0.64=0.36">1-0.64=0.36</span>。両項目の共分散は誤差の積の期待値がゼロなので <span class="inline-math" data-tex="0.8\times0.6=0.48">0.8\times0.6=0.48</span>。標準化済みなので共分散と相関が一致する。数値は識別済みのモデルまたは負荷量を既知とした計算例であり、二項目の共分散だけから二つの負荷を自由推定した例ではない。</p>
 <p>探索的因子分析（EFA）では、何因子が必要か、どの項目がどの因子に強く載るかをデータから探る。回転は負荷を読みやすくし、斜交回転は因子同士の相関を許す。確証的因子分析（CFA）では、測定仮説に従ってゼロ負荷などを先に定め、モデルが標本共分散を再現するかを調べる。</p>
@@ -97,7 +97,7 @@
     </details>
 </section>
 
-<section id="latent" data-topic="latent"><h2>6.7　連続的な潜在特性と潜在クラスを区別する</h2><p class="topic-keywords">潜在特性、潜在クラス分析、局所独立、混合モデル</p>
+<section id="latent" data-topic="latent"><h2>6.7　潜在特性モデルと潜在クラス分析</h2><p class="topic-keywords">潜在特性、潜在クラス分析、局所独立、混合モデル</p>
 <p>回答の背後にある「理解度」を一続きの数値として扱うなら潜在特性モデル、「ある解法を使う群／使わない群」のように少数の群として扱うなら潜在クラス分析が候補。どちらも回答者の属性やクラスが直接観測されているわけではない。</p>
 <p>仮にクラス1が40%、クラス2が60%を占め、二つの設問の正答確率がクラス1では <span class="inline-math" data-tex="(0.8,0.5)">(0.8,0.5)</span>、クラス2では <span class="inline-math" data-tex="(0.2,0.25)">(0.2,0.25)</span> とする。クラスが同じ人の中では二問の正誤が独立（局所独立）と仮定すると、両方正解の割合は <span class="inline-math" data-tex="0.4(0.8\times0.5)+0.6(0.2\times0.25)=0.16+0.03=0.19">0.4(0.8\times0.5)+0.6(0.2\times0.25)=0.16+0.03=0.19</span>。</p>
 <p>両方正解した人がクラス1に属する事後確率は <span class="inline-math" data-tex="0.16/0.19\approx0.842">0.16/0.19\approx0.842</span>。所属を確定する値ではない。実際のクラス数は当てはまり、複雑さ、解釈可能性で選び、同じ文章を使う二問などで局所独立が不自然でないか点検する。</p>
@@ -111,7 +111,7 @@
     </details>
 </section>
 
-<section id="reliability" data-topic="reliability"><h2>6.8　テストの信頼性と妥当性を分ける</h2><p class="topic-keywords">信頼性、妥当性、内的妥当性、外的妥当性、クロンバックのアルファ</p>
+<section id="reliability" data-topic="reliability"><h2>6.8　テストの信頼性と妥当性</h2><p class="topic-keywords">信頼性、妥当性、内的妥当性、外的妥当性、クロンバックのアルファ</p>
 <p>同じ能力を測るはずの項目同士に一貫性があるかは信頼性の問い。測りたい能力を本当に測れているかは測定の妥当性の問いで、例えば読解テストが語の暗記だけを強く測っていれば、内的一貫性が高くても妥当とは限らない。再検査信頼性は同じ受検者を別の時点で測ったときの安定性を見る。</p>
 <p>項目数を <span class="inline-math" data-tex="k">k</span>、各項目の得点を <span class="inline-math" data-tex="X_j">X_j</span>、合計点を <span class="inline-math" data-tex="S=\sum_{j=1}^{k}X_j">S=\sum_{j=1}^{k}X_j</span> として、クロンバックのアルファは <span class="inline-math" data-tex="\alpha=\frac{k}{k-1}(1-\frac{\sum_j\operatorname{Var}(X_j)}{\operatorname{Var}(S)})">\alpha=\frac{k}{k-1}(1-\frac{\sum_j\operatorname{Var}(X_j)}{\operatorname{Var}(S)})</span>。二項目の分散が各1、共分散が0.6なら、合計点の分散は <span class="inline-math" data-tex="1+1+2(0.6)=3.2">1+1+2(0.6)=3.2</span>。ゆえに <span class="inline-math" data-tex="\alpha=2(1-2/3.2)=0.75">\alpha=2(1-2/3.2)=0.75</span>。アルファは内的一貫性の指標であり、値が高くても単一次元性や妥当性を保証しない。</p>
 <p>研究の内的妥当性は、観測された差を操作した要因に帰属できるかという問い。外的妥当性は、その知見が別の集団や状況まで一般化できるかという問い。無作為割付で内的妥当性を高めても、一校の結果が全国に一般化できるとは限らない。</p>
@@ -125,7 +125,7 @@
     </details>
 </section>
 
-<section id="irt" data-topic="irt"><h2>6.9　項目反応理論：問題の難しさと識別力を調べる</h2><p class="topic-keywords">項目反応理論、困難度、識別力、項目特性曲線</p>
+<section id="irt" data-topic="irt"><h2>6.9　項目反応理論</h2><p class="topic-keywords">項目反応理論、困難度、識別力、項目特性曲線</p>
 <p>同じ能力の受検者でも、問題によって正解確率が違う。二値の2パラメータ・ロジスティックモデルでは、能力を <span class="inline-math" data-tex="\theta">\theta</span>、項目の困難度を <span class="inline-math" data-tex="b">b</span>、識別力を <span class="inline-math" data-tex="a&gt;0">a&gt;0</span> として、正答確率を <span class="inline-math" data-tex="P(\theta)=1/(1+\exp[-a(\theta-b)])">P(\theta)=1/(1+\exp[-a(\theta-b)])</span> と表す。</p>
 <p>能力が困難度と等しければ指数の中身はゼロで <span class="inline-math" data-tex="P(b)=1/(1+1)=0.5">P(b)=1/(1+1)=0.5</span>。 <span class="inline-math" data-tex="a=2,b=0.5,\theta=1.5">a=2,b=0.5,\theta=1.5</span> なら <span class="inline-math" data-tex="-a(\theta-b)=-2(1.5-0.5)=-2">-a(\theta-b)=-2(1.5-0.5)=-2</span>、よって <span class="inline-math" data-tex="P(1.5)=1/(1+e^{-2})\approx0.881">P(1.5)=1/(1+e^{-2})\approx0.881</span>。 <span class="inline-math" data-tex="b">b</span> は曲線の位置、 <span class="inline-math" data-tex="a">a</span> は立ち上がりの急さを決める。例えば <span class="inline-math" data-tex="P&#x27;(\theta)=aP(\theta)(1-P(\theta))">P&#x27;(\theta)=aP(\theta)(1-P(\theta))</span> なので難度の位置での傾きは <span class="inline-math" data-tex="a/4">a/4</span>。</p>
 <p>複数項目を一緒に使うとき、能力を固定すれば項目間の正誤が独立という局所独立を通常仮定する。同じ資料の読解を繰り返す問題では、この仮定が崩れることがある。また能力と項目パラメータを比較するには尺度の原点と単位を固定する必要がある。</p>

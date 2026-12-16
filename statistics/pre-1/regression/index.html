@@ -29,19 +29,19 @@
     <label for="chapter-select">節に移動</label>
     <select id="chapter-select">
       <option value="">読みたい節へ</option>
-      <option value="linear">重回帰と正則化</option>
+      <option value="linear">重回帰分析と正則化</option>
       <option value="diagnostics">回帰診断</option>
       <option value="glm">一般化線形モデル</option>
       <option value="survival">生存時間解析</option>
       <option value="neural">ニューラルネットワーク</option>
-      <option value="design">分散分析と実験計画</option>
+      <option value="design">分散分析と実験計画法</option>
     </select>
   </div>
 <section id="linear">
-    <h2>重回帰：温度と圧力の効果を分けて考える</h2>
+    <h2>重回帰分析と正則化</h2>
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#linear-regression">線形回帰</a>。</p>
     <p>部品を成形するとき、温度の高い日には圧力も高かったとします。温度と強度だけの散布図では、どちらの影響か区別できません。そこで<strong>圧力が同じとき、温度が1 ℃違うと平均強度は何 MPa 違うか</strong>を考えます。</p>
-    <h3>二乗和から回帰係数を求める</h3>
+    <h3>最小二乗推定と正規方程式</h3>
     <p>実験 <span class="inline-math" data-tex="i">i</span> の温度を <span class="inline-math" data-tex="x_{i1}">x_{i1}</span>（℃）、圧力を <span class="inline-math" data-tex="x_{i2}">x_{i2}</span>（MPa）、強度を <span class="inline-math" data-tex="Y_i">Y_i</span>（MPa）とします。<strong>重回帰モデル</strong>では、平均を切片 <span class="inline-math" data-tex="\beta_0">\beta_0</span> と二つの傾きで表し、そこからのずれを誤差 <span class="inline-math" data-tex="\varepsilon_i">\varepsilon_i</span> とします。</p>
     <div class="equation" data-tex="Y_i=\beta_0+\beta_1 x_{i1}+\beta_2 x_{i2}+\varepsilon_i.">Y_i=\beta_0+\beta_1 x_{i1}+\beta_2 x_{i2}+\varepsilon_i.</div>
     <p>説明変数を固定したときの誤差の平均を0とします。圧力を固定して温度だけを1増やした二つの平均の差は、切片と圧力の項が消えて <span class="inline-math" data-tex="\beta_1">\beta_1</span> です。観察だけで得た差を、直ちに温度を変えたときの因果効果とはみなしません。</p>
@@ -53,7 +53,7 @@
     <p>2行目では <span class="inline-math" data-tex="A_{ik}=A_{ki}">A_{ik}=A_{ki}</span> を使いました。一次の項も合わせると、</p>
     <div class="equation" data-tex="\begin{aligned}\nabla Q(b)&amp;=-2X^\top y+2X^\top Xb,\\ X^\top X\hat\beta&amp;=X^\top y,\\ \hat\beta&amp;=(X^\top X)^{-1}X^\top y.\end{aligned}">\begin{aligned}\nabla Q(b)&amp;=-2X^\top y+2X^\top Xb,\\ X^\top X\hat\beta&amp;=X^\top y,\\ \hat\beta&amp;=(X^\top X)^{-1}X^\top y.\end{aligned}</div>
     <p>最後は勾配を0と置いて解きました。<span class="inline-math" data-tex="X^\top X">X^\top X</span> は正定値なのでこれが唯一の最小点です。観測値から予測値 <span class="inline-math" data-tex="\hat y=X\hat\beta">\hat y=X\hat\beta</span> を引いた量を<strong>残差</strong> <span class="inline-math" data-tex="e=y-\hat y">e=y-\hat y</span> と定めます。上の式から <span class="inline-math" data-tex="X^\top e=0">X^\top e=0</span>。切片列があるので残差の和も0です。</p>
-    <h3>変数を一つ増やす価値はあるか</h3>
+    <h3>変数選択：決定係数・自由度調整済み決定係数・Cp</h3>
     <p>全平方和を <span class="inline-math" data-tex="\mathrm{TSS}=\sum_i(y_i-\bar y)^2&gt;0">\mathrm{TSS}=\sum_i(y_i-\bar y)^2&gt;0</span>、残差平方和を <span class="inline-math" data-tex="\mathrm{RSS}=\sum_i e_i^2">\mathrm{RSS}=\sum_i e_i^2</span> とします。<span class="inline-math" data-tex="\bar y">\bar y</span> は観測値の平均です。<span class="inline-math" data-tex="y_i-\bar y=(\hat y_i-\bar y)+e_i">y_i-\bar y=(\hat y_i-\bar y)+e_i</span> を二乗して足すと、予測値も定数も <span class="inline-math" data-tex="X">X</span> の列の一次結合なので交差項は0です。</p>
     <p>実際、残差に予測値を掛けた和も、残差に平均を掛けた和も消えます。</p>
     <div class="equation" data-tex="\begin{aligned}\sum_i\hat y_i e_i&amp;=(X\hat\beta)^\top e=\hat\beta^\top X^\top e=0,\\\sum_i\bar y e_i&amp;=\bar y\sum_i e_i=0.\end{aligned}">\begin{aligned}\sum_i\hat y_i e_i&amp;=(X\hat\beta)^\top e=\hat\beta^\top X^\top e=0,\\\sum_i\bar y e_i&amp;=\bar y\sum_i e_i=0.\end{aligned}</div>
@@ -71,7 +71,7 @@
       <summary>確認：係数を4個にして残差平方和が27に減ったら？</summary>
       <p><span class="inline-math" data-tex="R^2=1-27/100=0.73">R^2=1-27/100=0.73</span> ですが、<span class="inline-math" data-tex="\bar R^2=1-(27/6)/(100/9)=0.595">\bar R^2=1-(27/6)/(100/9)=0.595</span>。<span class="inline-math" data-tex="C_p=27/4-10+8=4.75">C_p=27/4-10+8=4.75</span> です。改善が小さく、調整済み決定係数と <span class="inline-math" data-tex="C_p">C_p</span> では3係数を選びます。</p>
     </details>
-    <h3>何が不安定なのかで対処法が変わる</h3>
+    <h3>多重共線性・一般化最小二乗法・正則化</h3>
     <p><strong>測定の精度が違う場合。</strong>誤差ベクトルの共分散行列を <span class="inline-math" data-tex="\sigma^2 V">\sigma^2 V</span> とし、<span class="inline-math" data-tex="V">V</span> は既知の正定値行列、<span class="inline-math" data-tex="\sigma^2&gt;0">\sigma^2&gt;0</span> は共通の尺度とします。一般化最小二乗推定（GLS）では誤差が大きくなりやすい方向の重みを下げます。</p>
     <div class="equation" data-tex="Q_V(b)=(y-Xb)^\top V^{-1}(y-Xb).">Q_V(b)=(y-Xb)^\top V^{-1}(y-Xb).</div>
     <p>最初の式の内積に <span class="inline-math" data-tex="V^{-1}">V^{-1}</span> を挟むと、勾配を0とする条件は <span class="inline-math" data-tex="X^\top V^{-1}(y-Xb)=0">X^\top V^{-1}(y-Xb)=0</span>。対称な重みを使うので、ここでも二次の項を微分すると同じ項が2回出ます。</p>
@@ -83,7 +83,7 @@
     <p>そこで説明変数の尺度をそろえ、切片を除く係数に罰則を加えます。<span class="inline-math" data-tex="\lambda\ge0">\lambda\ge0</span> を大きくするほど、二乗誤差を多少増やしても係数を小さくします。以下の定数の付け方で比較します。</p>
     <div class="equation" data-tex="\begin{aligned}\text{Ridge: }&amp;\ \tfrac12 Q(b)+\tfrac{\lambda}{2}\sum_{j=1}^{p-1} b_j^2,\\\text{LASSO: }&amp;\ \tfrac12 Q(b)+\lambda\sum_{j=1}^{p-1}|b_j|.\end{aligned}">\begin{aligned}\text{Ridge: }&amp;\ \tfrac12 Q(b)+\tfrac{\lambda}{2}\sum_{j=1}^{p-1} b_j^2,\\\text{LASSO: }&amp;\ \tfrac12 Q(b)+\lambda\sum_{j=1}^{p-1}|b_j|.\end{aligned}</div>
     <details>
-      <summary>なぜ L₁ 正則化は変数を落とせて、L₂ 正則化は縮めるのか</summary>
+      <summary>L₁正則化とL₂正則化の違い</summary>
       <p>中心化した説明変数が1本で長さが1の場合を考えます。最小二乗の傾きを <span class="inline-math" data-tex="z">z</span>、候補を <span class="inline-math" data-tex="u">u</span> とすれば、二乗誤差の半分は定数を除いて <span class="inline-math" data-tex="\tfrac12(u-z)^2">\tfrac12(u-z)^2</span>。実際に二乗誤差は、定数を除くと <span class="inline-math" data-tex="u^2-2zu=(u-z)^2-z^2">u^2-2zu=(u-z)^2-z^2</span> です。</p>
       <p>リッジ回帰（L₂ 正則化）の微分は <span class="inline-math" data-tex="u-z+\lambda u">u-z+\lambda u</span>。0と置くと <span class="inline-math" data-tex="u=z/(1+\lambda)">u=z/(1+\lambda)</span> です。ラッソ（L₁ 正則化）の微分は正の側で <span class="inline-math" data-tex="u-z+\lambda">u-z+\lambda</span>、負の側で <span class="inline-math" data-tex="u-z-\lambda">u-z-\lambda</span>。</p>
       <p>正の側で傾きを0にすると <span class="inline-math" data-tex="u=z-\lambda">u=z-\lambda</span>。これが正なのは <span class="inline-math" data-tex="z&gt;\lambda">z&gt;\lambda</span> のときだけです。同様に負の側の解 <span class="inline-math" data-tex="u=z+\lambda">u=z+\lambda</span> は <span class="inline-math" data-tex="z&lt;-\lambda">z&lt;-\lambda</span> のときだけ。残る <span class="inline-math" data-tex="|z|\le\lambda">|z|\le\lambda</span> では0の直前の傾き <span class="inline-math" data-tex="-z-\lambda">-z-\lambda</span> が0以下、直後の傾き <span class="inline-math" data-tex="-z+\lambda">-z+\lambda</span> が0以上なので、折れ目の0が最小です。</p>
@@ -100,14 +100,14 @@
     </details>
 </section>
   <section id="diagnostics">
-    <h2>回帰診断｜外れ値と影響の大きい点</h2>
+    <h2>回帰診断</h2>
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#regression-diagnostics">重回帰と診断</a>。</p>
     <p>強度が予測から2 MPa 外れたとします。その点を除いて推定し直すと、ほかの部品の予測も大きく変わるでしょうか。<strong>残差分析</strong>では、縦のずれと、説明変数の位置を分けて調べます。</p>
     <ul class="summary-list">
       <li><strong>残差プロット：</strong>横軸に予測値、縦軸に残差を置きます。0を中心に曲がった帯なら平均式に曲線を、扇形に広がるなら分散が一定かを検討します。</li>
       <li><strong>正規 Q-Q プロット：</strong>横軸は標準正規分布の分位点、縦軸は小さい順の標準化残差です。<span class="inline-math" data-tex="i">i</span> 番目なら確率 <span class="inline-math" data-tex="(i-0.5)/n">(i-0.5)/n</span> の分位点を使う方法があります。両端だけ大きく離れるなら裾や外れ値を調べます。直線状でも独立性までは確認できません。</li>
     </ul>
-    <h3>同じ残差でも、位置によって意味が違う</h3>
+    <h3>標準化残差・レバレッジ・Cookの距離</h3>
     <p><a href="#linear">最小二乗の式</a>を予測式に入れると <span class="inline-math" data-tex="\hat y=Hy">\hat y=Hy</span>、<span class="inline-math" data-tex="H=X(X^\top X)^{-1}X^\top">H=X(X^\top X)^{-1}X^\top</span> です。第 <span class="inline-math" data-tex="i">i</span> 行の対角成分 <span class="inline-math" data-tex="h_i=H_{ii}">h_i=H_{ii}</span> が<strong>てこ比（leverage）</strong>。観測値 <span class="inline-math" data-tex="y_i">y_i</span> だけが1増えると、その点の予測値は <span class="inline-math" data-tex="h_i">h_i</span> 増えます。説明変数の配置だけで決まり、応答の外れ値とは限りません。</p>
     <p>誤差が無相関で共通分散 <span class="inline-math" data-tex="\sigma^2">\sigma^2</span> なら、残差は <span class="inline-math" data-tex="e=(I-H)y">e=(I-H)y</span>。<span class="inline-math" data-tex="I">I</span> は単位行列です。<span class="inline-math" data-tex="H">H</span> は対称で、積の中央の <span class="inline-math" data-tex="X^\top X">X^\top X</span> と逆行列が消えて <span class="inline-math" data-tex="H^2=H">H^2=H</span> です。従って、</p>
     <div class="equation" data-tex="\begin{aligned}\operatorname{Cov}(e)&amp;=\sigma^2(I-H)(I-H)^\top\\&amp;=\sigma^2(I-2H+H^2)\\&amp;=\sigma^2(I-H).\end{aligned}">\begin{aligned}\operatorname{Cov}(e)&amp;=\sigma^2(I-H)(I-H)^\top\\&amp;=\sigma^2(I-2H+H^2)\\&amp;=\sigma^2(I-H).\end{aligned}</div>
@@ -116,7 +116,7 @@
     <p><strong>Cook の距離</strong> <span class="inline-math" data-tex="D_i">D_i</span> は、その点を除いて再推定したときの全観測位置での予測値の変化を測ります。外した点での予測も含め、変化の二乗和を <span class="inline-math" data-tex="ps^2">ps^2</span> で割った量です。通常の最小二乗なら再推定せず次式で計算できます。<a href="https://online.stat.psu.edu/stat501/Lesson11">回帰診断の計算式（Penn State）</a></p>
     <div class="equation" data-tex="D_i=\frac{r_i^2}{p}\frac{h_i}{1-h_i}=\frac{2}{3}\cdot\frac{1/2}{1/2}=\frac23.">D_i=\frac{r_i^2}{p}\frac{h_i}{1-h_i}=\frac{2}{3}\cdot\frac{1/2}{1/2}=\frac23.</div>
     <details>
-      <summary>1点を除くのに、なぜ再推定せずに済むのか</summary>
+      <summary>除外残差とレバレッジの関係</summary>
       <p>点 <span class="inline-math" data-tex="i">i</span> を外したときの全位置での予測を <span class="inline-math" data-tex="\hat y_{(-i)}">\hat y_{(-i)}</span> とし、<span class="inline-math" data-tex="d_i=y_i-\hat y_{(-i),i}">d_i=y_i-\hat y_{(-i),i}</span> を「外した点での予測誤差」とします。ここでは <span class="inline-math" data-tex="h_i&lt;1">h_i&lt;1</span> とし、残りの行だけでも係数が決まる場合を考えます。</p>
       <p>抜いた位置の観測値を予測値で埋め戻しても、そこは残差0です。残りの点で最小だった二乗和に0を足すだけなので、解は変わりません。</p>
       <p>そこで元の <span class="inline-math" data-tex="y_i">y_i</span> だけを <span class="inline-math" data-tex="d_i">d_i</span> 減らし、<span class="inline-math" data-tex="H">H</span> を掛けます。<span class="inline-math" data-tex="H">H</span> の第 <span class="inline-math" data-tex="i">i</span> 列を <span class="inline-math" data-tex="H_{\cdot i}">H_{\cdot i}</span> と書けば、</p>
@@ -141,18 +141,18 @@
     </details>
 </section>
   <section id="glm">
-    <h2>一般化線形モデル｜不良の有無と件数</h2>
+    <h2>一般化線形モデル</h2>
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#response-models">一般化線形モデル</a>。</p>
     <p>部品の強度ではなく、基準を下回るかを予測します。直線をそのまま確率にすると負の値や1を超える値が出ます。そこで、直線で表す量を<strong>確率そのものから、確率の変換値へ</strong>替えます。</p>
     <p><strong>一般化線形モデル（GLM）</strong>は、説明変数を与えたときの応答の分布（正規・二項・ポアソンなどの指数型分布族）、線形予測子 <span class="inline-math" data-tex="\eta_i=x_i^\top\beta">\eta_i=x_i^\top\beta</span>、条件付き平均 <span class="inline-math" data-tex="\mu_i=E[Y_i\mid x_i]">\mu_i=E[Y_i\mid x_i]</span> を予測子につなぐリンク関数 <span class="inline-math" data-tex="g">g</span> を指定します。<span class="inline-math" data-tex="x_i">x_i</span> は切片用の1を含む説明変数の列ベクトルです。</p>
     <div class="equation" data-tex="g(\mu_i)=\eta_i,\qquad \mu_i=g^{-1}(\eta_i).">g(\mu_i)=\eta_i,\qquad \mu_i=g^{-1}(\eta_i).</div>
     <p>通常は独立な観測の尤度を最大にして係数を推定します。正規分布に恒等リンク <span class="inline-math" data-tex="g(\mu)=\mu">g(\mu)=\mu</span>、共通分散を組み合わせれば先ほどの線形回帰です。誤差の共分散を扱う GLS とは目的が違います。</p>
-    <h3>二値データの回帰：起こる確率を推定する</h3>
+    <h3>二値応答：ロジットとプロビット</h3>
     <p>不良なら <span class="inline-math" data-tex="Y=1">Y=1</span>、良品なら0とするベルヌーイ分布では、条件付き平均は不良確率 <span class="inline-math" data-tex="q">q</span> です。<strong>ロジスティック回帰モデル</strong>は不良と良品の確率の比、すなわちオッズの自然対数を直線で表します。</p>
     <div class="equation" data-tex="\begin{aligned}\log\frac{q}{1-q}&amp;=\eta,\\ q&amp;=e^\eta(1-q),\\ q(1+e^\eta)&amp;=e^\eta,\\ q&amp;=\frac{e^\eta}{1+e^\eta}.\end{aligned}">\begin{aligned}\log\frac{q}{1-q}&amp;=\eta,\\ q&amp;=e^\eta(1-q),\\ q(1+e^\eta)&amp;=e^\eta,\\ q&amp;=\frac{e^\eta}{1+e^\eta}.\end{aligned}</div>
     <p>例えば説明変数を一つだけ1増やし、その係数が <span class="inline-math" data-tex="\log 3">\log 3</span> なら、<span class="inline-math" data-tex="\eta">\eta</span> は <span class="inline-math" data-tex="\log 3">\log 3</span> 増えます。新しいオッズは <span class="inline-math" data-tex="e^{\eta+\log 3}=3e^\eta">e^{\eta+\log 3}=3e^\eta</span> で、ちょうど3倍です。出発点が <span class="inline-math" data-tex="q=1/2">q=1/2</span> なら、オッズは1から3になり、確率は <span class="inline-math" data-tex="3/(1+3)=0.75">3/(1+3)=0.75</span> です。</p>
     <p><strong>プロビットモデル</strong>では、標準正規変数 <span class="inline-math" data-tex="Z">Z</span> が境界 <span class="inline-math" data-tex="\eta">\eta</span> 以下なら不良と考えます。標準正規分布の累積分布関数を <span class="inline-math" data-tex="\Phi">\Phi</span> とすると <span class="inline-math" data-tex="q=P(Z\le\eta)=\Phi(\eta)">q=P(Z\le\eta)=\Phi(\eta)</span>、リンクは <span class="inline-math" data-tex="g(q)=\Phi^{-1}(q)">g(q)=\Phi^{-1}(q)</span>。対称性から <span class="inline-math" data-tex="\eta=0">\eta=0</span> で確率は1/2ですが、<span class="inline-math" data-tex="\eta=1">\eta=1</span> では約0.841。ロジスティック回帰の <span class="inline-math" data-tex="e/(1+e)\simeq0.731">e/(1+e)\simeq0.731</span> とは異なります。</p>
-    <h3>件数の回帰：観測時間の違いを考慮する</h3>
+    <h3>ポアソン回帰とオフセット</h3>
     <p>1件ずつ独立に起こる故障を一定の率で数えるなら、<strong>ポアソン回帰モデル</strong>を考えます。観測時間を <span class="inline-math" data-tex="t_i&gt;0">t_i&gt;0</span>（時間）、1時間当たりの平均発生件数を <span class="inline-math" data-tex="\rho_i">\rho_i</span> とすると、件数の条件付き平均は <span class="inline-math" data-tex="\mu_i=t_i\rho_i">\mu_i=t_i\rho_i</span> です。</p>
     <div class="equation" data-tex="\begin{aligned}\log\rho_i&amp;=x_i^\top\beta,\\ \log\mu_i&amp;=\log t_i+x_i^\top\beta.\end{aligned}">\begin{aligned}\log\rho_i&amp;=x_i^\top\beta,\\ \log\mu_i&amp;=\log t_i+x_i^\top\beta.\end{aligned}</div>
     <p>既知の <span class="inline-math" data-tex="\log t_i">\log t_i</span> は係数を1に固定する<strong>オフセット</strong>です。毎時0.2件なら10時間で平均2件、20時間で4件。件数が2倍でも率は同じです。ポアソン分布では条件付き分散も <span class="inline-math" data-tex="\mu_i">\mu_i</span> なので、実際のばらつきが大きすぎないかも確認します。</p>
@@ -170,10 +170,10 @@
     </details>
 </section>
   <section id="survival">
-    <h2>生存時間解析｜まだ壊れていない部品</h2>
+    <h2>生存時間解析</h2>
     <p>故障の件数ではなく、最初の故障までの時間 <span class="inline-math" data-tex="T">T</span> を調べます。試験終了時に動いていた部品でも、少なくともそれまではもったと分かります。この<strong>右打ち切り</strong>を、故障としても、最初から存在しなかったものとしても扱いません。</p>
     <p>追跡できる時間を <span class="inline-math" data-tex="C">C</span> とすると、観測できるのは <span class="inline-math" data-tex="\min(T,C)">\min(T,C)</span> と故障したかを示す指標 <span class="inline-math" data-tex="\mathbf{1}\{T\le C\}">\mathbf{1}\{T\le C\}</span> です。ここでは、故障しやすい部品を選んで追跡から外すようなことはなく、<span class="inline-math" data-tex="T">T</span> と <span class="inline-math" data-tex="C">C</span> は独立とします。</p>
-    <h3>生き残った割合を掛ける</h3>
+    <h3>カプラン–マイヤー法</h3>
     <p>5個を同時に試験し、1・3・4時間で各1個が故障、2・5時間で各1個を打ち切りとして追跡を終了したとします。時刻 <span class="inline-math" data-tex="t">t</span> を超えて動く確率 <span class="inline-math" data-tex="S(t)=P(T&gt;t)">S(t)=P(T&gt;t)</span> が生存関数です。故障時刻 <span class="inline-math" data-tex="t_j">t_j</span> の直前に追跡中で未故障の個数を <span class="inline-math" data-tex="n_j">n_j</span>、その時点の故障数を <span class="inline-math" data-tex="d_j">d_j</span> とします。</p>
     <p>時刻 <span class="inline-math" data-tex="t_j">t_j</span> の直前まで動いた部品のうち、そこを通過する割合は <span class="inline-math" data-tex="(n_j-d_j)/n_j">(n_j-d_j)/n_j</span>。条件付き確率の積の法則で順に掛けたものが<strong>カプラン・マイヤー推定量</strong>です。<a href="https://www.itl.nist.gov/div898/handbook/apr/section2/apr215.htm">推定法の解説（NIST）</a></p>
     <div class="equation" data-tex="\hat S(t)=\prod_{j:t_j\le t}\left(1-\frac{d_j}{n_j}\right).">\hat S(t)=\prod_{j:t_j\le t}\left(1-\frac{d_j}{n_j}\right).</div>
@@ -198,7 +198,7 @@
     </figure>
     <div class="equation" data-tex="\begin{aligned}\hat S(1)&amp;=1-1/5=4/5,\\\hat S(3)&amp;=(4/5)(1-1/3)=8/15,\\\hat S(4)&amp;=(8/15)(1-1/2)=4/15.\end{aligned}">\begin{aligned}\hat S(1)&amp;=1-1/5=4/5,\\\hat S(3)&amp;=(4/5)(1-1/3)=8/15,\\\hat S(4)&amp;=(8/15)(1-1/2)=4/15.\end{aligned}</div>
     <p>5時間の最後の1個は追跡終了です。曲線を0まで落とす根拠はなく、その後いつ故障したかも分かりません。</p>
-    <h3>条件が違えば、故障のしやすさは何倍か</h3>
+    <h3>コックスの比例ハザードモデル</h3>
     <p>連続な寿命で、生存しているという条件のもと、次の短時間に故障する確率を時間幅で割った極限が<strong>ハザード</strong>です。時間の単位が時なら、ハザードの単位は毎時です。</p>
     <div class="equation" data-tex="h(t)=\lim_{\Delta\downarrow0}\frac{P(t&lt;T\le t+\Delta\mid T&gt;t)}{\Delta}.">h(t)=\lim_{\Delta\downarrow0}\frac{P(t&lt;T\le t+\Delta\mid T&gt;t)}{\Delta}.</div>
     <p>条件の <span class="inline-math" data-tex="T&gt;t">T&gt;t</span> と、故障した区間の共通部分は、その区間そのものです。<span class="inline-math" data-tex="S(t)&gt;0">S(t)&gt;0</span> のとき、</p>
@@ -224,10 +224,10 @@
     </details>
 </section>
   <section id="neural">
-    <h2>ニューラルネットワーク｜直線1本では分けられないとき</h2>
+    <h2>ニューラルネットワーク</h2>
     <p>二つのセンサーの信号を <span class="inline-math" data-tex="x_1,x_2\in\{0,1\}">x_1,x_2\in\{0,1\}</span> とします。片方だけが1なら警報、両方同じなら正常という排他的論理和（XOR）を考えます。元の2変数だけの<a href="#glm">ロジスティック回帰</a>で警報確率が1/2を超える範囲は、直線の片側です。</p>
     <p>ところが <span class="inline-math" data-tex="(1,0)">(1,0)</span> と <span class="inline-math" data-tex="(0,1)">(0,1)</span> で正の値を取る一次式なら、中点 <span class="inline-math" data-tex="(1/2,1/2)">(1/2,1/2)</span> でも正です。正常な <span class="inline-math" data-tex="(0,0)">(0,0)</span> と <span class="inline-math" data-tex="(1,1)">(1,1)</span> の値がともに0以下なら、同じ中点で0以下。矛盾するので直線1本では分けられません。</p>
-    <h3>中間層で「どちらが大きいか」を二つに分ける</h3>
+    <h3>中間層・ReLU・排他的論理和</h3>
     <p><strong>ニューラルネットワークモデル</strong>は、入力の重み付き和に定数を足し、活性化関数を通して次の層に渡します。ここでは負の値を0にする <span class="inline-math" data-tex="\operatorname{ReLU}(u)=\max(0,u)">\operatorname{ReLU}(u)=\max(0,u)</span> を使って中間層を二つの出力にします。</p>
     <div class="equation" data-tex="\begin{aligned}u_1&amp;=\operatorname{ReLU}(x_1-x_2),\\u_2&amp;=\operatorname{ReLU}(x_2-x_1),\\u_1+u_2&amp;=|x_1-x_2|.\end{aligned}">\begin{aligned}u_1&amp;=\operatorname{ReLU}(x_1-x_2),\\u_2&amp;=\operatorname{ReLU}(x_2-x_1),\\u_1+u_2&amp;=|x_1-x_2|.\end{aligned}</div>
     <p>出力層では <span class="inline-math" data-tex="\eta=4(u_1+u_2)-2">\eta=4(u_1+u_2)-2</span> とし、シグモイド関数 <span class="inline-math" data-tex="q=1/(1+e^{-\eta})">q=1/(1+e^{-\eta})</span> で警報確率に変換します。入力 <span class="inline-math" data-tex="(0,1)">(0,1)</span> なら <span class="inline-math" data-tex="(u_1,u_2)=(0,1)">(u_1,u_2)=(0,1)</span> なので <span class="inline-math" data-tex="\eta=2">\eta=2</span>、<span class="inline-math" data-tex="q\simeq0.881">q\simeq0.881</span>。入力 <span class="inline-math" data-tex="(1,1)">(1,1)</span> なら両方0で <span class="inline-math" data-tex="\eta=-2">\eta=-2</span>、<span class="inline-math" data-tex="q\simeq0.119">q\simeq0.119</span>。しきい値1/2で正しく区別できます。</p>
@@ -260,7 +260,7 @@
     <p>両方の入力が同じなら差が0なので、正常な2点はどちらも <span class="inline-math" data-tex="(0,0)">(0,0)</span> に移ります。片方だけが1なら正の差だけが残り、<span class="inline-math" data-tex="u_1+u_2=1">u_1+u_2=1</span>。境界は <span class="inline-math" data-tex="q=1/2">q=1/2</span>、つまり <span class="inline-math" data-tex="4(u_1+u_2)-2=0">4(u_1+u_2)-2=0</span> を解いた線です。</p>
     <p>今は重みを手で決めました。学習では正解 <span class="inline-math" data-tex="y\in\{0,1\}">y\in\{0,1\}</span> の確率を高めるため、二値交差エントロピー <span class="inline-math" data-tex="-\{y\log q+(1-y)\log(1-q)\}">-\{y\log q+(1-y)\log(1-q)\}</span> を標本全体で平均して小さくします。出力から入力側へ連鎖律で勾配を伝えるのが誤差逆伝播法です。</p>
     <details>
-      <summary>逆伝播の一歩目：出力の誤差がなぜ「予測 − 正解」になる？</summary>
+      <summary>誤差逆伝播：出力層での損失関数の微分</summary>
       <p>1例分の損失を <span class="inline-math" data-tex="L">L</span> とします。<span class="inline-math" data-tex="q">q</span> を動かしてから <span class="inline-math" data-tex="\eta">\eta</span> まで戻るため、微分を二つに分けます。</p>
       <div class="equation" data-tex="\begin{aligned}\frac{dL}{dq}&amp;=-\frac{y}{q}+\frac{1-y}{1-q}\\&amp;=\frac{-y(1-q)+q(1-y)}{q(1-q)}\\&amp;=\frac{q-y}{q(1-q)},\\\frac{dq}{d\eta}&amp;=\frac{e^{-\eta}}{(1+e^{-\eta})^2}=q(1-q).\end{aligned}">\begin{aligned}\frac{dL}{dq}&amp;=-\frac{y}{q}+\frac{1-y}{1-q}\\&amp;=\frac{-y(1-q)+q(1-y)}{q(1-q)}\\&amp;=\frac{q-y}{q(1-q)},\\\frac{dq}{d\eta}&amp;=\frac{e^{-\eta}}{(1+e^{-\eta})^2}=q(1-q).\end{aligned}</div>
       <p>連鎖律で掛けると <span class="inline-math" data-tex="q(1-q)">q(1-q)</span> が消えます。中間層の出力を固定し、<span class="inline-math" data-tex="u_1">u_1</span> に掛けた重みを <span class="inline-math" data-tex="w_1">w_1</span> とすると、</p>
@@ -281,7 +281,7 @@
     </details>
 </section>
   <section id="design">
-    <h2>分散分析と実験計画法｜差が見える実験を組む</h2>
+    <h2>分散分析と実験計画法</h2>
     <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#analysis-of-variance">分散分析</a>。</p>
     <p>同じ設定で作っても部品の強度はばらつきます。設定を変えたときの差は、いつものばらつきに比べて大きいでしょうか。その問いに答えるには、実験前に<strong>何を変え、何をそろえ、どこで繰り返すか</strong>を決めておきます。</p>
     <h3>フィッシャーの三原則</h3>
@@ -290,7 +290,7 @@
       <li><strong>無作為化：</strong>実験の順番や条件の割り当てをランダムにします。毎回低温から始めると、機械が時間とともに安定する影響と温度差を区別できません。</li>
       <li><strong>局所管理：</strong>材料のロットなど、結果に影響しそうな条件をそろえた集まりをブロックとし、その中で比較します。</li>
     </ul>
-    <h3>一元配置：同じ設定の中と、設定の間に分ける</h3>
+    <h3>一元配置分散分析</h3>
     <p>実験で変える条件を<strong>因子</strong>、その選択肢を<strong>水準</strong>と呼びます。一元配置では因子が一つです。温度を低温・高温の2水準にして、独立に3個ずつ作ったとします。強度（MPa）は低温で4、6、5、高温で7、9、8です。平均はそれぞれ5と8、全平均は6.5です。</p>
     <p>水準 <span class="inline-math" data-tex="i">i</span> の <span class="inline-math" data-tex="j">j</span> 個目の値を <span class="inline-math" data-tex="y_{ij}">y_{ij}</span>、水準平均を <span class="inline-math" data-tex="\bar y_i">\bar y_i</span>、全平均を <span class="inline-math" data-tex="\bar y">\bar y</span> とします。まず全平均との差を二つに分けます。</p>
     <div class="equation" data-tex="y_{ij}-\bar y=(\bar y_i-\bar y)+(y_{ij}-\bar y_i).">y_{ij}-\bar y=(\bar y_i-\bar y)+(y_{ij}-\bar y_i).</div>
@@ -313,7 +313,7 @@
     <p>固定した水準について、誤差が互いに独立、平均0、等分散の正規分布に従うとします。帰無仮説「全水準の母平均が等しい」のもとで、二つの平均平方は同じ誤差分散を見積もります。比が大きければ水準間の差を疑います。</p>
     <div class="equation" data-tex="F=\frac{SS_A/(a-1)}{SS_E/(N-a)}=\frac{13.5/1}{4/4}=13.5.">F=\frac{SS_A/(a-1)}{SS_E/(N-a)}=\frac{13.5/1}{4/4}=13.5.</div>
     <p>この例では自由度 <span class="inline-math" data-tex="(1,4)">(1,4)</span> の F 分布の上側5%点は約7.71です。13.5はこれを超えるので、5%水準で母平均が等しいという仮説を棄却します。水準が3以上なら、棄却してもどの組に差があるかは別の問いです。</p>
-    <h3>二元配置：圧力の効果が温度で変わるか</h3>
+    <h3>二元配置分散分析と交互作用</h3>
     <p>新しい実験で温度 A と圧力 B をそれぞれ2水準とし、4通りの組み合わせ（セル）で各2個ずつ作ります。まず、温度ごとに圧力を上げたときの差を読みます。</p>
     <div class="table-wrap">
       <table>
@@ -371,11 +371,11 @@
       <summary>確認：各セルを1回だけ測定しても、同じ交互作用の検定ができる？</summary>
       <p>できません。<span class="inline-math" data-tex="r=1">r=1</span> では誤差自由度が0で、交互作用と独立な誤差を推定できないからです。交互作用を無視できるという仮定を置けば、その部分を誤差に使って主効果を検定できます。</p>
     </details>
-    <h3>ブロック化：別の日の部品より同じ日の部品と比べる</h3>
+    <h3>ブロック化と乱塊法</h3>
     <p>材料のロットによる日差が大きいなら、各日に全処理を1回ずつ、日内の順番は無作為に割り当てます。これが<strong>乱塊法</strong>（無作為化完全ブロック計画）です。処理と日の効果が加法的、つまり交互作用を無視できると考えます。</p>
     <p>3日間の（低温、高温）の値が <span class="inline-math" data-tex="(3,5),(7,10),(10,14)">(3,5),(7,10),(10,14)</span> なら、日ごとの高温－低温は2、3、4で平均3 MPa。共通の日差は引き算で消えます。日別の平均を引いた比較は、処理が二つの場合には対応のある比較になります。</p>
     <p>全処理を各日に入れられない場合は<strong>不完備ブロック計画</strong>を考えます。例えば3処理 A・B・C のうち1日に二つなら、AB・AC・BC の3日間に分けると、各処理は2回、各対は同じ日に1回ずつ現れます。これが釣合い型の例です。</p>
-    <h3>一部実施要因計画：8通りを4回で調べると区別できなくなる効果</h3>
+    <h3>一部実施要因計画と交絡</h3>
     <p>温度 A・圧力 B に成形時間 C を加え、2水準を <span class="inline-math" data-tex="-1,+1">-1,+1</span> で符号化します。全組み合わせは <span class="inline-math" data-tex="2^3=8">2^3=8</span> 通り。そのうち <span class="inline-math" data-tex="C=AB">C=AB</span> を満たす4通りだけを使います。ここで <span class="inline-math" data-tex="AB">AB</span> は列 A と B の行ごとの積です。</p>
     <div class="table-wrap">
       <table>

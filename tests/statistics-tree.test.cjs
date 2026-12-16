@@ -82,3 +82,19 @@ test('all Grade 1 and Pre-1 main topics have an embedded MP4 and narration trans
   }
   assert.deepEqual([...expected].sort(),video.map(x=>x.path).sort());
 });
+
+test('the Grade 1 section menus use the same topic names as the lesson headings', () => {
+  const pages = [...chapters.map(lessonPath), ...pre.map(c => 'statistics/pre-1/'+c+'/')];
+  const unnumber = s => s.trim().replace(/^\d+(?:\.\d+)?(?:[.　 ]+)/,'');
+  for (const path of pages) {
+    const doc = page(path+'index.html');
+    const jump = [...doc.querySelectorAll('#chapter-select option[value]:not([value=""]), .tree-toc a[href^="#"]')];
+    assert.ok(jump.length > 0, path);
+    for (const link of jump) {
+      const id = link.getAttribute('value') || link.getAttribute('href').slice(1);
+      assert.equal(unnumber(link.textContent), unnumber(doc.getElementById(id).querySelector('h2').textContent), path+'#'+id);
+    }
+  }
+  const doc = page('statistics/probability/index.html');
+  assert.equal(doc.querySelector('#events h2').textContent,'2. 事象と条件付き確率');
+});
