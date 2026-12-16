@@ -39,6 +39,7 @@
   </div>
 <section id="pca">
     <h2>主成分分析｜2つの得点を1本の軸にまとめる</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#multivariate-projection">多変量解析</a>。</p>
     <p>数学と物理の得点を、ばらつきをなるべく残して一つの数にするには？ 両方を平均0、分散1に標準化し、得点ベクトルを <span class="inline-math" data-tex="X=(X_1,X_2)^\top">X=(X_1,X_2)^\top</span>、科目間の相関を <span class="inline-math" data-tex="0.6">0.6</span> とします。単位や尺度を残したいときは、標準化せず平均だけを引きます。</p>
     <h3>係数を大きくしても有利にならないようにする</h3>
     <p>単位ベクトル <span class="inline-math" data-tex="a=(a_1,a_2)^\top">a=(a_1,a_2)^\top</span> に沿う座標を <span class="inline-math" data-tex="Z=a^\top X">Z=a^\top X</span> とします。分散の公式に相関と <span class="inline-math" data-tex="a_1^2+a_2^2=1">a_1^2+a_2^2=1</span> を入れます。相関がそのまま共分散になるのは、両科目の標準偏差が1だからです。</p>
@@ -317,6 +318,7 @@
 </section>
   <section id="markov">
     <h2>マルコフ連鎖と確率過程｜次の状態と長期の割合</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#stochastic-processes">確率過程</a>。</p>
     <p>今日は晴れ。明後日が雨の確率と、長期にわたる雨の日の割合は同じでしょうか。毎日の状態 <span class="inline-math" data-tex="X_t">X_t</span> を「晴・雨」の2つとし、今日の状態が分かれば、それ以前の履歴は明日の確率を変えないと仮定します。これが<strong>マルコフ性</strong>です。</p>
     <h3>2日後の状態の確率を、翌日の状態ごとに求めて足す</h3>
     <p>時刻によらない推移確率 <span class="inline-math" data-tex="P_{ij}=P(X_{t+1}=j\mid X_t=i)">P_{ij}=P(X_{t+1}=j\mid X_t=i)</span> を、行に今日、列に明日、どちらも晴・雨の順で並べます。各行の和は1です。</p>
@@ -357,6 +359,7 @@
 </section>
   <section id="time-series">
     <h2>時系列解析｜水準と変化のどちらを予測するか</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#time-series">時系列解析</a>。</p>
     <p>昨日の値が高ければ今日も高いとき、影響は少しずつ薄れるのか、それとも残り続けるのか。等間隔で観測した系列 <span class="inline-math" data-tex="X_t">X_t</span> を考えます。</p>
     <h3>定常性と階差</h3>
     <p><strong>弱定常</strong>とは平均が一定で分散が有限、自己共分散 <span class="inline-math" data-tex="\gamma_k=\operatorname{Cov}(X_t,X_{t-k})">\gamma_k=\operatorname{Cov}(X_t,X_{t-k})</span> が時点 <span class="inline-math" data-tex="t">t</span> でなくラグ（時間差）<span class="inline-math" data-tex="k">k</span> だけで決まること。<span class="inline-math" data-tex="k=0">k=0</span> とすれば分散も一定です。</p>

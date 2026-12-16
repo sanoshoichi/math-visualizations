@@ -37,6 +37,7 @@
   </div>
 <section id="sampling">
     <h2>標本調査法｜80人の回答で1,000人をどう代表するか</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#sampling-design">標本調査</a>。</p>
     <p>音楽ホールの来場者1,000人のうち、翌月も来た人の割合を知りたい。昼公演と夜公演で40人ずつ無作為に選び、全員から回答を得ました。架空の調査です。再来場した32人を80人で割ればよいでしょうか。</p>
     <div class="table-wrap">
       <table>
@@ -128,6 +129,7 @@
 
   <section id="contingency">
     <h2>分割表の解析｜案内が届いた人ほど再来場するか</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#contingency">分割表の検定</a>。</p>
     <p>ここからは抽出率の異なる調査とは別に、独立な20人の架空の記録を使います。次の公演案内の有無と再来場の有無を数えました。知りたいのは、差の大きさと、偶然でもこれほどの偏りが生じるかです。</p>
     <div class="table-wrap">
       <table>
@@ -258,6 +260,7 @@
 
   <section id="missing">
     <h2>不完全データ｜回答者だけで再来場率を出してよいか</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#incomplete-data">欠測・打ち切り・切断</a>。</p>
     <p>今度は会員50人・非会員50人の全員に再来場の有無を尋ねたものの、半数が無回答でした。回答した50人のうち再来場は34人。全員の再来場率も68%と考えてよいでしょうか。</p>
     <div class="table-wrap">
       <table>
@@ -319,6 +322,7 @@
 </section>
   <section id="selection">
     <h2>モデル選択｜変数を1つ増やす価値はあるか</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/estimation/#model-evaluation">AICと交差検証</a>。</p>
     <p>次の来場者が再来場する確率を予測します。説明変数に案内の有無だけを使うか、会員資格も加えるか。変数を加えても、新しい係数を0にすれば元のモデルに戻れます。したがって、訓練データの最大尤度だけなら複雑な方が不利になることはありません。未知の人への予測でも有利かをどう判定するのでしょうか。</p>
     <h3>情報量規準：当てはまりの改善とパラメータの数を比べる</h3>
     <p>欠測のない独立な <span class="inline-math" data-tex="n">n</span> 人の同じ応答に、2つのロジスティック回帰を最尤法で当てはめます。各人 <span class="inline-math" data-tex="i">i</span> の再来場を <span class="inline-math" data-tex="y_i\in\{0,1\}">y_i\in\{0,1\}</span>、モデルが与える確率を <span class="inline-math" data-tex="p_i">p_i</span> とします。これらから対数尤度を作ります。</p>

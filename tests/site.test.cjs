@@ -311,6 +311,12 @@ test('category geodesic figures show the second probability at the midpoint', ()
   }
 });
 
+function grade1Branch(path) {
+  if (path === 'statistics/probability/index.html' || /^statistics\/grade-1\/(estimation|testing|methods)\/index\.html$/.test(path)) return 'theory';
+  if (/^statistics\/grade-1\/(applied-common|humanities|social-science|science|medical)\/index\.html$/.test(path)) return 'applied';
+  return null;
+}
+
 test('home lists only four fields and the sitemap; chapters have direct canonical parents', () => {
   const anchors = path => nodes(pages.get(path).window.document, 'a[href]');
   const target = a => relative(root, localPath(new URL(a.href)));
@@ -329,10 +335,10 @@ test('home lists only four fields and the sitemap; chapters have direct canonica
     if (name === archive || ['index.html','sitemap/index.html'].includes(name) || fields.includes(name) ||
         dom.window.document.querySelector('[http-equiv=refresh]')) continue;
     const field = name.split('/')[0] + '/index.html';
-    const parent = name === 'statistics/probability/index.html' ||
-      name.startsWith('statistics/grade-1/') && name !== 'statistics/grade-1/index.html'
-      ? 'statistics/grade-1/index.html'
-      : name.startsWith('statistics/pre-1/') ? 'statistics/grade-1/foundations/index.html' : field;
+    const branch = grade1Branch(name);
+    const parent = branch ? 'statistics/grade-1/' + branch + '/index.html'
+      : name.startsWith('statistics/pre-1/') ? 'statistics/grade-1/foundations/index.html'
+      : name.startsWith('statistics/grade-1/') && name !== 'statistics/grade-1/index.html' ? 'statistics/grade-1/index.html' : field;
     assert.ok(fields.includes(field) && anchors(parent).some(a => target(a) === name), name);
   }
 });
@@ -576,7 +582,8 @@ test('each chapter has one return path to its field and no competing cross-topic
     const pre1 = path.startsWith('statistics/pre-1/');
     const parentPath = path === field ? ['index.html'] :
       ['index.html', field, ...((grade1 || pre1) ? ['statistics/grade-1/index.html'] : []),
-        ...(pre1 ? ['statistics/grade-1/foundations/index.html'] : [])];
+        ...(pre1 ? ['statistics/grade-1/foundations/index.html'] : []),
+        ...(grade1Branch(path) ? ['statistics/grade-1/' + grade1Branch(path) + '/index.html'] : [])];
     assert.deepEqual(up.map(url => relative(root, localPath(url))), parentPath, path);
     if (pre1) {
       assert.equal(document.querySelectorAll('.course-intro .short-route').length, 0, path);

@@ -39,6 +39,7 @@
   </div>
 <section id="linear">
     <h2>重回帰：温度と圧力の効果を分けて考える</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#linear-regression">線形回帰</a>。</p>
     <p>部品を成形するとき、温度の高い日には圧力も高かったとします。温度と強度だけの散布図では、どちらの影響か区別できません。そこで<strong>圧力が同じとき、温度が1 ℃違うと平均強度は何 MPa 違うか</strong>を考えます。</p>
     <h3>二乗和から回帰係数を求める</h3>
     <p>実験 <span class="inline-math" data-tex="i">i</span> の温度を <span class="inline-math" data-tex="x_{i1}">x_{i1}</span>（℃）、圧力を <span class="inline-math" data-tex="x_{i2}">x_{i2}</span>（MPa）、強度を <span class="inline-math" data-tex="Y_i">Y_i</span>（MPa）とします。<strong>重回帰モデル</strong>では、平均を切片 <span class="inline-math" data-tex="\beta_0">\beta_0</span> と二つの傾きで表し、そこからのずれを誤差 <span class="inline-math" data-tex="\varepsilon_i">\varepsilon_i</span> とします。</p>
@@ -100,6 +101,7 @@
 </section>
   <section id="diagnostics">
     <h2>回帰診断｜外れ値と影響の大きい点</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#regression-diagnostics">重回帰と診断</a>。</p>
     <p>強度が予測から2 MPa 外れたとします。その点を除いて推定し直すと、ほかの部品の予測も大きく変わるでしょうか。<strong>残差分析</strong>では、縦のずれと、説明変数の位置を分けて調べます。</p>
     <ul class="summary-list">
       <li><strong>残差プロット：</strong>横軸に予測値、縦軸に残差を置きます。0を中心に曲がった帯なら平均式に曲線を、扇形に広がるなら分散が一定かを検討します。</li>
@@ -140,6 +142,7 @@
 </section>
   <section id="glm">
     <h2>一般化線形モデル｜不良の有無と件数</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/applied-common/#response-models">一般化線形モデル</a>。</p>
     <p>部品の強度ではなく、基準を下回るかを予測します。直線をそのまま確率にすると負の値や1を超える値が出ます。そこで、直線で表す量を<strong>確率そのものから、確率の変換値へ</strong>替えます。</p>
     <p><strong>一般化線形モデル（GLM）</strong>は、説明変数を与えたときの応答の分布（正規・二項・ポアソンなどの指数型分布族）、線形予測子 <span class="inline-math" data-tex="\eta_i=x_i^\top\beta">\eta_i=x_i^\top\beta</span>、条件付き平均 <span class="inline-math" data-tex="\mu_i=E[Y_i\mid x_i]">\mu_i=E[Y_i\mid x_i]</span> を予測子につなぐリンク関数 <span class="inline-math" data-tex="g">g</span> を指定します。<span class="inline-math" data-tex="x_i">x_i</span> は切片用の1を含む説明変数の列ベクトルです。</p>
     <div class="equation" data-tex="g(\mu_i)=\eta_i,\qquad \mu_i=g^{-1}(\eta_i).">g(\mu_i)=\eta_i,\qquad \mu_i=g^{-1}(\eta_i).</div>
@@ -279,6 +282,7 @@
 </section>
   <section id="design">
     <h2>分散分析と実験計画法｜差が見える実験を組む</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#analysis-of-variance">分散分析</a>。</p>
     <p>同じ設定で作っても部品の強度はばらつきます。設定を変えたときの差は、いつものばらつきに比べて大きいでしょうか。その問いに答えるには、実験前に<strong>何を変え、何をそろえ、どこで繰り返すか</strong>を決めておきます。</p>
     <h3>フィッシャーの三原則</h3>
     <ul class="summary-list">

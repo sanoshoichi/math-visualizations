@@ -23,8 +23,12 @@ test('map names each current page exactly once; the same Grade 1 order appears i
     e.name==='index.html' && folder && !load(folder+e.name).includes('http-equiv="refresh"') ? [folder] : []);
   assert.deepEqual(paths.sort(),walk().sort());
   const hub=page('statistics/grade-1/index.html');
-  const routes=[...hub.querySelectorAll('.tree-cards a')].map(a=>a.getAttribute('href').replace(/^\.\//,''));
-  assert.deepEqual(routes,chapters.map(c=>c==='probability'?'../probability/':c+'/'));
+  const routes=[...hub.querySelectorAll('.tree-cards a')].map(a=>a.getAttribute('href'));
+  assert.deepEqual(routes,['theory/','applied/','foundations/']);
+  const branchLinks=routes.map(r=>tree.querySelector('[data-tree-node="statistics/grade-1/'+r+'"]'));
+  assert.ok(branchLinks.every(a=>a && a.closest('li').parentElement===branchLinks[0].closest('li').parentElement));
+  const taught=routes.slice(0,2).flatMap(r=>[...page('statistics/grade-1/'+r+'index.html').querySelectorAll('.tree-cards a')].map(a=>a.getAttribute('href')));
+  assert.deepEqual(taught,chapters.map(c=>c==='probability'?'../../probability/':'../'+c+'/'));
   for (const link of [...tree.querySelectorAll('[data-tree-node]')].filter(x=>!x.dataset.treeNode.includes('#'))) {
     const node=link.closest('li')?.parentElement?.closest('li,.tree-branch');
     if (!node) continue;

@@ -16,7 +16,7 @@
 </head>
 <body><main class="course-frame">
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span aria-current="page">基礎・補講</span></nav>
-<header class="course-intro"><p class="eyebrow">統計検定1級 / 本編を読むための前提</p><h1>1級の基礎・補講</h1><p class="lead">本編で使う前提や、公式案内で1級にも含まれる関連手法を、必要なところだけ復習できます。</p><a href="../">1級の本編に戻る</a></header>
+<header class="course-intro"><p class="eyebrow">統計検定1級 / 本編を読むための前提</p><h1>基礎・補講</h1><p class="lead">ここでは統計数理・統計応用の前提と、本編で詳しく扱わない手法を学びます。すでに知っている内容は飛ばして構いません。</p><a href="../">1級の目次に戻る</a></header>
 <section id="pre-1">
     <h2>基礎から順番に読む</h2>
     <p>初めて学ぶなら補講1から。分布の基礎を説明できるなら補講2へ。回帰・多変量・調査の章は、準備ができた分野から読み進められます。</p>
@@ -30,7 +30,7 @@
     </ol>
   </section><section id="coverage">
     <h2>基礎の出題項目と教材の対応表</h2>
-    <p><a href="https://www.toukei-kentei.jp/hubfs/files/20.grade/grade_range/grade1semi_hani_20270101.pdf">1級に含まれる準1級の公式出題範囲表（2027年1月1日以降）</a>の記載を、教材への39項目の索引に整理しました。該当する項目を開くと、章の説明や根拠になる例に移動できます。</p>
+    <p><a href="https://www.toukei-kentei.jp/hubfs/files/20.grade/grade_range/grade1semi_hani_20270101.pdf">1級に含まれる準1級の公式出題範囲表（2027年1月1日以降）</a>の記載を、教材への39項目の索引に整理しました。基本の説明は本編、補足や別の計算例は補講に分けています。</p>
     <p class="scope">データの要約など、1級に必要な基礎から復習したい場合は補講1から読んでください。</p>
     <details><summary>確率・分布（8項目）</summary>
       <ul class="syllabus-list">
@@ -46,44 +46,44 @@
     </details>
     <details><summary>統計的推測（10項目）</summary>
       <ul class="syllabus-list">
-        <li data-syllabus="statistics"><a href="../../pre-1/inference/#statistics">統計量</a><br><span>十分性、分解定理、順序統計量</span></li>
-        <li data-syllabus="estimating-methods"><a href="../../pre-1/inference/#estimation">推定法</a><br><span>最尤法、モーメント法、最小二乗法、線形模型</span></li>
-        <li data-syllabus="estimating-properties"><a href="../../pre-1/inference/#estimation">点推定の性質</a><br><span>MSEの分解、不偏性・一致性・効率、Gauss–Markov、Cramér–Rao</span></li>
-        <li data-syllabus="estimating-asymptotics"><a href="../../pre-1/inference/#asymptotic">推定の漸近的性質</a> ／ <a href="../../pre-1/computation/#resampling">ジャックナイフ</a><br><span>Fisher情報、最尤推定の漸近正規性、KL、ジャックナイフ</span></li>
-        <li data-syllabus="intervals"><a href="../../pre-1/inference/#intervals">区間推定</a><br><span>母平均・母分散・母比率、分散比・2標本・片側、被覆確率</span></li>
-        <li data-syllabus="testing"><a href="../../pre-1/inference/#testing">検定の基礎</a><br><span>帰無・対立仮説、P値、棄却域、誤り、検出力、サンプルサイズ、多重比較</span></li>
-        <li data-syllabus="test-derivations"><a href="../../pre-1/inference/#test-choice">検定法の導出</a><br><span>Neyman–Pearson、Wald・スコア・尤度比</span></li>
-        <li data-syllabus="normal-tests"><a href="../../pre-1/inference/#test-choice">正規分布の検定</a><br><span>平均・分散、2標本・対応あり、母相関</span></li>
-        <li data-syllabus="other-tests"><a href="../../pre-1/inference/#test-choice">一般の分布の検定</a><br><span>二項・ポアソン、適合度、Yatesの補正</span></li>
-        <li data-syllabus="nonparametric"><a href="../../pre-1/inference/#nonparametric">ノンパラメトリック法</a><br><span>Wilcoxon、並べ替え、符号付き順位、Kruskal–Wallis、順位相関</span></li>
+        <li data-syllabus="statistics"><a href="../estimation/#statistics">十分性・順序統計量</a> ／ <a href="../../pre-1/inference/#statistics">一様分布の最大値の例</a><br><span>十分性、分解定理、順序統計量</span></li>
+        <li data-syllabus="estimating-methods"><a href="../estimation/#likelihood">尤度・最尤推定</a> ／ <a href="../estimation/#estimators">モーメント法・最小二乗法・BLUE</a><br><span>最尤法、モーメント法、最小二乗法、線形模型</span></li>
+        <li data-syllabus="estimating-properties"><a href="../estimation/#properties">点推定量の性質</a> ／ <a href="../../pre-1/inference/#estimation">推定量の精度を比較する例</a><br><span>MSEの分解、不偏性・一致性・効率、Gauss–Markov、Cramér–Rao</span></li>
+        <li data-syllabus="estimating-asymptotics"><a href="../estimation/#information">情報量と推定の漸近理論</a> ／ <a href="../../pre-1/inference/#asymptotic">詳しい計算例</a> ／ <a href="../../pre-1/computation/#resampling">ジャックナイフ</a><br><span>Fisher情報、最尤推定の漸近正規性、KL、ジャックナイフ</span></li>
+        <li data-syllabus="intervals"><a href="../estimation/#confidence">信頼区間</a> ／ <a href="../../pre-1/inference/#intervals">母比率や対応のある標本の計算例</a><br><span>母平均・母分散・母比率、分散比・2標本・片側、被覆確率</span></li>
+        <li data-syllabus="testing"><a href="../testing/#principles">検定の基礎</a> ／ <a href="../../pre-1/inference/#testing">標本数と検出力の比較</a><br><span>帰無・対立仮説、P値、棄却域、誤り、検出力、サンプルサイズ、多重比較</span></li>
+        <li data-syllabus="test-derivations"><a href="../testing/#test-design">検定法の導出</a> ／ <a href="../../pre-1/inference/#test-choice">複数の検定で比較する例</a><br><span>Neyman–Pearson、Wald・スコア・尤度比</span></li>
+        <li data-syllabus="normal-tests"><a href="../testing/#normal-tests">正規分布の検定</a> ／ <a href="../../pre-1/inference/#test-choice">母相関係数を検定する例</a><br><span>平均・分散、2標本・対応あり、母相関</span></li>
+        <li data-syllabus="other-tests"><a href="../testing/#other-tests">離散分布と適合度の検定</a> ／ <a href="../methods/#contingency">分割表とイェーツの補正</a><br><span>二項・ポアソン、適合度、Yatesの補正</span></li>
+        <li data-syllabus="nonparametric"><a href="../methods/#rank-tests">順位・符号の検定</a> ／ <a href="../../pre-1/inference/#nonparametric">並べ替え検定・クラスカル・ウォリス検定</a><br><span>Wilcoxon、並べ替え、符号付き順位、Kruskal–Wallis、順位相関</span></li>
       </ul>
     </details>
     <details><summary>モデル・実験・調査（10項目）</summary>
       <ul class="syllabus-list">
-        <li data-syllabus="multiple-regression"><a href="../../pre-1/regression/#linear">重回帰</a><br><span>決定係数、GLS、変数選択、共線性、L₁/L₂、MallowsのCp</span></li>
-        <li data-syllabus="regression-diagnostics"><a href="../../pre-1/regression/#diagnostics">回帰診断</a><br><span>外れ値、残差・Q–Qプロット、レバレッジ、Cook距離</span></li>
-        <li data-syllabus="qualitative-regression"><a href="../../pre-1/regression/#glm">質的回帰とGLM</a><br><span>ロジット・プロビット・ポアソン回帰</span></li>
+        <li data-syllabus="multiple-regression"><a href="../applied-common/#regression-diagnostics">重回帰の基本</a> ／ <a href="../../pre-1/regression/#linear">L₂正則化とMallowsのCp</a><br><span>決定係数、GLS、変数選択、共線性、L₁/L₂、MallowsのCp</span></li>
+        <li data-syllabus="regression-diagnostics"><a href="../applied-common/#regression-diagnostics">回帰診断の基本</a> ／ <a href="../../pre-1/regression/#diagnostics">レバレッジとCookの距離</a><br><span>外れ値、残差・Q–Qプロット、レバレッジ、Cook距離</span></li>
+        <li data-syllabus="qualitative-regression"><a href="../applied-common/#response-models">二値応答と一般化線形モデル</a> ／ <a href="../../pre-1/regression/#glm">観測時間が異なる件数の回帰</a><br><span>ロジット・プロビット・ポアソン回帰</span></li>
         <li data-syllabus="other-regression"><a href="../../pre-1/regression/#survival">生存解析とニューラルネット</a> ／ <a href="../../pre-1/regression/#neural">ニューラルネット</a><br><span>打ち切り、Kaplan–Meier、比例ハザード、ニューラルネットワーク</span></li>
-        <li data-syllabus="design"><a href="../../pre-1/regression/#design">分散分析・実験計画</a><br><span>一元・二元配置、交互作用、三原則、乱塊・直交配列・一部実施・ブロック計画</span></li>
-        <li data-syllabus="survey"><a href="../../pre-1/survey/#sampling">標本調査</a><br><span>有限母集団・有限修正、標本抽出法</span></li>
-        <li data-syllabus="contingency"><a href="../../pre-1/survey/#contingency">分割表の解析</a><br><span>オッズ比、正確検定、連関係数、φ、残差</span></li>
+        <li data-syllabus="design"><a href="../methods/#analysis-of-variance">分散分析の基本</a> ／ <a href="../applied-common/#experimental-design">実験計画の基本</a> ／ <a href="../../pre-1/regression/#design">一部実施要因計画などの計算例</a><br><span>一元・二元配置、交互作用、三原則、乱塊・直交配列・一部実施・ブロック計画</span></li>
+        <li data-syllabus="survey"><a href="../applied-common/#sampling-design">標本調査の基本</a> ／ <a href="../../pre-1/survey/#sampling">有限母集団の標準誤差</a><br><span>有限母集団・有限修正、標本抽出法</span></li>
+        <li data-syllabus="contingency"><a href="../methods/#contingency">分割表の検定</a> ／ <a href="../../pre-1/survey/#contingency">オッズ比と連関の指標</a><br><span>オッズ比、正確検定、連関係数、φ、残差</span></li>
         <li data-syllabus="loglinear"><a href="../../pre-1/survey/#loglinear">分割表のモデル</a><br><span>対数線形、階層性、条件付き独立とグラフィカルモデル</span></li>
-        <li data-syllabus="missing"><a href="../../pre-1/survey/#missing">不完全データ</a><br><span>欠測の仕組み、削除・代入、EM</span></li>
-        <li data-syllabus="model-selection"><a href="../../pre-1/survey/#selection">モデル選択</a><br><span>AIC・BIC・交差検証</span></li>
+        <li data-syllabus="missing"><a href="../methods/#incomplete-data">欠測・打ち切り・切断</a> ／ <a href="../../pre-1/survey/#missing">EMアルゴリズムと多重代入</a><br><span>欠測の仕組み、削除・代入、EM</span></li>
+        <li data-syllabus="model-selection"><a href="../estimation/#model-evaluation">AICと交差検証</a> ／ <a href="../../pre-1/survey/#selection">BICと比較例</a><br><span>AIC・BIC・交差検証</span></li>
       </ul>
     </details>
     <details><summary>多変量・時系列・計算（11項目）</summary>
       <ul class="syllabus-list">
-        <li data-syllabus="markov"><a href="../../pre-1/multivariate/#markov">マルコフ連鎖</a><br><span>推移、既約性、再帰性、定常分布</span></li>
-        <li data-syllabus="processes"><a href="../../pre-1/multivariate/#markov">確率過程</a><br><span>ランダムウォーク・ポアソン過程・ブラウン運動</span></li>
-        <li data-syllabus="pca"><a href="../../pre-1/multivariate/#pca">主成分分析</a><br><span>スコア・負荷量・寄与率</span></li>
-        <li data-syllabus="discrimination"><a href="../../pre-1/multivariate/#discrimination">判別分析</a><br><span>線形・二次・正準判別、SVM、混同行列・ROC/AUC</span></li>
-        <li data-syllabus="clustering"><a href="../../pre-1/multivariate/#clustering">クラスター分析</a><br><span>距離行列、階層型・樹形図・k-means</span></li>
-        <li data-syllabus="factor"><a href="../../pre-1/multivariate/#factor">因子分析・構造方程式</a><br><span>パス図、因子、共通性と独自性、回転、操作変数、ガウス型グラフィカルモデル</span></li>
-        <li data-syllabus="other-multivariate"><a href="../../pre-1/multivariate/#other-multivariate">その他の多変量解析</a><br><span>MDS・正準相関・対応分析・数量化法</span></li>
-        <li data-syllabus="time-series"><a href="../../pre-1/multivariate/#time-series">時系列</a><br><span>ACF・PACF・スペクトラム・ピリオドグラム、定常性・階差・ARIMA・状態空間・DW比</span></li>
-        <li data-syllabus="bayes"><a href="../../pre-1/computation/#bayes">ベイズ法</a><br><span>事前と事後、階層モデル、MCMC・MH・Gibbs</span></li>
-        <li data-syllabus="simulation"><a href="../../pre-1/computation/#simulation">シミュレーション・計算</a> ／ <a href="../../pre-1/computation/#resampling">再標本化</a><br><span>乱数、採択・棄却、モンテカルロ、ジャックナイフ・ブートストラップ</span></li>
+        <li data-syllabus="markov"><a href="../applied-common/#stochastic-processes">マルコフ連鎖の基本</a> ／ <a href="../../pre-1/multivariate/#markov">定常分布と連鎖の分類</a><br><span>推移、既約性、再帰性、定常分布</span></li>
+        <li data-syllabus="processes"><a href="../applied-common/#stochastic-processes">確率過程の基本</a> ／ <a href="../../pre-1/multivariate/#markov">確率過程の比較</a><br><span>ランダムウォーク・ポアソン過程・ブラウン運動</span></li>
+        <li data-syllabus="pca"><a href="../applied-common/#multivariate-projection">主成分分析の基本</a> ／ <a href="../../pre-1/multivariate/#pca">寄与率と固有値の計算</a><br><span>スコア・負荷量・寄与率</span></li>
+        <li data-syllabus="discrimination"><a href="../applied-common/#multivariate-projection">判別分析の基本</a> ／ <a href="../../pre-1/multivariate/#discrimination">ROC・AUCと正準判別</a><br><span>線形・二次・正準判別、SVM、混同行列・ROC/AUC</span></li>
+        <li data-syllabus="clustering"><a href="../applied-common/#multivariate-projection">クラスター分析の基本</a> ／ <a href="../../pre-1/multivariate/#clustering">樹形図とウォード法</a><br><span>距離行列、階層型・樹形図・k-means</span></li>
+        <li data-syllabus="factor"><a href="../humanities/#factor">探索的・確証的因子分析</a> ／ <a href="../../pre-1/multivariate/#factor">構造方程式・グラフィカルモデル・操作変数</a><br><span>パス図、因子、共通性と独自性、回転、操作変数、ガウス型グラフィカルモデル</span></li>
+        <li data-syllabus="other-multivariate"><a href="../humanities/#categorical-maps">数量化理論と対応分析</a> ／ <a href="../../pre-1/multivariate/#other-multivariate">正準相関分析などの比較例</a><br><span>MDS・正準相関・対応分析・数量化法</span></li>
+        <li data-syllabus="time-series"><a href="../applied-common/#time-series">時系列解析の基本</a> ／ <a href="../../pre-1/multivariate/#time-series">自己相関・周期・残差診断</a><br><span>ACF・PACF・スペクトラム・ピリオドグラム、定常性・階差・ARIMA・状態空間・DW比</span></li>
+        <li data-syllabus="bayes"><a href="../methods/#bayesian">ベイズ法の基本</a> ／ <a href="../../pre-1/computation/#bayes">階層モデルとMCMCの計算例</a><br><span>事前と事後、階層モデル、MCMC・MH・Gibbs</span></li>
+        <li data-syllabus="simulation"><a href="../methods/#simulation">モンテカルロ法・ブートストラップの基本</a> ／ <a href="../../pre-1/computation/#simulation">乱数の生成法と再標本化の例</a> ／ <a href="../../pre-1/computation/#resampling">再標本化</a><br><span>乱数、採択・棄却、モンテカルロ、ジャックナイフ・ブートストラップ</span></li>
         <li data-syllabus="causal"><a href="../../pre-1/computation/#causal">統計的因果推論</a><br><span>因果効果、DAG・d分離・構造方程式、直接・間接効果、バックドア・フロントドア</span></li>
       </ul>
     </details>

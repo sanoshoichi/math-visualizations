@@ -36,6 +36,7 @@
   </div>
 <section id="bayes">
     <h2>ベイズ法｜4人中3人が合格。次の1人は？</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#bayesian">ベイズ法</a>。</p>
     <p>同じ教材を使った4人のうち3人が確認テストに合格しました。観測した合格率は <span class="inline-math" data-tex="3/4">3/4</span>。まだ4人しか見ていないとき、過去の知識を予測にどう反映すればよいでしょうか。</p>
     <h3>合格と不合格をそれぞれ数えて更新する</h3>
     <p>未知の合格確率を <span class="inline-math" data-tex="0&lt;\theta&lt;1">0&lt;\theta&lt;1</span> とし、これを固定すると各人の結果は独立とします。<span class="inline-math" data-tex="n">n</span> 人の合格者数 <span class="inline-math" data-tex="X">X</span> は二項分布。観測値 <span class="inline-math" data-tex="x">x</span> を固定したとき、<span class="inline-math" data-tex="\theta">\theta</span> の関数として見た確率が尤度 <span class="inline-math" data-tex="L">L</span> です。</p>
@@ -103,6 +104,7 @@
 </section>
   <section id="simulation">
     <h2>シミュレーション｜一様乱数から欲しい分布を作る</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#simulation">シミュレーション</a>。</p>
     <p>0から1までの値のうち、大きな値ほど出やすい乱数を作りましょう。目標の密度は <span class="inline-math" data-tex="0\le x\le1">0\le x\le1</span> で <span class="inline-math" data-tex="f(x)=2x">f(x)=2x</span>、範囲外では0です。この例は平均を手で計算できるので、乱数で近似したときの誤差も点検できます。</p>
     <h3>逆関数法：面積を先に決める</h3>
     <p><span class="inline-math" data-tex="U">U</span> を区間 <span class="inline-math" data-tex="(0,1)">(0,1)</span> の一様乱数とします。目標の累積分布関数は区間内で <span class="inline-math" data-tex="F(x)=\int_0^x 2t\,dt=x^2">F(x)=\int_0^x 2t\,dt=x^2</span>。左からの面積が <span class="inline-math" data-tex="U">U</span> になる位置を選ぶと、<span class="inline-math" data-tex="X=\sqrt U">X=\sqrt U</span> です。例えば <span class="inline-math" data-tex="U=0.36">U=0.36</span> なら <span class="inline-math" data-tex="X=0.6">X=0.6</span>。実際、</p>
@@ -155,6 +157,7 @@
 </section>
   <section id="resampling">
     <h2>再標本化｜手元の3個から平均の誤差を見積もる</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#simulation">ブートストラップ</a>。</p>
     <p>今度は母分布が分かりません。独立に同じ母集団から抽出した3人の学習時間が1、2、3時間だったとします。平均は2時間。<strong>別の3人を選んだら平均はどれくらい動くか</strong>を、手元のデータだけで見積もります。</p>
     <h3>ジャックナイフ法：一つずつ除く</h3>
     <p>標本サイズを <span class="inline-math" data-tex="n">n</span>、推定値を <span class="inline-math" data-tex="\widehat\theta">\widehat\theta</span> とします。観測 <span class="inline-math" data-tex="i">i</span> だけを除いて計算し直した値を <span class="inline-math" data-tex="\widehat\theta_{(-i)}">\widehat\theta_{(-i)}</span>、その <span class="inline-math" data-tex="n">n</span> 通りの平均を <span class="inline-math" data-tex="\bar\theta_{(-)}">\bar\theta_{(-)}</span> とします。</p>

@@ -150,6 +150,7 @@
 
   <section id="probability">
     <h2>時間・件数・条件付き確率を区別する</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../probability/#guide">確率分布の基本と公式一覧</a>。</p>
     <p>待ち時間が3分を超える確率と、10人中ちょうど2人が3分を超える確率は同じでしょうか。まず1人の時間を確率に直し、次にその確率から人数の分布を作ります。</p>
     <p>ここからは計算用のモデルです。分単位の待ち時間 <span class="inline-math" data-tex="X">X</span> が率1の指数分布に従うとします。密度 <span class="inline-math" data-tex="f(x)=e^{-x}">f(x)=e^{-x}</span> は <span class="inline-math" data-tex="x\ge0">x\ge0</span> での高さです。3分を超える確率は、そこから右の面積、つまり生存関数の値です。</p>
     <div class="equation" data-tex="\begin{aligned}p=P(X&gt;3)&amp;=\int_3^\infty e^{-x}\,dx\\&amp;=[-e^{-x}]_3^\infty=e^{-3}\\&amp;\approx0.0498.\end{aligned}">\begin{aligned}p=P(X&gt;3)&amp;=\int_3^\infty e^{-x}\,dx\\&amp;=[-e^{-x}]_3^\infty=e^{-3}\\&amp;\approx0.0498.\end{aligned}</div>
@@ -243,6 +244,7 @@
 
   <section id="convergence">
     <h2>平均は近づく。では、誤差はどう縮むか</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../probability/#approximation">大数の法則と中心極限定理</a>。</p>
     <p>標本を大きくすると、平均はある値に落ち着きます。一方、誤差を拡大すると分布の形が見えてきます。この2つを別々の矢印で表します。</p>
     <h3>3種類の収束：ほとんど確実な収束・確率収束・分布収束</h3>
     <p>確率変数の列 <span class="inline-math" data-tex="Y_n">Y_n</span> と極限の候補 <span class="inline-math" data-tex="Y">Y</span> を考えます。初めの2つでは同じ確率空間で両者を比べます。</p>
@@ -294,6 +296,7 @@
 
   <section id="extreme">
     <h2>長時間待つ人数と、最大の待ち時間</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../probability/#approximation">二項分布の近似</a>。</p>
     <p>「3分を超える人は何人か」と「最長でも3分か」は、どちらも同じ10人の待ち時間から答えられます。人数には和、最長時間には最大値を使います。</p>
     <h3>件数は何で近似するか</h3>
     <p>独立な <span class="inline-math" data-tex="n">n</span> 人に共通の超過確率を <span class="inline-math" data-tex="p">p</span> とし、超過人数を <span class="inline-math" data-tex="K">K</span> とします。二項分布の平均は <span class="inline-math" data-tex="np">np</span>、分散は <span class="inline-math" data-tex="np(1-p)">np(1-p)</span>。<span class="inline-math" data-tex="p">p</span> が固定で <span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> なら、<span class="inline-math" data-tex="n">n</span> が大きいとき中心極限定理で正規近似できます。成功・失敗の期待件数が片方でも小さいと、左右の非対称さに注意が必要です。</p>

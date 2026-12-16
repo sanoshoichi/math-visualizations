@@ -40,6 +40,7 @@
   </div>
 <section id="statistics">
     <h2>統計量は母数についての情報をどれだけ残すか</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/estimation/#statistics">十分性と順序統計量</a>。</p>
     <p>コインを4回投げた結果が「表・表・裏・裏」の場合と「表・裏・表・裏」の場合を比べます。表の出やすさを知りたいとき、順番を捨てて表の回数だけを残してよいでしょうか。</p>
     <h3>表の回数が分かれば、並び順にも母数の情報は残るか</h3>
     <p>各回は独立で、表の確率を共通の <span class="inline-math" data-tex="p">p</span> とします。第 <span class="inline-math" data-tex="i">i</span> 回の表を <span class="inline-math" data-tex="X_i=1">X_i=1</span>、裏を <span class="inline-math" data-tex="X_i=0">X_i=0</span> と表すと、<span class="inline-math" data-tex="n">n</span> 回の表の合計は <span class="inline-math" data-tex="K=\sum_{i=1}^n X_i">K=\sum_{i=1}^n X_i</span>。未知の母数を含まず、標本から計算できる量を<strong>統計量</strong>といいます。</p>
@@ -78,6 +79,7 @@
 </section>
   <section id="estimation">
     <h2>点推定と誤差の比べ方</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/estimation/#properties">不偏性・一致性・相対効率</a>。</p>
     <p>表の回数を残したとして、それをどう確率に直せばよいでしょうか。母数 <span class="inline-math" data-tex="\theta">\theta</span> を一つの数で推測する<strong>点推定</strong>では、標本から計算する規則 <span class="inline-math" data-tex="\hat\theta">\hat\theta</span> を推定量、実際に出た数を推定値と呼びます。</p>
     <h3>10回中7回の表から <span class="inline-math" data-tex="p">p</span> を推定する</h3>
     <p><strong>モーメント法</strong>は母集団のモーメントを標本のモーメントに合わせます。ベルヌーイ分布では <span class="inline-math" data-tex="E_p[X_i]=1\cdot p+0\cdot(1-p)=p">E_p[X_i]=1\cdot p+0\cdot(1-p)=p</span>。これを標本平均 <span class="inline-math" data-tex="\bar X=K/n">\bar X=K/n</span> に等しいと置けば <span class="inline-math" data-tex="\hat p=K/n">\hat p=K/n</span>、今回は <span class="inline-math" data-tex="7/10=0.7">7/10=0.7</span> です。</p>
@@ -132,6 +134,7 @@
 </section>
   <section id="asymptotic">
     <h2>情報量と大標本の近似</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/estimation/#information">情報量と漸近理論</a>。</p>
     <p>コインを10回から100回に増やすと、推定の標準誤差は何分の1になるでしょう。尤度の傾きが標本ごとにどれだけ変わるかを使うと、別の分布でも精度を比べられます。</p>
     <h3>フィッシャー情報量と有効性</h3>
     <p>1次元の母数 <span class="inline-math" data-tex="\theta">\theta</span>、独立同分布の <span class="inline-math" data-tex="n">n</span> 観測の対数尤度 <span class="inline-math" data-tex="\ell_n(\theta)">\ell_n(\theta)</span> を考えます。台が母数によらず、微分と積分・和を交換できるなどの正則条件を仮定します。傾き <span class="inline-math" data-tex="U_n(\theta)=\ell_n&#x27;(\theta)">U_n(\theta)=\ell_n&#x27;(\theta)</span> を<strong>スコア</strong>と呼びます。全標本の密度を <span class="inline-math" data-tex="f_\theta">f_\theta</span> とすると、その平均は</p>
@@ -188,6 +191,7 @@
 </section>
   <section id="intervals">
     <h2>信頼区間を作る</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/estimation/#confidence">信頼区間</a>。</p>
     <p>母平均を54と推定したとき、50もデータと両立するでしょうか。まず確率分布が分かる量を作り、次に不等式を未知の母数について解きます。</p>
     <h3>95%は区間を作る手順の性質</h3>
     <p>標本ごとに変わる区間を <span class="inline-math" data-tex="[L(X),U(X)]">[L(X),U(X)]</span> とすると、固定された真値 <span class="inline-math" data-tex="\theta">\theta</span> がその中に入る確率が<strong>被覆確率</strong>です。</p>
@@ -255,6 +259,7 @@
 </section>
   <section id="testing">
     <h2>検定の誤りと検出力</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/testing/#principles">仮説検定と検出力</a>。</p>
     <p>真の平均が50より大きいと見抜きたいとします。見逃しを減らすために棄却の基準を緩めると、今度は平均が50でも「大きい」と判断しやすくなります。測定数を増やすとこの関係はどう変わるでしょうか。</p>
     <h3>帰無仮説の下で、どれほど珍しいか</h3>
     <p><a href="#intervals">先ほどの正規標本</a>で <span class="inline-math" data-tex="\sigma=10">\sigma=10</span> は既知とします。帰無仮説は <span class="inline-math" data-tex="H_0:\mu\le50">H_0:\mu\le50</span>、対立仮説は <span class="inline-math" data-tex="H_1:\mu&gt;50">H_1:\mu&gt;50</span>。上側を調べると先に決め、有意水準を <span class="inline-math" data-tex="\alpha=0.05">\alpha=0.05</span> とします。境界 <span class="inline-math" data-tex="\mu=50">\mu=50</span> で標準正規分布に従う検定統計量を使います。</p>
@@ -320,6 +325,7 @@
 </section>
   <section id="test-choice">
     <h2>検定統計量を選ぶ</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/testing/#test-design">主要な検定法の導出</a>。</p>
     <p>10回投げて7回表なら、公平なコインとはいえないでしょうか。同じデータでも、対立仮説をどう置くか、確率を正確に足すか近似するかで計算が変わります。</p>
     <h3>単純仮説同士なら、どの観測を棄却域に入れる？</h3>
     <p>帰無仮説 <span class="inline-math" data-tex="H_0:p=0.5">H_0:p=0.5</span> と対立仮説 <span class="inline-math" data-tex="H_1:p=0.7">H_1:p=0.7</span> のように、両方が分布を一つに決めるとします。各仮説での尤度を <span class="inline-math" data-tex="L_0,L_1">L_0,L_1</span> とします。<strong>ネイマン・ピアソンの基本定理</strong>によれば、<span class="inline-math" data-tex="L_1/L_0">L_1/L_0</span> の大きい順に棄却し、必要なら境界で確率的に棄却して指定の有意水準を使い切る検定が、この対立仮説で最大の検出力を持ちます。</p>
@@ -376,6 +382,7 @@
 </section>
   <section id="nonparametric">
     <h2>順位と並べ替えで比べる</h2>
+    <p class="topic-keywords">基本の説明：<a href="../../grade-1/methods/#rank-tests">符号・順位の検定</a>。</p>
     <p>測定値を大小の順でしか比べられないとき、何を数えれば群の違いが分かるでしょうか。<strong>ノンパラメトリック法</strong>でも、どの観測を入れ替えてよいかという仮定は必要です。</p>
     <h3>独立な2群：ウィルコクソンの順位和検定</h3>
     <p>A群が <span class="inline-math" data-tex="2,3">2,3</span>、B群が <span class="inline-math" data-tex="6,9">6,9</span> とします。独立な観測が同じ連続分布から来たという帰無仮説の下で、全体を小さい順に並べて付けた順位は、どの2個がA群でも同様に確からしいはずです。</p>
