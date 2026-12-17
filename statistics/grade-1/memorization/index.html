@@ -131,6 +131,12 @@
 <section class="memo-block" id="testing-and-intervals">
   <h2>検定と信頼区間：差を標準誤差で割ってから考える</h2>
   <div class="memo-prompt"><strong>最初に書く：</strong> 統計量の形は「推定値 − 帰無の値」を標準誤差で割る。次に、帰無の下でどの分布か、片側か両側かを決める。</div>
+  <h3 id="type-errors-recall">第1種・第2種の過誤の覚え方</h3>
+  <p>帰無仮説 <span class="inline-math" data-tex="H_0">H_0</span> を「効果なし」とし、棄却を「陽性」と呼びます。迷ったら <strong>「第1種は、正しい帰無仮説を棄却」</strong> を先に思い出します。</p>
+  <ul>
+    <li><strong>第1種の過誤＝偽陽性。</strong> 実際には効果がないのに、棄却して「効果あり」と判定する。ない効果を見つけたつもりになる。</li>
+    <li><strong>第2種の過誤＝偽陰性。</strong> 実際には効果があるのに、棄却できずに見逃す。</li>
+  </ul>
   <ul>
     <li><strong>母標準偏差が既知：</strong> 独立な正規標本で <span class="inline-math" data-tex="Z=(\bar X-\mu_0)/(\sigma/\sqrt n)">Z=(\bar X-\mu_0)/(\sigma/\sqrt n)</span> は帰無 <span class="inline-math" data-tex="\mu=\mu_0">\mu=\mu_0</span> の下で標準正規分布。</li>
     <li><strong>母標準偏差が未知：</strong> 同じ正規標本で <span class="inline-math" data-tex="S">S</span> を不偏分散の平方根とすると、<span class="inline-math" data-tex="T=(\bar X-\mu_0)/(S/\sqrt n)">T=(\bar X-\mu_0)/(S/\sqrt n)</span> は帰無の下で自由度 <span class="inline-math" data-tex="n-1">n-1</span> の <span class="inline-math" data-tex="t">t</span> 分布（<span class="inline-math" data-tex="n\ge2">n\ge2</span>）。分母だけでなく、比較する分布も替わります。</li>
