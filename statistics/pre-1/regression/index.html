@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../../model-labs.css">
   <script defer src="../../model-labs.js"></script>
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body>
 <main class="course-frame">
@@ -149,6 +150,44 @@
       <p>正の側で傾きを0にすると <span class="inline-math" data-tex="u=z-\lambda">u=z-\lambda</span>。これが正なのは <span class="inline-math" data-tex="z&gt;\lambda">z&gt;\lambda</span> のときだけです。同様に負の側の解 <span class="inline-math" data-tex="u=z+\lambda">u=z+\lambda</span> は <span class="inline-math" data-tex="z&lt;-\lambda">z&lt;-\lambda</span> のときだけ。残る <span class="inline-math" data-tex="|z|\le\lambda">|z|\le\lambda</span> では0の直前の傾き <span class="inline-math" data-tex="-z-\lambda">-z-\lambda</span> が0以下、直後の傾き <span class="inline-math" data-tex="-z+\lambda">-z+\lambda</span> が0以上なので、折れ目の0が最小です。</p>
       <div class="equation" data-tex="u_{\rm LASSO}=\begin{cases}z-\lambda&amp;z&gt;\lambda,\\0&amp;|z|\le\lambda,\\z+\lambda&amp;z&lt;-\lambda.\end{cases}">u_{\rm LASSO}=\begin{cases}z-\lambda&amp;z&gt;\lambda,\\0&amp;|z|\le\lambda,\\z+\lambda&amp;z&lt;-\lambda.\end{cases}</div>
       <p><span class="inline-math" data-tex="z=0.6,\ \lambda=1">z=0.6,\ \lambda=1</span> ならリッジは <span class="inline-math" data-tex="0.6/2=0.3">0.6/2=0.3</span>、ラッソは0です。説明変数が複数で互いに直交しない場合、この1変数の式を各係数にそのまま使うことはできません。</p>
+<!-- textbook diagram: viz-penalty-regions -->
+<figure id="viz-penalty-regions" class="snapshot textbook-viz">
+<strong>同じ二乗誤差でも、制約の形で解の位置が変わる</strong>
+<svg role="img" aria-label="回帰係数平面で、制約のない目標は(3,1)。L1のひし形内で最も近いのは角(1.5,0)。L2の円内で最も近いのは約(1.423,0.474)。灰点線は同じ二乗誤差の一部。" viewBox="0 0 340 273" data-panel="viz-penalty-regions" focusable="false">
+<line x1="41" y1="193.4" x2="320" y2="193.4" class="tv-grid"/>
+<text x="34" y="197.4" text-anchor="end" class="tv-tick">−1</text>
+<line x1="41" y1="142.67" x2="320" y2="142.67" class="tv-grid"/>
+<text x="34" y="146.67" text-anchor="end" class="tv-tick">0</text>
+<line x1="41" y1="91.95" x2="320" y2="91.95" class="tv-grid"/>
+<text x="34" y="95.95" text-anchor="end" class="tv-tick">1</text>
+<line x1="41" y1="41.22" x2="320" y2="41.22" class="tv-grid"/>
+<text x="34" y="45.22" text-anchor="end" class="tv-tick">2</text>
+<line x1="76.51" y1="226.37" x2="76.51" y2="230.37" class="tv-axis"/>
+<text x="76.51" y="245.37" text-anchor="middle" class="tv-tick">−1</text>
+<line x1="127.24" y1="226.37" x2="127.24" y2="230.37" class="tv-axis"/>
+<text x="127.24" y="245.37" text-anchor="middle" class="tv-tick">0</text>
+<line x1="177.96" y1="226.37" x2="177.96" y2="230.37" class="tv-axis"/>
+<text x="177.96" y="245.37" text-anchor="middle" class="tv-tick">1</text>
+<line x1="228.69" y1="226.37" x2="228.69" y2="230.37" class="tv-axis"/>
+<text x="228.69" y="245.37" text-anchor="middle" class="tv-tick">2</text>
+<line x1="279.42" y1="226.37" x2="279.42" y2="230.37" class="tv-axis"/>
+<text x="279.42" y="245.37" text-anchor="middle" class="tv-tick">3</text>
+<path d="M41 26V226.3727H320" class="tv-axis" fill="none"/>
+<text x="320" y="263.37" text-anchor="end" class="tv-label">回帰係数 u₁</text>
+<text x="41" y="16" text-anchor="start" class="tv-label">回帰係数 u₂</text>
+<polygon points="127.24,66.58 203.33,142.67 127.24,218.76 51.15,142.67 127.24,66.58" class="tv-primary tv-highlight"/>
+<circle cx="127.24" cy="142.67" r="76.09" class="tv-secondary tv-line tv-alternate"/>
+<polyline points="225.67,26.97 221.7,30.48 217.95,34.22 214.45,38.2 211.2,42.38 208.22,46.76 205.53,51.32 203.12,56.04 201.02,60.9 199.22,65.89 197.74,70.98 196.59,76.14 195.76,81.38 195.26,86.65 195.1,91.95 195.26,97.24 195.76,102.51 196.59,107.75 197.74,112.92 199.22,118 201.02,122.99 203.12,127.85 205.53,132.57 208.22,137.13 211.2,141.51 214.45,145.69 217.95,149.67 221.7,153.41 225.67,156.92 229.85,160.16 234.24,163.14 238.8,165.84 243.52,168.24 248.38,170.35 253.36,172.14 258.45,173.62 263.62,174.77 268.85,175.6 274.12,176.1 279.42,176.27 284.71,176.1 289.99,175.6 295.22,174.77 300.39,173.62 305.48,172.14 310.46,170.35 315.32,168.24" class="tv-guide"/>
+<polyline points="212.75,29.34 208.95,33.65 205.43,38.19 202.2,42.94 199.28,47.89 196.67,53.01 194.39,58.28 192.44,63.69 190.84,69.2 189.59,74.81 188.69,80.48 188.15,86.2 187.97,91.95 188.15,97.69 188.69,103.41 189.59,109.08 190.84,114.69 192.44,120.21 194.39,125.61 196.67,130.88 199.28,136 202.2,140.95 205.43,145.7 208.95,150.24 212.75,154.55 216.82,158.61 221.13,162.41 225.67,165.93 230.42,169.16 235.36,172.08 240.48,174.69 245.75,176.97 251.16,178.92 256.68,180.52 262.28,181.78 267.96,182.67 273.68,183.21 279.42,183.4 285.16,183.21 290.88,182.67 296.55,181.78 302.16,180.52 307.68,178.92 313.08,176.97 318.36,174.69" class="tv-guide"/>
+<circle cx="279.42" cy="91.95" r="5" class="tv-alert tv-dot" data-solution="unconstrained" data-u1="3" data-u2="1"/>
+<circle cx="203.33" cy="142.67" r="5" class="tv-primary tv-dot" data-solution="lasso" data-u1="1.5" data-u2="0"/>
+<circle cx="199.42" cy="118.61" r="5" class="tv-secondary tv-open" data-solution="ridge" data-u1="1.423025" data-u2="0.474342"/>
+<text x="309.85" y="78" text-anchor="end" class="tv-label">制約なし (3, 1)</text>
+<text x="216.33" y="160.67" text-anchor="start" class="tv-label">L₁：角に当たる</text>
+<text x="211.79" y="106.83" text-anchor="start" class="tv-label">L₂：円に当たる</text>
+</svg>
+<figcaption><p>直交した二つの説明変数の例で、最小化する二乗誤差の母数に依存する部分を <span class="inline-math" data-tex="(u_1-3)^2+(u_2-1)^2">(u_1-3)^2+(u_2-1)^2</span> とします。制約がなければ中心 <span class="inline-math" data-tex="(3,1)">(3,1)</span>。灰色の点線はこの中心からの距離が等しい線です。</p><p>許す係数を <span class="inline-math" data-tex="|u_1|+|u_2|\le1.5">|u_1|+|u_2|\le1.5</span> にすると、ひし形で中心に一番近いのは角 <span class="inline-math" data-tex="(1.5,0)">(1.5,0)</span>。もう一方の制約 <span class="inline-math" data-tex="u_1^2+u_2^2\le1.5^2">u_1^2+u_2^2\le1.5^2</span> では円になり、中心への方向に半径1.5進んだ <span class="inline-math" data-tex="(1.5/\sqrt{3^2+1^2})(3,1)\simeq(1.423,0.474)">(1.5/\sqrt{3^2+1^2})(3,1)\simeq(1.423,0.474)</span> です。</p><p>角があると、そこに当たったとき係数がちょうど0になります。L₁が必ず係数を0にするわけではなく、二乗誤差の中心と制約の強さによっては辺に当たります。</p></figcaption>
+</figure>
     </details>
   <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
@@ -157,7 +196,7 @@
         <track kind="captions" src="media/linear.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/linear.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>温度の高い日は圧力も高いと、温度だけの散布図では二つを分けられません。重回帰で温度の係数を読むときは、圧力を同じにしたまま、温度を一度変えます。</li><li>係数を三つから四つに増やすと、残差平方和は二十八から二十七に下がります。でも、残った自由度で割ると逆に大きくなります。決定係数だけでなく、調整済み決定係数も見ます。</li><li>観測値が十と十四で、十四の分散が四倍なら、十四には四分の一の重みを付けます。十と、十四の四分の一を足し、重みの合計の一点二五で割ると、十点八になります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>温度と圧力は一緒に上がりやすい。温度だけの関係をどう読む？</li><li>温度の高い日は圧力も高いと、温度だけの散布図では二つを分けられません。重回帰で温度の係数を読むときは、圧力を同じにしたまま、温度を一度変えます。</li><li>圧力を同じ値にしたまま温度を一度上げるという比較に直すと、温度の係数を読むことができます。ただし変数を足せば予測が必ずよくなるわけではありません。</li><li>説明変数を追加すると同じデータのRSSは増えませんが、残差自由度は減ります。</li><li>係数を三つから四つに増やすと、残差平方和は二十八から二十七に下がります。でも、残った自由度で割ると逆に大きくなります。決定係数だけでなく、調整済み決定係数も見ます。</li><li>元の決定係数は少し上がりました。でも自由度七が六に減り、残差の一自由度あたりの大きさは四から四点五に増えています。</li><li>観測値が十と十四で、十四の分散が四倍なら、十四には四分の一の重みを付けます。十と、十四の四分の一を足し、重みの合計の一点二五で割ると、十点八になります。</li><li>十四の測定の分散が四倍なら、同じ一票ではなく、逆分散の四分の一の重みにします。モデルを評価することと、観測の重みを選ぶことを分けます。</li></ol></details>
     </details>
 </section>
   <section id="diagnostics">
@@ -238,7 +277,7 @@
         <track kind="captions" src="media/diagnostics.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/diagnostics.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>残差は、点と回帰直線の縦の差です。てこ比は横方向の位置で決まり、その観測値を一だけ上げたとき、自分の位置での予測がどれだけ動くかを表します。</li><li>残差が二、てこ比が二分の一なら、その点を抜いた予測との差は四です。元の残差を、一からてこ比を引いた残りで割ります。一点の影響が大きいほど、引いたときの違いも大きくなります。</li><li>クックの距離は、一点を抜いたときに予測値全体がどれだけ動くかを測ります。同じ残差二でも、この例ではてこ比が二分の一の点のほうが大きくなります。値が大きいからといって、すぐに除くわけではありません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ残差2の2点。どちらを外すと予測が大きく動く？</li><li>残差は、点と回帰直線の縦の差です。てこ比は横方向の位置で決まり、その観測値を一だけ上げたとき、自分の位置での予測がどれだけ動くかを表します。</li><li>説明変数の端にある点は、自分の観測値が一増えたとき、自分の位置の予測が大きく動きやすい。その割合がてこ比です。</li><li>てこ比は説明変数の位置で決まり、応答が外れているという意味ではありません。</li><li>残差が二、てこ比が二分の一なら、その点を抜いた予測との差は四です。元の残差を、一からてこ比を引いた残りで割ります。一点の影響が大きいほど、引いたときの違いも大きくなります。</li><li>含めたときの残差が同じ二でも、てこ比が大きいほど、その点を外した予測からは離れています。</li><li>クックの距離は、一点を抜いたときに予測値全体がどれだけ動くかを測ります。同じ残差二でも、この例ではてこ比が二分の一の点のほうが大きくなります。値が大きいからといって、すぐに除くわけではありません。</li><li>共通の分母のもとで、てこ比半分の点のほうが影響度が大きい。値だけで排除せず、測定の事情とモデルを確認します。</li></ol></details>
     </details>
 </section>
   <section id="glm">
@@ -252,6 +291,53 @@
     <p>不良なら <span class="inline-math" data-tex="Y=1">Y=1</span>、良品なら0とするベルヌーイ分布では、条件付き平均は不良確率 <span class="inline-math" data-tex="q">q</span> です。<strong>ロジスティック回帰モデル</strong>は不良と良品の確率の比、すなわちオッズの自然対数を直線で表します。</p>
     <div class="equation" data-tex="\begin{aligned}\log\frac{q}{1-q}&amp;=\eta,\\\frac{q}{1-q}&amp;=e^\eta,\\q&amp;=e^\eta(1-q),\\q(1+e^\eta)&amp;=e^\eta,\\q&amp;=\frac{e^\eta}{1+e^\eta}.\end{aligned}">\begin{aligned}\log\frac{q}{1-q}&amp;=\eta,\\\frac{q}{1-q}&amp;=e^\eta,\\q&amp;=e^\eta(1-q),\\q(1+e^\eta)&amp;=e^\eta,\\q&amp;=\frac{e^\eta}{1+e^\eta}.\end{aligned}</div>
     <p>例えば説明変数を一つだけ1増やし、その係数が <span class="inline-math" data-tex="\log 3">\log 3</span> なら、<span class="inline-math" data-tex="\eta">\eta</span> は <span class="inline-math" data-tex="\log 3">\log 3</span> 増えます。新しいオッズは <span class="inline-math" data-tex="e^{\eta+\log 3}=3e^\eta">e^{\eta+\log 3}=3e^\eta</span> で、ちょうど3倍です。出発点が <span class="inline-math" data-tex="q=1/2">q=1/2</span> なら、オッズは1から3になり、確率は <span class="inline-math" data-tex="3/(1+3)=0.75">3/(1+3)=0.75</span> です。</p>
+<!-- textbook diagram: viz-logit-equal-shifts -->
+<figure id="viz-logit-equal-shifts" class="snapshot textbook-viz">
+<strong>同じオッズ倍率でも、確率の増え方は出発点で違う</strong>
+<svg role="img" aria-label="横軸は線形予測子、縦軸は不良確率。等しい横方向の変化log3を2回示す。Aは確率0.10から0.25へ、Bは0.50から0.75へ。Aの確率差0.15、Bの差0.25。" viewBox="0 0 340 226" data-panel="viz-logit-equal-shifts" focusable="false">
+<line x1="42" y1="179" x2="317" y2="179" class="tv-grid"/>
+<text x="35" y="183" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="141.25" x2="317" y2="141.25" class="tv-grid"/>
+<text x="35" y="145.25" text-anchor="end" class="tv-tick">0.25</text>
+<line x1="42" y1="103.5" x2="317" y2="103.5" class="tv-grid"/>
+<text x="35" y="107.5" text-anchor="end" class="tv-tick">0.50</text>
+<line x1="42" y1="65.75" x2="317" y2="65.75" class="tv-grid"/>
+<text x="35" y="69.75" text-anchor="end" class="tv-tick">0.75</text>
+<line x1="42" y1="28" x2="317" y2="28" class="tv-grid"/>
+<text x="35" y="32" text-anchor="end" class="tv-tick">1</text>
+<line x1="91.11" y1="179" x2="91.11" y2="183" class="tv-axis"/>
+<text x="91.11" y="198" text-anchor="middle" class="tv-tick">−2</text>
+<line x1="140.21" y1="179" x2="140.21" y2="183" class="tv-axis"/>
+<text x="140.21" y="198" text-anchor="middle" class="tv-tick">−1</text>
+<line x1="189.32" y1="179" x2="189.32" y2="183" class="tv-axis"/>
+<text x="189.32" y="198" text-anchor="middle" class="tv-tick">0</text>
+<line x1="238.43" y1="179" x2="238.43" y2="183" class="tv-axis"/>
+<text x="238.43" y="198" text-anchor="middle" class="tv-tick">1</text>
+<line x1="287.54" y1="179" x2="287.54" y2="183" class="tv-axis"/>
+<text x="287.54" y="198" text-anchor="middle" class="tv-tick">2</text>
+<path d="M42 28V179H317" class="tv-axis" fill="none"/>
+<text x="317" y="216" text-anchor="end" class="tv-label">線形予測子 η（対数オッズ）</text>
+<text x="42" y="18" text-anchor="start" class="tv-label">不良確率 q</text>
+<polyline points="42,171.84 44.75,171.45 47.5,171.03 50.25,170.6 53,170.15 55.75,169.67 58.5,169.17 61.25,168.64 64,168.08 66.75,167.5 69.5,166.89 72.25,166.26 75,165.59 77.75,164.89 80.5,164.15 83.25,163.39 86,162.58 88.75,161.75 91.5,160.87 94.25,159.96 97,159.01 99.75,158.02 102.5,156.99 105.25,155.91 108,154.79 110.75,153.63 113.5,152.43 116.25,151.18 119,149.89 121.75,148.55 124.5,147.17 127.25,145.74 130,144.26 132.75,142.74 135.5,141.18 138.25,139.57 141,137.91 143.75,136.22 146.5,134.48 149.25,132.7 152,130.88 154.75,129.03 157.5,127.14 160.25,125.22 163,123.26 165.75,121.28 168.5,119.27 171.25,117.24 174,115.18 176.75,113.11 179.5,111.02 182.25,108.93 185,106.82 187.75,104.71 190.5,102.59 193.25,100.48 196,98.37 198.75,96.27 201.5,94.19 204.25,92.11 207,90.05 209.75,88.02 212.5,86.01 215.25,84.02 218,82.06 220.75,80.13 223.5,78.24 226.25,76.38 229,74.56 231.75,72.77 234.5,71.03 237.25,69.33 240,67.67 242.75,66.05 245.5,64.48 248.25,62.95 251,61.47 253.75,60.04 256.5,58.64 259.25,57.3 262,56 264.75,54.74 267.5,53.53 270.25,52.37 273,51.25 275.75,50.17 278.5,49.13 281.25,48.13 284,47.17 286.75,46.25 289.5,45.38 292.25,44.53 295,43.73 297.75,42.95 300.5,42.22 303.25,41.51 306,40.84 308.75,40.2 311.5,39.58 314.25,39 317,38.44" class="tv-line"/>
+<line x1="81.42" y1="169.94" x2="135.37" y2="169.94" class="tv-primary tv-line" data-case="A" data-shift="1.098612"/>
+<line x1="81.42" y1="169.94" x2="81.42" y2="163.9" class="tv-guide"/>
+<line x1="135.37" y1="169.94" x2="135.37" y2="141.25" class="tv-guide"/>
+<circle cx="81.42" cy="163.9" r="4.8" class="tv-primary tv-open" data-case="A" data-prob="0.1"/>
+<circle cx="135.37" cy="141.25" r="4.8" class="tv-primary tv-dot" data-case="A" data-prob="0.25"/>
+<polyline points="130.37,165.94 135.37,169.94 130.37,173.94" class="tv-primary tv-line"/>
+<text x="108.4" y="151.94" text-anchor="middle" class="tv-number">＋log 3</text>
+<text x="142.37" y="133.25" text-anchor="start" class="tv-number">A：0.10→0.25</text>
+<line x1="189.32" y1="114.07" x2="243.27" y2="114.07" class="tv-secondary tv-line tv-alternate" data-case="B" data-shift="1.098612"/>
+<line x1="189.32" y1="114.07" x2="189.32" y2="103.5" class="tv-guide"/>
+<line x1="243.27" y1="114.07" x2="243.27" y2="65.75" class="tv-guide"/>
+<circle cx="189.32" cy="103.5" r="4.8" class="tv-secondary tv-open" data-case="B" data-prob="0.5"/>
+<circle cx="243.27" cy="65.75" r="4.8" class="tv-secondary tv-dot" data-case="B" data-prob="0.75"/>
+<polyline points="238.27,110.07 243.27,114.07 238.27,118.07" class="tv-secondary tv-line"/>
+<text x="216.3" y="106.07" text-anchor="middle" class="tv-number">＋log 3</text>
+<text x="250.27" y="57.75" text-anchor="start" class="tv-number">B：0.50→0.75</text>
+</svg>
+<figcaption><p>横の矢印はどちらも同じ長さ <span class="inline-math" data-tex="\log 3">\log 3</span>。オッズと確率の関係は、オッズ <span class="inline-math" data-tex="o=e^\eta">o=e^\eta</span> に対し <span class="inline-math" data-tex="q=o/(1+o)">q=o/(1+o)</span> です。横に <span class="inline-math" data-tex="\log 3">\log 3</span> 進むとオッズは3倍ですが、S字曲線を通るので確率の差は出発点で変わります。</p><p>Aは <span class="inline-math" data-tex="q=0.10">q=0.10</span> なので初めのオッズは <span class="inline-math" data-tex="0.10/0.90=1/9">0.10/0.90=1/9</span>。3倍後は <span class="inline-math" data-tex="o=1/3">o=1/3</span>、<span class="inline-math" data-tex="q=(1/3)/(1+1/3)=0.25">q=(1/3)/(1+1/3)=0.25</span> で15ポイント増。Bは <span class="inline-math" data-tex="q=0.50">q=0.50</span> からオッズ <span class="inline-math" data-tex="1">1</span> を3倍して <span class="inline-math" data-tex="q=3/(1+3)=0.75">q=3/(1+3)=0.75</span>、25ポイント増です。</p></figcaption>
+</figure>
     <p><strong>プロビットモデル</strong>では、標準正規変数 <span class="inline-math" data-tex="Z">Z</span> が境界 <span class="inline-math" data-tex="\eta">\eta</span> 以下なら不良と考えます。標準正規分布の累積分布関数を <span class="inline-math" data-tex="\Phi">\Phi</span> とすると <span class="inline-math" data-tex="q=P(Z\le\eta)=\Phi(\eta)">q=P(Z\le\eta)=\Phi(\eta)</span>、リンクは <span class="inline-math" data-tex="g(q)=\Phi^{-1}(q)">g(q)=\Phi^{-1}(q)</span>。対称性から <span class="inline-math" data-tex="\eta=0">\eta=0</span> で確率は1/2ですが、<span class="inline-math" data-tex="\eta=1">\eta=1</span> では約0.841。ロジスティック回帰の <span class="inline-math" data-tex="e/(1+e)\simeq0.731">e/(1+e)\simeq0.731</span> とは異なります。</p>
     <details id="logistic-score-from-one-observation"><summary>導出：ロジスティック回帰の尤度を係数で微分する</summary>
       <p>観測 <span class="inline-math" data-tex="i">i</span> の結果を <span class="inline-math" data-tex="y_i=0,1">y_i=0,1</span>、予測の不良確率を <span class="inline-math" data-tex="q_i=e^{\eta_i}/(1+e^{\eta_i})">q_i=e^{\eta_i}/(1+e^{\eta_i})</span>、<span class="inline-math" data-tex="\eta_i=x_i^\top\beta">\eta_i=x_i^\top\beta</span> とします。観測を固定し、係数 <span class="inline-math" data-tex="\beta_j">\beta_j</span> を動かします。1個の対数尤度は <span class="inline-math" data-tex="\ell_i=y_i\log q_i+(1-y_i)\log(1-q_i)">\ell_i=y_i\log q_i+(1-y_i)\log(1-q_i)</span> です。</p>
@@ -286,7 +372,7 @@
         <track kind="captions" src="media/glm.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/glm.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>不良の確率をそのまま直線で予測すると、ゼロから一の範囲を外れることがあります。ロジスティック回帰ではオッズの対数を直線で表し、最後に確率へ戻します。</li><li>不良確率がゼロ点二なら、オッズは四分の一です。オッズを三倍すると四分の三。起きる側と起きない側の重みを合わせた、一と四分の三の和で割れば、確率は七分の三です。</li><li>十時間に平均二件と、二十時間に平均四件は、件数は違いますが、一時間当たりの率は同じです。ポアソン回帰では、観測時間の対数を入れ、時間が長いだけの違いを率に混ぜないようにします。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>不良のオッズが3倍。元の確率0.2は、いくつに変わる？</li><li>不良の確率をそのまま直線で予測すると、ゼロから一の範囲を外れることがあります。ロジスティック回帰ではオッズの対数を直線で表し、最後に確率へ戻します。</li><li>不良確率が二割なら、不良対そうでない側は二対八、つまり一対四です。その比を三倍しても、確率をそのまま三倍してはいません。</li><li>成功確率と観測期間あたりの発生率は、同じ数字に見えても分母が違います。</li><li>不良確率がゼロ点二なら、オッズは四分の一です。オッズを三倍すると四分の三。起きる側と起きない側の重みを合わせた、一と四分の三の和で割れば、確率は七分の三です。</li><li>起きる割合と起きない割合の比を合わせると、三対四で全部は七。だから正しい確率は七分の三です。</li><li>十時間に平均二件と、二十時間に平均四件は、件数は違いますが、一時間当たりの率は同じです。ポアソン回帰では、観測時間の対数を入れ、時間が長いだけの違いを率に混ぜないようにします。</li><li>十時間で二件と二十時間で四件は、どちらも毎時零点二件です。観測時間が長いことと発生しやすさは分けます。</li></ol></details>
     </details>
 </section>
   <section id="survival">
@@ -344,7 +430,7 @@
         <track kind="captions" src="media/survival.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/survival.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一時間の直前には、五個を追跡しています。一個が故障したので、残る割合は五分の四です。二時間で観測を終えた一個は、そこで故障したとは数えません。</li><li>三時間の直前に追跡している三個のうち、二個が故障せずに残ります。次の四時間では、二個のうち一個が残ります。この割合を順に掛けるので、生存率は十五分の四です。</li><li>ハザードは、その時点まで動いている部品に絞った故障の速さです。いつでもその速さが二倍なら、累積ハザードも二倍で、生存率は二乗になります。元がゼロ点八なら、ゼロ点六四です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>5個を観察。途中で観測終了1個。4時間後の生存はどこまで下がる？</li><li>一時間の直前には、五個を追跡しています。一個が故障したので、残る割合は五分の四です。二時間で観測を終えた一個は、そこで故障したとは数えません。</li><li>一時間では五個のうち故障一個なので、曲線は五分の四です。二時間で観測が終わった一個は故障したとは扱いません。</li><li>観察終了は故障とせず、次の分母からのみ取り除きます。</li><li>三時間の直前に追跡している三個のうち、二個が故障せずに残ります。次の四時間では、二個のうち一個が残ります。この割合を順に掛けるので、生存率は十五分の四です。</li><li>三時間には三個から一個が故障し、二個が残ります。四時間では二個から一個が故障。条件付きの残る割合を順に掛けます。</li><li>ハザードは、その時点まで動いている部品に絞った故障の速さです。いつでもその速さが二倍なら、累積ハザードも二倍で、生存率は二乗になります。元がゼロ点八なら、ゼロ点六四です。</li><li>ハザードが時間を通じて二倍なら、累積ハザードも二倍。生存率は指数を通るので二乗となり、零点八から零点六四です。</li></ol></details>
     </details>
 </section>
   <section id="neural">
@@ -417,7 +503,7 @@
         <track kind="captions" src="media/neural.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/neural.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つのセンサーのうち、片方だけが一なら警報です。警報の二点の中点も、正常の二点の中点も、同じ位置にあります。そのため、一本の直線では二つの組を分けられません。</li><li>中間層では、一つ目から二つ目を引いた値と、逆の順で引いた値を作ります。マイナスはゼロにします。片方だけが一なら、一つの差が残って和は一。両方が同じなら和はゼロです。</li><li>この和を四倍して二を引くと、得点は二かマイナス二です。確率に直すと、片方だけが一なら約八十八パーセント、同じなら約十二パーセント。二分の一を境に分けられます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つのセンサーの片方だけが1なら警報。境界を一本で引ける？</li><li>二つのセンサーのうち、片方だけが一なら警報です。警報の二点の中点も、正常の二点の中点も、同じ位置にあります。そのため、一本の直線では二つの組を分けられません。</li><li>片方だけが一の二点と、両方が等しい二点は、どちらの組も中点が同じです。直線の片側に同じラベルをまとめることはできません。</li><li>隠れ層のReLUで、負の差を0にしてから二方向の差を足します。</li><li>中間層では、一つ目から二つ目を引いた値と、逆の順で引いた値を作ります。マイナスはゼロにします。片方だけが一なら、一つの差が残って和は一。両方が同じなら和はゼロです。</li><li>どちらが一かに関係なく、正の差が片方に一つだけ残ります。センサーが同じなら両方の差は零です。</li><li>この和を四倍して二を引くと、得点は二かマイナス二です。確率に直すと、片方だけが一なら約八十八パーセント、同じなら約十二パーセント。二分の一を境に分けられます。</li><li>スコアの正負を、シグモイドで零から一に直します。警報を出したい組だけが零点五より上になります。</li></ol></details>
     </details>
 </section>
   <section id="design">
@@ -553,7 +639,7 @@
         <track kind="captions" src="media/design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>反復、無作為化、局所管理が、フィッシャーの三原則です。この例では、条件の間の平方和と、同じ条件の中の平方和を、それぞれの自由度で割ります。その比の十三点五が、エフ統計量です。</li><li>圧力を上げると、低温では強度が二、高温では六だけ変わります。温度によって圧力の効果が四メガパスカル違います。この差の差が、交互作用を見る手がかりです。</li><li>八条件のうち四条件に絞ると、実験は少なく済みます。一方、この設計ではシーと、エーとビーの交互作用が同じ列になります。同じ四条件を繰り返しても、二つの効果は分かれません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>圧力を上げたときの変化が、低温で2、高温で6。差の差は？</li><li>反復、無作為化、局所管理が、フィッシャーの三原則です。この例では、条件の間の平方和と、同じ条件の中の平方和を、それぞれの自由度で割ります。その比の十三点五が、エフ統計量です。</li><li>一要因だけの例では二水準、各三個です。水準間の平方和十三点五を一で割り、誤差の四を自由度四で割ると、エフは十三点五になります。</li><li>交互作用は片方の条件を変えると、もう片方の効果が変わること。</li><li>圧力を上げると、低温では強度が二、高温では六だけ変わります。温度によって圧力の効果が四メガパスカル違います。この差の差が、交互作用を見る手がかりです。</li><li>圧力の効果がいつでも同じと決めてしまうと、この四の違いを見落とします。低温と高温それぞれの差を先に作ります。</li><li>八条件のうち四条件に絞ると、実験は少なく済みます。一方、この設計ではシーと、エーとビーの交互作用が同じ列になります。同じ四条件を繰り返しても、二つの効果は分かれません。</li><li>同じ列を繰り返し観測しても、識別できるのは係数の和だけです。分けたければ、列に違いが見える条件を新しく実施します。</li></ol></details>
     </details>
 </section>
   <footer>

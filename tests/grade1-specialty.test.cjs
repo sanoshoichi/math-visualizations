@@ -90,7 +90,7 @@ test('medical: censoring reduces the next risk set but does not create a KM step
 }));
 
 test('medical: ROC coordinates use the same true-status denominator at both thresholds', () => lesson('medical', doc => {
-  const figure = doc.querySelector('#diagnostics figure');
+  const figure = doc.querySelector('#diagnostics #medical-roc-title').closest('figure');
   const points = [...figure.querySelectorAll('circle')];
   const thresholds = [{falsePositive:10,truePositive:40},{falsePositive:20,truePositive:45}];
   assert.equal(points.length,thresholds.length);

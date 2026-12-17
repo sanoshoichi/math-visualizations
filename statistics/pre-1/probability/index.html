@@ -26,6 +26,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body>
 <main class="course-frame">
@@ -54,28 +55,17 @@
   </figure>
   <details id="video-text">
     <summary>動画の内容と途中計算を読む</summary>
-    <p>コインを独立に <var>n</var> 回投げ、毎回同じ確率 <var>p</var> で表が出るとします。表の回数 <var>X</var> は二項分布に従います。横軸は表の回数 <var>k</var>、棒の高さは表がちょうど <var>k</var> 回出る確率です。</p>
-    <p><strong>二項分布の確率関数と累積分布関数</strong></p>
-    <p>元の式では <span class="inline-math" data-tex="k">k</span> が「ちょうど」の回数、<span class="inline-math" data-tex="j">j</span> が「以下」を求めるときに合計する回数です。二項係数は表になる位置を選ぶ数です。</p>
-    <div class="equation" data-tex="\begin{aligned}P(X=k)&amp;=\binom nk p^k(1-p)^{n-k},\\ \binom nk&amp;=\frac{n!}{k!(n-k)!},\\ P(X\le k)&amp;=\sum_{j=0}^kP(X=j).\end{aligned}">\begin{aligned}P(X=k)&amp;=\binom nk p^k(1-p)^{n-k},\\ \binom nk&amp;=\frac{n!}{k!(n-k)!},\\ P(X\le k)&amp;=\sum_{j=0}^kP(X=j).\end{aligned}</div>
-    <p>以下では <span class="inline-math" data-tex="n=8,p=1/2,k=3">n=8,p=1/2,k=3</span> を入れます。</p>
-    <p><var>p</var> = 1/2 なら表裏の並びは 2<sup>8</sup> = 256 通りで、どれも同じ確率です。表の位置を3つ選ぶには、順に 8 × 7 × 6 通り。同じ3か所を選ぶ順序が 3 × 2 × 1 通りあるので、割ると 336 ÷ 6 = 56 通りです。</p>
-    <ul>
-      <li>ちょうど3回なら棒は1本。P(X = 3) = 56/256 ≈ 0.219。</li>
-      <li>3回以下なら0回から3回までの4本。0回は1通り、1回は8通り、2回は 8 × 7 ÷ 2 = 28 通りなので、P(X ≤ 3) = (1 + 8 + 28 + 56)/256 = 93/256 ≈ 0.363。</li>
-    </ul>
-    <p><strong>正規近似：表が出る確率を固定する</strong></p>
-    <p><var>p</var> = 1/2 のまま20回から80回に増やすと、平均 <var>np</var> は10から40へ、分散 <var>np</var>(1 − <var>p</var>) は5から20へ増えます。例えば80回なら、平均は 80 × 1/2 = 40、分散は 40 × 1/2 = 20、標準偏差は σ = √20 ≈ 4.47 です。</p>
-    <p>平均が動くので、棒の中心も動きます。回数から平均を引いて中心を0にそろえ、標準偏差で割って広がりをそろえると、その分布が標準正規分布に近づきます。</p>
-    <p>金色の丸は、二項分布と同じ平均・分散を持つ正規分布で、<var>k</var> − 0.5 から <var>k</var> + 0.5 までの面積を表します。例えば80回中ちょうど40回なら、39.5から40.5まで。整数1つに幅1の区間を対応させるのが連続修正です。</p>
-    <p>正規近似の元の式を使うと、区間の右端までの累積確率から、左端までの累積確率を引きます。<span class="inline-math" data-tex="\Phi">\Phi</span> は標準正規分布の累積分布関数で、<span class="inline-math" data-tex="\mu=np">\mu=np</span>、<span class="inline-math" data-tex="\sigma=\sqrt{np(1-p)}">\sigma=\sqrt{np(1-p)}</span> です。</p>
-    <div class="equation" data-tex="\begin{aligned}&amp;P(X=k)\\ &amp;\approx \Phi\left(\frac{k+0.5-\mu}{\sigma}\right)\\ &amp;\quad-\Phi\left(\frac{k-0.5-\mu}{\sigma}\right),\\ &amp;P(X=40)\\ &amp;\approx\Phi(0.5/\sqrt{20})\\ &amp;\quad-\Phi(-0.5/\sqrt{20})\approx0.0890.\end{aligned}">\begin{aligned}&amp;P(X=k)\\ &amp;\approx \Phi\left(\frac{k+0.5-\mu}{\sigma}\right)\\ &amp;\quad-\Phi\left(\frac{k-0.5-\mu}{\sigma}\right),\\ &amp;P(X=40)\\ &amp;\approx\Phi(0.5/\sqrt{20})\\ &amp;\quad-\Phi(-0.5/\sqrt{20})\approx0.0890.\end{aligned}</div>
-    <p><strong>ポアソン近似：表の平均回数を固定する</strong></p>
-    <p>平均を <var>np</var> = 3 に保つには、<var>p</var> = 3/<var>n</var> とします。6回なら 3/6 = 0.5、60回なら 3/60 = 0.05。棒が近づく先の丸は、平均3のポアソン分布での確率です。</p>
-    <p>表が0回とは、すべて裏が出ることです。裏の確率を <var>n</var> 回掛けると P(X = 0) = (1 − 3/<var>n</var>)<sup>n</sup>。60回なら 0.95<sup>60</sup> ≈ 0.0461、さらに回数を増やすと、(1 + <var>a</var>/<var>n</var>)<sup>n</sup> → <var>e</var><sup>a</sup> に <var>a</var> = −3 を入れた <var>e</var><sup>−3</sup> ≈ 0.0498 に近づきます。</p>
-    <p>近づく先も確率関数で確認します。平均 <span class="inline-math" data-tex="m&gt;0">m&gt;0</span> のポアソン件数 <span class="inline-math" data-tex="Y">Y</span> では、<span class="inline-math" data-tex="P(Y=k)=e^{-m}m^k/k!">P(Y=k)=e^{-m}m^k/k!</span>（<span class="inline-math" data-tex="k=0,1,\ldots">k=0,1,\ldots</span>）。<span class="inline-math" data-tex="m=3,k=0">m=3,k=0</span> なら <span class="inline-math" data-tex="P(Y=0)=e^{-3}3^0/0!=e^{-3}">P(Y=0)=e^{-3}3^0/0!=e^{-3}</span> で、上の極限と一致します。</p>
-    <p>一方、表の確率を 1/2 に固定した場合、表が0回の確率は (1/2)<sup>n</sup> なので0に近づきます。同じ100回でも、<var>p</var> = 0.5 なら正規近似、<var>p</var> = 0.03 で平均3回ならポアソン近似が目安です。</p>
-    <p>本文の<a href="#extreme">長く待つ人数の例</a>では、動画の表の回数 <var>X</var> に当たるのが、待ち時間が3分を超えた人数 <var>K</var> です。</p>
+    <p class="film-chapters"><a href="media/binomial-two-limits.mp4#t=0.000">どちらを近似する？ (0:00)</a> ／ <a href="media/binomial-two-limits.mp4#t=38.917">正規近似と連続修正 (0:38)</a> ／ <a href="media/binomial-two-limits.mp4#t=83.667">ポアソン近似 (1:23)</a></p>
+    <p>独立な試行を <var>n</var> 回行い、各回の成功確率は同じ <var>p</var> とします。成功回数 <var>X</var> は二項分布。横軸は成功回数、棒の高さはちょうどその回数になる確率です。次の2例では、試行を増やすときに何を固定するかが違います。</p>
+    <div class="equation" data-tex="P(X=k)=\binom nk p^k(1-p)^{n-k}">P(X=k)=\binom nk p^k(1-p)^{n-k}</div>
+    <p><strong>正規近似：</strong> 公平なコインを独立に40回投げます。平均は40×(1/2)=20、分散は40×(1/2)×(1/2)=10。成功も失敗も平均20回です。整数の棒1本を、連続修正で幅1の区間に対応させます。</p>
+    <div class="equation" data-tex="\begin{aligned}Y&amp;\sim N(20,10),\\P(X=20)&amp;\approx P(19.5\le Y\le 20.5)\\&amp;=\Phi(0.5/\sqrt{10})-\Phi(-0.5/\sqrt{10})\\&amp;\approx0.125633.\end{aligned}">\begin{aligned}Y&amp;\sim N(20,10),\\P(X=20)&amp;\approx P(19.5\le Y\le 20.5)\\&amp;=\Phi(0.5/\sqrt{10})-\Phi(-0.5/\sqrt{10})\\&amp;\approx0.125633.\end{aligned}</div>
+    <p>上の元の二項分布の式に、<var>n</var>=40、<var>p</var>=1/2、<var>k</var>=20を代入した正確な値は、<span class="inline-math" data-tex="\binom{40}{20}/2^{40}\approx0.125371">組合せ(40,20)÷2⁴⁰ ≈ 0.125371</span>。正規分布で20ちょうどを数えると確率0なので、19.5から20.5までの面積を使います。</p>
+    <p><strong>ポアソン近似：</strong> 100回の独立な試行で発生確率は毎回0.02。平均件数は <var>m</var>=100×0.02=2。二項分布の0件（すべて発生しない）の確率は <span class="inline-math" data-tex="(1-0.02)^{100}=0.98^{100}\approx0.1326">0.98¹⁰⁰ ≈ 0.1326</span> です。</p>
+    <div class="equation" data-tex="\begin{aligned}P(Y=k)&amp;=e^{-m}\frac{m^k}{k!},\\m=2,\ k=0:\quad P(Y=0)&amp;=e^{-2}\frac{2^0}{0!}=e^{-2}\approx0.1353.\end{aligned}">\begin{aligned}P(Y=k)&amp;=e^{-m}\frac{m^k}{k!},\\m=2,\ k=0:\quad P(Y=0)&amp;=e^{-2}\frac{2^0}{0!}=e^{-2}\approx0.1353.\end{aligned}</div>
+    <p>正規近似では成功と失敗がともに十分起こること、ポアソン近似では1回ごとの発生がまれで平均件数を保つことを確かめます。重要な小さい確率は近似値だけでなく、元の二項分布の正確値とも比べます。本文では <a href="#extreme">長く待つ人数の例</a> につながります。</p>
+    <p><strong>音声の文字版</strong></p>
+    <ol class="film-spoken-lines"><li>二項分布を近似するとき、正規分布とポアソン分布のどちらを選ぶのでしょう。試行が多い、だけでは決まりません。</li><li>公平なコインを四十回投げる例と、百回のうち一回ごとの確率が二パーセントの例を比べます。両方とも二項分布ですが、残る形は違います。</li><li>はじめの一回ずつは、どちらも成否二択です。違うのは、試行を増やすとき、何を一緒に変えるか。</li><li>コインの公平さはずっと二分の一。まれな側のモデルでは、同じ平均を保つため、試行が増えるほど一回あたりを小さくします。</li><li>公平で四十回なら、成功も失敗も平均二十回。中心付近はなめらかな山になります。二十回の棒を、幅一の帯と読み替えます。</li><li>平均は二十、分散は十。両端の平均との差を標準偏差ルート十で割り、その二つの間の面積を求めます。約零点一二六です。</li><li>二項の元の式から直接計算すれば、およそ零点一二五四。帯の面積は零点一二五六で、この設定では近い値です。</li><li>正規分布では、一点だけの確率は零です。整数の棒を連続近似するとき、幅の補正をしないと違う質問になってしまいます。</li><li>今度は一回の発生が、百回に二回くらいのまれさです。平均件数は二。二項の元の式でゼロ件を求めると、約十三点二六パーセント。</li><li>ポアソンの平均に二を入れ、同じゼロ件を求めると、十三点五三パーセントほど。この例では小さな差です。</li><li>公平な四十回は、両方が十分に起きるので正規近似。まれな百回は、数としての発生件数が少なく、ポアソン近似が合いやすい。</li><li>近似は前提と狙う範囲が大切です。裾の小さな確率や境界付近が重要なら、元の二項の計算とも比べてから使いましょう。</li></ol>
   </details>
   <div class="chapter-bar">
     <label for="chapter-select">節に移動</label>
@@ -160,7 +150,7 @@
         <track kind="captions" src="media/data-basics.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/data-basics.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>五人の待ち時間を短い順に並べます。真ん中は二分。全部の十五分を五人で割ると平均は三分です。九分待った一人が平均を押し上げています。</li><li>平均からのずれを二乗して足すと、四十六です。この五人だけの散らばりなら、人数の五で割ります。母集団の分散を不偏に推定するなら、平均を標本から求めた分だけ、分母を一つ減らします。</li><li>窓口で待ち切れずに帰った人は、残った人の人数を増やしても、集計には戻りません。人数の問題と、最初から誰がデータに入るかの問題は別です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>1、1、2、2、9分。平均3分は、どのような待ち時間を表す？</li><li>五人の待ち時間を短い順に並べます。真ん中は二分。全部の十五分を五人で割ると平均は三分です。九分待った一人が平均を押し上げています。</li><li>並んだ値の三番目は二分ですが、合計十五を五人で割ると三分です。大きい九分が平均を引き上げました。</li><li>平均は値の大きさに反応し、中央値は並べた位置を見ます。</li><li>平均からのずれを二乗して足すと、四十六です。この五人だけの散らばりなら、人数の五で割ります。母集団の分散を不偏に推定するなら、平均を標本から求めた分だけ、分母を一つ減らします。</li><li>五人そのもののばらつきなら五。独立な同分布標本から母分散を不偏に推定したいなら、標本平均を使った分だけ一を引きます。</li><li>窓口で待ち切れずに帰った人は、残った人の人数を増やしても、集計には戻りません。人数の問題と、最初から誰がデータに入るかの問題は別です。</li><li>二乗の単位を見たくないなら、平方根で分へ戻せます。それでも、観測に入らなかった人の偏りが消えたわけではありません。</li></ol></details>
     </details>
 </section>
 
@@ -215,7 +205,7 @@
         <track kind="captions" src="media/probability.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/probability.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>率が一の指数分布で、三分を超えて待つ人の割合を考えます。図では、三分より右側の面積です。この例では、およそ五パーセントです。</li><li>十人が独立に待つとします。ちょうど二人が三分を超える組は、四十五通り。一通りごとに、二人は超え、残り八人は超えない確率を掛けます。</li><li>二人が超えたと分かったら、四十五通りだけに絞ります。そのうち最初の人が入る組は、相手一人を残り九人から選ぶので九通り。求める割合は二十パーセントです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>3分を超える人。一人の時間、10人中の人数、人数を知った後の情報は別。</li><li>率が一の指数分布で、三分を超えて待つ人の割合を考えます。図では、三分より右側の面積です。この例では、およそ五パーセントです。</li><li>三分より右の面積が、一人が長く待つ確率です。十人全員の具体的な分数はもう要らず、三分を超えたかどうかに縮めます。</li><li>一人の時間を0か1の事象に変えてから、10人の人数を二項分布で扱います。</li><li>十人が独立に待つとします。ちょうど二人が三分を超える組は、四十五通り。一通りごとに、二人は超え、残り八人は超えない確率を掛けます。</li><li>選ぶのは二人なので十人から二人で四十五通り。同じ組の形では、長く待つ二人と、超えない八人の確率を掛けます。</li><li>二人が超えたと分かったら、四十五通りだけに絞ります。そのうち最初の人が入る組は、相手一人を残り九人から選ぶので九通り。求める割合は二十パーセントです。</li><li>最初の一人が該当するなら、残る一人の相手は九人のどれでもよいです。各組が同じ確率なことを使い、九を四十五で割ります。</li></ol></details>
     </details>
 </section>
 
@@ -270,7 +260,7 @@
         <track kind="captions" src="media/box-cox.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/box-cox.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一分から三分に延びると差は二分。三分から九分なら差は六分です。ところが比を取ると、どちらも三倍。どの目盛りなら、その変化が同じ幅に見えるでしょうか。</li><li>真ん中の目盛りでは、平方根を取って一を引き、二倍します。すると三分の位置は約一点四六、九分の位置は四になります。大きい値の側が縮み、左右の幅が近づきます。</li><li>対数では、引き算が、元の値の比の対数になります。どちらも三倍なので、左右の幅は同じです。ただし、変換して平均してから元に戻しても、最初に取った平均とは一般に一致しません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>1分から3分、3分から9分。同じ3倍を同じ幅にできる？</li><li>一分から三分に延びると差は二分。三分から九分なら差は六分です。ところが比を取ると、どちらも三倍。どの目盛りなら、その変化が同じ幅に見えるでしょうか。</li><li>元の目盛りでは一から三の差が二、三から九の差が六。倍率は両方三ですが、差では後半をずっと大きく見ます。</li><li>値を伸び縮みさせても順番は保ちますが、差・平均・単位は変わります。</li><li>真ん中の目盛りでは、平方根を取って一を引き、二倍します。すると三分の位置は約一点四六、九分の位置は四になります。大きい値の側が縮み、左右の幅が近づきます。</li><li>平方根は、大きい側の値ほど縮めます。差が二と六だったのが、一点四六と二点五四となり、少し近づきます。</li><li>対数では、引き算が、元の値の比の対数になります。どちらも三倍なので、左右の幅は同じです。ただし、変換して平均してから元に戻しても、最初に取った平均とは一般に一致しません。</li><li>対数では、もとの比がそのまま差になります。ただ、対数で平均して指数で戻すと幾何平均になります。元の算術平均と同じとは限りません。</li></ol></details>
     </details>
 </section>
 
@@ -322,6 +312,48 @@
       <p>変換の対象は <span class="inline-math" data-tex="\log\bar X_n">\log\bar X_n</span> であって、各人の対数を平均した量ではありません。</p>
       <p>変換後の中心は <span class="inline-math" data-tex="\log2">\log2</span>。平均との差を分で2倍するのではなく、平均2分の点での接線の傾き <span class="inline-math" data-tex="1/2">1/2</span> を、元の標準誤差 <span class="inline-math" data-tex="0.2">0.2</span> に掛けています。</p>
     </details>
+<!-- textbook diagram: viz-delta-log-near-mean -->
+<figure id="viz-delta-log-near-mean" class="snapshot textbook-viz">
+<strong>平均の小さな誤差は、対数を取ると約半分になる</strong>
+<svg role="img" aria-label="平均2分を中心に、横軸が標本平均、縦軸が対数の変化。実線の対数と破線の接線は平均付近で近い。平均より0.2小さいと対数差は約マイナス0.105、大きいと約0.095。" viewBox="0 0 340 222" data-panel="viz-delta-log-near-mean" focusable="false">
+<line x1="46" y1="143.52" x2="319" y2="143.52" class="tv-grid"/>
+<text x="39" y="147.52" text-anchor="end" class="tv-tick">−0.2</text>
+<line x1="46" y1="117.12" x2="319" y2="117.12" class="tv-grid"/>
+<text x="39" y="121.12" text-anchor="end" class="tv-tick">−0.1</text>
+<line x1="46" y1="90.72" x2="319" y2="90.72" class="tv-grid"/>
+<text x="39" y="94.72" text-anchor="end" class="tv-tick">0</text>
+<line x1="46" y1="64.32" x2="319" y2="64.32" class="tv-grid"/>
+<text x="39" y="68.32" text-anchor="end" class="tv-tick">0.1</text>
+<line x1="46" y1="37.92" x2="319" y2="37.92" class="tv-grid"/>
+<text x="39" y="41.92" text-anchor="end" class="tv-tick">0.2</text>
+<line x1="60.68" y1="162" x2="60.68" y2="166" class="tv-axis"/>
+<text x="60.68" y="181" text-anchor="middle" class="tv-tick">1.6</text>
+<line x1="119.39" y1="162" x2="119.39" y2="166" class="tv-axis"/>
+<text x="119.39" y="181" text-anchor="middle" class="tv-tick">1.8</text>
+<line x1="178.1" y1="162" x2="178.1" y2="166" class="tv-axis"/>
+<text x="178.1" y="181" text-anchor="middle" class="tv-tick">2.0</text>
+<line x1="236.81" y1="162" x2="236.81" y2="166" class="tv-axis"/>
+<text x="236.81" y="181" text-anchor="middle" class="tv-tick">2.2</text>
+<line x1="295.52" y1="162" x2="295.52" y2="166" class="tv-axis"/>
+<text x="295.52" y="181" text-anchor="middle" class="tv-tick">2.4</text>
+<path d="M46 30V162H319" class="tv-axis" fill="none"/>
+<text x="319" y="199" text-anchor="end" class="tv-label">標本平均の候補 x（分）</text>
+<text x="46" y="20" text-anchor="start" class="tv-label">対数の変化 log(x/2)</text>
+<polyline points="46,158.01 48.73,156.43 51.46,154.86 54.19,153.3 56.92,151.75 59.65,150.21 62.38,148.67 65.11,147.15 67.84,145.63 70.57,144.13 73.3,142.63 76.03,141.14 78.76,139.66 81.49,138.18 84.22,136.72 86.95,135.26 89.68,133.81 92.41,132.37 95.14,130.94 97.87,129.51 100.6,128.09 103.33,126.68 106.06,125.28 108.79,123.88 111.52,122.5 114.25,121.11 116.98,119.74 119.71,118.37 122.44,117.01 125.17,115.66 127.9,114.32 130.63,112.98 133.36,111.64 136.09,110.32 138.82,109 141.55,107.69 144.28,106.38 147.01,105.08 149.74,103.79 152.47,102.5 155.2,101.22 157.93,99.95 160.66,98.68 163.39,97.42 166.12,96.16 168.85,94.91 171.58,93.67 174.31,92.43 177.04,91.2 179.77,89.97 182.5,88.75 185.23,87.53 187.96,86.32 190.69,85.12 193.42,83.92 196.15,82.72 198.88,81.54 201.61,80.35 204.34,79.18 207.07,78 209.8,76.84 212.53,75.67 215.26,74.52 217.99,73.36 220.72,72.22 223.45,71.08 226.18,69.94 228.91,68.81 231.64,67.68 234.37,66.56 237.1,65.44 239.83,64.32 242.56,63.22 245.29,62.11 248.02,61.01 250.75,59.92 253.48,58.83 256.21,57.74 258.94,56.66 261.67,55.58 264.4,54.51 267.13,53.44 269.86,52.38 272.59,51.32 275.32,50.27 278.05,49.21 280.78,48.17 283.51,47.12 286.24,46.09 288.97,45.05 291.7,44.02 294.43,42.99 297.16,41.97 299.89,40.95 302.62,39.94 305.35,38.93 308.08,37.92 310.81,36.92 313.54,35.92 316.27,34.92 319,33.93" class="tv-primary tv-line"/>
+<polyline points="46,150.12 182.5,88.74 319,27.36" class="tv-secondary tv-line tv-alternate"/>
+<line x1="178.1" y1="162" x2="178.1" y2="90.72" class="tv-guide"/>
+<circle cx="178.1" cy="90.72" r="4" class="tv-primary tv-dot"/>
+<line x1="119.39" y1="90.72" x2="119.39" y2="118.54" class="tv-guide"/>
+<line x1="46" y1="118.54" x2="119.39" y2="118.54" class="tv-guide"/>
+<circle cx="119.39" cy="118.54" r="4" class="tv-primary tv-dot" data-sample-mean="1.8" data-log-change="-0.105361"/>
+<line x1="236.81" y1="90.72" x2="236.81" y2="65.56" class="tv-guide"/>
+<line x1="46" y1="65.56" x2="236.81" y2="65.56" class="tv-guide"/>
+<circle cx="236.81" cy="65.56" r="4" class="tv-primary tv-dot" data-sample-mean="2.2" data-log-change="0.095310"/>
+<text x="54.81" y="157.24" text-anchor="start" class="tv-label">曲線：実際の変換</text>
+<text x="310.19" y="25.28" text-anchor="end" class="tv-label">破線：接線</text>
+</svg>
+<figcaption><p>母平均 <span class="inline-math" data-tex="\mu=2">\mu=2</span> 分の近くで、変換前の差 <span class="inline-math" data-tex="x-\mu">x-\mu</span> に対して実際の対数の差は <span class="inline-math" data-tex="g(x)-g(\mu)=\log(x/\mu)">g(x)-g(\mu)=\log(x/\mu)</span>。接線で近似すると <span class="inline-math" data-tex="g(x)-g(\mu)\approx g^{\prime}(\mu)(x-\mu)">g(x)-g(\mu)\approx g^{\prime}(\mu)(x-\mu)</span>。この点の傾きは <span class="inline-math" data-tex="g^{\prime}(2)=1/2">g^{\prime}(2)=1/2</span> です。</p><p><span class="inline-math" data-tex="x=1.8,\,2.2">x=1.8,\,2.2</span> を入れると、実際は <span class="inline-math" data-tex="\log(1.8/2)\simeq-0.105">\log(1.8/2)\simeq-0.105</span> と <span class="inline-math" data-tex="\log(2.2/2)\simeq0.095">\log(2.2/2)\simeq0.095</span>、接線の予測は <span class="inline-math" data-tex="(1/2)(1.8-2)=-0.10">(1/2)(1.8-2)=-0.10</span> と <span class="inline-math" data-tex="(1/2)(2.2-2)=0.10">(1/2)(2.2-2)=0.10</span>。独立な100観測で <span class="inline-math" data-tex="\sigma=2">\sigma=2</span> なら標本平均の標準誤差は <span class="inline-math" data-tex="\sigma/\sqrt n=2/\sqrt{100}=0.2">\sigma/\sqrt n=2/\sqrt{100}=0.2</span>。デルタ法でこの大きさを近似的に半分にし、変換後は0.1と見積もります。</p><p>1.8分と2.2分は、平均から1標準誤差離れた二つの例です。標本平均がこの範囲に必ず入るという意味ではありません。</p></figcaption>
+</figure>
   <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="平均は近づく。では、誤差はどう縮むかの動画">
@@ -329,7 +361,7 @@
         <track kind="captions" src="media/convergence.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/convergence.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>標本を増やすと、標本平均と母平均の差は小さくなります。これが大数の弱法則です。中心極限定理で正規形に近づくのは、差そのものではなく、縮む標準誤差で割った値です。</li><li>個人の待ち時間の標準偏差が二分。百人を平均するなら、二分をルート百、つまり十で割ります。このゼロ点二分が、平均の揺れの目安です。</li><li>対数を取った後の揺れは、平均のところでの曲線の傾きで近似します。平均二分で、傾きは二分の一。元の標準誤差ゼロ点二分を半分にするので、約ゼロ点一です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>個人の揺れが2分。100人の平均の揺れは2分のまま？</li><li>標本を増やすと、標本平均と母平均の差は小さくなります。これが大数の弱法則です。中心極限定理で正規形に近づくのは、差そのものではなく、縮む標準誤差で割った値です。</li><li>一人の待ち時間は毎回大きく違うかもしれません。でも正負のぶれを何人分も平均すれば、大きなぶれは打ち消し合いやすくなります。</li><li>平均のばらつきは縮む。縮んだ揺れを標準誤差で拡大してくらべるのがCLTです。</li><li>個人の待ち時間の標準偏差が二分。百人を平均するなら、二分をルート百、つまり十で割ります。このゼロ点二分が、平均の揺れの目安です。</li><li>二分のゆれを百で割るのではなく、百の平方根で割ります。比較するとき何人の平均の標準誤差かを忘れないようにします。</li><li>対数を取った後の揺れは、平均のところでの曲線の傾きで近似します。平均二分で、傾きは二分の一。元の標準誤差ゼロ点二分を半分にするので、約ゼロ点一です。</li><li>平均が二分の近くなら、対数の傾きは二分の一。小さな揺れを近似的に半分へ縮めます。平均がゼロに近いと同じ近似はできません。</li></ol></details>
     </details>
 </section>
 
@@ -388,7 +420,7 @@
         <track kind="captions" src="media/extreme.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/extreme.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均百のポアソン分布を、標準偏差十の正規分布で近似します。百十一以上なら、百十一の棒の左端である百十点五から、右の面積を取ります。標準化すると、一点ゼロ五より右です。</li><li>十人の最長待ち時間が三分以下、ということは、全員が三分以下だったということです。独立なら、一人が三分以下の確率を十回掛けます。答えはおよそ六割です。</li><li>人数が増えると、最長の待ち時間は伸びます。率が一の指数分布では、超える人の期待人数が一になる境界は、人数の自然対数です。最大値からその境界を引いた分布は、ガンベル分布に近づきます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>111件以上の人数と、10人の最大待ち時間は、別の確率の作り方。</li><li>平均百のポアソン分布を、標準偏差十の正規分布で近似します。百十一以上なら、百十一の棒の左端である百十点五から、右の面積を取ります。標準化すると、一点ゼロ五より右です。</li><li>ポアソン平均百なら、標準偏差十の正規で近似できます。百十一件の棒を数え始める場所は、連続補正して百十点五です。</li><li>最大が小さいという条件は、全員が同じ境目より小さいことと等しい。</li><li>十人の最長待ち時間が三分以下、ということは、全員が三分以下だったということです。独立なら、一人が三分以下の確率を十回掛けます。答えはおよそ六割です。</li><li>独立な十人が全員三分以下であるため、零点九五ほどの確率を十回掛けます。一人分の確率が高くても、全員では六割です。</li><li>人数が増えると、最長の待ち時間は伸びます。率が一の指数分布では、超える人の期待人数が一になる境界は、人数の自然対数です。最大値からその境界を引いた分布は、ガンベル分布に近づきます。</li><li>率一の指数分布では、ログエヌを超える人数の期待がちょうど一です。最大からその境目を引けば、人数を増やしたとき共通のガンベル分布に近づきます。</li></ol></details>
     </details>
 </section>
 
@@ -412,6 +444,59 @@
     <div class="equation" data-tex="\begin{aligned}A(u)&amp;=1-\Phi(c\sqrt{u/\nu}-\delta),\\P(T&gt;c)&amp;=\int_0^\infty A(u)f_U(u)\,du.\end{aligned}">\begin{aligned}A(u)&amp;=1-\Phi(c\sqrt{u/\nu}-\delta),\\P(T&gt;c)&amp;=\int_0^\infty A(u)f_U(u)\,du.\end{aligned}</div>
     <p>ここで <span class="inline-math" data-tex="\Phi">\Phi</span> は標準正規の累積分布関数、<span class="inline-math" data-tex="f_U">f_U</span> は自由度 <span class="inline-math" data-tex="\nu=24">\nu=24</span> のカイ二乗分布の密度です。例えば <span class="inline-math" data-tex="u=24">u=24</span> だけに固定すると閾値は <span class="inline-math" data-tex="1.711-2=-0.289">1.711-2=-0.289</span> ですが、実際の分母は動くため、これ一つで検出力を置き換えません。</p>
     <div class="try-first"><p><strong>確認：帰無と対立で変えるもの</strong>。標本数と棄却のルールを固定し、想定する母平均との差を2倍にすると、棄却境界と非心度のどちらが動きますか。</p><details class="review"><summary>解答を開く</summary><p>帰無の分布は同じなので境界 <span class="inline-math" data-tex="c">c</span> は固定です。対立の分子に足す <span class="inline-math" data-tex="\delta=\sqrt n(\mu-\mu_0)/\sigma">\delta=\sqrt n(\mu-\mu_0)/\sigma</span> は2から4へ変わります。</p></details></div>
+<!-- textbook diagram: viz-noncentral-rejection-tail -->
+<figure id="viz-noncentral-rejection-tail" class="snapshot textbook-viz">
+<strong>同じ棄却境界の右でも、分布が違うと面積が違う</strong>
+<svg role="img" aria-label="上下は同じ横軸・縦軸の密度。上は自由度24のt分布、下は自由度24で非心度2の非心t分布。どちらも1.711より右を塗り、上の面積は0.050、下は約0.617。" viewBox="0 0 340 366" data-panel="viz-noncentral-rejection-tail" focusable="false">
+<line x1="42" y1="139" x2="317" y2="139" class="tv-grid"/>
+<text x="35" y="143" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="87.37" x2="317" y2="87.37" class="tv-grid"/>
+<text x="35" y="91.37" text-anchor="end" class="tv-tick">0.2</text>
+<line x1="42" y1="35.74" x2="317" y2="35.74" class="tv-grid"/>
+<text x="35" y="39.74" text-anchor="end" class="tv-tick">0.4</text>
+<line x1="53" y1="139" x2="53" y2="143" class="tv-axis"/>
+<text x="53" y="158" text-anchor="middle" class="tv-tick">−4</text>
+<line x1="141" y1="139" x2="141" y2="143" class="tv-axis"/>
+<text x="141" y="158" text-anchor="middle" class="tv-tick">0</text>
+<line x1="178.64" y1="139" x2="178.64" y2="143" class="tv-axis"/>
+<text x="178.64" y="158" text-anchor="middle" class="tv-tick">1.711</text>
+<line x1="229" y1="139" x2="229" y2="143" class="tv-axis"/>
+<text x="229" y="158" text-anchor="middle" class="tv-tick">4</text>
+<line x1="317" y1="139" x2="317" y2="143" class="tv-axis"/>
+<text x="317" y="158" text-anchor="middle" class="tv-tick">8</text>
+<path d="M42 28V139H317" class="tv-axis" fill="none"/>
+<text x="317" y="176" text-anchor="end" class="tv-label">検定統計量 T</text>
+<text x="42" y="18" text-anchor="start" class="tv-label">帰無：非心度 δ = 0</text>
+<polygon points="178.64,139 178.64,114.82 180.95,118.61 183.25,121.93 185.56,124.82 187.86,127.3 190.17,129.41 192.48,131.19 194.78,132.67 197.09,133.9 199.39,134.92 201.7,135.74 204.01,136.42 206.31,136.96 208.62,137.39 210.92,137.74 213.23,138.01 215.54,138.23 217.84,138.4 220.15,138.54 222.45,138.64 224.76,138.72 227.07,138.79 229.37,138.84 231.68,138.87 233.98,138.9 236.29,138.93 238.6,138.94 240.9,138.96 243.21,138.97 245.51,138.97 247.82,138.98 250.13,138.98 252.43,138.99 254.74,138.99 257.04,138.99 259.35,138.99 261.66,139 263.96,139 266.27,139 268.57,139 270.88,139 273.19,139 275.49,139 277.8,139 280.1,139 282.41,139 284.72,139 287.02,139 289.33,139 291.63,139 293.94,139 296.25,139 298.55,139 300.86,139 303.16,139 305.47,139 307.78,139 310.08,139 312.39,139 314.69,139 317,139 317,139" class="tv-primary tv-area" data-tail-probability="0.050000" data-delta="0"/>
+<polyline points="42,138.95 44.75,138.93 47.5,138.91 50.25,138.87 53,138.83 55.75,138.77 58.5,138.68 61.25,138.57 64,138.41 66.75,138.21 69.5,137.93 72.25,137.57 75,137.1 77.75,136.48 80.5,135.68 83.25,134.65 86,133.35 88.75,131.72 91.5,129.68 94.25,127.19 97,124.16 99.75,120.54 102.5,116.29 105.25,111.36 108,105.75 110.75,99.5 113.5,92.67 116.25,85.39 119,77.82 121.75,70.17 124.5,62.71 127.25,55.71 130,49.47 132.75,44.26 135.5,40.34 138.25,37.91 141,37.08 143.75,37.91 146.5,40.34 149.25,44.26 152,49.47 154.75,55.71 157.5,62.71 160.25,70.17 163,77.82 165.75,85.39 168.5,92.67 171.25,99.5 174,105.75 176.75,111.36 179.5,116.29 182.25,120.54 185,124.16 187.75,127.19 190.5,129.68 193.25,131.72 196,133.35 198.75,134.65 201.5,135.68 204.25,136.48 207,137.1 209.75,137.57 212.5,137.93 215.25,138.21 218,138.41 220.75,138.57 223.5,138.68 226.25,138.77 229,138.83 231.75,138.87 234.5,138.91 237.25,138.93 240,138.95 242.75,138.96 245.5,138.97 248.25,138.98 251,138.99 253.75,138.99 256.5,138.99 259.25,138.99 262,139 264.75,139 267.5,139 270.25,139 273,139 275.75,139 278.5,139 281.25,139 284,139 286.75,139 289.5,139 292.25,139 295,139 297.75,139 300.5,139 303.25,139 306,139 308.75,139 311.5,139 314.25,139 317,139" class="tv-primary tv-line"/>
+<line x1="178.64" y1="139" x2="178.64" y2="28" class="tv-alert tv-line tv-alternate"/>
+<text x="306" y="58.98" text-anchor="end" class="tv-number">確率 0.050</text>
+<line x1="42" y1="321" x2="317" y2="321" class="tv-grid"/>
+<text x="35" y="325" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="269.37" x2="317" y2="269.37" class="tv-grid"/>
+<text x="35" y="273.37" text-anchor="end" class="tv-tick">0.2</text>
+<line x1="42" y1="217.74" x2="317" y2="217.74" class="tv-grid"/>
+<text x="35" y="221.74" text-anchor="end" class="tv-tick">0.4</text>
+<line x1="53" y1="321" x2="53" y2="325" class="tv-axis"/>
+<text x="53" y="340" text-anchor="middle" class="tv-tick">−4</text>
+<line x1="141" y1="321" x2="141" y2="325" class="tv-axis"/>
+<text x="141" y="340" text-anchor="middle" class="tv-tick">0</text>
+<line x1="178.64" y1="321" x2="178.64" y2="325" class="tv-axis"/>
+<text x="178.64" y="340" text-anchor="middle" class="tv-tick">1.711</text>
+<line x1="229" y1="321" x2="229" y2="325" class="tv-axis"/>
+<text x="229" y="340" text-anchor="middle" class="tv-tick">4</text>
+<line x1="317" y1="321" x2="317" y2="325" class="tv-axis"/>
+<text x="317" y="340" text-anchor="middle" class="tv-tick">8</text>
+<path d="M42 210V321H317" class="tv-axis" fill="none"/>
+<text x="317" y="358" text-anchor="end" class="tv-label">検定統計量 T</text>
+<text x="42" y="200" text-anchor="start" class="tv-label">対立：非心度 δ = 2</text>
+<polygon points="178.64,321 178.64,225.43 180.95,223.65 183.25,222.92 185.56,223.23 187.86,224.55 190.17,226.81 192.48,229.91 194.78,233.76 197.09,238.21 199.39,243.13 201.7,248.39 204.01,253.85 206.31,259.4 208.62,264.92 210.92,270.32 213.23,275.52 215.54,280.46 217.84,285.09 220.15,289.39 222.45,293.33 224.76,296.91 227.07,300.14 229.37,303.02 231.68,305.58 233.98,307.83 236.29,309.8 238.6,311.51 240.9,312.98 243.21,314.26 245.51,315.34 247.82,316.27 250.13,317.05 252.43,317.72 254.74,318.27 257.04,318.74 259.35,319.13 261.66,319.46 263.96,319.73 266.27,319.96 268.57,320.14 270.88,320.3 273.19,320.42 275.49,320.53 277.8,320.61 280.1,320.68 282.41,320.74 284.72,320.79 287.02,320.83 289.33,320.86 291.63,320.89 293.94,320.91 296.25,320.92 298.55,320.94 300.86,320.95 303.16,320.96 305.47,320.97 307.78,320.97 310.08,320.98 312.39,320.98 314.69,320.99 317,320.99 317,321" class="tv-secondary tv-area" data-tail-probability="0.617259" data-delta="2"/>
+<polyline points="42,321 44.75,321 47.5,321 50.25,321 53,321 55.75,321 58.5,321 61.25,321 64,321 66.75,321 69.5,321 72.25,321 75,321 77.75,321 80.5,321 83.25,320.99 86,320.99 88.75,320.98 91.5,320.98 94.25,320.96 97,320.95 99.75,320.92 102.5,320.88 105.25,320.82 108,320.73 110.75,320.6 113.5,320.42 116.25,320.17 119,319.81 121.75,319.32 124.5,318.64 127.25,317.73 130,316.52 132.75,314.94 135.5,312.92 138.25,310.37 141,307.21 143.75,303.38 146.5,298.83 149.25,293.54 152,287.55 154.75,280.9 157.5,273.74 160.25,266.22 163,258.57 165.75,251.04 168.5,243.91 171.25,237.46 174,231.96 176.75,227.63 179.5,224.64 182.25,223.11 185,223.06 187.75,224.46 190.5,227.2 193.25,231.13 196,236.04 198.75,241.72 201.5,247.92 204.25,254.44 207,261.06 209.75,267.59 212.5,273.9 215.25,279.86 218,285.4 220.75,290.45 223.5,295 226.25,299.04 229,302.58 231.75,305.65 234.5,308.29 237.25,310.54 240,312.43 242.75,314.02 245.5,315.34 248.25,316.43 251,317.32 253.75,318.05 256.5,318.64 259.25,319.12 262,319.5 264.75,319.81 267.5,320.06 270.25,320.26 273,320.41 275.75,320.54 278.5,320.64 281.25,320.71 284,320.78 286.75,320.82 289.5,320.86 292.25,320.89 295,320.92 297.75,320.93 300.5,320.95 303.25,320.96 306,320.97 308.75,320.97 311.5,320.98 314.25,320.98 317,320.99" class="tv-secondary tv-line tv-alternate"/>
+<line x1="178.64" y1="321" x2="178.64" y2="210" class="tv-alert tv-line tv-alternate"/>
+<text x="306" y="240.98" text-anchor="end" class="tv-number">検出力 0.617</text>
+</svg>
+<figcaption><p>縦軸は密度、横軸は検定統計量 <span class="inline-math" data-tex="T">T</span>。上下で目盛りをそろえています。<span class="inline-math" data-tex="T=(Z+\delta)/\sqrt{U/\nu}">T=(Z+\delta)/\sqrt{U/\nu}</span> の <span class="inline-math" data-tex="\nu=24">\nu=24</span> と棄却境界 <span class="inline-math" data-tex="c\approx1.711">c\approx1.711</span> はどちらでも同じです。帰無の <span class="inline-math" data-tex="\delta=0">\delta=0</span> で右側の面積を5%に定め、対立の <span class="inline-math" data-tex="\delta=\sqrt{25}(10.8-10)/2=2">\delta=\sqrt{25}(10.8-10)/2=2</span> で同じ右側を測り直すと、検出力は <span class="inline-math" data-tex="1-F^{(t)}_{24,2}(c)\simeq0.617">1-F^{(t)}_{24,2}(c)\simeq0.617</span> です。</p><p>絵は <span class="inline-math" data-tex="T=8">T=8</span> までですが、面積は境界から右の無限遠までを数えます。下の曲線は、上をそのまま横にずらしたものではありません。</p></figcaption>
+</figure>
     <h3>非心カイ二乗分布と非心F分布</h3>
     <p>独立な標準正規変数 <span class="inline-math" data-tex="Z_1,\ldots,Z_r">Z_1,\ldots,Z_r</span> に決まったずれ <span class="inline-math" data-tex="d_1,\ldots,d_r">d_1,\ldots,d_r</span> を足して二乗和をとると、自由度 <span class="inline-math" data-tex="r">r</span> の<strong>非心カイ二乗分布</strong>になります。非心度はずれの二乗和です。</p>
     <div class="equation" data-tex="Q=\sum_{j=1}^r(Z_j+d_j)^2,\qquad \lambda=\sum_{j=1}^r d_j^2.">Q=\sum_{j=1}^r(Z_j+d_j)^2,\qquad \lambda=\sum_{j=1}^r d_j^2.</div>
@@ -431,7 +516,7 @@
         <track kind="captions" src="media/noncentral.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/noncentral.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二十五人の標本で、母平均が十を上回るかを調べます。差がない場合の分布は、自由度二十四のティー分布です。上側五パーセントの境界、一点七一一を先に決めます。</li><li>真の平均が十点八なら、基準からの差はゼロ点八。母標準偏差から出した標準誤差ゼロ点四で割ると、非心度は二です。分子にこのずれを足した後で、分母の尺度で割ります。</li><li>棄却の境界は最初のままです。今度は真の差がある非心ティー分布で、その境界を超える確率を求めます。約六十二パーセントです。この統計量を二乗すると、非心度四のエフ分布になります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均10の境界で上側5%。本当は10.8なら検出できる確率は？</li><li>二十五人の標本で、母平均が十を上回るかを調べます。差がない場合の分布は、自由度二十四のティー分布です。上側五パーセントの境界、一点七一一を先に決めます。</li><li>平均との差がないときは、自由度二十四のティー分布で右尾が五パーセントになる境目を選びます。一点七一一です。</li><li>棄却境界は帰無分布で先に決め、真の差がある場合にも境界をそのまま使います。</li><li>真の平均が十点八なら、基準からの差はゼロ点八。母標準偏差から出した標準誤差ゼロ点四で割ると、非心度は二です。分子にこのずれを足した後で、分母の尺度で割ります。</li><li>検出したい差は零点八で、本当の標準誤差は零点四。比が二です。同じ境目の右側の面積はおよそ六十一点七パーセントになります。</li><li>棄却の境界は最初のままです。今度は真の差がある非心ティー分布で、その境界を超える確率を求めます。約六十二パーセントです。この統計量を二乗すると、非心度四のエフ分布になります。</li><li>二乗後の非心度は二の二乗で四です。二乗すると正負が区別できないため、いまの片側の検出力を、そのままエフの尾と読み替えてはいけません。</li></ol></details>
     </details>
 </section>
   <footer>

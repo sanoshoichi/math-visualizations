@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第7章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第7章　社会科学</h1><p class="lead">社会調査で母集団を捉え、回帰の前提が崩れたときの対処を学びます。そのあと、時間の並び・同じ対象の追跡・経済指数へ。使う数値だけでなく、どの変動を比べるための方法かを確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#sampling">調査設計・標本誤差・非標本誤差</a></li><li><a href="#regression-errors">重回帰分析と一般化最小二乗法</a></li><li><a href="#iv">同時方程式と操作変数</a></li><li><a href="#selection-breaks">構造変化の検定・質的選択モデル・切断回帰</a></li><li><a href="#time-patterns">時系列のトレンド・季節性・自己相関</a></li><li><a href="#time-integration">単位根・共和分・ARCHモデル</a></li><li><a href="#panel">パネルデータの固定効果と変量効果</a></li><li><a href="#indices">経済指数・ローレンツ曲線・ジニ係数</a></li></ol></details>
@@ -31,7 +32,7 @@
         <track kind="captions" src="media/sampling.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/sampling.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>全員に聞くつもりでも、答えなかった人がいたり、質問の意味が伝わらなかったりします。これは、調査した人数を増やすだけでは消えません。</li><li>四百人の調査で利用率が四割だったとします。単純無作為抽出の近似では、四割掛ける六割を四百で割り、平方根を取ります。およそ二点四五パーセントポイントが、抽出をやり直したときの揺れの目安です。</li><li>まず、その人の地区が四分の一の確率で選ばれます。さらに、選ばれた地区の中で、その人が五分の一の確率で選ばれます。両方起こる確率は、掛けて二十分の一です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>400人に聞いて利用率4割。人数で減らせる誤差と、減らない偏りは？</li><li>全員に聞くつもりでも、答えなかった人がいたり、質問の意味が伝わらなかったりします。これは、調査した人数を増やすだけでは消えません。</li><li>一人の利用は、使うか使わないかの二値です。別々の人の観測が独立なら、人数で割る平均の分散は、小さくなります。</li><li>何人に聞いたかだけでは、答えない人や質問の理解の偏りは解決しません。</li><li>四百人の調査で利用率が四割だったとします。単純無作為抽出の近似では、四割掛ける六割を四百で割り、平方根を取ります。およそ二点四五パーセントポイントが、抽出をやり直したときの揺れの目安です。</li><li>利用率が四割なので密度の高さではなく、割合の揺れをパーセントポイントで答えます。人数を四倍にしたなら、この標準誤差は半分です。</li><li>まず、その人の地区が四分の一の確率で選ばれます。さらに、選ばれた地区の中で、その人が五分の一の確率で選ばれます。両方起こる確率は、掛けて二十分の一です。</li><li>地区と人の抽出の両方を通ったものが標本です。地区内の回答者の似かたや、無回答の偏りで精度は変わるので、単純抽出の式とは切り分けます。</li></ol></details>
     </details>
 </section>
 
@@ -56,7 +57,7 @@
         <track kind="captions" src="media/regression-errors.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/regression-errors.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>教育年数と就業年数が一緒に増えるデータでは、就業年数が同じで教育年数だけ違う人が少なくなります。すると、二つの回帰係数を別々に推定しにくくなります。</li><li>ある説明変数が、ほかの説明変数からよく予測でき、決定係数がゼロ点九だったとします。残りはゼロ点一です。その逆数の十が、回帰係数の分散がどれだけ増えるかの指標です。</li><li>二つの観測の誤差が無相関なら、分散の小さい観測値を重く見ます。分散一の値は二、分散四の値は六。前者に四倍の重みを付けると、四掛ける二に六を足し、五で割って二点八です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>教育年数と就業年数が同時に動くと、どちらの効果か見えにくい。</li><li>教育年数と就業年数が一緒に増えるデータでは、就業年数が同じで教育年数だけ違う人が少なくなります。すると、二つの回帰係数を別々に推定しにくくなります。</li><li>就業年数をそろえた人同士で教育年数が違う例が少ないと、その一つの係数を安定して推定するための変動が乏しくなります。</li><li>分散の違い、誤差の相関、説明変数と誤差の相関は、別々の問題です。</li><li>ある説明変数が、ほかの説明変数からよく予測でき、決定係数がゼロ点九だったとします。残りはゼロ点一です。その逆数の十が、回帰係数の分散がどれだけ増えるかの指標です。</li><li>他の変数から予測しきれなかったのは一割です。逆数の十は分散の倍率で、標準誤差の倍率はその平方根です。</li><li>二つの観測の誤差が無相関なら、分散の小さい観測値を重く見ます。分散一の値は二、分散四の値は六。前者に四倍の重みを付けると、四掛ける二に六を足し、五で割って二点八です。</li><li>分散一の観測は分散四の観測より精度が高いので、大きく重みを付けます。共線性がこの重みで勝手に解消するわけではありません。</li></ol></details>
     </details>
 </section>
 
@@ -69,6 +70,47 @@
 <p>三行目は、二式の右辺を等しくして <span class="inline-math" data-tex="P">P</span> を含む項を右辺から移した結果です。もし <span class="inline-math" data-tex="u">u</span> が <span class="inline-math" data-tex="Z,e">Z,e</span> と無相関で分散が正なら、<span class="inline-math" data-tex="\operatorname{Cov}(P,u)=\operatorname{Var}(u)/(b+d)&gt;0">\operatorname{Cov}(P,u)=\operatorname{Var}(u)/(b+d)&gt;0</span>。この需要式では価格と誤差が無相関でないので、価格は<strong>内生変数</strong>です。需要が強かった日に高い価格と多い取引量が一緒に観測されても、値上げが需要を増やしたとは言えません。</p>
 <h3>操作変数と二段階最小二乗法</h3>
 <p>需要を直接動かさず、需要ショック <span class="inline-math" data-tex="u">u</span> と無相関の費用 <span class="inline-math" data-tex="Z">Z</span> が、価格 <span class="inline-math" data-tex="P">P</span> を実際に動かすなら、需要曲線をなぞる変動に使えます。必要なのは<strong>除外</strong>（価格以外の経路がない）、<strong>外生性</strong>（ここでは <span class="inline-math" data-tex="\operatorname{Cov}(Z,u)=0">\operatorname{Cov}(Z,u)=0</span>）、<strong>関連性</strong>（<span class="inline-math" data-tex="\operatorname{Cov}(Z,P)\ne0">\operatorname{Cov}(Z,P)\ne0</span>）です。</p>
+<!-- textbook diagram: viz-iv-shift-supply -->
+<figure id="viz-iv-shift-supply" class="snapshot textbook-viz">
+<strong>供給だけを動かすと、二つの均衡が同じ需要曲線に乗る</strong>
+<svg role="img" aria-label="横は均衡価格、縦は取引数量。需要曲線は固定。費用が低いときの供給との交点は価格4、数量6。費用が高いと供給が下がり、交点は価格5、数量4になる。" viewBox="0 0 340 225" data-panel="viz-iv-shift-supply" focusable="false">
+<line x1="43" y1="165.06" x2="320" y2="165.06" class="tv-grid"/>
+<text x="36" y="169.06" text-anchor="end" class="tv-tick">2</text>
+<line x1="43" y1="129.31" x2="320" y2="129.31" class="tv-grid"/>
+<text x="36" y="133.31" text-anchor="end" class="tv-tick">4</text>
+<line x1="43" y1="93.56" x2="320" y2="93.56" class="tv-grid"/>
+<text x="36" y="97.56" text-anchor="end" class="tv-tick">6</text>
+<line x1="43" y1="57.81" x2="320" y2="57.81" class="tv-grid"/>
+<text x="36" y="61.81" text-anchor="end" class="tv-tick">8</text>
+<line x1="59.54" y1="174" x2="59.54" y2="178" class="tv-axis"/>
+<text x="59.54" y="193" text-anchor="middle" class="tv-tick">3</text>
+<line x1="142.22" y1="174" x2="142.22" y2="178" class="tv-axis"/>
+<text x="142.22" y="193" text-anchor="middle" class="tv-tick">4</text>
+<line x1="224.91" y1="174" x2="224.91" y2="178" class="tv-axis"/>
+<text x="224.91" y="193" text-anchor="middle" class="tv-tick">5</text>
+<line x1="307.6" y1="174" x2="307.6" y2="178" class="tv-axis"/>
+<text x="307.6" y="193" text-anchor="middle" class="tv-tick">6</text>
+<path d="M43 31V174H320" class="tv-axis" fill="none"/>
+<text x="320" y="211" text-anchor="end" class="tv-label">価格 P（例の単位）</text>
+<text x="43" y="21" text-anchor="start" class="tv-label">取引数量 Q（例の単位）</text>
+<polyline points="43,50.66 181.5,110.54 320,170.43" class="tv-primary tv-line"/>
+<polyline points="43,115.01 181.5,85.07 320,55.13" class="tv-secondary tv-line"/>
+<polyline points="43,168.64 181.5,138.7 320,108.76" class="tv-secondary tv-line tv-alternate"/>
+<text x="76.07" y="49.77" text-anchor="start" class="tv-label">需要（同じ）</text>
+<text x="315.87" y="45.3" text-anchor="end" class="tv-label">低費用での供給</text>
+<text x="315.87" y="100.18" text-anchor="end" class="tv-label">高費用での供給</text>
+<line x1="142.22" y1="174" x2="142.22" y2="93.56" class="tv-guide"/>
+<line x1="43" y1="93.56" x2="142.22" y2="93.56" class="tv-guide"/>
+<circle cx="142.22" cy="93.56" r="5" class="tv-alert tv-open" data-z="0" data-price="4" data-quantity="6"/>
+<line x1="224.91" y1="174" x2="224.91" y2="129.31" class="tv-guide"/>
+<line x1="43" y1="129.31" x2="224.91" y2="129.31" class="tv-guide"/>
+<circle cx="224.91" cy="129.31" r="5" class="tv-alert tv-dot" data-z="1" data-price="5" data-quantity="4"/>
+</svg>
+<figcaption><p>本文のモデルでショック <span class="inline-math" data-tex="u=e=0">u=e=0</span> とし、具体的に需要を <span class="inline-math" data-tex="Q=14-2P">Q=14-2P</span>、供給を <span class="inline-math" data-tex="Q=2+P-3Z">Q=2+P-3Z</span> とします。<span class="inline-math" data-tex="Z">Z</span> は費用を表し、値は低いとき0、高いとき1。供給式に代入すると <span class="inline-math" data-tex="Z=0">Z=0</span> で <span class="inline-math" data-tex="Q=2+P">Q=2+P</span>、<span class="inline-math" data-tex="Z=1">Z=1</span> で <span class="inline-math" data-tex="Q=P-1">Q=P-1</span>。どちらのときも需要の式は変えません。</p><p>同じ取引価格では需要と供給の数量が等しいので、低費用では <span class="inline-math" data-tex="14-2P=2+P">14-2P=2+P</span> から <span class="inline-math" data-tex="P=4,Q=6">P=4,Q=6</span>。高費用では <span class="inline-math" data-tex="14-2P=P-1">14-2P=P-1</span> から <span class="inline-math" data-tex="P=5,Q=4">P=5,Q=4</span>。二つの均衡をつなぐ傾きは <span class="inline-math" data-tex="(4-6)/(5-4)=-2">(4-6)/(5-4)=-2</span> で、固定した需要曲線の傾きです。</p><p>この図は仕組みを示す例で、現実の費用変数が妥当だと証明するものではありません。費用が価格以外に品質なども変え、それが需要に効く場合は、需要を固定したままの図にはなりません。</p></figcaption>
+</figure>
+<details class="review textbook-transfer"><summary>図で確認：反対に、供給を固定して需要だけ増えたら？</summary>
+<p>元の低費用の供給は <span class="inline-math" data-tex="Q=2+P">Q=2+P</span>、需要は <span class="inline-math" data-tex="Q=14-2P">Q=14-2P</span>。需要だけが数量で3増えると <span class="inline-math" data-tex="Q=17-2P">Q=17-2P</span> になり、均衡は <span class="inline-math" data-tex="17-2P=2+P">17-2P=2+P</span> から <span class="inline-math" data-tex="P=5,Q=7">P=5,Q=7</span>。元は <span class="inline-math" data-tex="P=4,Q=6">P=4,Q=6</span> なので、今度は価格と数量が<strong>一緒に上がります</strong>。二つの均衡は動かなかった供給曲線に乗っているため、観測上の正の傾きは需要の右下がりと矛盾しません。</p>
+</details>
 <p>需要の傾きを <span class="inline-math" data-tex="\beta=-b">\beta=-b</span> とします。需要式の各項と <span class="inline-math" data-tex="Z">Z</span> の共分散を取り、切片が定数であること、<span class="inline-math" data-tex="Z,u">Z,u</span> が無相関であることを使います。</p>
 <div class="equation" data-tex="\begin{aligned}  \operatorname{Cov}(Z,Q)  &amp;=\operatorname{Cov}(Z,a)+\beta\operatorname{Cov}(Z,P)\\  &amp;\quad+\operatorname{Cov}(Z,u)\\  &amp;=\beta\operatorname{Cov}(Z,P),\\  \beta&amp;=\operatorname{Cov}(Z,Q)/\operatorname{Cov}(Z,P). \end{aligned}">\begin{aligned}  \operatorname{Cov}(Z,Q)  &amp;=\operatorname{Cov}(Z,a)+\beta\operatorname{Cov}(Z,P)\\  &amp;\quad+\operatorname{Cov}(Z,u)\\  &amp;=\beta\operatorname{Cov}(Z,P),\\  \beta&amp;=\operatorname{Cov}(Z,Q)/\operatorname{Cov}(Z,P). \end{aligned}</div>
 <p>標本で二つの共分散が順に <span class="inline-math" data-tex="-6,3">-6,3</span> なら、傾きの推定値は <span class="inline-math" data-tex="-6/3=-2">-6/3=-2</span>。<span class="inline-math" data-tex="Z">Z</span> と価格の関係がほとんどないと分母が小さく、推定と推論が不安定になります。費用が品質も変えて、その品質が需要を直接動かすなら除外が崩れます。</p>
@@ -85,7 +127,7 @@
         <track kind="captions" src="media/iv.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/iv.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>よく売れた日は価格も高かったとします。それだけで、値上げが売上を増やしたとは言えません。市場では、価格も数量も同時に動くからです。</li><li>そこで、供給に関係する費用によって価格が動いた部分を使います。費用が価格を動かすこと、価格以外では需要に作用しないこと、需要のショックと無相関であることが必要です。</li><li>費用と数量の共分散がマイナス六、費用と価格の共分散が三なら、前者を後者で割ります。この仮定のもとで推定される需要の傾きは、マイナス二です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>よく売れた日は価格も高かった。それだけで需要の傾きは決まる？</li><li>よく売れた日は価格も高かったとします。それだけで、値上げが売上を増やしたとは言えません。市場では、価格も数量も同時に動くからです。</li><li>供給側の費用だけが動き、その変化で生じた価格を使います。消費者の需要ショックとは関係しない、という仮定に意味があります。</li><li>同時に決まる価格をそのまま説明変数に置くと、需要のショックも混ざりえます。</li><li>費用が動くと価格が上がり、需要量が下がるという例です。費用と価格の共分散は三、費用と数量はマイナス六です。</li><li>価格と数量の共分散を直接割ったのではありません。費用により動いた比だけを使って、価格一単位に対する数量の傾きを推定します。</li><li>費用と数量の共分散がマイナス六、費用と価格の共分散が三なら、前者を後者で割ります。この仮定のもとで推定される需要の傾きは、マイナス二です。</li><li>費用が価格をほとんど動かさなければ、比の分母が小さく、推定が不安定です。需要に直接効かない必要と、価格を動かす必要は両方あります。</li></ol></details>
     </details>
 </section>
 
@@ -114,7 +156,7 @@
         <track kind="captions" src="media/selection-breaks.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/selection-breaks.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>改正前と後で関係が変わったかを見たいとします。前後で同じ係数を使う制約を外すと、この例の残差平方和は百二十から八十に下がります。差を調べるには、自由にした係数の数も見ます。</li><li>結果が就業するか、しないかの二択なら、就業のオッズが三というのは、する側としない側が三対一という意味です。合計四に対して三なので、確率は四分の三です。</li><li>基準を超えた人だけを観測するなら、基準未満の人はデータに残りません。観測されるのが全体の二割なら、その範囲の密度を五倍して、面積が一になるようにします。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>制度前後で係数を変える、二択を予測する、観測者だけに絞る。それぞれ別の条件。</li><li>改正前と後で関係が変わったかを見たいとします。前後で同じ係数を使う制約を外すと、この例の残差平方和は百二十から八十に下がります。差を調べるには、自由にした係数の数も見ます。</li><li>制度の前と後で、同じ係数にする制約を外します。自由にしただけでも残差二乗和は下がるので、改善の大きさと失った自由度を比べます。</li><li>制約を外すとRSSは原則下がるので、減った量だけで変化を断定できません。</li><li>例えば制約が二つで残差自由度が十六なら、減った四十は二で割って二十、制約なしの誤差は八十を十六で割って五です。</li><li>二十を五で割ってエフは四です。どれだけ棄却しやすいかは対応する自由度で調べます。単なる残差の減少を効果と呼びません。</li><li>基準を超えた人だけを観測するなら、基準未満の人はデータに残りません。観測されるのが全体の二割なら、その範囲の密度を五倍して、面積が一になるようにします。</li><li>就業確率の三対一は、全体を四とみるので四分の三。上位二割だけ観測する切断は、見える範囲を新しい全体にして密度を五倍にします。</li></ol></details>
     </details>
 </section>
 
@@ -138,7 +180,7 @@
         <track kind="captions" src="media/time-patterns.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/time-patterns.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>十二月の売上が百二十で、毎年の季節要因が二十だとします。百二十から二十を引いた百は、季節の影響を取り除いた値です。これだけで長期のトレンドとは限りません。</li><li>次の値を予測するとき、自己回帰は過去に観測した値を使います。移動平均モデルは、過去に予測が外れた分、つまりショックを使います。</li><li>指数平滑では、今回の観測百十を三割、前の水準百を七割として混ぜます。三十三と七十を足して百三です。古い観測の情報は、前の水準を通じて少しずつ残ります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>12月の売上が120。これだけで長期の水準が上がったと言える？</li><li>十二月の売上が百二十で、毎年の季節要因が二十だとします。百二十から二十を引いた百は、季節の影響を取り除いた値です。これだけで長期のトレンドとは限りません。</li><li>毎年十二月に増える分が二十なら、今年の観測の百二十から引きます。残る値は長期の水準だけではなく、今年だけ起きた揺れも含みます。</li><li>季節調整で引いたのは季節だけ。その値に一時的な揺れも入っています。</li><li>今回は十二月の観測百二十、同じ月にくり返す季節要因二十です。加法の約束なら差し引いて百になります。</li><li>季節を先に外すと、同じ月特有の盛り上がりを長期の成長と混ぜずに済みます。残る揺れには、過去のショックや観測値との関係を別に見ます。</li><li>指数平滑では、今回の観測百十を三割、前の水準百を七割として混ぜます。三十三と七十を足して百三です。古い観測の情報は、前の水準を通じて少しずつ残ります。</li><li>観測百十を三割だけ使い、前の水準百も七割残すと百三です。三割は季節差を引く量ではなく、新情報をどれくらい反映するかの重みです。</li></ol></details>
     </details>
 </section>
 
@@ -151,6 +193,64 @@
 <p>分散の交差項はショックが独立だからゼロ。<span class="inline-math" data-tex="t=10">t=10</span> で水準の分散は10ですが、差分の分散は1。水準の分散は時点に依存するので弱定常でなく、階差は定常です。このように一度の差分で定常になる単位根系列を <span class="inline-math" data-tex="I(1)">I(1)</span> と呼びます。時間とともに必ず一定の傾きで増えるトレンドとは違います。</p>
 <h3>共和分</h3>
 <p><span class="inline-math" data-tex="Z_t=2X_t+v_t">Z_t=2X_t+v_t</span> とし、簡単のため <span class="inline-math" data-tex="v_t">v_t</span> は <span class="inline-math" data-tex="u_t">u_t</span> 系列と独立な平均0の定常系列とします。<span class="inline-math" data-tex="X_t,Z_t">X_t,Z_t</span> はともに <span class="inline-math" data-tex="I(1)">I(1)</span> ですが、<span class="inline-math" data-tex="Z_t-2X_t=(2X_t+v_t)-2X_t=v_t">Z_t-2X_t=(2X_t+v_t)-2X_t=v_t</span> は定常です。このように水準の非定常性が非自明な線形結合で消えることを<strong>共和分</strong>と呼びます。二つの系列がたまたま同方向に長く動いて相関が高いだけなら、差が定常になる保証はありません。</p>
+<!-- textbook diagram: viz-cointegration-shared-trend -->
+<figure id="viz-cointegration-shared-trend" class="snapshot textbook-viz">
+<strong>同じ長期的な動きを引き去ると、短期のずれだけが残る</strong>
+<svg role="img" aria-label="上段はZと2Xの例で、二系列は近い方向に動く。時点5でXが3、2Xが6、Zが5.5。下段の差Zひく2Xは時点5でマイナス0.5。上下で縦軸の目盛りは異なる。" viewBox="0 0 340 356" data-panel="viz-cointegration-shared-trend" focusable="false">
+<line x1="43" y1="133.25" x2="320" y2="133.25" class="tv-grid"/>
+<text x="36" y="137.25" text-anchor="end" class="tv-tick">0</text>
+<line x1="43" y1="103.75" x2="320" y2="103.75" class="tv-grid"/>
+<text x="36" y="107.75" text-anchor="end" class="tv-tick">2</text>
+<line x1="43" y1="74.25" x2="320" y2="74.25" class="tv-grid"/>
+<text x="36" y="78.25" text-anchor="end" class="tv-tick">4</text>
+<line x1="43" y1="44.75" x2="320" y2="44.75" class="tv-grid"/>
+<text x="36" y="48.75" text-anchor="end" class="tv-tick">6</text>
+<line x1="43" y1="148" x2="43" y2="152" class="tv-axis"/>
+<text x="43" y="167" text-anchor="middle" class="tv-tick">0</text>
+<line x1="112.25" y1="148" x2="112.25" y2="152" class="tv-axis"/>
+<text x="112.25" y="167" text-anchor="middle" class="tv-tick">2</text>
+<line x1="181.5" y1="148" x2="181.5" y2="152" class="tv-axis"/>
+<text x="181.5" y="167" text-anchor="middle" class="tv-tick">4</text>
+<line x1="250.75" y1="148" x2="250.75" y2="152" class="tv-axis"/>
+<text x="250.75" y="167" text-anchor="middle" class="tv-tick">6</text>
+<line x1="320" y1="148" x2="320" y2="152" class="tv-axis"/>
+<text x="320" y="167" text-anchor="middle" class="tv-tick">8</text>
+<path d="M43 30V148H320" class="tv-axis" fill="none"/>
+<text x="320" y="185" text-anchor="end" class="tv-label">時点 t</text>
+<text x="43" y="20" text-anchor="start" class="tv-label">水準：Z と 2X（例の単位）</text>
+<polyline points="43,133.25 77.62,96.38 112.25,81.62 146.88,96.38 181.5,74.25 216.12,52.12 250.75,74.25 285.38,96.38 320,81.62" class="tv-primary tv-line"/>
+<polyline points="43,133.25 77.62,103.75 112.25,74.25 146.88,103.75 181.5,74.25 216.12,44.75 250.75,74.25 285.38,103.75 320,74.25" class="tv-secondary tv-line tv-alternate"/>
+<line x1="216.12" y1="148" x2="216.12" y2="40.33" class="tv-guide"/>
+<circle cx="216.12" cy="52.12" r="4" class="tv-primary tv-dot" data-t="5" data-z="5.5"/>
+<circle cx="216.12" cy="44.75" r="4" class="tv-secondary tv-open" data-t="5" data-x="3"/>
+<text x="52" y="56" text-anchor="start" class="tv-label tv-annotation">Z：実線　2X：破線</text>
+<line x1="43" y1="289.94" x2="320" y2="289.94" class="tv-grid"/>
+<text x="36" y="293.94" text-anchor="end" class="tv-tick">−0.5</text>
+<line x1="43" y1="261.5" x2="320" y2="261.5" class="tv-grid"/>
+<text x="36" y="265.5" text-anchor="end" class="tv-tick">0</text>
+<line x1="43" y1="233.06" x2="320" y2="233.06" class="tv-grid"/>
+<text x="36" y="237.06" text-anchor="end" class="tv-tick">0.5</text>
+<line x1="43" y1="307" x2="43" y2="311" class="tv-axis"/>
+<text x="43" y="326" text-anchor="middle" class="tv-tick">0</text>
+<line x1="112.25" y1="307" x2="112.25" y2="311" class="tv-axis"/>
+<text x="112.25" y="326" text-anchor="middle" class="tv-tick">2</text>
+<line x1="181.5" y1="307" x2="181.5" y2="311" class="tv-axis"/>
+<text x="181.5" y="326" text-anchor="middle" class="tv-tick">4</text>
+<line x1="250.75" y1="307" x2="250.75" y2="311" class="tv-axis"/>
+<text x="250.75" y="326" text-anchor="middle" class="tv-tick">6</text>
+<line x1="320" y1="307" x2="320" y2="311" class="tv-axis"/>
+<text x="320" y="326" text-anchor="middle" class="tv-tick">8</text>
+<path d="M43 216V307H320" class="tv-axis" fill="none"/>
+<text x="320" y="344" text-anchor="end" class="tv-label">時点 t</text>
+<text x="43" y="206" text-anchor="start" class="tv-label">差：Z − 2X（例の単位）</text>
+<line x1="43" y1="261.5" x2="320" y2="261.5" class="tv-guide"/>
+<polyline points="43,261.5 77.62,233.06 112.25,289.94 146.88,233.06 181.5,261.5 216.12,289.94 250.75,261.5 285.38,233.06 320,289.94" class="tv-alert tv-line"/>
+<line x1="216.12" y1="307" x2="216.12" y2="289.94" class="tv-guide"/>
+<circle cx="216.12" cy="289.94" r="4" class="tv-alert tv-dot" data-t="5" data-residual="-0.5"/>
+<text x="221.12" y="307.94" text-anchor="start" class="tv-number">t=5：−0.5</text>
+</svg>
+<figcaption><p>本文と同じく、<span class="inline-math" data-tex="X_t">X_t</span> はランダムウォーク、<span class="inline-math" data-tex="v_t">v_t</span> はランダムウォークの増分の系列と独立な平均0の定常系列とし、<span class="inline-math" data-tex="Z_t=2X_t+v_t">Z_t=2X_t+v_t</span>。上段は単なる <span class="inline-math" data-tex="X_t">X_t</span> ではなく、係数をそろえた <span class="inline-math" data-tex="2X_t">2X_t</span> と <span class="inline-math" data-tex="Z_t">Z_t</span> を重ねています。例えば <span class="inline-math" data-tex="t=5">t=5</span> で <span class="inline-math" data-tex="X_5=3,\ v_5=-0.5">X_5=3,\ v_5=-0.5</span> なら <span class="inline-math" data-tex="Z_5=2\cdot3-0.5=5.5">Z_5=2\cdot3-0.5=5.5</span>。下段にはその差 <span class="inline-math" data-tex="5.5-2\cdot3=-0.5">5.5-2\cdot3=-0.5</span> を置きます。</p><p>こうして <span class="inline-math" data-tex="Z_t-2X_t=(2X_t+v_t)-2X_t=v_t">Z_t-2X_t=(2X_t+v_t)-2X_t=v_t</span> と、同じ非定常な部分だけが消えます。図はモデルで起こりうる短い一例であり、近くを動く二本を見ただけで定常性や共和分を判定できるわけではありません。縦軸は、下段で小さなずれを読めるように目盛り幅を変えています。</p></figcaption>
+</figure>
 <h3>ARCH：誤差に相関がなくても二乗は動きうる</h3>
 <p>時点 <span class="inline-math" data-tex="t-1">t-1</span> までの情報を <span class="inline-math" data-tex="\mathcal F_{t-1}">\mathcal F_{t-1}</span>、時点 <span class="inline-math" data-tex="t">t</span> の平均予測の誤差を <span class="inline-math" data-tex="e_t">e_t</span> とします。<span class="inline-math" data-tex="E[e_t\mid\mathcal F_{t-1}]=0">E[e_t\mid\mathcal F_{t-1}]=0</span> とし、条件付き分散 <span class="inline-math" data-tex="h_t=\operatorname{Var}(e_t\mid\mathcal F_{t-1})">h_t=\operatorname{Var}(e_t\mid\mathcal F_{t-1})</span> をARCH(1)で表します。例えば直近誤差を <span class="inline-math" data-tex="e_{t-1}=-4">e_{t-1}=-4</span> として計算します。</p>
 <div class="equation" data-tex="\begin{aligned}  h_t &amp;= 1+0.5e_{t-1}^2\\  &amp;=1+0.5(-4)^2=9,\\  \sqrt{h_t}&amp;=3 . \end{aligned}">\begin{aligned}  h_t &amp;= 1+0.5e_{t-1}^2\\  &amp;=1+0.5(-4)^2=9,\\  \sqrt{h_t}&amp;=3 . \end{aligned}</div>
@@ -162,7 +262,7 @@
         <track kind="captions" src="media/time-integration.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/time-integration.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>単位根があると、過去のショックは時間がたっても消えません。独立で分散一のショックが十回積み上がれば、水準の分散は十ですが、一回分の差だけなら分散は一です。</li><li>二つの系列がそれぞれ漂っていても、一方から他方の二倍を引くと、定常なずれだけが残ることがあります。この場合、二つは長い目で見ると一緒に動いています。</li><li>前回の誤差がマイナス四なら、その二乗は十六。アーチの式に入れて、基本の一に十六の半分の八を足すと九です。前回がプラス四でも、次の条件付き分散は同じです。</li></ol></details>
+      <p class="film-chapters"><a href="media/time-integration.mp4#t=0.000">単位根と差分 (0:00)</a> ／ <a href="media/time-integration.mp4#t=56.750">共和分とARCH (0:56)</a></p><details class="film-transcript"><summary>音声の文字版</summary><ol><li>独立なショックが積み重なると、10期後の水準の分散は？</li><li>単位根があると、過去のショックは時間がたっても消えません。独立で分散一のショックが十回積み上がれば、水準の分散は十ですが、一回分の差だけなら分散は一です。</li><li>過去のショックを足し続けると、平均が変わらなくても分散が増えます。毎期の揺れが一なら、十期までの水準では十の揺れを足すことになります。</li><li>水準が定常か、差分が定常か、二つの水準の特定の差が定常かは別。</li><li>独立な十回分の分散を足すと、水準の分散は十。差を取ったあとは、その期のショックだけなので、分散は一です。</li><li>二つの水準が漂っても、ゼットが二倍のエックスと定常なずれでできていたら、ゼット引く二エックスは定常です。この組み合わせが共和分です。</li><li>二つとも水準が安定しない系列を見てください。一方が他方の二倍と、中心に戻るゆれでできているなら、その二倍を引いてしまえます。</li><li>残るユーが定常なら、この二つには共和分があります。単にグラフが同じ方向に上がるだけでは、引き算した後が定常とは限りません。</li><li>アーチでは、前回の予測誤差が大きいと次の揺れも大きくなりやすい形を表します。平均がプラス方向へ動くとは言っていません。</li><li>前回の誤差がマイナス四でもプラス四でも、二乗で十六。基本の一に八を足して、条件付き分散が九になります。</li></ol></details>
     </details>
 </section>
 
@@ -175,6 +275,80 @@
 <p>共通の時点効果がない単純例で、二人の <span class="inline-math" data-tex="(\Delta X_i,\Delta Y_i)">(\Delta X_i,\Delta Y_i)</span> が <span class="inline-math" data-tex="(1,2),(2,3)">(1,2),(2,3)</span> なら、切片なしの差分回帰です。残差平方和を <span class="inline-math" data-tex="\beta">\beta</span> で微分して0に置くと、<span class="inline-math" data-tex="\sum_i\Delta X_i(\Delta Y_i-\hat\beta\Delta X_i)=0">\sum_i\Delta X_i(\Delta Y_i-\hat\beta\Delta X_i)=0</span>。分母が正なので次のように解けます。</p>
 <div class="equation" data-tex="\begin{aligned}  \hat\beta_{\rm FE}  &amp;=\frac{\sum_i\Delta X_i\Delta Y_i}{\sum_i(\Delta X_i)^2}\\  &amp;=\frac{1(2)+2(3)}{1^2+2^2}=\frac85=1.6 . \end{aligned}">\begin{aligned}  \hat\beta_{\rm FE}  &amp;=\frac{\sum_i\Delta X_i\Delta Y_i}{\sum_i(\Delta X_i)^2}\\  &amp;=\frac{1(2)+2(3)}{1^2+2^2}=\frac85=1.6 . \end{aligned}</div>
 <p>固定効果推定は、個人差と労働時間が相関しても固定した部分を除けます。一方、時変の交絡が消えるわけではなく、変数が個人内で全く変わらない場合はその係数を識別できません。標準的な線形固定効果の一致性は、各時点の誤差の期待値が個人効果と全時点の説明変数を条件にしてゼロ、などの仮定に依存します。</p>
+<!-- textbook diagram: viz-panel-within-person -->
+<figure id="viz-panel-within-person" class="snapshot textbook-viz">
+<strong>別の二人を比べるか、同じ人を二度比べるか</strong>
+<svg role="img" aria-label="上段、Aは(1,6)から(2,8)、Bは(3,2)から(5,5)に移る。同じ人の所得は増えるが、第1時点の二人を結んだ破線は下がる。下段は個人内の差分、A(1,2)とB(2,3)を原点からの回帰に用い、傾きは1.6。" viewBox="0 0 340 383" data-panel="viz-panel-within-person" focusable="false">
+<line x1="39" y1="140" x2="321" y2="140" class="tv-grid"/>
+<text x="32" y="144" text-anchor="end" class="tv-tick">0</text>
+<line x1="39" y1="113.78" x2="321" y2="113.78" class="tv-grid"/>
+<text x="32" y="117.78" text-anchor="end" class="tv-tick">2</text>
+<line x1="39" y1="87.56" x2="321" y2="87.56" class="tv-grid"/>
+<text x="32" y="91.56" text-anchor="end" class="tv-tick">4</text>
+<line x1="39" y1="61.33" x2="321" y2="61.33" class="tv-grid"/>
+<text x="32" y="65.33" text-anchor="end" class="tv-tick">6</text>
+<line x1="39" y1="35.11" x2="321" y2="35.11" class="tv-grid"/>
+<text x="32" y="39.11" text-anchor="end" class="tv-tick">8</text>
+<line x1="39" y1="140" x2="39" y2="144" class="tv-axis"/>
+<text x="39" y="159" text-anchor="middle" class="tv-tick">0</text>
+<line x1="92.21" y1="140" x2="92.21" y2="144" class="tv-axis"/>
+<text x="92.21" y="159" text-anchor="middle" class="tv-tick">1</text>
+<line x1="145.42" y1="140" x2="145.42" y2="144" class="tv-axis"/>
+<text x="145.42" y="159" text-anchor="middle" class="tv-tick">2</text>
+<line x1="198.62" y1="140" x2="198.62" y2="144" class="tv-axis"/>
+<text x="198.62" y="159" text-anchor="middle" class="tv-tick">3</text>
+<line x1="251.83" y1="140" x2="251.83" y2="144" class="tv-axis"/>
+<text x="251.83" y="159" text-anchor="middle" class="tv-tick">4</text>
+<line x1="305.04" y1="140" x2="305.04" y2="144" class="tv-axis"/>
+<text x="305.04" y="159" text-anchor="middle" class="tv-tick">5</text>
+<path d="M39 22V140H321" class="tv-axis" fill="none"/>
+<text x="321" y="177" text-anchor="end" class="tv-label">労働時間（例の単位）</text>
+<text x="39" y="18" text-anchor="start" class="tv-label">所得（例の単位）</text>
+<line x1="92.21" y1="61.33" x2="198.62" y2="113.78" class="tv-alert tv-line tv-alternate"/>
+<text x="134.77" y="93.46" text-anchor="start" class="tv-label">第1時点の二人を比較</text>
+<line x1="92.21" y1="61.33" x2="145.42" y2="35.11" class="tv-primary tv-line"/>
+<circle cx="92.21" cy="61.33" r="4.9" class="tv-primary tv-open" data-person="A" data-time="1" data-x="1" data-y="6"/>
+<circle cx="145.42" cy="35.11" r="4.9" class="tv-primary tv-dot" data-person="A" data-time="2" data-x="2" data-y="8"/>
+<text x="156.42" y="26.11" text-anchor="start" class="tv-label">A</text>
+<line x1="198.62" y1="113.78" x2="305.04" y2="74.44" class="tv-secondary tv-line"/>
+<circle cx="198.62" cy="113.78" r="4.9" class="tv-secondary tv-open" data-person="B" data-time="1" data-x="3" data-y="2"/>
+<circle cx="305.04" cy="74.44" r="4.9" class="tv-secondary tv-dot" data-person="B" data-time="2" data-x="5" data-y="5"/>
+<text x="295.04" y="65.44" text-anchor="end" class="tv-label">B</text>
+<line x1="35" y1="187" x2="322" y2="187" class="tv-grid"/>
+<line x1="39" y1="337" x2="321" y2="337" class="tv-grid"/>
+<text x="32" y="341" text-anchor="end" class="tv-tick">0</text>
+<line x1="39" y1="309.5" x2="321" y2="309.5" class="tv-grid"/>
+<text x="32" y="313.5" text-anchor="end" class="tv-tick">1</text>
+<line x1="39" y1="282" x2="321" y2="282" class="tv-grid"/>
+<text x="32" y="286" text-anchor="end" class="tv-tick">2</text>
+<line x1="39" y1="254.5" x2="321" y2="254.5" class="tv-grid"/>
+<text x="32" y="258.5" text-anchor="end" class="tv-tick">3</text>
+<line x1="39" y1="227" x2="321" y2="227" class="tv-grid"/>
+<text x="32" y="231" text-anchor="end" class="tv-tick">4</text>
+<line x1="39" y1="337" x2="39" y2="341" class="tv-axis"/>
+<text x="39" y="356" text-anchor="middle" class="tv-tick">0</text>
+<line x1="133" y1="337" x2="133" y2="341" class="tv-axis"/>
+<text x="133" y="356" text-anchor="middle" class="tv-tick">1</text>
+<line x1="227" y1="337" x2="227" y2="341" class="tv-axis"/>
+<text x="227" y="356" text-anchor="middle" class="tv-tick">2</text>
+<line x1="321" y1="337" x2="321" y2="341" class="tv-axis"/>
+<text x="321" y="356" text-anchor="middle" class="tv-tick">3</text>
+<path d="M39 227V337H321" class="tv-axis" fill="none"/>
+<text x="321" y="374" text-anchor="end" class="tv-label">各人の労働時間の変化 ΔX</text>
+<text x="39" y="217" text-anchor="start" class="tv-label">各人の所得の変化 ΔY</text>
+<polyline points="39,337 156.5,282 274,227" class="tv-guide"/>
+<text x="253.32" y="242.12" text-anchor="start" class="tv-label">傾き 1.6</text>
+<line x1="133" y1="337" x2="133" y2="282" class="tv-guide"/>
+<line x1="39" y1="282" x2="133" y2="282" class="tv-guide"/>
+<circle cx="133" cy="282" r="4.9" class="tv-primary tv-dot" data-person="A" data-dx="1" data-dy="2"/>
+<text x="142" y="273" text-anchor="start" class="tv-label">A (1, 2)</text>
+<line x1="227" y1="337" x2="227" y2="254.5" class="tv-guide"/>
+<line x1="39" y1="254.5" x2="227" y2="254.5" class="tv-guide"/>
+<circle cx="227" cy="254.5" r="4.9" class="tv-secondary tv-dot" data-person="B" data-dx="2" data-dy="3"/>
+<text x="236" y="272.5" text-anchor="start" class="tv-label">B (2, 3)</text>
+</svg>
+<figcaption><p>上段の白丸が第1時点、塗った丸が第2時点です。第1時点のAとBだけを比べる破線は、所得の変化を労働時間の変化で割ると <span class="inline-math" data-tex="(2-6)/(3-1)=-2">(2-6)/(3-1)=-2</span>。二人の別々の出発点が混ざっています。</p><p>同じ人の第2時点から第1時点を引くと、Aは <span class="inline-math" data-tex="(2-1,8-6)=(1,2)">(2-1,8-6)=(1,2)</span>、Bは <span class="inline-math" data-tex="(5-3,5-2)=(2,3)">(5-3,5-2)=(2,3)</span>。上段の実線の横・縦への動きだけを、下段の座標 <span class="inline-math" data-tex="(\Delta X_i,\Delta Y_i)">(\Delta X_i,\Delta Y_i)</span> に置きます。切片なし回帰の式 <span class="inline-math" data-tex="\hat\beta_{\rm FE}=\sum_i\Delta X_i\Delta Y_i/\sum_i(\Delta X_i)^2">\hat\beta_{\rm FE}=\sum_i\Delta X_i\Delta Y_i/\sum_i(\Delta X_i)^2</span> に代入すると <span class="inline-math" data-tex="(1\cdot2+2\cdot3)/(1^2+2^2)=1.6">(1\cdot2+2\cdot3)/(1^2+2^2)=1.6</span>。変わらない個人差は差を取る時点で消えますが、時点ごとに変わる要因は残り得ます。</p></figcaption>
+</figure>
 <h3>変量効果とハウスマン検定</h3>
 <p>変量効果（ランダム効果）は、個人差 <span class="inline-math" data-tex="\alpha_i">\alpha_i</span> を誤差の成分とみなします。個人効果と説明変数が無相関で、誤差モデルも適切なら、個人内・個人間の両方の変動を使う効率的な推定ができます。無相関でない場合、一般に変量効果推定は一致しません。</p>
 <p>ハウスマン検定の標準的な比較では、帰無の下で両推定量が同じ母係数に一致し、変量効果推定のほうが効率的とします。二つの推定値そのものが等しいという仮説ではありません。傾きの推定値の差を <span class="inline-math" data-tex="d=\hat\beta_{\rm FE}-\hat\beta_{\rm RE}">d=\hat\beta_{\rm FE}-\hat\beta_{\rm RE}</span>、その差の推定分散を <span class="inline-math" data-tex="\hat v_d&gt;0">\hat v_d&gt;0</span> と書きます。</p>
@@ -187,7 +361,7 @@
         <track kind="captions" src="media/panel.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/panel.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ人の前と後を引き算すると、その人だけに当てはまり、時点が変わっても一定な部分が消えます。同じ人の中の変化を使うのが、固定効果の考え方です。</li><li>変量効果は、同じ人の中の変化だけでなく、人と人の違いも使います。そのため、変わらない個人差が説明変数と無相関、という仮定が必要です。</li><li>二つの推定値の差がゼロ点四だとします。その二乗を、差そのものの推定分散であるゼロ点ゼロ四で割ると四です。ハウスマン検定で見るのは、推定値同士の差が、その誤差に照らして大きいかです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>個人ごとの得意不得意が、説明変数にも関係したらどう扱う？</li><li>同じ人の前と後を引き算すると、その人だけに当てはまり、時点が変わっても一定な部分が消えます。同じ人の中の変化を使うのが、固定効果の考え方です。</li><li>一人ひとりが持つ、調査期間中は変わらない特性をエーアイとします。同じ人の前後の差を取ると、同じエーアイが引かれて消えます。</li><li>変量効果は個人間の変動も使うぶん、個人効果と説明変数の無相関を置きます。</li><li>たとえば、同じ人の結果が九から十二、説明変数が二から三に動いたら、使う差は結果の三と、説明変数の一です。</li><li>この一人の差だけで全体の係数が決まるわけではありません。多くの人の中の変化を組み合わせて見積もります。</li><li>二つの推定値の差がゼロ点四だとします。その二乗を、差そのものの推定分散であるゼロ点ゼロ四で割ると四です。ハウスマン検定で見るのは、推定値同士の差が、その誤差に照らして大きいかです。</li><li>差が零点四でも、そのばらつきが大きければ驚きません。差そのものの推定分散で割るのが大事で、二つの分散をいつも単純に足すわけではありません。</li></ol></details>
     </details>
 </section>
 
@@ -233,7 +407,7 @@
         <track kind="captions" src="media/indices.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/indices.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ある品目が値上がりしました。以前の買い物かごでは十個、今のかごでは五個買うとします。同じ値上がりでも、どちらのかごで重みを付けるかで、価格指数は変わります。</li><li>十個の指標のうち、六個が改善したとします。改善した割合は六割です。この景気の指標が表すのは改善の広がりで、改善幅の平均ではありません。</li><li>所得が一と三の二人を考えます。人口の半分を占める所得の低いほうは、全所得の四分の一を持ちます。ローレンツ曲線で均等な場合との差を面積で測ると、ジニ係数はゼロ点二五です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>物価、景気の改善の広がり、所得の偏り。別のものが数値になる。</li><li>ある品目が値上がりしました。以前の買い物かごでは十個、今のかごでは五個買うとします。同じ値上がりでも、どちらのかごで重みを付けるかで、価格指数は変わります。</li><li>基準期では値上がり品を十個、当期には五個買う例なら、古いかごで比べたほうが、値上がりの影響が大きく見えます。</li><li>比較する価格を変える一方、使うかごは基準期か当期のどちらかにそろえます。</li><li>単価二から三へ上がった品目を、十個のまま数えると、四十を三十で割り約百三十三。五個の今のかごなら、三十を二十五で割り百二十です。</li><li>景気の系列が十のうち六つ改善したなら六割です。それは物価のような改善幅ではなく、改善した方向がどれだけ広がったかを数えます。</li><li>所得が一と三の二人を考えます。人口の半分を占める所得の低いほうは、全所得の四分の一を持ちます。ローレンツ曲線で均等な場合との差を面積で測ると、ジニ係数はゼロ点二五です。</li><li>所得が一と三の二人なら、下位の半分が全体の四分の一を受け取ります。均等線とローレンツ曲線の間の面積を比で表すと、ジニ係数は零点二五です。</li></ol></details>
     </details>
 </section>
 <section aria-labelledby="social-practice-title">

@@ -14,6 +14,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body>
 <main class="course-frame">
@@ -67,6 +68,57 @@
       <p>はい。<span class="inline-math" data-tex="\theta&gt;0">\theta&gt;0</span> のとき、密度は各観測について区間内で <span class="inline-math" data-tex="1/\theta">1/\theta</span>、外で0。条件が成立するとき1、それ以外で0になる指示関数を <span class="inline-math" data-tex="\mathbf 1">\mathbf 1</span> と書けば、同時密度は</p>
       <div class="equation" data-tex="f_\theta(x)=\underbrace{\theta^{-n}\mathbf1\{x_{(n)}\le\theta\}}_{g_\theta(x_{(n)})}\,\underbrace{\mathbf1\{x_{(1)}\ge0\}}_{h(x)}.">f_\theta(x)=\underbrace{\theta^{-n}\mathbf1\{x_{(n)}\le\theta\}}_{g_\theta(x_{(n)})}\,\underbrace{\mathbf1\{x_{(1)}\ge0\}}_{h(x)}.</div>
       <p>未知の上端と比較するのは最大値だけです。<span class="inline-math" data-tex="\theta^{-n}">\theta^{-n}</span> だけを残して区間の条件を落とすと、十分性も最尤推定も見誤ります。</p>
+<!-- textbook diagram: viz-uniform-same-maximum -->
+<figure id="viz-uniform-same-maximum" class="snapshot textbook-viz">
+<strong>一様分布では、最大値が同じなら尤度も同じ</strong>
+<svg role="img" aria-label="上段の標本Aは0.5,1.5,2、Bは1,1.8,2。最大値はいずれも2。下段の尤度は両標本で同じ。母数候補が2未満では0、2で8分の1、3で27分の1。" viewBox="0 0 340 326" data-panel="viz-uniform-same-maximum" focusable="false">
+<text x="43" y="29" text-anchor="start" class="tv-label">標本値 x：白丸が最大値</text>
+<line x1="47" y1="55" x2="318" y2="55" class="tv-axis"/>
+<text x="27" y="59" text-anchor="middle" class="tv-label">A</text>
+<circle cx="93.5" cy="55" r="4.2" class="tv-secondary tv-dot" data-sample="A" data-x="0.5"/>
+<circle cx="186.5" cy="55" r="4.2" class="tv-secondary tv-dot" data-sample="A" data-x="1.5"/>
+<circle cx="233" cy="55" r="4.2" class="tv-primary tv-open" data-sample="A" data-x="2"/>
+<line x1="47" y1="86" x2="318" y2="86" class="tv-axis"/>
+<text x="27" y="90" text-anchor="middle" class="tv-label">B</text>
+<circle cx="140" cy="86" r="4.2" class="tv-secondary tv-dot" data-sample="B" data-x="1"/>
+<circle cx="214.4" cy="86" r="4.2" class="tv-secondary tv-dot" data-sample="B" data-x="1.8"/>
+<circle cx="233" cy="86" r="4.2" class="tv-primary tv-open" data-sample="B" data-x="2"/>
+<line x1="47" y1="92" x2="47" y2="98" class="tv-axis"/>
+<text x="47" y="113" text-anchor="middle" class="tv-tick">0</text>
+<line x1="140" y1="92" x2="140" y2="98" class="tv-axis"/>
+<text x="140" y="113" text-anchor="middle" class="tv-tick">1</text>
+<line x1="233" y1="92" x2="233" y2="98" class="tv-axis"/>
+<text x="233" y="113" text-anchor="middle" class="tv-tick">2</text>
+<line x1="41" y1="125" x2="320" y2="125" class="tv-grid"/>
+<line x1="42" y1="277" x2="317" y2="277" class="tv-grid"/>
+<text x="35" y="281" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="236.67" x2="317" y2="236.67" class="tv-grid"/>
+<text x="35" y="240.67" text-anchor="end" class="tv-tick">0.05</text>
+<line x1="42" y1="196.33" x2="317" y2="196.33" class="tv-grid"/>
+<text x="35" y="200.33" text-anchor="end" class="tv-tick">0.10</text>
+<line x1="42" y1="156" x2="317" y2="156" class="tv-grid"/>
+<text x="35" y="160" text-anchor="end" class="tv-tick">0.15</text>
+<line x1="81.29" y1="277" x2="81.29" y2="281" class="tv-axis"/>
+<text x="81.29" y="296" text-anchor="middle" class="tv-tick">1</text>
+<line x1="159.86" y1="277" x2="159.86" y2="281" class="tv-axis"/>
+<text x="159.86" y="296" text-anchor="middle" class="tv-tick">2</text>
+<line x1="238.43" y1="277" x2="238.43" y2="281" class="tv-axis"/>
+<text x="238.43" y="296" text-anchor="middle" class="tv-tick">3</text>
+<line x1="317" y1="277" x2="317" y2="281" class="tv-axis"/>
+<text x="317" y="296" text-anchor="middle" class="tv-tick">4</text>
+<path d="M42 156V277H317" class="tv-axis" fill="none"/>
+<text x="317" y="314" text-anchor="end" class="tv-label">母数 θ の候補</text>
+<text x="42" y="146" text-anchor="start" class="tv-label">同時密度：どちらの標本でも同じ</text>
+<line x1="42" y1="277" x2="159.86" y2="277" class="tv-secondary tv-line"/>
+<polyline points="159.86,176.17 161.43,179.13 163,181.98 164.57,184.72 166.14,187.36 167.71,189.9 169.29,192.34 170.86,194.69 172.43,196.96 174,199.14 175.57,201.24 177.14,203.27 178.71,205.23 180.29,207.12 181.86,208.94 183.43,210.7 185,212.4 186.57,214.04 188.14,215.63 189.71,217.16 191.29,218.65 192.86,220.08 194.43,221.47 196,222.81 197.57,224.11 199.14,225.37 200.71,226.59 202.29,227.77 203.86,228.92 205.43,230.03 207,231.1 208.57,232.15 210.14,233.16 211.71,234.14 213.29,235.09 214.86,236.02 216.43,236.91 218,237.79 219.57,238.63 221.14,239.45 222.71,240.25 224.29,241.03 225.86,241.78 227.43,242.52 229,243.23 230.57,243.92 232.14,244.6 233.71,245.26 235.29,245.9 236.86,246.52 238.43,247.12 240,247.71 241.57,248.29 243.14,248.85 244.71,249.39 246.29,249.92 247.86,250.44 249.43,250.94 251,251.44 252.57,251.92 254.14,252.38 255.71,252.84 257.29,253.28 258.86,253.72 260.43,254.14 262,254.55 263.57,254.96 265.14,255.35 266.71,255.73 268.29,256.11 269.86,256.48 271.43,256.83 273,257.18 274.57,257.53 276.14,257.86 277.71,258.19 279.29,258.5 280.86,258.82 282.43,259.12 284,259.42 285.57,259.71 287.14,260 288.71,260.27 290.29,260.55 291.86,260.81 293.43,261.07 295,261.33 296.57,261.58 298.14,261.82 299.71,262.06 301.29,262.3 302.86,262.53 304.43,262.75 306,262.97 307.57,263.19 309.14,263.4 310.71,263.61 312.29,263.81 313.86,264.01 315.43,264.2 317,264.4" class="tv-primary tv-line"/>
+<circle cx="159.86" cy="277" r="4" class="tv-secondary tv-open" data-theta="2" data-boundary="left-limit"/>
+<circle cx="159.86" cy="176.17" r="4" class="tv-primary tv-dot" data-theta="2" data-likelihood="0.125"/>
+<circle cx="238.43" cy="247.12" r="4" class="tv-primary tv-dot" data-theta="3" data-likelihood="0.037037"/>
+<text x="167.86" y="167.17" text-anchor="start" class="tv-number">2 で 1/8</text>
+<text x="242.43" y="237.12" text-anchor="start" class="tv-number">3 で 1/27</text>
+</svg>
+<figcaption><p>上端が <span class="inline-math" data-tex="\theta&gt;0">\theta&gt;0</span> の一様分布から独立な3観測からなる標本の例です。上段の標本はAが <span class="inline-math" data-tex="(0.5,1.5,2)">(0.5,1.5,2)</span>、Bが <span class="inline-math" data-tex="(1,1.8,2)">(1,1.8,2)</span>。全観測が非負で、最大値はいずれも <span class="inline-math" data-tex="x_{(3)}=2">x_{(3)}=2</span> です。同時密度を母数候補の関数と見ると、どちらも <span class="inline-math" data-tex="L(\theta)=\theta^{-3}\mathbf1\{x_{(3)}\le\theta\}">L(\theta)=\theta^{-3}\mathbf1\{x_{(3)}\le\theta\}</span> になります。</p><p><span class="inline-math" data-tex="\theta=1.5">\theta=1.5</span> では指示関数が0なので尤度は0。<span class="inline-math" data-tex="\theta=3">\theta=3</span> では1なので <span class="inline-math" data-tex="3^{-3}=1/27">3^{-3}=1/27</span>。図で使う区間 <span class="inline-math" data-tex="[0,\theta]">[0,\theta]</span> の密度の定義では、境界の <span class="inline-math" data-tex="\theta=2">\theta=2</span> も含めます。最大値以外の二つが違っても、母数のどの候補に対しても尤度は同じです。</p></figcaption>
+</figure>
     </details>
 <details><summary>確認：台は標本の最小値で決まる。最小値は十分か？</summary>
 <p>下端が <span class="inline-math" data-tex="\theta">\theta</span> の分布を考えます。密度は <span class="inline-math" data-tex="x&gt;\theta">x&gt;\theta</span> で <span class="inline-math" data-tex="2/[\pi(1+(x-\theta)^2)]">2/[\pi(1+(x-\theta)^2)]</span>、それ以外で0です。2観測が独立なら、密度は各観測の密度の積になります。</p>
@@ -82,6 +134,43 @@
  \theta=0:\quad&amp;\frac{1+3^2}{1+2^2}=2,\\
  \theta=-1:\quad&amp;\frac{1+4^2}{1+3^2}=\frac{17}{10}.
 \end{aligned}</div>
+<!-- textbook diagram: viz-selection-support-ratio -->
+<figure id="viz-selection-support-ratio" class="snapshot textbook-viz">
+<strong>正になる範囲が同じでも、尤度の比は動く</strong>
+<svg role="img" aria-label="標本(1,2)と(1,3)は最小値が1で、共通の台では母数は1未満。密度比は母数マイナス1で1.7、0で2.0に変化。母数1以上では両密度ゼロなので比を描かない。" viewBox="0 0 340 218" data-panel="viz-selection-support-ratio" focusable="false">
+<rect x="278.84" y="29" width="38.16" height="137" class="tv-alert tv-area"/>
+<line x1="44" y1="166" x2="317" y2="166" class="tv-grid"/>
+<text x="37" y="170" text-anchor="end" class="tv-tick">0</text>
+<line x1="44" y1="117.93" x2="317" y2="117.93" class="tv-grid"/>
+<text x="37" y="121.93" text-anchor="end" class="tv-tick">1</text>
+<line x1="44" y1="69.86" x2="317" y2="69.86" class="tv-grid"/>
+<text x="37" y="73.86" text-anchor="end" class="tv-tick">2</text>
+<line x1="44" y1="166" x2="44" y2="170" class="tv-axis"/>
+<text x="44" y="185" text-anchor="middle" class="tv-tick">−3</text>
+<line x1="102.71" y1="166" x2="102.71" y2="170" class="tv-axis"/>
+<text x="102.71" y="185" text-anchor="middle" class="tv-tick">−2</text>
+<line x1="161.42" y1="166" x2="161.42" y2="170" class="tv-axis"/>
+<text x="161.42" y="185" text-anchor="middle" class="tv-tick">−1</text>
+<line x1="220.13" y1="166" x2="220.13" y2="170" class="tv-axis"/>
+<text x="220.13" y="185" text-anchor="middle" class="tv-tick">0</text>
+<line x1="278.84" y1="166" x2="278.84" y2="170" class="tv-axis"/>
+<text x="278.84" y="185" text-anchor="middle" class="tv-tick">1</text>
+<path d="M44 29V166H317" class="tv-axis" fill="none"/>
+<text x="317" y="203" text-anchor="end" class="tv-label">母数の候補 θ</text>
+<text x="44" y="19" text-anchor="start" class="tv-label">同じ最小値の2標本の密度比</text>
+<polyline points="44,97.59 46.35,97.43 48.7,97.26 51.05,97.09 53.39,96.91 55.74,96.73 58.09,96.55 60.44,96.37 62.79,96.19 65.14,96 67.48,95.8 69.83,95.61 72.18,95.41 74.53,95.21 76.88,95 79.23,94.79 81.57,94.58 83.92,94.36 86.27,94.14 88.62,93.92 90.97,93.69 93.32,93.46 95.66,93.22 98.01,92.98 100.36,92.73 102.71,92.48 105.06,92.23 107.41,91.97 109.75,91.7 112.1,91.43 114.45,91.15 116.8,90.87 119.15,90.59 121.5,90.3 123.85,90 126.19,89.69 128.54,89.38 130.89,89.07 133.24,88.74 135.59,88.41 137.94,88.08 140.28,87.73 142.63,87.38 144.98,87.02 147.33,86.66 149.68,86.28 152.03,85.9 154.37,85.51 156.72,85.11 159.07,84.7 161.42,84.28 163.77,83.85 166.12,83.42 168.46,82.97 170.81,82.51 173.16,82.04 175.51,81.56 177.86,81.07 180.21,80.57 182.55,80.05 184.9,79.52 187.25,78.98 189.6,78.43 191.95,77.86 194.3,77.28 196.65,76.69 198.99,76.08 201.34,75.45 203.69,74.81 206.04,74.15 208.39,73.48 210.74,72.79 213.08,72.09 215.43,71.36 217.78,70.62 220.13,69.86 222.48,69.08 224.83,68.28 227.17,67.47 229.52,66.63 231.87,65.78 234.22,64.9 236.57,64.01 238.92,63.1 241.26,62.17 243.61,61.22 245.96,60.25 248.31,59.27 250.66,58.26 253.01,57.25 255.35,56.22 257.7,55.18 260.05,54.13 262.4,53.07 264.75,52.01 267.1,50.95 269.45,49.89 271.79,48.84 274.14,47.81 276.49,46.8 278.84,45.82" class="tv-primary tv-line"/>
+<line x1="278.84" y1="166" x2="278.84" y2="29" class="tv-alert tv-line tv-alternate"/>
+<circle cx="278.84" cy="45.82" r="4" class="tv-primary tv-open" data-ratio-boundary="undefined"/>
+<text x="285.84" y="149.18" text-anchor="start" class="tv-label">未定義</text>
+<line x1="161.42" y1="166" x2="161.42" y2="84.28" class="tv-guide"/>
+<circle cx="161.42" cy="84.28" r="4" class="tv-primary tv-dot" data-theta="-1" data-ratio="1.7"/>
+<text x="154.42" y="73.28" text-anchor="end" class="tv-number">1.7</text>
+<line x1="220.13" y1="166" x2="220.13" y2="69.86" class="tv-guide"/>
+<circle cx="220.13" cy="69.86" r="4" class="tv-primary tv-dot" data-theta="0" data-ratio="2.0"/>
+<text x="213.13" y="58.86" text-anchor="end" class="tv-number">2.0</text>
+</svg>
+<figcaption><p>下端 <span class="inline-math" data-tex="\theta">\theta</span> の分布で、独立な標本 <span class="inline-math" data-tex="(1,2)">(1,2)</span> と <span class="inline-math" data-tex="(1,3)">(1,3)</span> はともに最小値が1。密度が正の <span class="inline-math" data-tex="\theta&lt;1">\theta&lt;1</span> で、比の元の式は <span class="inline-math" data-tex="f_\theta(1,2)/f_\theta(1,3)=[1+(3-\theta)^2]/[1+(2-\theta)^2]">f_\theta(1,2)/f_\theta(1,3)=[1+(3-\theta)^2]/[1+(2-\theta)^2]</span> です。<span class="inline-math" data-tex="\theta=-1">\theta=-1</span> を入れると <span class="inline-math" data-tex="(1+4^2)/(1+3^2)=1.7">(1+4^2)/(1+3^2)=1.7</span>、<span class="inline-math" data-tex="\theta=0">\theta=0</span> では <span class="inline-math" data-tex="(1+3^2)/(1+2^2)=2.0">(1+3^2)/(1+2^2)=2.0</span>。</p><p>点線より右は両方の密度が0であり、比は定義しません。図が変化しているのは、台の外ではなく<strong>両方とも正の範囲</strong>です。ここで比が平らにならないので、最小値だけでは十分ではありません。</p></figcaption>
+</figure>
 <p>共通の定数と1個目の観測の因子が消えても、2個目の因子は残ります。最小値が十分なら、同じ最小値を持つこの二標本の密度比では母数を含む因子が丸ごと約分されるはずです。実際には値が違うので十分ではありません。練習に <a href="https://www.toukei-kentei.jp/hubfs/files/40.information/past/pbt/202511grade1suri.pdf#page=6">2025年の統計数理 問2〔2〕</a> が使えます。</p>
 </details>
   <details class="topic-film">
@@ -91,7 +180,7 @@
         <track kind="captions" src="media/statistics.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/statistics.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>四回のコイン投げです。表表裏裏と、表裏表裏では並びは違います。でも、表が二回という点は同じです。</li><li>四つの位置から、表の位置を二つ選ぶと六通りです。表一回の確率をピーとすると、どの並びも、表二回と裏二回の確率を掛けた、同じ値になります。</li><li>表が二回だったと分かったら、この六通りだけに絞ります。同じ確率が分子に一つ、分母に六つあるので、答えは六分の一。表の出やすさを表すピーは、もう式には残りません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>表表裏裏と表裏表裏。同じ2回なら並びにpの情報はある？</li><li>四回のコイン投げです。表表裏裏と、表裏表裏では並びは違います。でも、表が二回という点は同じです。</li><li>順番は違っても、表が二回で裏が二回。同じピーの二乗と、一引くピーの二乗を掛けるので、各並びの確率は同じです。</li><li>十分統計量は、統計量で絞った後の全データの条件付き分布から母数が消える。</li><li>四つの位置から、表の位置を二つ選ぶと六通りです。表一回の確率をピーとすると、どの並びも、表二回と裏二回の確率を掛けた、同じ値になります。</li><li>同じ確率を六通り分足したものが分母です。割るとピーに関する因子は全部なくなり、残るのは組の数だけです。</li><li>表が二回だったと分かったら、この六通りだけに絞ります。同じ確率が分子に一つ、分母に六つあるので、答えは六分の一。表の出やすさを表すピーは、もう式には残りません。</li><li>確率が試行ごとに違う場合は、同じ二回でも、どの位置で表になったかで確率が変わります。十分かどうかは元のモデルにも依存します。</li></ol></details>
     </details>
 </section>
   <section id="estimation">
@@ -151,7 +240,7 @@
         <track kind="captions" src="media/estimation.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/estimation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>コインを十回投げて、表が七回でした。表を一、裏をゼロとすると、実際に観測した十回の平均は、ゼロ点七です。</li><li>モーメント法は、母集団での平均を、データの平均に合わせます。ここで母平均は表が出る確率そのもの。したがって推定値は、ゼロ点七です。</li><li>最尤法では、七回表が出たデータを固定します。候補の表確率を変えると、対数尤度の傾きは、ゼロ点七のところで正から負になります。そこで尤度が最大です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>10回中7回が表。違う二つの方法から同じ0.7が出る理由は？</li><li>コインを十回投げて、表が七回でした。表を一、裏をゼロとすると、実際に観測した十回の平均は、ゼロ点七です。</li><li>標本のゼロか一の平均が零点七です。母平均ピーを、標本で測った零点七にそろえるのがモーメント法です。</li><li>モーメント法は平均を合わせる。最尤法は観測した並びや回数を固定します。</li><li>モーメント法の計算はもう零点七と出ました。最尤法のほうでは、尤度の山の傾きを見て、七割るピーから三割る一引くピーを引きます。</li><li>分母を払うと十ピーが七。二つとも同じ推定値になりますが、同じ目的を解いたからではなく、このモデルの式がそうなっています。</li><li>最尤法では、七回表が出たデータを固定します。候補の表確率を変えると、対数尤度の傾きは、ゼロ点七のところで正から負になります。そこで尤度が最大です。</li><li>十回すべて表なら関数は右上がりです。ピーの範囲に一を含めるなら一、開区間なら最大点はありません。定義域を確認します。</li></ol></details>
     </details>
 </section>
   <section id="asymptotic">
@@ -248,7 +337,7 @@
         <track kind="captions" src="media/asymptotic.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/asymptotic.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じコインについて、表の出る確率を推定します。十回を百回に増やしたら、精度はどれくらい上がるでしょうか。分散と標準誤差を分けて考えます。</li><li>独立な試行のフィッシャー情報量は、一回分ずつ足せます。回数を十倍にすると情報量は十倍。コインの表の割合の分散はその逆数なので、十分の一です。</li><li>標準誤差は、分散の平方根です。十分の一の平方根を取るので、もとの標準誤差のおよそ三割二分になります。分散と同じ十分の一にはなりません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>コインを10回から100回に増やすと、分散と標準誤差はどうなる？</li><li>同じコインについて、表の出る確率を推定します。十回を百回に増やしたら、精度はどれくらい上がるでしょうか。分散と標準誤差を分けて考えます。</li><li>試行一回ごとの情報は独立なら足せます。だから十回を百回にすれば情報量は十倍ですが、分散は逆方向に十分の一です。</li><li>情報量、分散、標準誤差は互いに別の量で、増減の倍率も違います。</li><li>独立な試行のフィッシャー情報量は、一回分ずつ足せます。回数を十倍にすると情報量は十倍。コインの表の割合の分散はその逆数なので、十分の一です。</li><li>推定した割合を同じ尺度の幅で見たいときは、分散でなく平方根の標準誤差です。先の十分の一をもう一度平方根にします。</li><li>標準誤差は、分散の平方根です。十分の一の平方根を取るので、もとの標準誤差のおよそ三割二分になります。分散と同じ十分の一にはなりません。</li><li>標準誤差の分母は回数の平方根。二倍ではルート二分の一にしかなりません。半分にするなら四倍が必要です。</li></ol></details>
     </details>
 </section>
   <section id="intervals">
@@ -372,7 +461,7 @@ s_D^2&amp;=\frac{(1-2)^2+(2-2)^2+(3-2)^2}{2}\\
         <track kind="captions" src="media/intervals.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/intervals.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二十五個を測って、平均は五十四でした。母標準偏差が十と分かっていれば、十をルート二十五で割って、標準誤差は二です。</li><li>分散が既知なら、標準正規分布の中央九十五パーセントを使います。五十四から、一点九六掛ける二を両側に取ります。この区間には五十が入りません。</li><li>母分散が未知で、標本標準偏差から計算した標準誤差も二だとします。分母を推定しているので、ティー分布の外側の境界を使います。区間が少し広がり、今度は五十が入ります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>標本平均54、標準誤差2。分散既知と未知で、50が入るか変わる？</li><li>二十五個を測って、平均は五十四でした。母標準偏差が十と分かっていれば、十をルート二十五で割って、標準誤差は二です。</li><li>二十五個で、標準偏差を十とすれば計算上の標準誤差はどちらも二です。しかし同じ数でも、母標準偏差を知っていたのか、データから推定したのかが違います。</li><li>幅は標準誤差だけでなく、使う分布の中央95%に必要な境界でも決まります。</li><li>分散が既知なら、標準正規分布の中央九十五パーセントを使います。五十四から、一点九六掛ける二を両側に取ります。この区間には五十が入りません。</li><li>自由度二十四のティーでは、中央九十五パーセントの境目が外へ出ます。未知の場合の区間は広がり、今度は五十を含みます。</li><li>母分散が未知で、標本標準偏差から計算した標準誤差も二だとします。分母を推定しているので、ティー分布の外側の境界を使います。区間が少し広がり、今度は五十が入ります。</li><li>同じ観測で、仮定と計算の規則を変えたので区間が違います。九十五パーセントを、計算済みの区間に真値が入る事後確率とは読みません。</li></ol></details>
     </details>
 </section>
   <section id="testing">
@@ -459,7 +548,7 @@ c_{25}&amp;=50+1.645(10/5)=53.29.
         <track kind="captions" src="media/testing.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/testing.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>本当に平均が五十より大きくなったかを検定します。母標準偏差は十とします。まず、平均が五十以下なのに大きいと判定する確率を、最大で五パーセントに抑えます。</li><li>二十五回測ると、標準誤差は二です。基準の五十に、標準正規分布の上側五パーセント点の一点六四五を二倍して足します。標本平均が五十三点二九を超えたら、棄却します。</li><li>真の平均が五十の場合、境界を適切に調整すれば、誤棄却はどちらの測定回数でも五パーセントです。真の平均が五十五なら、測定が九回から二十五回になると、検出力は約四十四から八十パーセントに上がります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均が50より大きいか。9個と25個でどちらが55を見抜きやすい？</li><li>本当に平均が五十より大きくなったかを検定します。母標準偏差は十とします。まず、平均が五十以下なのに大きいと判定する確率を、最大で五パーセントに抑えます。</li><li>平均が五十のときの分布で、右端五パーセントを決めます。標準誤差が違えば、同じ五パーセントでも、観測平均上の境界は違います。</li><li>境界を決める分布は帰無、見抜く確率を求める分布は対立です。</li><li>二十五回測ると、標準誤差は二です。基準の五十に、標準正規分布の上側五パーセント点の一点六四五を二倍して足します。標本平均が五十三点二九を超えたら、棄却します。</li><li>境界はもう変えず、今度は平均が五十五の分布に移って右側を数えます。約八十点四パーセントが検出力です。</li><li>真の平均が五十の場合、境界を適切に調整すれば、誤棄却はどちらの測定回数でも五パーセントです。真の平均が五十五なら、測定が九回から二十五回になると、検出力は約四十四から八十パーセントに上がります。</li><li>九個のときの棄却境界は、さらに右の五十五点四八です。平均五十五の分布でも、その先に入るのは、四十四点二パーセントほどです。</li></ol></details>
     </details>
 </section>
   <section id="test-choice">
@@ -555,7 +644,7 @@ c_{25}&amp;=50+1.645(10/5)=53.29.
         <track kind="captions" src="media/test-choice.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/test-choice.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>十回中、表が七回でした。表の確率が二分の一という仮説と、ゼロ点七という対立仮説を比べます。どちらを想定すると、この結果が出やすいでしょうか。</li><li>裏一回を表に変えるごとに、対立仮説と帰無仮説の尤度の比は、三分の七倍になります。表が多いほど、この対立仮説のほうが相対的に有利になります。</li><li>公平なコインでも、十回中七回以上の表が出る確率は、およそ十七パーセントです。五パーセントでは棄却できませんが、公平だと証明したわけではありません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>10回中7回表。0.7のほうがデータに合っても、公平さを棄却できる？</li><li>十回中、表が七回でした。表の確率が二分の一という仮説と、ゼロ点七という対立仮説を比べます。どちらを想定すると、この結果が出やすいでしょうか。</li><li>尤度比では同じ回数の組み合わせ係数が消えます。表が一つ増えると、表の因子一点四が増え、裏の因子零点六が減ります。</li><li>尤度比は二つの母数で結果を比べ、p値は帰無一つのもとで尾を足します。</li><li>裏一回を表に変えるごとに、対立仮説と帰無仮説の尤度の比は、三分の七倍になります。表が多いほど、この対立仮説のほうが相対的に有利になります。</li><li>表の回数が大きいほど、七割の仮説に有利です。ただし観測以上に大きい回数を公平のもとで足すと、まだ十七パーセントほど起きます。</li><li>公平なコインでも、十回中七回以上の表が出る確率は、およそ十七パーセントです。五パーセントでは棄却できませんが、公平だと証明したわけではありません。</li><li>非ランダム化の五パーセント規則では、八以上でも少し高すぎ、九以上なら採用できます。棄却域は最初に決めるのが大切です。</li></ol></details>
     </details>
 </section>
   <section id="nonparametric">
@@ -628,7 +717,7 @@ c_{25}&amp;=50+1.645(10/5)=53.29.
         <track kind="captions" src="media/nonparametric.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/nonparametric.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エー群の値は二と三、ビー群は六と九です。四つの値をいっしょに小さい順に並べると、エー群は一位と二位。順位を足すと三です。</li><li>二群が同じ連続分布から独立に取られたと仮定します。そうすると、四つの順位のうち、どの二つがエー群でも同じ確率です。選び方は六通りです。</li><li>エー群が小さい方向で、順位和が三以下になるのは、一位と二位を選ぶ場合だけです。六通りのうち一通りなので、片側のピー値は六分の一です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>Aが2,3、Bが6,9。見た目の差は大きいが、標本が小さい。</li><li>エー群の値は二と三、ビー群は六と九です。四つの値をいっしょに小さい順に並べると、エー群は一位と二位。順位を足すと三です。</li><li>二と三が一位と二位です。数値の差がものすごく大きい場合でも、順位だけの検定ではこれより極端な並びはありません。</li><li>帰無のもとでは、4順位のうちどの2つがAでも等確率。</li><li>二群が同じ連続分布から独立に取られたと仮定します。そうすると、四つの順位のうち、どの二つがエー群でも同じ確率です。選び方は六通りです。</li><li>一位と二位がエーの場合だけ、順位和が三です。六通りから一つなので、片側の確率でも六分の一にとどまります。</li><li>エー群が小さい方向で、順位和が三以下になるのは、一位と二位を選ぶ場合だけです。六通りのうち一通りなので、片側のピー値は六分の一です。</li><li>ビーの値がもっと離れても、順位は変わらなければこの検定の値は同じです。順位検定がどの情報を使い、何を捨てたかを説明できます。</li></ol></details>
     </details>
 </section>
   <footer>

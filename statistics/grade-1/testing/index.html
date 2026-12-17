@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../textbook-viz.css">
+  <script defer src="../../textbook-viz.js"></script>
 </head>
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第3章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第3章　検定</h1><p class="lead">何を棄却するかを決め、誤りと検出力の意味を確認してから、分布・データに応じた検定を組み立てます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#principles">仮説検定・p値・検出力</a></li><li><a href="#test-design">ネイマン–ピアソンの基本定理・尤度比検定・ワルド検定・スコア検定</a></li><li><a href="#normal-tests">正規母集団の平均・分散と複数群の平均の検定</a></li><li><a href="#other-tests">離散分布の検定・適合度検定・ノンパラメトリック検定</a></li></ol></details>
@@ -48,6 +50,77 @@ P_p(K\ge k)&amp;=\sum_{j=k}^{n}P_p(K=j).
  1-\pi(0.8)&amp;=P_{0.8}(K&lt;5)=0.67232.
 \end{aligned}</div>
 <p>前者は真の値が0.8のときの<strong>検出力</strong>、後者は対立仮説が真なのに棄却しない<strong>第二種の過誤</strong>の確率です。検出力曲線は横軸が真の表確率 <span class="inline-math" data-tex="p">p</span>、縦軸が同じ規則での棄却確率 <span class="inline-math" data-tex="\pi(p)=p^5">\pi(p)=p^5</span> です。この例では5%の誤検出基準を守れても、表の出やすさを見逃す方が多くなります。試行数を変えたときの比較は <a href="../../pre-1/inference/#power-curve">補講の検出力曲線</a> で確認できます。</p>
+<!-- textbook diagram: viz-null-vs-power -->
+<figure id="viz-null-vs-power" class="snapshot textbook-viz" data-textbook-viz="testing">
+<strong>右端の棒は同じでも、p値と検出力では何が違う？</strong>
+<div class="tv-controls" data-viz-control hidden>
+<label for="test-power-p">下の図の表確率 <span class="tv-mono">p</span></label>
+<input id="test-power-p" type="range" min="50" max="95" value="80" step="5" aria-valuetext="表の確率 0.80" aria-describedby="test-power-readout">
+</div>
+<p class="tv-prompt">上はそのまま、下だけ表を出やすくします。両方とも右端の棒だけを棄却域として固定します。</p><svg role="img" aria-label="公正なコインとpが0.8のコインの、5回中に表が出る回数。枠付きの5回だけを比較すると確率は0.03125と0.32768。" viewBox="0 0 340 302" data-panel="viz-null-vs-power" focusable="false">
+<line x1="42" y1="113" x2="317" y2="113" class="tv-grid"/>
+<text x="35" y="117" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="70.5" x2="317" y2="70.5" class="tv-grid"/>
+<text x="35" y="74.5" text-anchor="end" class="tv-tick">0.4</text>
+<line x1="42" y1="28" x2="317" y2="28" class="tv-grid"/>
+<text x="35" y="32" text-anchor="end" class="tv-tick">0.8</text>
+<line x1="64.92" y1="113" x2="64.92" y2="117" class="tv-axis"/>
+<text x="64.92" y="132" text-anchor="middle" class="tv-tick">0</text>
+<line x1="110.75" y1="113" x2="110.75" y2="117" class="tv-axis"/>
+<text x="110.75" y="132" text-anchor="middle" class="tv-tick">1</text>
+<line x1="156.58" y1="113" x2="156.58" y2="117" class="tv-axis"/>
+<text x="156.58" y="132" text-anchor="middle" class="tv-tick">2</text>
+<line x1="202.42" y1="113" x2="202.42" y2="117" class="tv-axis"/>
+<text x="202.42" y="132" text-anchor="middle" class="tv-tick">3</text>
+<line x1="248.25" y1="113" x2="248.25" y2="117" class="tv-axis"/>
+<text x="248.25" y="132" text-anchor="middle" class="tv-tick">4</text>
+<line x1="294.08" y1="113" x2="294.08" y2="117" class="tv-axis"/>
+<text x="294.08" y="132" text-anchor="middle" class="tv-tick">5</text>
+<path d="M42 28V113H317" class="tv-axis" fill="none"/>
+<text x="317" y="150" text-anchor="end" class="tv-label">表の回数 k</text>
+<text x="42" y="18" text-anchor="start" class="tv-label">公平：p＝0.50</text>
+<line x1="42" y1="262" x2="317" y2="262" class="tv-grid"/>
+<text x="35" y="266" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="219.5" x2="317" y2="219.5" class="tv-grid"/>
+<text x="35" y="223.5" text-anchor="end" class="tv-tick">0.4</text>
+<line x1="42" y1="177" x2="317" y2="177" class="tv-grid"/>
+<text x="35" y="181" text-anchor="end" class="tv-tick">0.8</text>
+<line x1="64.92" y1="262" x2="64.92" y2="266" class="tv-axis"/>
+<text x="64.92" y="281" text-anchor="middle" class="tv-tick">0</text>
+<line x1="110.75" y1="262" x2="110.75" y2="266" class="tv-axis"/>
+<text x="110.75" y="281" text-anchor="middle" class="tv-tick">1</text>
+<line x1="156.58" y1="262" x2="156.58" y2="266" class="tv-axis"/>
+<text x="156.58" y="281" text-anchor="middle" class="tv-tick">2</text>
+<line x1="202.42" y1="262" x2="202.42" y2="266" class="tv-axis"/>
+<text x="202.42" y="281" text-anchor="middle" class="tv-tick">3</text>
+<line x1="248.25" y1="262" x2="248.25" y2="266" class="tv-axis"/>
+<text x="248.25" y="281" text-anchor="middle" class="tv-tick">4</text>
+<line x1="294.08" y1="262" x2="294.08" y2="266" class="tv-axis"/>
+<text x="294.08" y="281" text-anchor="middle" class="tv-tick">5</text>
+<path d="M42 177V262H317" class="tv-axis" fill="none"/>
+<text x="317" y="299" text-anchor="end" class="tv-label">表の回数 k</text>
+<rect x="51.92" y="109.68" width="26" height="3.32" class="tv-primary tv-fill" data-probability="0.03125"/>
+<rect x="97.75" y="96.4" width="26" height="16.6" class="tv-primary tv-fill" data-probability="0.15625"/>
+<rect x="143.58" y="79.8" width="26" height="33.2" class="tv-primary tv-fill" data-probability="0.3125"/>
+<rect x="189.42" y="79.8" width="26" height="33.2" class="tv-primary tv-fill" data-probability="0.3125"/>
+<rect x="235.25" y="96.4" width="26" height="16.6" class="tv-primary tv-fill" data-probability="0.15625"/>
+<rect x="281.08" y="109.68" width="26" height="3.32" class="tv-accent tv-highlight" data-probability="0.03125"/>
+<rect x="51.92" y="261.97" width="26" height="0.03" class="tv-primary tv-fill" data-test-bar="0" data-probability="0.00032"/>
+<rect x="97.75" y="261.32" width="26" height="0.68" class="tv-primary tv-fill" data-test-bar="1" data-probability="0.0064"/>
+<rect x="143.58" y="256.56" width="26" height="5.44" class="tv-primary tv-fill" data-test-bar="2" data-probability="0.0512"/>
+<rect x="189.42" y="240.24" width="26" height="21.76" class="tv-primary tv-fill" data-test-bar="3" data-probability="0.2048"/>
+<rect x="235.25" y="218.48" width="26" height="43.52" class="tv-primary tv-fill" data-test-bar="4" data-probability="0.4096"/>
+<rect x="281.08" y="227.18" width="26" height="34.82" class="tv-accent tv-highlight" data-test-bar="5" data-probability="0.32768"/>
+<text x="292.08" y="99.68" text-anchor="middle" class="tv-value">0.031</text>
+<text x="292.08" y="217.18" text-anchor="middle" class="tv-value" data-test-power-label="">0.328</text>
+<text x="42" y="167" text-anchor="start" class="tv-label" data-test-title="">候補：p＝0.80</text>
+</svg>
+<ul id="test-power-readout" class="tv-results" aria-live="polite" aria-atomic="true">
+<li>公平な場合：0.50⁵ ＝ 0.03125</li>
+<li data-test-power>p＝0.80 での検出力：0.80⁵ ≈ 0.32768</li>
+</ul><figcaption><p>横は5回中の表の回数 <span class="inline-math" data-tex="K">K</span>、縦は確率。独立な試行で <span class="inline-math" data-tex="P_p(K=k)=\binom5k p^k(1-p)^{5-k}">P_p(K=k)=\binom5k p^k(1-p)^{5-k}</span>。右端の枠付き棒は <span class="inline-math" data-tex="k=5">k=5</span> なので、<span class="inline-math" data-tex="\binom55=1">\binom55=1</span> と <span class="inline-math" data-tex="(1-p)^0=1">(1-p)^0=1</span> から <span class="inline-math" data-tex="P_p(K=5)=p^5">P_p(K=5)=p^5</span> です。</p>
+<p>上は帰無の境界 <span class="inline-math" data-tex="p=1/2">p=1/2</span>。実際に5回とも表なら、<span class="inline-math" data-tex="P_{1/2}(K\ge5)=(1/2)^5=0.03125">P_{1/2}(K\ge5)=(1/2)^5=0.03125</span> がp値です。下は同じ棄却域に真の <span class="inline-math" data-tex="p">p</span> で入る確率、つまり検出力。<span class="inline-math" data-tex="p=1/2">p=1/2</span> まで戻すと、検出力曲線の出発点である帰無の棄却確率と一致します。</p></figcaption>
+</figure>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="仮説検定・p値・検出力の動画">
@@ -55,7 +128,7 @@ P_p(K\ge k)&amp;=\sum_{j=k}^{n}P_p(K=j).
         <track kind="captions" src="media/principles.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/principles.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>表が出やすいか知りたいので、表が多い側を調べると先に決めます。公平なコインなら、五回すべてが表という結果は、どれくらい珍しいでしょうか。</li><li>五回すべてが表になる確率は、二分の一を五回掛けて、三十二分の一。今回の片側のピー値はこの値です。五パーセントを下回るので棄却します。</li><li>棄却するのは五回すべてが表のとき、と同じ規則を保ちます。本当の表確率が八割なら、八割を五回掛けます。実際に棄却できるのは、約三十三パーセントです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>コインの表が出やすいかを知りたいとします。公平なことを仮の基準に置き、表が多いほうを、先に対立として決めます。</li><li>途中で結果を見てから反対側にも目を向けるなら、検定の約束が変わります。この例は上側だけの片側検定です。</li><li>五回とも表でした。これ以上に表が多い結果はないので、右端の棒だけを数えます。</li><li>公平ならこの確率は三十二分の一、約三点一パーセントです。前もって決めた五パーセントより小さいので、帰無を棄却します。</li><li>データを見る以前に、何が出たら棄却するか決められます。四以上も棄却すると、六通りで約十八点八パーセントになり、五パーセントを超えます。</li><li>そこで棄却するのは五だけ。離散的な仕組みなので、決めた五パーセントと、実際の誤棄却率は必ずしも一致しません。</li><li>棄却の規則はまったく変えません。変えるのは、データを生むという仮定です。八割で表が出る場合、五回全部が表になる確率は八割の五乗です。</li><li>検出できるのは約三十二点八パーセント。残りは見逃しです。棄却できないことは、公平だと証明したことにはなりません。</li><li>今見た結果でのピー値、事前に決めた誤警報の上限、真に違う場合に発見できる割合。この三つを、どの側の分布で計算したかと合わせて覚えます。</li><li>同じ五回でも、両側で偏りを調べるなら、反対の全部うらも評価に入ります。最初の問いが変われば、同じ結果の評価も変わります。</li></ol></details>
     </details>
 </section>
 
@@ -127,6 +200,46 @@ r&amp;=\frac{0.05-1/32}{5/32}=0.12.
  =\frac{16\cdot2^2}{4^2}=4.">\frac{n(\bar x-\mu_0)^2}{\sigma^2}
  =\frac{16\cdot2^2}{4^2}=4.</div>
 <p>分散を推定する場合は次節で帰無分布を選び直します。</p>
+<!-- textbook diagram: viz-likelihood-wald-score -->
+<figure id="viz-likelihood-wald-score" class="snapshot textbook-viz">
+<strong>同じ尤度の山で、三つの方法は何を測っている？</strong>
+<svg role="img" aria-label="5回中4回が表の2項モデル、帰無値は0.5、自由な最尤点は0.8。尤度比は2点の縦の対数尤度差、ワルドは横の母数の差、スコアは0.5での接線の傾きを使う。" viewBox="0 0 340 226" data-panel="viz-likelihood-wald-score" focusable="false">
+<line x1="44" y1="33.76" x2="319" y2="33.76" class="tv-grid"/>
+<text x="37" y="37.76" text-anchor="end" class="tv-tick">0</text>
+<line x1="44" y1="81.79" x2="319" y2="81.79" class="tv-grid"/>
+<text x="37" y="85.79" text-anchor="end" class="tv-tick">−1</text>
+<line x1="44" y1="129.82" x2="319" y2="129.82" class="tv-grid"/>
+<text x="37" y="133.82" text-anchor="end" class="tv-tick">−2</text>
+<line x1="78.38" y1="174" x2="78.38" y2="178" class="tv-axis"/>
+<text x="78.38" y="193" text-anchor="middle" class="tv-tick">0.4</text>
+<line x1="121.34" y1="174" x2="121.34" y2="178" class="tv-axis"/>
+<text x="121.34" y="193" text-anchor="middle" class="tv-tick">0.5</text>
+<line x1="164.31" y1="174" x2="164.31" y2="178" class="tv-axis"/>
+<text x="164.31" y="193" text-anchor="middle" class="tv-tick">0.6</text>
+<line x1="250.25" y1="174" x2="250.25" y2="178" class="tv-axis"/>
+<text x="250.25" y="193" text-anchor="middle" class="tv-tick">0.8</text>
+<line x1="293.22" y1="174" x2="293.22" y2="178" class="tv-axis"/>
+<text x="293.22" y="193" text-anchor="middle" class="tv-tick">0.9</text>
+<path d="M44 28V174H319" class="tv-axis" fill="none"/>
+<text x="319" y="211" text-anchor="end" class="tv-label">表確率の候補 p</text>
+<text x="44" y="18" text-anchor="start" class="tv-label">対数尤度の差 ℓ(p) − ℓ(0.8)</text>
+<polyline points="44.43,150.49 47.18,147.15 49.92,143.9 52.67,140.72 55.41,137.61 58.16,134.57 60.9,131.6 63.65,128.7 66.4,125.86 69.14,123.08 71.89,120.36 74.63,117.7 77.38,115.09 80.12,112.54 82.87,110.04 85.62,107.6 88.36,105.21 91.11,102.86 93.85,100.57 96.6,98.32 99.34,96.12 102.09,93.96 104.84,91.85 107.58,89.78 110.33,87.76 113.07,85.78 115.82,83.83 118.56,81.93 121.31,80.07 124.06,78.25 126.8,76.46 129.55,74.72 132.29,73.01 135.04,71.34 137.78,69.71 140.53,68.11 143.27,66.55 146.02,65.02 148.77,63.53 151.51,62.07 154.26,60.65 157,59.26 159.75,57.91 162.49,56.59 165.24,55.31 167.99,54.06 170.73,52.84 173.48,51.66 176.22,50.51 178.97,49.4 181.71,48.32 184.46,47.27 187.21,46.26 189.95,45.28 192.7,44.34 195.44,43.44 198.19,42.57 200.93,41.73 203.68,40.93 206.43,40.17 209.17,39.45 211.92,38.76 214.66,38.12 217.41,37.51 220.15,36.94 222.9,36.42 225.65,35.94 228.39,35.5 231.14,35.11 233.88,34.76 236.63,34.46 239.37,34.22 242.12,34.02 244.87,33.88 247.61,33.79 250.36,33.76 253.1,33.8 255.85,33.89 258.59,34.06 261.34,34.3 264.09,34.61 266.83,35.01 269.58,35.49 272.32,36.06 275.07,36.74 277.81,37.52 280.56,38.42 283.31,39.44 286.05,40.61 288.8,41.93 291.54,43.42 294.29,45.11 297.03,47.01 299.78,49.15 302.53,51.58 305.27,54.34 308.02,57.49 310.76,61.1 313.51,65.29 316.25,70.2 319,76.03" class="tv-primary tv-line"/>
+<line x1="121.34" y1="80.05" x2="250.25" y2="80.05" class="tv-guide"/>
+<line x1="121.34" y1="80.05" x2="121.34" y2="33.76" class="tv-alert tv-line"/>
+<line x1="250.25" y1="33.76" x2="250.25" y2="152.39" class="tv-guide"/>
+<polyline points="74.08,111.74 121.34,80.05 168.61,48.35" class="tv-secondary tv-line tv-alternate"/>
+<circle cx="121.34" cy="80.05" r="4" class="tv-alert tv-dot" data-candidate=".5" data-log-gap="-0.963724"/>
+<circle cx="250.25" cy="33.76" r="4" class="tv-primary tv-open" data-candidate=".8" data-log-gap="0"/>
+<text x="82.67" y="119.25" text-anchor="middle" class="tv-label tv-annotation">スコア：傾き</text>
+<text x="164.31" y="59.22" text-anchor="middle" class="tv-label tv-annotation">尤度比：高さの差</text>
+<text x="185.8" y="162.47" text-anchor="middle" class="tv-label tv-annotation">ワルド：横の距離</text>
+<line x1="185.8" y1="144.22" x2="121.34" y2="144.22" class="tv-primary tv-line"/>
+<polyline points="128.34,148.22 121.34,144.22 128.34,140.22" class="tv-primary tv-line"/>
+<line x1="185.8" y1="144.22" x2="250.25" y2="144.22" class="tv-primary tv-line"/>
+<polyline points="243.25,140.22 250.25,144.22 243.25,148.22" class="tv-primary tv-line"/>
+</svg>
+<figcaption><p>独立な5回で表4回、帰無値は <span class="inline-math" data-tex="p_0=0.5">p_0=0.5</span>。候補 <span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> での対数尤度の母数に依存する部分は <span class="inline-math" data-tex="\ell(p)=4\log p+\log(1-p)">\ell(p)=4\log p+\log(1-p)</span>。自由な最大点 <span class="inline-math" data-tex="\hat p=4/5=0.8">\hat p=4/5=0.8</span> での高さを0としました。</p><p><strong>尤度比</strong>は縦の差の2倍 <span class="inline-math" data-tex="2[\ell(0.8)-\ell(0.5)]\simeq1.927">2[\ell(0.8)-\ell(0.5)]\simeq1.927</span>。<strong>ワルド</strong>は横の差 <span class="inline-math" data-tex="0.8-0.5=0.3">0.8-0.5=0.3</span> の二乗を、推定値で評価した分散 <span class="inline-math" data-tex="0.8(1-0.8)/5=0.032">0.8(1-0.8)/5=0.032</span> で割り、統計量は <span class="inline-math" data-tex="0.3^2/0.032=2.8125">0.3^2/0.032=2.8125</span>。<strong>スコア</strong>は帰無値での接線の傾き <span class="inline-math" data-tex="U_{0.5}=4/0.5-1/(1-0.5)=6">U_{0.5}=4/0.5-1/(1-0.5)=6</span> を使い、情報量 <span class="inline-math" data-tex="I_5(0.5)=5/[0.5(1-0.5)]=20">I_5(0.5)=5/[0.5(1-0.5)]=20</span> で割って <span class="inline-math" data-tex="6^2/20=1.8">6^2/20=1.8</span> です。</p><p>同じデータでも、正規分布・既知分散のようなちょうど二次式の例とは違い、この有限標本では三つは同じ値になりません。</p></figcaption>
+</figure>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="ネイマン–ピアソン・尤度比・ワルド・スコアの動画">
@@ -134,7 +247,7 @@ r&amp;=\frac{0.05-1/32}{5/32}=0.12.
         <track kind="captions" src="media/test-design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/test-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの仮説が、それぞれ分布を一つに決めるとします。帰無の下に比べて、対立の下で出やすい結果から棄却に回すと、同じ有意水準でも対立を見抜きやすくなります。</li><li>表の確率が八割のコインと、五割のコインを比べます。表一回の尤度比は一点六、裏一回はゼロ点四。裏を一回だけ表に替えると、尤度比は四倍です。</li><li>一般化尤度比は、帰無の制約で尤度がどれだけ下がるか。ワルドは推定値と帰無値の距離。スコアは帰無値での傾き。三つのうち、どの量を測っているかを区別しましょう。</li></ol></details>
+      <p class="film-chapters"><a href="media/test-design.mp4#t=0.000">ネイマン–ピアソンの考え方 (0:00)</a> ／ <a href="media/test-design.mp4#t=55.250">尤度比・ワルド・スコア (0:55)</a></p><details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ誤警報の上限のもとで、八割のコインをできるだけ多く見抜きたいとします。どの回数から棄却の候補に入れるべきでしょう。</li><li>対立のときにはよく出て、帰無のときにはめったに出ない結果ほど、少ない誤警報で発見につながります。</li><li>表一回は、八割対五割なので一点六倍うれしい結果。裏一回は、二割対五割なので零点四倍です。</li><li>裏を一回だけ表に入れ替えると、積では零点四を外して一点六を掛けます。結果として比は四倍になります。</li><li>帰無のもとで払う確率の割に、対立でよく出る結果を優先するのが、ネイマン・ピアソンの考え方です。</li><li>比が最大の五回全部おもてを最初に入れます。離散では予算がちょうど埋まらないことがあり、厳密に合わせる理論では境目でランダム化もできます。</li><li>一般化尤度比では、帰無の範囲で最大にした尤度と、制約なしで最大にした尤度を比べます。</li><li>帰無を押し付けたとき当てはまりが大きく下がるほど、このマイナス二ログの値は大きくなります。向きを確認します。</li><li>尤度比は山の高さの差、ワルドは推定した位置と帰無の位置の距離です。距離は不確かさに合わせて標準化します。</li><li>スコアは帰無の位置での傾き。大標本でつながることはありますが、有限標本でもいつも同じ値だとは考えません。</li><li>ワルドでは、推定値と帰無値の差零点二を見ます。これを二乗し、推定値で計算した分散零点零二一で割ると、およそ一点九です。</li><li>スコアでは、帰無の位置で傾きを測ります。表七回を期待の五回と比べ、分母零点二五で割ると八。二乗して情報量四十で割ると一点六です。</li><li>帰無の位置の高さを、最大の高さと比べます。差を二倍するので、二掛ける七ログ一点四足す三ログ零点六。約一点六四六です。</li><li>同じデータでも、一点九〇五、一点六、一点六四六でした。どの仮定で同じ分布に近づくかと、有限標本で必ず同じ値かは、区別してください。</li></ol></details>
     </details>
 </section>
 
@@ -174,7 +287,7 @@ r&amp;=\frac{0.05-1/32}{5/32}=0.12.
         <track kind="captions" src="media/normal-tests.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/normal-tests.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>観測は九個で、標本平均が十二、標本標準偏差が三です。帰無値の十との差は二。標準誤差は、三を九の平方根で割って一なので、ティー統計量は二です。</li><li>分散を検定するときは、標本分散を、帰無仮説の母分散で割ります。独立な正規標本なら、この比に自由度を掛けた量が、カイ二乗分布に従います。</li><li>独立な二群で、等分散を仮定しないなら、ウェルチのティー検定です。三群以上の平均をまとめて比べる場合は、条件を確かめて分散分析を使います。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>正規のデータでも、平均を比べるのか、分散を比べるのかで式は変わります。さらに一群か二群か、独立か対応ありかを分けます。</li><li>今回は九個の独立な正規標本。平均が十二、標本標準偏差が三とします。まず平均が十かどうかからです。</li><li>平均との差は二で、標準誤差は三をルート九で割るので一。したがってティー統計量は二です。</li><li>九個の値の中心も同じデータで推定したので、ティー分布の自由度は八です。両側で違いを探すなら、反対側のマイナス二より先も入れます。</li><li>図は右だけを塗っています。両側検定なら、同じ面積が左側にもあるので二倍します。ピー値は約零点零八一です。</li><li>誤警報の上限五パーセントなら棄却しません。片側を選ぶなら結果を見てからでなく、測定の前に決めます。</li><li>今度は平均でなく、ばらつきが基準より大きいかです。標本分散を帰無の母分散で割り、自由度を掛けます。</li><li>九個なら八掛ける九割る四で十八です。比の分子も分母も、標準偏差ではなく、その二乗である分散です。</li><li>独立な二群でも、母分散を同じだとおけないなら、ウェルチ検定で別々に標準誤差へ入れます。</li><li>同じ人の前後なら、独立な二群ではなく差を取ります。三群以上で一括して調べるなら、条件を決めて分散分析へ進みます。</li></ol></details>
     </details>
 </section>
 
@@ -228,7 +341,7 @@ P(B\ge5)&amp;=P(B=5)\\
         <track kind="captions" src="media/other-tests.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/other-tests.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均二件のポアソン分布で、五件以上はどれくらい珍しいでしょう。四件以下の確率を全部足して、一から引きます。約五点三パーセントです。</li><li>三分類の期待度数は、どれも十です。実際は十八、十、二。ずれを二乗し、それぞれ期待度数で割って足すと、統計量は十二点八になります。</li><li>符号検定では、中央値の候補より上か下かだけを使います。独立な連続標本で候補が真の中央値なら、値がそれより上になる確率は、二分の一です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>観測が五件という結果でも、一定率かを知りたい場合と、三種類の分類の割合を比べたい場合では、立てるモデルが別です。</li><li>数値の大きさを使わず、基準の上か下かだけ知りたいなら、符号検定という選択もあります。</li><li>一つの区間で平均二件と仮定します。五件以上を全部足し続ける代わりに、四件以下を引きます。</li><li>約五点二七パーセントです。上側の五パーセント検定と決めていたなら、ぎりぎり超えているので棄却はできません。</li><li>増えた八と減った八は、符号をそのまま足すと消えます。二乗し、分類ごとの期待度数で割るので、それぞれ六点四です。</li><li>真ん中は差がないため零、合計十二点八。ここでは割合をデータから推定していないので、分類三から一を引いた自由度二を使います。</li><li>候補が正しい中央値で、同じ値が出る確率が零なら、それより高い確率は二分の一です。</li><li>六人すべて候補より上なら、上側検定では六十四分の一。数値の幅ではなく、上か下かの情報だけを使いました。</li><li>適合度の近似では、期待度数が小さすぎたり、いくつかのパラメータを同じデータから推定したりすると注意がいります。</li><li>符号検定で候補と同じ値が多いときにも、連続という前提を点検します。検定名の前に、どの情報を使うかが先です。</li></ol></details>
     </details>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../estimation/">前の章：推定</a><a class="tree-next" href="../methods/">次の章：データ解析法 →</a><a href="../">1級の目次</a></nav>

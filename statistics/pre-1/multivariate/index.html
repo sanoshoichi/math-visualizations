@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../model-labs.css">
   <script defer src="../../model-labs.js"></script>
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body>
 <main class="course-frame">
@@ -116,7 +117,7 @@
         <track kind="captions" src="media/pca.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/pca.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>数学が一で物理が二の人と、数学が二で物理が一の人です。右上がりの、合計を表す向きに点を落とすと、二人とも同じ位置に重なります。</li><li>軸に沿って原点から測ると、二人のスコアはどちらも、合計の三をルート二で割った値です。差の向きに投影すると符号が逆になり、どちらの科目が得意かが見えます。</li><li>標準化した二変量の相関がゼロ点六なら、合計の軸の分散は一点六、差の軸はゼロ点四です。足して二なので、第一主成分を残せば、ばらつきの八割を残せます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>数学と物理が(1,2)と(2,1)の二人。右上がりの軸で重なる？</li><li>数学が一で物理が二の人と、数学が二で物理が一の人です。右上がりの、合計を表す向きに点を落とすと、二人とも同じ位置に重なります。</li><li>二人とも合計は三です。右上がりの単位方向に落とすと、元の得意科目の違いは消えて、同じ位置に重なります。</li><li>投影は軸の方向と点の内積。合計の軸に重なっても、元の点は同じではありません。</li><li>軸に沿って原点から測ると、二人のスコアはどちらも、合計の三をルート二で割った値です。差の向きに投影すると符号が逆になり、どちらの科目が得意かが見えます。</li><li>差の軸では、どちらが得意かで符号が逆です。第一軸だけを残すと、点が圧縮されて、どの違いを捨てたかが分かります。</li><li>標準化した二変量の相関がゼロ点六なら、合計の軸の分散は一点六、差の軸はゼロ点四です。足して二なので、第一主成分を残せば、ばらつきの八割を残せます。</li><li>相関が零点六で各分散が一なら、合計方向に一点六の分散があり、全体の二のうち八割です。個々の違いを八割再現するという意味ではありません。</li></ol></details>
     </details>
 </section>
   <section id="discrimination">
@@ -213,7 +214,7 @@
         <track kind="captions" src="media/discrimination.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/discrimination.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの群は分散が同じで、観測する前にどちらの群かも同じ確率とします。このときは、それぞれの中心までの距離を比べ、近い群に分類できます。</li><li>中心がゼロと二なら、境界は両方から同じ距離です。二つの距離を二乗して等しいと置くと、両辺にあるエックスの二乗が消えて、境界は一になります。</li><li>スコアがゼロ点五以上なら陽性とします。実際の陽性二人は二人とも拾えますが、陰性の二人のうち一人も陽性と呼ぶことになります。しきい値を変えたときの二つの割合を並べたのが、アール・オー・シー曲線です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>群の中心が0と2。等分散・等しい事前確率なら境界は？</li><li>二つの群は分散が同じで、観測する前にどちらの群かも同じ確率とします。このときは、それぞれの中心までの距離を比べ、近い群に分類できます。</li><li>分散の小さい群のほうが中心の近くに集中しますが、今回は分散が同じです。また事前確率も等しいので、純粋に二つの中心までの距離を比べます。</li><li>尤度の比が1になる点で境界を置く。事前や分散を変えれば中央とは限りません。</li><li>中心がゼロと二なら、境界は両方から同じ距離です。二つの距離を二乗して等しいと置くと、両辺にあるエックスの二乗が消えて、境界は一になります。</li><li>二乗のエックスが両辺から消えるので、一次の境界が出ます。右側なら二の中心に近く、左側なら零の中心に近いと分類します。</li><li>スコアがゼロ点五以上なら陽性とします。実際の陽性二人は二人とも拾えますが、陰性の二人のうち一人も陽性と呼ぶことになります。しきい値を変えたときの二つの割合を並べたのが、アール・オー・シー曲線です。</li><li>別のしきい値を置く評価例で、真の陽性二人は両方拾えても、真の陰性二人のうち一人を誤るかもしれません。正しさを一種類の割合にまとめず見ます。</li></ol></details>
     </details>
 </section>
   <section id="clustering">
@@ -270,6 +271,43 @@
     <p>各点から所属群の平均までの<strong>ユークリッド距離の二乗和</strong>を小さくします。点の所属が同じなら、中心を群平均にするのが二乗和を最小にする方法です。<span class="inline-math" data-tex="K=2">K=2</span>、初期中心を 0 と 11 にすると、境は中点 5.5。近い方へ割り当てて、平均で中心を更新します。</p>
     <div class="equation" data-tex="m_1=(0+2+5)/3=7/3,\qquad m_2=11.">m_1=(0+2+5)/3=7/3,\qquad m_2=11.</div>
     <p>所属を固定したまま中心を更新すると、二乗和は <span class="inline-math" data-tex="0^2+2^2+5^2=29">0^2+2^2+5^2=29</span> から <span class="inline-math" data-tex="(0-7/3)^2+(2-7/3)^2+(5-7/3)^2=38/3">(0-7/3)^2+(2-7/3)^2+(5-7/3)^2=38/3</span> に下がります。新しい境は <span class="inline-math" data-tex="(7/3+11)/2=20/3">(7/3+11)/2=20/3</span>。所属が変わらないので終了です。初期値で解が変わり得るため複数回試します。多変量では単位の大きな変数が距離を支配しないかも確認します。</p>
+<!-- textbook diagram: viz-kmeans-two-clusters -->
+<figure id="viz-kmeans-two-clusters" class="snapshot textbook-viz">
+<strong>所属が変わらなくても、中心を動かすと当てはまりはよくなる</strong>
+<svg role="img" aria-label="数直線上の4点A=0、B=2、C=5、D=11。初期中心0と11で境は5.5。A,B,Cの平均は7/3で更新後の境は20/3。所属は同じで、中心までの距離の二乗和は29から38/3に減る。" viewBox="0 0 340 196" data-panel="viz-kmeans-two-clusters" focusable="false">
+<text x="38" y="32" text-anchor="start" class="tv-label">最初：中心を0と11に置く</text>
+<line x1="47" y1="63" x2="315" y2="63" class="tv-axis"/>
+<circle cx="47" cy="63" r="4.6" class="tv-primary tv-dot" data-case="0" data-point="A" data-x="0"/>
+<text x="47" y="83" text-anchor="middle" class="tv-tick">A 0</text>
+<circle cx="95.73" cy="63" r="4.6" class="tv-primary tv-dot" data-case="0" data-point="B" data-x="2"/>
+<text x="95.73" y="83" text-anchor="middle" class="tv-tick">B 2</text>
+<circle cx="168.82" cy="63" r="4.6" class="tv-primary tv-dot" data-case="0" data-point="C" data-x="5"/>
+<text x="168.82" y="83" text-anchor="middle" class="tv-tick">C 5</text>
+<circle cx="315" cy="63" r="4.6" class="tv-secondary tv-dot" data-case="0" data-point="D" data-x="11"/>
+<text x="315" y="83" text-anchor="middle" class="tv-tick">D 11</text>
+<line x1="181" y1="41" x2="181" y2="67" class="tv-guide"/>
+<text x="187" y="54" text-anchor="start" class="tv-number" data-boundary="5.500000">境 5.5</text>
+<polygon points="42,56 52,56 47,62" class="tv-alert tv-fill" data-center="0.000000"/>
+<polygon points="310,56 320,56 315,62" class="tv-secondary tv-fill" data-center="11.000000"/>
+<text x="53" y="50" text-anchor="start" class="tv-number">中心 0</text>
+<text x="38" y="131" text-anchor="start" class="tv-label">所属を固定し、中心だけを更新</text>
+<line x1="47" y1="162" x2="315" y2="162" class="tv-axis"/>
+<circle cx="47" cy="162" r="4.6" class="tv-primary tv-dot" data-case="1" data-point="A" data-x="0"/>
+<text x="47" y="182" text-anchor="middle" class="tv-tick">A 0</text>
+<circle cx="95.73" cy="162" r="4.6" class="tv-primary tv-dot" data-case="1" data-point="B" data-x="2"/>
+<text x="95.73" y="182" text-anchor="middle" class="tv-tick">B 2</text>
+<circle cx="168.82" cy="162" r="4.6" class="tv-primary tv-dot" data-case="1" data-point="C" data-x="5"/>
+<text x="168.82" y="182" text-anchor="middle" class="tv-tick">C 5</text>
+<circle cx="315" cy="162" r="4.6" class="tv-secondary tv-dot" data-case="1" data-point="D" data-x="11"/>
+<text x="315" y="182" text-anchor="middle" class="tv-tick">D 11</text>
+<line x1="209.42" y1="140" x2="209.42" y2="166" class="tv-guide"/>
+<text x="215.42" y="153" text-anchor="start" class="tv-number" data-boundary="6.666667">境 20/3</text>
+<polygon points="98.85,155 108.85,155 103.85,161" class="tv-alert tv-fill" data-center="2.333333"/>
+<polygon points="310,155 320,155 315,161" class="tv-secondary tv-fill" data-center="11.000000"/>
+<text x="109.85" y="149" text-anchor="start" class="tv-number">中心 7/3</text>
+</svg>
+<figcaption><p>丸は観測点、三角は群の中心、縦の破線は二つの中心の中点です。各点を近い中心に割り当てるので、初めは <span class="inline-math" data-tex="(0+11)/2=5.5">(0+11)/2=5.5</span> より左のA・B・Cが同じ群になります。</p><p>この所属を固定して、群の中心を平均式 <span class="inline-math" data-tex="m_G=\sum_{i\in G}x_i/|G|">m_G=\sum_{i\in G}x_i/|G|</span> で更新すると、左の中心は <span class="inline-math" data-tex="(0+2+5)/3=7/3">(0+2+5)/3=7/3</span>。右は1点なので11のまま。新しい境 <span class="inline-math" data-tex="(7/3+11)/2=20/3">(7/3+11)/2=20/3</span> を使っても所属は変わりません。ここで動いたのはデータでなく中心です。</p></figcaption>
+</figure>
     <details id="cluster-average-derivation"><summary>導出：点の所属が決まると、なぜ平均が中心になる？</summary>
       <p>一つの群の点を <span class="inline-math" data-tex="x_1,\ldots,x_n">x_1,\ldots,x_n</span>、その平均を <span class="inline-math" data-tex="m">m</span>、候補の中心を <span class="inline-math" data-tex="c">c</span> とします。各点のずれは <span class="inline-math" data-tex="x_i-c=(x_i-m)+(m-c)">x_i-c=(x_i-m)+(m-c)</span>。二乗して足すと交差項は <span class="inline-math" data-tex="2(m-c)\sum_i(x_i-m)=0">2(m-c)\sum_i(x_i-m)=0</span> なので、</p>
       <div class="equation" data-tex="\begin{aligned}
@@ -292,7 +330,7 @@
         <track kind="captions" src="media/clustering.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/clustering.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>直線上の四つの点から、まずいちばん近いゼロと二をまとめます。次に、この二点の群と五の点との距離をどう定義するかで、結合する順番が変わります。</li><li>ゼロから五の距離は五、二から五は三です。いちばん近い点同士なら三、遠い点同士なら五、二つを平均するなら四です。樹形図のどの高さで結び付くかが違います。</li><li>ケーミーンズでは、先に群の数を決めます。中心がゼロと十一なら、境目は五点五です。左の三つ、ゼロ、二、五の平均は三分の七。ここに中心を移し、所属をもう一度確かめます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>直線上の0、2、5、11。0と2をまとめた後、5までの距離は？</li><li>直線上の四つの点から、まずいちばん近いゼロと二をまとめます。次に、この二点の群と五の点との距離をどう定義するかで、結合する順番が変わります。</li><li>いちばん近い二点は零と二です。まとまった群には零と二の両方が入るので、五からの距離の候補は二通りあります。</li><li>階層法は群間距離の定義、非階層法は群数や初期中心の選び方が効きます。</li><li>ゼロから五の距離は五、二から五は三です。いちばん近い点同士なら三、遠い点同士なら五、二つを平均するなら四です。樹形図のどの高さで結び付くかが違います。</li><li>近い点だけなら三、遠い点を見るなら五、全組の平均は四です。同じ観測でも、樹形図の結ぶ高さが変わります。</li><li>ケーミーンズでは、先に群の数を決めます。中心がゼロと十一なら、境目は五点五です。左の三つ、ゼロ、二、五の平均は三分の七。ここに中心を移し、所属をもう一度確かめます。</li><li>初期中心が零と十一なら、境目五点五より左に三つ。新しい中心を三分の七へ動かし、もう一度どちらに近いかを比較します。</li></ol></details>
     </details>
 </section>
   <section id="factor">
@@ -347,7 +385,7 @@
         <track kind="captions" src="media/factor.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/factor.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>分散一の共通因子を考えます。負荷が数学でゼロ点八、物理でゼロ点七五。因子と誤差、項目ごとの誤差同士が無相関なら、共通部分の積だけが残り、相関はゼロ点六です。</li><li>標準化した数学の分散一のうち、共通因子が説明するのは、負荷ゼロ点八の二乗で、ゼロ点六四。残りのゼロ点三六は独自性です。ただし相関一つだけでは、二つの負荷は一通りに決まりません。</li><li>授業から復習に向かう矢印と、復習から得点に向かう矢印を順にたどります。係数を掛けて間接の値はゼロ点三、直接の値はゼロ点二です。実際の因果関係かどうかは、設計と仮定も確かめます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの科目の相関0.6。共通の因子がどのくらい説明する？</li><li>分散一の共通因子を考えます。負荷が数学でゼロ点八、物理でゼロ点七五。因子と誤差、項目ごとの誤差同士が無相関なら、共通部分の積だけが残り、相関はゼロ点六です。</li><li>数学と物理が共通の能力に反応するとします。数学は零点八、物理は零点七五だけ共通因子を受け取るという例です。</li><li>相関一本から、二つの負荷の値が一通りに決まるわけではありません。</li><li>標準化した数学の分散一のうち、共通因子が説明するのは、負荷ゼロ点八の二乗で、ゼロ点六四。残りのゼロ点三六は独自性です。ただし相関一つだけでは、二つの負荷は一通りに決まりません。</li><li>相関で掛けるのは二科目の負荷です。一つの科目の分散のうち共通分を知るなら、一つの負荷を二乗します。</li><li>授業から復習に向かう矢印と、復習から得点に向かう矢印を順にたどります。係数を掛けて間接の値はゼロ点三、直接の値はゼロ点二です。実際の因果関係かどうかは、設計と仮定も確かめます。</li><li>二つの負荷を両方ルート零点六にしても、相関は同じです。因子の解釈や矢印の因果的な解釈には、追加の仮定が要ります。</li></ol></details>
     </details>
 </section>
   <section id="other-multivariate">
@@ -395,7 +433,7 @@
         <track kind="captions" src="media/other-multivariate.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/other-multivariate.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとビーは二、ビーとシーは三、エーとシーは五だけ離れているとします。ゼロ、二、五に置けば、三つの距離を再現できます。地図を左右反転しても、距離は変わりません。</li><li>独立で分散一の二科目を足すと実技になるとします。一科目だけを使うと相関は、ルート二分の一です。両方を足せば、実技と同じ量になるので相関は一です。</li><li>度数表で、二つの群の回答の形を比べるときには、対応分析が使えます。これに対して、カテゴリを使って決まった結果を予測したいなら、目的が違うので数量化法などを考えます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>距離を再現する仕事と、複数の変量をまとめて相関を探す仕事は別。</li><li>エーとビーは二、ビーとシーは三、エーとシーは五だけ離れているとします。ゼロ、二、五に置けば、三つの距離を再現できます。地図を左右反転しても、距離は変わりません。</li><li>距離二、三、五を保てる配置が欲しいなら、零、二、五と置きます。今度は距離ではなく、二科目をまとめて別の実技との関係を調べます。</li><li>元の入力が距離、測定量、度数表のどれかで、手法の目的を変えます。</li><li>独立で分散一の二科目を足すと実技になるとします。一科目だけを使うと相関は、ルート二分の一です。両方を足せば、実技と同じ量になるので相関は一です。</li><li>一科目だけでは、もう一科目の変動が予測できません。両方の合計はこの例ではワイそのものなので、相関は一です。</li><li>度数表で、二つの群の回答の形を比べるときには、対応分析が使えます。これに対して、カテゴリを使って決まった結果を予測したいなら、目的が違うので数量化法などを考えます。</li><li>人数が異なるカテゴリー表なら、どんな回答の組み合わせかを割合で読みます。点の配置、二組の関連、カテゴリで予測の三つを使い分けます。</li></ol></details>
     </details>
 </section>
   <section id="markov">
@@ -407,6 +445,40 @@
     <div class="equation" data-tex="P=\begin{pmatrix}0.8&amp;0.2\\0.3&amp;0.7\end{pmatrix}.">P=\begin{pmatrix}0.8&amp;0.2\\0.3&amp;0.7\end{pmatrix}.</div>
     <p>明日が晴れなら 0.8 の後に 0.2、雨なら 0.2 の後に 0.7。この2通りが行列の積の第1行第2列です。この補講では行・列の番号を1から数えるので、晴が1、雨が2です。</p>
     <div class="equation" data-tex="\begin{aligned}(P^2)_{12}&amp;=P_{11}P_{12}+P_{12}P_{22}\\&amp;=0.8\cdot0.2+0.2\cdot0.7\\&amp;=0.30.\end{aligned}">\begin{aligned}(P^2)_{12}&amp;=P_{11}P_{12}+P_{12}P_{22}\\&amp;=0.8\cdot0.2+0.2\cdot0.7\\&amp;=0.30.\end{aligned}</div>
+<!-- textbook diagram: viz-markov-two-steps -->
+<figure id="viz-markov-two-steps" class="snapshot textbook-viz">
+<strong>「明後日が雨」は、明日の晴れと雨の2経路を足す</strong>
+<svg role="img" aria-label="今日が晴れで、明後日が雨に至る経路だけを表示。明日が晴れの経路は0.8掛ける0.2で0.16、明日が雨は0.2掛ける0.7で0.14、合計0.30。" viewBox="0 0 340 186" data-panel="viz-markov-two-steps" focusable="false">
+<text x="49" y="27" text-anchor="middle" class="tv-label">今日</text>
+<text x="152" y="27" text-anchor="middle" class="tv-label">明日</text>
+<text x="261" y="27" text-anchor="middle" class="tv-label">明後日</text>
+<line x1="72" y1="102" x2="128" y2="66" class="tv-primary tv-line"/>
+<polyline points="121,64 128,66 120,73" class="tv-primary tv-line"/>
+<line x1="176" y1="66" x2="237" y2="66" class="tv-primary tv-line"/>
+<polyline points="230,61 237,66 230,71" class="tv-primary tv-line"/>
+<text x="96" y="76" text-anchor="middle" class="tv-number">0.8</text>
+<text x="206" y="58" text-anchor="middle" class="tv-number">0.2</text>
+<rect x="129" y="52" width="46" height="28" class="tv-primary tv-highlight" rx="5"/>
+<text x="152" y="71" text-anchor="middle" class="tv-label">晴</text>
+<rect x="238" y="52" width="46" height="28" class="tv-primary tv-highlight" rx="5"/>
+<text x="261" y="71" text-anchor="middle" class="tv-label">雨</text>
+<text x="261" y="101" text-anchor="middle" class="tv-number" data-route="晴" data-probability="0.16">0.8 × 0.2 = 0.16</text>
+<line x1="72" y1="102" x2="128" y2="139" class="tv-secondary tv-line tv-alternate"/>
+<polyline points="121,131 128,139 120,141" class="tv-secondary tv-line tv-alternate"/>
+<line x1="176" y1="139" x2="237" y2="139" class="tv-secondary tv-line tv-alternate"/>
+<polyline points="230,134 237,139 230,144" class="tv-secondary tv-line tv-alternate"/>
+<text x="96" y="138.5" text-anchor="middle" class="tv-number">0.2</text>
+<text x="206" y="131" text-anchor="middle" class="tv-number">0.7</text>
+<rect x="129" y="125" width="46" height="28" class="tv-secondary tv-highlight" rx="5"/>
+<text x="152" y="144" text-anchor="middle" class="tv-label">雨</text>
+<rect x="238" y="125" width="46" height="28" class="tv-secondary tv-highlight" rx="5"/>
+<text x="261" y="144" text-anchor="middle" class="tv-label">雨</text>
+<text x="261" y="174" text-anchor="middle" class="tv-number" data-route="雨" data-probability="0.14">0.2 × 0.7 = 0.14</text>
+<rect x="26" y="88" width="46" height="28" class="tv-primary tv-highlight" rx="5"/>
+<text x="49" y="107" text-anchor="middle" class="tv-label">晴</text>
+</svg>
+<figcaption><p>矢印は、出発側の天気が分かっているときの1日先の確率です。明後日が雨で終わる経路だけを描きました。経路に沿って掛けるのは条件付き確率の積の法則であり、連続する日の天気が独立だからではありません。</p><p>晴を行・列1、雨を2とすると、行列の積の該当箇所は <span class="inline-math" data-tex="(P^2)_{12}=P_{11}P_{12}+P_{12}P_{22}">(P^2)_{12}=P_{11}P_{12}+P_{12}P_{22}</span>。図の上は <span class="inline-math" data-tex="0.8\cdot0.2=0.16">0.8\cdot0.2=0.16</span>、下は <span class="inline-math" data-tex="0.2\cdot0.7=0.14">0.2\cdot0.7=0.14</span> です。経由する明日の天気はどちらか一方なので、確率を足して <span class="inline-math" data-tex="0.16+0.14=0.30">0.16+0.14=0.30</span> になります。</p></figcaption>
+</figure>
     <h3>定常分布</h3>
     <p>雨の割合を <span class="inline-math" data-tex="r">r</span>、行ベクトルを <span class="inline-math" data-tex="\pi=(1-r,r)">\pi=(1-r,r)</span> とします。<span class="inline-math" data-tex="\pi P=\pi">\pi P=\pi</span> の雨の成分を解きます。</p>
     <div class="equation" data-tex="\begin{aligned}r&amp;=0.2(1-r)+0.7r\\&amp;=0.2+0.5r,\\ 0.5r&amp;=0.2,\qquad r=0.4.\end{aligned}">\begin{aligned}r&amp;=0.2(1-r)+0.7r\\&amp;=0.2+0.5r,\\ 0.5r&amp;=0.2,\qquad r=0.4.\end{aligned}</div>
@@ -446,7 +518,7 @@
         <track kind="captions" src="media/markov.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/markov.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今日が晴れで、二日後に雨になる経路を二つに分けます。明日が晴れなら、ゼロ点八掛けるゼロ点二。明日が雨なら、ゼロ点二掛けるゼロ点七。二つを足すと三割です。</li><li>雨の割合をアールとします。翌日の雨は、晴れから雨に変わる分と、雨が続く分です。合計が翌日も同じなら、式を整理して、雨の割合は四割になります。</li><li>最初が晴れなら、翌日の雨は二割、その次は三割。四割との差が半分ずつ縮みます。ただし、晴れと雨が必ず交互に来る場合など、定常分布があってもそこへ近づかない例もあります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今日が晴れなら2日後の雨は3割。長い目で見た雨の割合は？</li><li>今日が晴れで、二日後に雨になる経路を二つに分けます。明日が晴れなら、ゼロ点八掛けるゼロ点二。明日が雨なら、ゼロ点二掛けるゼロ点七。二つを足すと三割です。</li><li>二日後が雨なら、明日が晴れの道は零点八掛ける零点二。明日が雨の道は零点二掛ける零点七。足して零点三です。</li><li>複数歩では経路を足します。定常分布とは、次時点も割合が同じになる分布です。</li><li>雨の割合をアールとします。翌日の雨は、晴れから雨に変わる分と、雨が続く分です。合計が翌日も同じなら、式を整理して、雨の割合は四割になります。</li><li>初日を固定した二日後とは異なり、翌日になっても割合が変わらない条件から四割が出ます。</li><li>最初が晴れなら、翌日の雨は二割、その次は三割。四割との差が半分ずつ縮みます。ただし、晴れと雨が必ず交互に来る場合など、定常分布があってもそこへ近づかない例もあります。</li><li>この例では差が毎日半分になります。晴れと雨が必ず交互なら半々も定常ですが、最初に晴れだと割合は毎日零と一の間を往復します。</li></ol></details>
     </details>
 </section>
   <section id="time-series">
@@ -558,7 +630,7 @@
         <track kind="captions" src="media/time-series.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一つ前の値が半分残る定常な自己回帰を考えます。一期離れた自己相関はゼロ点五、二期離れているなら、半分を二回掛けてゼロ点二五です。</li><li>今と二期前の両方にある、一期前からの線形の影響を除きます。残差の共分散は、ゼロ点二五からゼロ点五の二乗を引いてゼロ。間の値を知っていれば、二期前の値は線形予測を改善しません。</li><li>今の値が八なら、係数が半分の自己回帰で次の予測は四です。ランダムウォークなら、次のショックの平均はゼロなので、予測は八のままです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>昨日を知っているなら、一昨日は予測にまだ役立つ？</li><li>一つ前の値が半分残る定常な自己回帰を考えます。一期離れた自己相関はゼロ点五、二期離れているなら、半分を二回掛けてゼロ点二五です。</li><li>一時点前の値が半分だけ残るなら、二時点前の影響は半分を二度掛けた四分の一です。</li><li>自己相関は間の値を無視し、偏自己相関は途中の線形影響を取り除きます。</li><li>今と二期前の両方にある、一期前からの線形の影響を除きます。残差の共分散は、ゼロ点二五からゼロ点五の二乗を引いてゼロ。間の値を知っていれば、二期前の値は線形予測を改善しません。</li><li>一期前を通る分を除けば、一昨日からの線形の追加情報はありません。相関が零点二五あるのと、追加の偏相関が零なのは両立します。</li><li>今の値が八なら、係数が半分の自己回帰で次の予測は四です。ランダムウォークなら、次のショックの平均はゼロなので、予測は八のままです。</li><li>定常な自己回帰では半分の四に戻ります。ランダムウォークでは次のショックの平均が零なので、いまの八が次の予測です。</li></ol></details>
     </details>
 </section>
   <footer>

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">白紙での復習では、まず「何を固定し、どの量を比べるか」と入口の式を出します。数値は覚えるより、節末の例で代入し直して確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">標本調査法</a></li><li><a href="#experimental-design">実験計画法</a></li><li><a href="#regression-diagnostics">重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">多変量解析と分類</a></li><li><a href="#response-models">一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">確率過程</a></li><li><a href="#time-series">時系列解析と状態空間モデル</a></li></ol></details>
@@ -41,6 +42,51 @@ m_{c,a}&amp;=E[Y\mid C=c,A=a].
 <div class="equation" data-tex="\begin{aligned}\text{介入群 } &amp; 0.8\cdot80+0.2\cdot60=76,\\\text{非介入群 } &amp; 0.2\cdot80+0.8\cdot60=64.\end{aligned}">\begin{aligned}\text{介入群 } &amp; 0.8\cdot80+0.2\cdot60=76,\\\text{非介入群 } &amp; 0.2\cdot80+0.8\cdot60=64.\end{aligned}</div>
 <p>全体の差は <span class="inline-math" data-tex="76-64=12">76-64=12</span> 点。数がずれる理由は、介入の効果ではなく、初期成績の異なる人を別の割合で混ぜたことです。これが<strong>交絡</strong>の一例です。</p>
 <details class="review"><summary>確認：両群を高い層50%、低い層50%にそろえたら？</summary><p>両群とも <span class="inline-math" data-tex="0.5\cdot80+0.5\cdot60=70">0.5\cdot80+0.5\cdot60=70</span> 点となり、差は0です。実データで一つの背景をそろえても、測っていない交絡までなくなったとはいえません。</p></details>
+<!-- textbook diagram: viz-design-compose -->
+<figure id="viz-design-compose" class="snapshot textbook-viz">
+<strong>層ごとの成績が同じでも、全体の平均はずれる</strong>
+<svg role="img" aria-label="層の成績は両群で同じ。低い層は60点、高い層は80点。介入群は高い層が80パーセントを占め平均76点に近づく。非介入群は高い層が20パーセントなので平均64点。" viewBox="0 0 340 279" data-panel="viz-design-compose" focusable="false">
+<line x1="45" y1="138" x2="45" y2="142" class="tv-axis"/>
+<text x="45" y="157" text-anchor="middle" class="tv-tick">60</text>
+<line x1="97.4" y1="138" x2="97.4" y2="142" class="tv-axis"/>
+<text x="97.4" y="157" text-anchor="middle" class="tv-tick">64</text>
+<line x1="176" y1="138" x2="176" y2="142" class="tv-axis"/>
+<text x="176" y="157" text-anchor="middle" class="tv-tick">70</text>
+<line x1="254.6" y1="138" x2="254.6" y2="142" class="tv-axis"/>
+<text x="254.6" y="157" text-anchor="middle" class="tv-tick">76</text>
+<line x1="307" y1="138" x2="307" y2="142" class="tv-axis"/>
+<text x="307" y="157" text-anchor="middle" class="tv-tick">80</text>
+<path d="M45 27V138H307" class="tv-axis" fill="none"/>
+<text x="307" y="175" text-anchor="end" class="tv-label">平均点（点）</text>
+<text x="45" y="17" text-anchor="start" class="tv-label">両群とも、層の平均は同じ</text>
+<line x1="45" y1="85.28" x2="307" y2="85.28" class="tv-guide"/>
+<circle cx="45" cy="85.28" r="4" class="tv-secondary tv-open" data-score="60"/>
+<text x="45" y="71.28" text-anchor="middle" class="tv-label">低い層</text>
+<circle cx="307" cy="85.28" r="4" class="tv-primary tv-open" data-score="80"/>
+<text x="307" y="71.28" text-anchor="middle" class="tv-label">高い層</text>
+<circle cx="97.4" cy="85.28" r="4" class="tv-secondary tv-dot" data-score="64"/>
+<text x="97.4" y="110.28" text-anchor="middle" class="tv-label">非介入群</text>
+<circle cx="254.6" cy="85.28" r="4" class="tv-primary tv-dot" data-score="76"/>
+<text x="254.6" y="110.28" text-anchor="middle" class="tv-label">介入群</text>
+<text x="25" y="221" text-anchor="start" class="tv-label">介入群</text>
+<rect x="100" y="206" width="174.4" height="23" class="tv-primary tv-area" data-group="介入群" data-high-pct="80"/>
+<rect x="274.4" y="206" width="43.6" height="23" class="tv-secondary tv-area"/>
+<rect x="100" y="206" width="218" height="23" class="tv-axis" fill="none"/>
+<line x1="274.4" y1="206" x2="274.4" y2="229" class="tv-guide"/>
+<text x="187.2" y="222" text-anchor="middle" class="tv-number">80%</text>
+<text x="296.2" y="222" text-anchor="middle" class="tv-number">20%</text>
+<text x="25" y="260" text-anchor="start" class="tv-label">非介入群</text>
+<rect x="100" y="245" width="43.6" height="23" class="tv-primary tv-area" data-group="非介入群" data-high-pct="20"/>
+<rect x="143.6" y="245" width="174.4" height="23" class="tv-secondary tv-area"/>
+<rect x="100" y="245" width="218" height="23" class="tv-axis" fill="none"/>
+<line x1="143.6" y1="245" x2="143.6" y2="268" class="tv-guide"/>
+<text x="121.8" y="261" text-anchor="middle" class="tv-number">20%</text>
+<text x="230.8" y="261" text-anchor="middle" class="tv-number">80%</text>
+<text x="154" y="194" text-anchor="middle" class="tv-label">高い層 →</text>
+<text x="277" y="194" text-anchor="middle" class="tv-label">← 低い層</text>
+</svg>
+<figcaption><p>白丸の層別平均は両群共通です。群全体の平均は <span class="inline-math" data-tex="\text{高い層の割合}\times80+\text{低い層の割合}\times60">\text{高い層の割合}\times80+\text{低い層の割合}\times60</span>。介入群は <span class="inline-math" data-tex="0.8\cdot80+0.2\cdot60=76">0.8\cdot80+0.2\cdot60=76</span> 点、非介入群は <span class="inline-math" data-tex="0.2\cdot80+0.8\cdot60=64">0.2\cdot80+0.8\cdot60=64</span> 点です。</p><p>帯で大きく占める層の平均に、全体平均（塗った丸）が近づきます。12点の違いは、この例では教材の効果ではなく、初期成績の構成の違いです。</p></figcaption>
+</figure>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="研究の目的に合ったデータの集め方の動画">
@@ -48,7 +94,7 @@ m_{c,a}&amp;=E[Y\mid C=c,A=a].
         <track kind="captions" src="media/research-design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/research-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新しい方法で成績が上がるかを知りたいのか、それとも今の成績がどれくらいかを知りたいのか。聞きたいことが違えば、集めるデータの取り方も違います。</li><li>この例では、介入した群に、もともと成績の高い人が多くいます。初期成績をそろえて比べると差はありませんが、全体の平均だけを見ると、七十六対六十四で十二点の差になります。</li><li>無作為割付は、介入する群としない群を比べやすくするため。無作為抽出は、調べたい集団を偏りなく捉えるためです。どちらかを行っても、もう片方まで行ったことにはなりません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>成績は76点対64点。新しい方法の効果だと言ってよい？</li><li>新しい方法で成績が上がるかを知りたいのか、それとも今の成績がどれくらいかを知りたいのか。聞きたいことが違えば、集めるデータの取り方も違います。</li><li>事前成績が高い層は八十点、低い層は六十点。層ごとには、新しい方法をとってもとらなくても同じ成績だとします。</li><li>無作為割付は処置の比較を助け、無作為抽出は対象集団の代表性を助けます。</li><li>この例では、介入した群に、もともと成績の高い人が多くいます。初期成績をそろえて比べると差はありませんが、全体の平均だけを見ると、七十六対六十四で十二点の差になります。</li><li>全体の十二点差は、高い層が介入群に多いことだけで生まれます。層ごとに比べると差はゼロです。</li><li>無作為割付は、介入する群としない群を比べやすくするため。無作為抽出は、調べたい集団を偏りなく捉えるためです。どちらかを行っても、もう片方まで行ったことにはなりません。</li><li>両群を同じ半々の集団に当てはめると、平均は七十対七十です。実際の因果を解釈するには、測っていない交絡がないかも考えます。</li></ol></details>
     </details>
 </section>
 
@@ -89,7 +135,7 @@ E[\hat T]&amp;=\sum_i y_i.
         <track kind="captions" src="media/sampling-design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/sampling-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>都市の利用率は五割、地方は三割です。標本が半分ずつでも、母集団では都市が八割です。母集団の割合で平均すると、全体の利用率は四十六パーセントになります。</li><li>学校を四分の一の確率で選び、その学校の生徒を五分の一の確率で選びます。生徒が選ばれるには両方が必要なので、掛けて二十分の一。総数を推定するときは、逆数の二十を重みにします。</li><li>割合がまだ分からないときには、ばらつきが最大になる五割を仮に置きます。この例の条件では、単純無作為抽出で三百八十五件が目安です。回答が集まらない場合や、集団ごとに選ぶ場合は別に考えます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>標本が半々で、母集団は都市8割・地方2割なら全体はいくつ？</li><li>都市の利用率は五割、地方は三割です。標本が半分ずつでも、母集団では都市が八割です。母集団の割合で平均すると、全体の利用率は四十六パーセントになります。</li><li>都市の利用率が五割、地方は三割。標本に同じ人数ずつあっても、母集団では都市の人が多いので、都市の値を大きく重み付けします。</li><li>標本の構成は、推定したい母集団の構成と必ずしも同じではありません。</li><li>学校を四分の一の確率で選び、その学校の生徒を五分の一の確率で選びます。生徒が選ばれるには両方が必要なので、掛けて二十分の一。総数を推定するときは、逆数の二十を重みにします。</li><li>母集団比で平均した値は四十六パーセント。さらに抽出が二段階なら、四分の一と五分の一を掛け、その逆数は二十になります。</li><li>割合がまだ分からないときには、ばらつきが最大になる五割を仮に置きます。この例の条件では、単純無作為抽出で三百八十五件が目安です。回答が集まらない場合や、集団ごとに選ぶ場合は別に考えます。</li><li>単純無作為抽出、九十五パーセントで、幅五パーセントを目安にする計算です。同じ学校の生徒が似ている場合などは、必要な人数が変わります。</li></ol></details>
     </details>
 </section>
 
@@ -119,7 +165,7 @@ E[\hat T]&amp;=\sum_i y_i.
         <track kind="captions" src="media/experimental-design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/experimental-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ条件を独立に繰り返して誤差を測ります。処理の割付は偶然に任せ、環境が似たものの中で比較します。この三つは、それぞれ別の問題を抑える工夫です。</li><li>環境が変わると、測った値はもともと十違います。でも、同じ環境の中でビーからエーを引くと、どちらも差は三です。環境の違いを、処理の差に混ぜないようにします。</li><li>八条件をすべて試せないときは、四条件だけに絞ることもできます。ただし、この選び方ではシーの列が、エーとビーの交互作用の列と同じです。どちらの効果かを、観測結果からは分けられません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>環境が違っても、同じ環境の中なら処理BとAを比べられる。</li><li>同じ条件を独立に繰り返して誤差を測ります。処理の割付は偶然に任せ、環境が似たものの中で比較します。この三つは、それぞれ別の問題を抑える工夫です。</li><li>同じ処理エーでも、二つの環境で測定値が十違います。処理ビーを比べる相手を、別の環境から取らないようにします。</li><li>ブロックの違いを足し算で表せる設定なら、同じブロック内の差では消えます。</li><li>環境が変わると、測った値はもともと十違います。でも、同じ環境の中でビーからエーを引くと、どちらも差は三です。環境の違いを、処理の差に混ぜないようにします。</li><li>それぞれの環境の中で三ずつ増えています。環境の十の違いは、ペア内の差には残っていません。</li><li>八条件をすべて試せないときは、四条件だけに絞ることもできます。ただし、この選び方ではシーの列が、エーとビーの交互作用の列と同じです。どちらの効果かを、観測結果からは分けられません。</li><li>例えば二水準でシーをエービーと同じ符号にすると、二つの列が同じ形です。短縮した実験の勘所は、何を識別できないかを先に決めることです。</li></ol></details>
     </details>
 </section>
 
@@ -180,7 +226,7 @@ Q(\mu)&amp;=(2-\mu)^2+\tfrac14(6-\mu)^2,\\
         <track kind="captions" src="media/regression-diagnostics.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/regression-diagnostics.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの説明変数がよく似た動きをすると、一方だけが変わったときの回帰係数を推定しにくくなります。相関がゼロ点九の例では、分散拡大係数はおよそ五点二六です。</li><li>観測値が二と六で、誤差分散が一と四なら、重みは一と四分の一です。精度の高いほうを重くすると、平均は二に近い、二点八になります。</li><li>残差を並べて、曲がった形や扇形がないかを見ます。それに加えて、一点を除いただけで結論が大きく変わらないかを調べます。変数選びと性能の確認には、同じデータをそのまま使い回しません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>似た説明変数の効果を分けたい。観測の精度の差も無視したくない。</li><li>二つの説明変数がよく似た動きをすると、一方だけが変わったときの回帰係数を推定しにくくなります。相関がゼロ点九の例では、分散拡大係数はおよそ五点二六です。</li><li>説明変数同士の相関が零点九なら、一方だけ変わる例が少なく、二つの係数を分けにくくなります。分散の膨らみは一割る一引く相関の二乗です。</li><li>重み付き最小二乗では、分散が既知または適切に推定できるとき逆分散を使います。</li><li>観測値が二と六で、誤差分散が一と四なら、重みは一と四分の一です。精度の高いほうを重くすると、平均は二に近い、二点八になります。</li><li>観測値二は分散一、観測値六は分散四です。分散が小さい前者は四倍の重みなので、平均は二のほうに近づきます。</li><li>残差を並べて、曲がった形や扇形がないかを見ます。それに加えて、一点を除いただけで結論が大きく変わらないかを調べます。変数選びと性能の確認には、同じデータをそのまま使い回しません。</li><li>一つの点を除いて結論が変わる場合は、例外として捨てる前に、その点の状況とモデルの選び方を点検します。予測性能は見ていないデータで別に確認します。</li></ol></details>
     </details>
 </section>
 
@@ -249,7 +295,7 @@ v^\top Sv&amp;=(a v_++b v_-)^\top(3a v_++b v_-)\\
         <track kind="captions" src="media/multivariate-projection.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/multivariate-projection.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの量が一緒に増えやすいと、点の集まりは右上がりに長くなります。その方向に点を落とすと、この例では、全体のばらつきの七十五パーセントが残ります。</li><li>群のラベルがあるなら、何を使って区切るかを選べます。線形判別分析は各群の中心と共分散を使い、サポートベクターマシンは、境界に近い点との余裕を使います。</li><li>ラベルのない点をまとめるときは、何を近いとするかが結果を決めます。たとえば長さの単位を変えただけで群が変わるなら、距離や標準化のしかたを見直します。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>点群を1本の軸にするとき、何を残したいか。</li><li>二つの量が一緒に増えやすいと、点の集まりは右上がりに長くなります。その方向に点を落とすと、この例では、全体のばらつきの七十五パーセントが残ります。</li><li>二つの標準化した測定値の相関が二分の一なら、両方がいっしょに増える方向に点が広がります。</li><li>尺度が変わると分散や距離が変わるので、標準化するか先に決めます。</li><li>群のラベルがあるなら、何を使って区切るかを選べます。線形判別分析は各群の中心と共分散を使い、サポートベクターマシンは、境界に近い点との余裕を使います。</li><li>右上がり方向の分散が一点五、反対の対角線側は零点五です。合わせた二のうち、一点五が第一主成分に残ります。</li><li>ラベルのない点をまとめるときは、何を近いとするかが結果を決めます。たとえば長さの単位を変えただけで群が変わるなら、距離や標準化のしかたを見直します。</li><li>分類では、いちばん散らばる方向が一番よい境界とは限りません。何が近いかを決めるときは、変数の単位にも注意します。</li></ol></details>
     </details>
 </section>
 
@@ -292,7 +338,7 @@ e^{-bt}&amp;=1/2,\\
         <track kind="captions" src="media/response-models.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/response-models.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>成功を一、失敗をゼロとすると、平均は成功確率です。確率にそのまま直線を当てると、ゼロより下や、一より上に出ることがあります。そこで別の目盛りに変換してから、直線を使います。</li><li>確率が二分の一なら、オッズは一です。オッズだけを二倍にすると、成功対失敗が二対一になるので、確率は三分の二。確率そのものが二倍になるわけではありません。</li><li>プロビットは、正規分布の面積を使って成功確率を表します。件数を扱うときは、ポアソン分布と対数リンクなど、データの取り得る範囲に合った組み合わせを選びます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>説明変数が1増えるとオッズ2倍。確率も2倍になる？</li><li>成功を一、失敗をゼロとすると、平均は成功確率です。確率にそのまま直線を当てると、ゼロより下や、一より上に出ることがあります。そこで別の目盛りに変換してから、直線を使います。</li><li>単純な直線を確率に当てると、外側でマイナスや一より大きい予測が出ることがあります。対数オッズなら、実数の直線にできます。</li><li>オッズは成功対失敗の比。確率に戻するとき、分母に失敗側も入れます。</li><li>確率が二分の一なら、オッズは一です。オッズだけを二倍にすると、成功対失敗が二対一になるので、確率は三分の二。確率そのものが二倍になるわけではありません。</li><li>成功二、失敗一で、全部は三です。成功確率は三分の二。確率の二倍とすると一になってしまい、違う答えです。</li><li>プロビットは、正規分布の面積を使って成功確率を表します。件数を扱うときは、ポアソン分布と対数リンクなど、データの取り得る範囲に合った組み合わせを選びます。</li><li>二割から始めると、オッズの二倍の先は三分の一です。件数なら範囲が変わるので、ポアソンと対数リンクなどを別に選びます。</li></ol></details>
     </details>
 </section>
 
@@ -333,7 +379,7 @@ P(W&gt;t)&amp;=P(N_t=0)\\
         <track kind="captions" src="media/stochastic-processes.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/stochastic-processes.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>マルコフ連鎖で二歩先を考えます。一歩目に状態ゼロを通る場合と、状態一を通る場合を分けます。それぞれの経路では二つの確率を掛け、経路同士は足し合わせます。</li><li>ランダムウォークでは、一歩ずつ独立に、プラス一かマイナス一を足します。平均はゼロのままですが、独立な一歩の分散を足すので、歩数と同じだけ分散が増えます。</li><li>半時間に一件も起きないとき、最初の出来事までの待ち時間は半時間を超えます。件数の確率を待ち時間の確率に読み替えると、指数分布が出てきます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>2歩先へ行く。直接は見えない途中の状態をどう数える？</li><li>マルコフ連鎖で二歩先を考えます。一歩目に状態ゼロを通る場合と、状態一を通る場合を分けます。それぞれの経路では二つの確率を掛け、経路同士は足し合わせます。</li><li>一歩目にゼロか一に行くかで、二本の道に分けます。それぞれは、今いる状態からの確率を順番に掛けます。</li><li>経路の中では条件付き確率を掛け、異なる経路は足し合わせます。</li><li>最初にゼロへ行く道では零点八、そこから一へは零点二。最初から一へ行く道では零点二、そこにとどまる確率は零点七です。</li><li>ゼロを経由する道は零点一六、一を経由する道は零点一四です。どちらも二歩後が一なので、足して零点三になります。</li><li>一歩ごとに右か左へ一だけ進む例なら、一歩の平均は零です。二乗はどちらも一なので、独立な一歩の分散は一です。</li><li>エヌ歩の分散はこれを足したエヌ。平均は零のままでも、水準の動きは広がります。累積件数のように増えるだけの量とは別です。</li><li>半時間に一件も起きないとき、最初の出来事までの待ち時間は半時間を超えます。件数の確率を待ち時間の確率に読み替えると、指数分布が出てきます。</li><li>到着のモデルでは、半時間で一件も来ないことと、最初まで半時間よりかかることは同じです。その関係で、件数から指数分布へ移ります。</li></ol></details>
     </details>
 </section>
 
@@ -389,6 +435,45 @@ m_{\mathrm{new}}&amp;=m+K(y-m)\\
 <p>測定の分散が予測の分散より大きいので、観測値の9まで動かず、予測からの差4のうち1だけ取り込みます。</p>
 <p>更新式を <span class="inline-math" data-tex="m_{\mathrm{new}}=(1-K)m+Ky">m_{\mathrm{new}}=(1-K)m+Ky</span> と展開すれば、予測への重みは <span class="inline-math" data-tex="1-K=R/(P+R)">1-K=R/(P+R)</span>、観測への重みは <span class="inline-math" data-tex="K=P/(P+R)">K=P/(P+R)</span>。両方の分散が正なら重みの和は1で、例では <span class="inline-math" data-tex="(3/4)5+(1/4)9=6">(3/4)5+(1/4)9=6</span> です。<a href="../../pre-1/multivariate/#kalman-gain-calculation">重みを誤差分散から求める導出</a></p>
 <details class="review"><summary>確認：測定誤差の分散だけが3から1に下がったら？</summary><p>観測に掛ける重みは <span class="inline-math" data-tex="1/(1+1)=1/2">1/(1+1)=1/2</span> になり、更新後は <span class="inline-math" data-tex="5+(1/2)(9-5)=7">5+(1/2)(9-5)=7</span>。より精密な観測を強く反映します。</p></details>
+<!-- textbook diagram: viz-kalman-more-precise -->
+<figure id="viz-kalman-more-precise" class="snapshot textbook-viz">
+<strong>同じ観測値でも、測定が精密なほどそちらへ寄る</strong>
+<svg role="img" aria-label="横軸は状態と観測の値。両段とも予測は5、観測は9、予測の誤差分散は1。観測の誤差分散3では更新値6、1では更新値7。" viewBox="0 0 340 181" data-panel="viz-kalman-more-precise" focusable="false">
+<text x="43" y="26" text-anchor="start" class="tv-label">更新後の平均は、観測と予測の間</text>
+<line x1="42" y1="135" x2="42" y2="139" class="tv-axis"/>
+<text x="42" y="154" text-anchor="middle" class="tv-tick">4</text>
+<line x1="87.83" y1="135" x2="87.83" y2="139" class="tv-axis"/>
+<text x="87.83" y="154" text-anchor="middle" class="tv-tick">5</text>
+<line x1="133.67" y1="135" x2="133.67" y2="139" class="tv-axis"/>
+<text x="133.67" y="154" text-anchor="middle" class="tv-tick">6</text>
+<line x1="179.5" y1="135" x2="179.5" y2="139" class="tv-axis"/>
+<text x="179.5" y="154" text-anchor="middle" class="tv-tick">7</text>
+<line x1="225.33" y1="135" x2="225.33" y2="139" class="tv-axis"/>
+<text x="225.33" y="154" text-anchor="middle" class="tv-tick">8</text>
+<line x1="271.17" y1="135" x2="271.17" y2="139" class="tv-axis"/>
+<text x="271.17" y="154" text-anchor="middle" class="tv-tick">9</text>
+<line x1="317" y1="135" x2="317" y2="139" class="tv-axis"/>
+<text x="317" y="154" text-anchor="middle" class="tv-tick">10</text>
+<path d="M42 31V135H317" class="tv-axis" fill="none"/>
+<text x="317" y="172" text-anchor="end" class="tv-label">状態・観測の尺度（同じ単位）</text>
+<text x="42" y="21" text-anchor="start" class="tv-label"></text>
+<line x1="87.83" y1="65.67" x2="271.17" y2="65.67" class="tv-grid"/>
+<circle cx="87.83" cy="65.67" r="5" class="tv-primary tv-open"/>
+<circle cx="271.17" cy="65.67" r="5" class="tv-secondary tv-open"/>
+<circle cx="133.67" cy="65.67" r="6" class="tv-alert tv-dot" data-variance="3" data-updated="6"/>
+<text x="71.83" y="69.67" text-anchor="end" class="tv-number">R=3</text>
+<text x="133.67" y="54.67" text-anchor="middle" class="tv-label">更新 6</text>
+<line x1="87.83" y1="104" x2="271.17" y2="104" class="tv-grid"/>
+<circle cx="87.83" cy="104" r="5" class="tv-primary tv-open"/>
+<circle cx="271.17" cy="104" r="5" class="tv-secondary tv-open"/>
+<circle cx="179.5" cy="104" r="6" class="tv-alert tv-dot" data-variance="1" data-updated="7"/>
+<text x="71.83" y="108" text-anchor="end" class="tv-number">R=1</text>
+<text x="179.5" y="93" text-anchor="middle" class="tv-label">更新 7</text>
+<text x="87.83" y="54.67" text-anchor="middle" class="tv-label">予測5</text>
+<text x="271.17" y="54.67" text-anchor="middle" class="tv-label">観測9</text>
+</svg>
+<figcaption><p>観測前の状態の平均を <span class="inline-math" data-tex="m=5">m=5</span>、その予測誤差分散を <span class="inline-math" data-tex="P=1">P=1</span>、観測値を <span class="inline-math" data-tex="y=9">y=9</span> と固定します。線形ガウスモデルで測定誤差が独立、分散を <span class="inline-math" data-tex="R&gt;0">R&gt;0</span> とすると、更新は <span class="inline-math" data-tex="m_{\rm new}=m+K(y-m)">m_{\rm new}=m+K(y-m)</span>、<span class="inline-math" data-tex="K=P/(P+R)">K=P/(P+R)</span>。観測と予測の差は同じ4です。</p><p>上の <span class="inline-math" data-tex="R=3">R=3</span> は <span class="inline-math" data-tex="K=1/(1+3)=1/4">K=1/(1+3)=1/4</span> なので <span class="inline-math" data-tex="5+(1/4)(9-5)=6">5+(1/4)(9-5)=6</span>。下の <span class="inline-math" data-tex="R=1">R=1</span> は <span class="inline-math" data-tex="K=1/(1+1)=1/2">K=1/(1+1)=1/2</span> なので <span class="inline-math" data-tex="5+(1/2)(9-5)=7">5+(1/2)(9-5)=7</span>。観測値そのものを9から変えたわけではなく、その値にかかる重みが変わっています。</p></figcaption>
+</figure>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="時系列解析：過去の観測値や観測できない状態を扱うの動画">
@@ -396,7 +481,7 @@ m_{\mathrm{new}}&amp;=m+K(y-m)\\
         <track kind="captions" src="media/time-series.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>次の観測を予測するとき、自己回帰は過去に観測した値を使います。移動平均モデルが使うのは、過去の観測値そのものではなく、そこで生じたショックです。</li><li>今日から昨日を引くと、観測水準ではなく変化量になります。変化量が独立なショックなら、元の水準の予測の中心は変わりませんが、遠い時点ほど誤差は広がります。</li><li>見えない状態を五と予測し、雑音を含む観測値が九だったとします。観測にも誤差があるので、予測を九に置き換えるのではなく、この例では六まで動かします。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今日の観測が大きくずれたら、明日も影響が残る？</li><li>次の観測を予測するとき、自己回帰は過去に観測した値を使います。移動平均モデルが使うのは、過去の観測値そのものではなく、そこで生じたショックです。</li><li>ショックを一つだけ入れます。係数が半分なら、自己回帰では先の観測値を通じて、半分、その半分と影響が続きます。</li><li>観測値と、推定したい見えない状態は、観測誤差があるなら別です。</li><li>同じ係数の半分でも、二期目になると自己回帰は四分の一残り、移動平均では零。図の点は、各時刻の一回限りのショックへの反応です。</li><li>水準がランダムウォークなら差分でショックを取り出せます。予測水準の中心はそのままでも、予測誤差は先の時点ほど積み重なります。</li><li>見えない状態を五と予測し、雑音を含む観測値が九だったとします。観測にも誤差があるので、予測を九に置き換えるのではなく、この例では六まで動かします。</li><li>状態の予測が五、観測が九。差の四のうち四分の一だけ、状態へ反映して六になります。どちらをどれほど信じるかで重みは変わります。</li><li>状態の予測誤差の分散を一、観測の雑音の分散を三とする例です。新しい観測は揺れが大きいので、予測との差を四分の一だけ取り込みます。</li><li>観測の分散が同じ一まで小さくなると、重みは二分の一で、同じ差四を二だけ反映し、状態は七になります。</li></ol></details>
     </details>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../methods/">前の章：データ解析法</a><a class="tree-next" href="../humanities/">次へ：人文科学 →</a></nav>

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第4章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第4章　データ解析法</h1><p class="lead">同じ「差」でも、群平均、対応のあるデータ、推定量の揺れでは使う手法が違います。データの取り方を確認してから、何をどの分布と比べるかを決めます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#analysis-of-variance">分散分析・共分散分析・多重比較</a></li><li><a href="#linear-regression">線形回帰分析</a></li><li><a href="#contingency">分割表の解析</a></li><li><a href="#rank-tests">ノンパラメトリック検定と順位相関</a></li><li><a href="#incomplete-data">欠測・打ち切り・切断</a></li><li><a href="#simulation">シミュレーション・MCMC・ブートストラップ</a></li><li><a href="#bayesian">ベイズ法と階層ベイズモデル</a></li></ol></details>
@@ -76,7 +77,7 @@ SS_B&amp;=2(2-3.5)^2+2(5-3.5)^2=9.
         <track kind="captions" src="media/analysis-of-variance.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/analysis-of-variance.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>群の平均が違っても、同じ群の中で大きくばらついていれば、偶然かもしれません。群と群の差を、群の中のばらつきと比べます。</li><li>群の間の平方和は九で、自由度は一。群の中の平方和は四で、自由度は二です。自由度で割った九と二の比を取るので、エフ統計量は四点五です。</li><li>一つの要因の効果が、もう一つの要因の条件によって変わることを、交互作用と呼びます。あとから多くの組を比べるなら、比較の回数にも注意します。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均との差が見えても、群の中のばらつきに比べて大きい？</li><li>群の平均が違っても、同じ群の中で大きくばらついていれば、偶然かもしれません。群と群の差を、群の中のばらつきと比べます。</li><li>例えば一、三の群と、四、六の群を考えます。平均は二と五で差が三ですが、各群の値にもプラスマイナス一のずれがあります。</li><li>群間も群内も、平方和をそれぞれの自由度で割ってから比べます。</li><li>群の間の平方和は九で、自由度は一。群の中の平方和は四で、自由度は二です。自由度で割った九と二の比を取るので、エフ統計量は四点五です。</li><li>四個の観測、二群なので、群間の自由度は一、群内は二。九割る四ではなく、自由度で割った九と二の比を取ります。</li><li>一つの要因の効果が、もう一つの要因の条件によって変わることを、交互作用と呼びます。あとから多くの組を比べるなら、比較の回数にも注意します。</li><li>標本が小さいため、この例の右尾はおよそ十六点八パーセントです。四点五という統計量だけを見て、有意だと決めるのではありません。</li><li>別の実験で、圧力を上げた時の強度の差を測ります。温度の低い側では十二引く十で二、高い側では十六引く十で六。</li><li>圧力の効果が共通だというモデルなら、二つの差は同じはずです。この例ではその差が四。これを誤差の大きさに照らして調べます。</li><li>エフ検定が答えるのは、置いたモデルでその効果をゼロとみなせるかです。どの条件同士が違うかまでは一つの値からは分かりません。</li><li>比較を何度も後から選ぶと、どれかが偶然大きく出やすくなります。知りたい比較を先に決めるか、多重比較として条件を明示します。</li></ol></details>
     </details>
 </section>
 
@@ -118,6 +119,63 @@ SS_T&amp;=\sum_i(y_i-\bar y)^2.
 \end{aligned}</div>
 <p>それぞれ、直線の残差 <span class="inline-math" data-tex="(-1/6,1/3,-1/6)">(-1/6,1/3,-1/6)</span> と、平均だけで予測した残差 <span class="inline-math" data-tex="(-5/3,1/3,4/3)">(-5/3,1/3,4/3)</span> を二乗して足します。決定係数は <span class="inline-math" data-tex="R^2=1-SS_E/SS_T">R^2=1-SS_E/SS_T</span> です。</p>
 <div class="equation" data-tex="\begin{aligned}SS_E&amp;=1/36+1/9+1/36=1/6,\\SS_T&amp;=25/9+1/9+16/9=14/3,\\R^2&amp;=1-\frac{SS_E}{SS_T}=1-\frac{1/6}{14/3}=\frac{27}{28}.\end{aligned}">\begin{aligned}SS_E&amp;=1/36+1/9+1/36=1/6,\\SS_T&amp;=25/9+1/9+16/9=14/3,\\R^2&amp;=1-\frac{SS_E}{SS_T}=1-\frac{1/6}{14/3}=\frac{27}{28}.\end{aligned}</div>
+<!-- textbook diagram: viz-regression-residuals -->
+<figure id="viz-regression-residuals" class="snapshot textbook-viz">
+<strong>残差は観測点から直線までの「縦」の差</strong>
+<svg role="img" aria-label="上段は3観測点、回帰直線と標本平均。丸が観測、白丸が同じxでの予測。下段では縦の差だけを拡大し、xが0,1,2で残差がマイナス6分の1、プラス3分の1、マイナス6分の1。" viewBox="0 0 340 337" data-panel="viz-regression-residuals" focusable="false">
+<line x1="42" y1="142" x2="317" y2="142" class="tv-grid"/>
+<text x="35" y="146" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="118" x2="317" y2="118" class="tv-grid"/>
+<text x="35" y="122" text-anchor="end" class="tv-tick">1</text>
+<line x1="42" y1="94" x2="317" y2="94" class="tv-grid"/>
+<text x="35" y="98" text-anchor="end" class="tv-tick">2</text>
+<line x1="42" y1="70" x2="317" y2="70" class="tv-grid"/>
+<text x="35" y="74" text-anchor="end" class="tv-tick">3</text>
+<line x1="42" y1="46" x2="317" y2="46" class="tv-grid"/>
+<text x="35" y="50" text-anchor="end" class="tv-tick">4</text>
+<line x1="64.45" y1="142" x2="64.45" y2="146" class="tv-axis"/>
+<text x="64.45" y="161" text-anchor="middle" class="tv-tick">0</text>
+<line x1="176.69" y1="142" x2="176.69" y2="146" class="tv-axis"/>
+<text x="176.69" y="161" text-anchor="middle" class="tv-tick">1</text>
+<line x1="288.94" y1="142" x2="288.94" y2="146" class="tv-axis"/>
+<text x="288.94" y="161" text-anchor="middle" class="tv-tick">2</text>
+<path d="M42 28V142H317" class="tv-axis" fill="none"/>
+<text x="317" y="179" text-anchor="end" class="tv-label">説明変数 x</text>
+<text x="42" y="18" text-anchor="start" class="tv-label">応答 y</text>
+<line x1="64.45" y1="78" x2="300.16" y2="78" class="tv-secondary tv-line tv-alternate"/>
+<text x="316" y="71" text-anchor="end" class="tv-label">標本平均 8/3</text>
+<polyline points="64.45,114 183.99,75.66 303.53,37.32" class="tv-primary tv-line"/>
+<text x="293.43" y="33.76" text-anchor="end" class="tv-label">回帰直線</text>
+<line x1="64.45" y1="114" x2="64.45" y2="118" class="tv-alert tv-line"/>
+<circle cx="64.45" cy="114" r="4" class="tv-primary tv-open"/>
+<circle cx="64.45" cy="118" r="3.7" class="tv-alert tv-dot"/>
+<line x1="176.69" y1="78" x2="176.69" y2="70" class="tv-alert tv-line"/>
+<circle cx="176.69" cy="78" r="4" class="tv-primary tv-open"/>
+<circle cx="176.69" cy="70" r="3.7" class="tv-alert tv-dot"/>
+<line x1="288.94" y1="42" x2="288.94" y2="46" class="tv-alert tv-line"/>
+<circle cx="288.94" cy="42" r="4" class="tv-primary tv-open"/>
+<circle cx="288.94" cy="46" r="3.7" class="tv-alert tv-dot"/>
+<line x1="30" y1="182" x2="324" y2="182" class="tv-grid"/>
+<text x="42" y="201" text-anchor="start" class="tv-label">残差だけを拡大（縦軸の単位は同じ）</text>
+<line x1="42" y1="278.73" x2="317" y2="278.73" class="tv-grid"/>
+<text x="36" y="283.93" text-anchor="end" class="tv-tick">−1/6</text>
+<line x1="42" y1="262.30" x2="317" y2="262.30" class="tv-guide"/>
+<text x="36" y="267.50" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="229.44" x2="317" y2="229.44" class="tv-grid"/>
+<text x="36" y="234.64" text-anchor="end" class="tv-tick">1/3</text>
+<line x1="42" y1="300.75" x2="42" y2="218.93" class="tv-axis"/>
+<line x1="64.45" y1="262.30" x2="64.45" y2="278.73" class="tv-alert tv-line"/>
+<circle cx="64.45" cy="278.73" r="4" class="tv-alert tv-dot" data-x="0" data-residual="-1/6"/>
+<text x="64.45" y="325.80" text-anchor="middle" class="tv-tick">0</text>
+<line x1="176.69" y1="262.30" x2="176.69" y2="229.44" class="tv-alert tv-line"/>
+<circle cx="176.69" cy="229.44" r="4" class="tv-alert tv-dot" data-x="1" data-residual="1/3"/>
+<text x="176.69" y="325.80" text-anchor="middle" class="tv-tick">1</text>
+<line x1="288.94" y1="262.30" x2="288.94" y2="278.73" class="tv-alert tv-line"/>
+<circle cx="288.94" cy="278.73" r="4" class="tv-alert tv-dot" data-x="2" data-residual="-1/6"/>
+<text x="288.94" y="325.80" text-anchor="middle" class="tv-tick">2</text>
+</svg>
+<figcaption><p>塗った丸が観測値 <span class="inline-math" data-tex="y_i">y_i</span>、白丸が同じ横座標での予測値 <span class="inline-math" data-tex="\hat y_i=\hat a+\hat b x_i">\hat y_i=\hat a+\hat b x_i</span> です。残差は直線に垂直な最短距離ではなく、応答方向の差 <span class="inline-math" data-tex="\hat e_i=y_i-\hat y_i">\hat e_i=y_i-\hat y_i</span>。中央で <span class="inline-math" data-tex="x_i=1,\ y_i=3">x_i=1,\ y_i=3</span> を入れると、<span class="inline-math" data-tex="\hat y_i=7/6+(3/2)\cdot1=8/3">\hat y_i=7/6+(3/2)\cdot1=8/3</span>、<span class="inline-math" data-tex="\hat e_i=3-8/3=1/3">\hat e_i=3-8/3=1/3</span> と上向きです。</p><p>平均だけで予測すると、同じ点の差は破線までの <span class="inline-math" data-tex="y_i-\bar y">y_i-\bar y</span>。決定係数の計算では、3本の縦の差をそれぞれ二乗して足し、二つのモデルを比べます。</p></figcaption>
+</figure>
 <details><summary>導出で確認｜なぜ回帰でも平方和が分かれるのか</summary>
 <p>切片を含む最小二乗法では、切片の正規方程式から <span class="inline-math" data-tex="\sum_i\hat e_i=0">\sum_i\hat e_i=0</span>、傾きの正規方程式から <span class="inline-math" data-tex="\sum_i x_i\hat e_i=0">\sum_i x_i\hat e_i=0</span>。予測値の元の式 <span class="inline-math" data-tex="\hat y_i=\hat a+\hat b x_i">\hat y_i=\hat a+\hat b x_i</span> を使うと、</p>
 <div class="equation" data-tex="\begin{gathered}
@@ -148,7 +206,7 @@ SS_T&amp;=\sum_i(y_i-\bar y)^2.
         <track kind="captions" src="media/linear-regression.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/linear-regression.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>点から直線までのずれは、この例では縦に測ります。縦のずれが残差です。それぞれ二乗して足し、合計を最も小さくする直線を選びます。</li><li>まず、横と縦の、それぞれの平均からのずれを掛けて足すと三。横のずれを二乗して足すと二です。三を二で割るので傾きは一点五、残差を二乗した合計は六分の一です。</li><li>初回が極端に高かった人をもう一度測ると、次の予測値は平均に近づきます。この変化だけで、何かをした効果があったとは言えません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>3つの点に直線を当てる。横や斜めではなく、何の予測誤差を測る？</li><li>点から直線までのずれは、この例では縦に測ります。縦のずれが残差です。それぞれ二乗して足し、合計を最も小さくする直線を選びます。</li><li>ゼロ、一、二のエックスに、一、二、四が観測されたとします。真ん中の二は、直線の予測より下に落ちています。</li><li>観測値ではなく、応答の縦方向のずれを二乗して足します。</li><li>まず、横と縦の、それぞれの平均からのずれを掛けて足すと三。横のずれを二乗して足すと二です。三を二で割るので傾きは一点五、残差を二乗した合計は六分の一です。</li><li>残差は順に六分の一、マイナス三分の一、六分の一です。足すと零でも、二乗して足せば、予測のずれが残ります。</li><li>初回が極端に高かった人をもう一度測ると、次の予測値は平均に近づきます。この変化だけで、何かをした効果があったとは言えません。</li><li>エックスが二なら、この直線の予測は六分の二十三です。データ点を全部通る必要はありません。平均への回帰も、介入の証拠にはなりません。</li></ol></details>
     </details>
 </section>
 
@@ -192,6 +250,35 @@ X_{\mathrm Y}^2
 <p>正確検定で表を数え直す操作ではありません。</p>
 <h3>対応のある二値データ：マクネマー検定</h3>
 <p>同じ人の前後なら、各人を1つのペアとして数えます。失敗→成功を <span class="inline-math" data-tex="b=8">b=8</span> 人、成功→失敗を <span class="inline-math" data-tex="c=2">c=2</span> 人とし、個人間のペアは独立とします。前後の母成功率が等しいことは、成功を増やすペアと減らすペアの確率が等しいことです。結果が不変のペアは前後の成功数の差に寄与しません。</p>
+<!-- textbook diagram: viz-pairs-changed-only -->
+<figure id="viz-pairs-changed-only" class="snapshot textbook-viz">
+<strong>同じ人の前後では、成功・失敗が入れ替わった人を見る</strong>
+<svg role="img" aria-label="成功のままの人と失敗のままの人は水平破線。斜め線は移動で、失敗から成功へ8人、成功から失敗へ2人。前後の成功者数の差は6人。" viewBox="0 0 340 164" data-panel="viz-pairs-changed-only" focusable="false">
+<text x="72" y="28" text-anchor="middle" class="tv-label">観測前</text>
+<text x="271" y="28" text-anchor="middle" class="tv-label">観測後</text>
+<rect x="40" y="47" width="65" height="28" class="tv-highlight" rx="5"/>
+<text x="72" y="66" text-anchor="middle" class="tv-label">成功</text>
+<rect x="236" y="47" width="65" height="28" class="tv-highlight" rx="5"/>
+<text x="269" y="66" text-anchor="middle" class="tv-label">成功</text>
+<rect x="40" y="117" width="65" height="28" class="tv-highlight" rx="5"/>
+<text x="72" y="136" text-anchor="middle" class="tv-label">失敗</text>
+<rect x="236" y="117" width="65" height="28" class="tv-highlight" rx="5"/>
+<text x="269" y="136" text-anchor="middle" class="tv-label">失敗</text>
+<line x1="105" y1="61" x2="235" y2="61" class="tv-guide"/>
+<polyline points="228,57 235,61 228,65" class="tv-guide"/>
+<line x1="105" y1="131" x2="235" y2="131" class="tv-guide"/>
+<polyline points="228,127 235,131 228,135" class="tv-guide"/>
+<line x1="105" y1="65" x2="235" y2="127" class="tv-secondary tv-line tv-alternate"/>
+<polyline points="230.4,120.38 235,127 226.96,127.6" class="tv-secondary tv-line tv-alternate"/>
+<line x1="105" y1="127" x2="235" y2="65" class="tv-primary tv-line"/>
+<polyline points="226.96,64.4 235,65 230.4,71.62" class="tv-primary tv-line"/>
+<text x="169" y="53" text-anchor="middle" class="tv-tick">不変</text>
+<text x="169" y="150" text-anchor="middle" class="tv-tick">不変</text>
+<text x="159" y="76" text-anchor="middle" class="tv-number" data-deterioration="2">減る 2 人</text>
+<text x="172" y="120" text-anchor="middle" class="tv-number" data-improvement="8">増える 8 人</text>
+</svg>
+<figcaption><p>同じ人を前後で1組にします。前から後へ成功者数が増えるとき、失敗→成功の人数 <span class="inline-math" data-tex="b=8">b=8</span> は加算、成功→失敗の人数 <span class="inline-math" data-tex="c=2">c=2</span> は減算です。横の点線は成功・失敗が変わらず、差に寄与しません。</p><p>差は <span class="inline-math" data-tex="b-c=8-2=6">b-c=8-2=6</span> 人。帰無仮説で二方向の変化確率が等しく、人どうしが独立なら、変化した <span class="inline-math" data-tex="b+c=10">b+c=10</span> 人を固定した改善数は <span class="inline-math" data-tex="\operatorname{Bin}(10,1/2)">\operatorname{Bin}(10,1/2)</span>。前後を測った全人数をそのまま試行回数に入れるのではなく、変化の方向だけを比べます。</p></figcaption>
+</figure>
 <p>変化した <span class="inline-math" data-tex="b+c=10">b+c=10</span> 人に限ると、帰無仮説のもとで改善数 <span class="inline-math" data-tex="B">B</span> は <span class="inline-math" data-tex="\operatorname{Bin}(b+c,1/2)">\operatorname{Bin}(b+c,1/2)</span> に従います。大標本での統計量は <span class="inline-math" data-tex="(b-c)^2/(b+c)=(8-2)^2/10=3.6">(b-c)^2/(b+c)=(8-2)^2/10=3.6</span>。変化数が少ないなら元の確率 <span class="inline-math" data-tex="P(B=k)=\binom{b+c}{k}(1/2)^{b+c}">P(B=k)=\binom{b+c}{k}(1/2)^{b+c}</span> に <span class="inline-math" data-tex="b+c=10">b+c=10</span> を入れ、観測された8人以上の片側確率を足します。</p>
 <div class="equation" data-tex="\begin{aligned}
 P(B\ge8)
@@ -210,7 +297,7 @@ P(B\ge8)
         <track kind="captions" src="media/contingency.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/contingency.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二十人の表で、行の合計も列の合計も十とします。独立なら、十と十を掛けて、総数の二十で割ります。期待度数は一マスにつき五人です。</li><li>フィッシャーの正確検定では、行と列の合計を固定します。その合計を変えずに作れる表のうち、極端な表の確率を足して、ピー値を求めます。</li><li>同じ人を前と後で測った場合は、二群を独立とは扱いません。マクネマー検定では、変化した人だけを残し、この例なら改善した八人と悪化した二人を比べます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ2行2列でも、20人を分類した表と同じ人の前後では違う。</li><li>二十人の表で、行の合計も列の合計も十とします。独立なら、十と十を掛けて、総数の二十で割ります。期待度数は一マスにつき五人です。</li><li>二十人を二つの変数で分類しました。ある行に半分、ある列にも半分なら、独立のときは両方が合う人はその半分の半分です。</li><li>独立の基準になる期待度数は、行と列の合計を両方使います。</li><li>フィッシャーの正確検定では、行と列の合計を固定します。その合計を変えずに作れる表のうち、極端な表の確率を足して、ピー値を求めます。</li><li>たとえば観測が八、二、二、八なら、一マスの五という期待から、どれも三ずれます。少数の表では固定した周辺合計のもとで、このような極端な表を数えます。</li><li>行と列の合計を固定すると、左上が八なら他の三マスも全部決まります。左上が九、十の表は、同じ方向にさらに極端です。</li><li>今回は周辺が対称なので、反対側の零、一、二も同じ確率で並びます。両側では両方を集め、約二点三パーセントです。</li><li>同じ人を前と後で測った場合は、二群を独立とは扱いません。マクネマー検定では、変化した人だけを残し、この例なら改善した八人と悪化した二人を比べます。</li><li>変わった十人に絞り、帰無では改善か悪化が半々です。変わらなかった人を含めて独立検定をするのではありません。</li><li>八人改善、二人悪化なので、変わった十人に絞ります。改善も悪化も同じ確率という帰無なら、改善の人数は十回の二項分布です。</li><li>上側の確率は約五点四七パーセント。これは先ほどの独立な分割表の計算とは全く別です。同じ形式の表でも、データの取り方が検定を決めます。</li></ol></details>
     </details>
 </section>
 
@@ -240,12 +327,44 @@ P(B\ge8)
         <track kind="captions" src="media/rank-tests.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/rank-tests.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>符号検定では、八減っても、一減っても、どちらもマイナス一件です。四件中三件以上がプラスになる帰無の確率は、十六分の五です。</li><li>符号付き順位検定では、差の絶対値を小さい順に並べます。その順位に符号を戻し、ここでは、プラスになった差の順位を足します。</li><li>独立な二群なら、もともと一対一の対応がありません。二群の値を合わせて順位を付け、一方の群の順位の合計を使います。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ人の前後の差が、プラス1、2、3とマイナス8だったら？</li><li>符号検定では、八減っても、一減っても、どちらもマイナス一件です。四件中三件以上がプラスになる帰無の確率は、十六分の五です。</li><li>プラス三件、マイナス一件です。差の大きさは無視するので、大きなマイナス八も小さなマイナスも一件と数えます。</li><li>符号検定では差の大きさは捨てますが、符号付き順位検定では順位に残ります。</li><li>符号付き順位検定では、差の絶対値を小さい順に並べます。その順位に符号を戻し、ここでは、プラスになった差の順位を足します。</li><li>符号だけなら十六分の五です。順位も使うなら、絶対値一、二、三、八の順で、プラスは最初の三つ。順位和が六になります。二つは別の統計量です。</li><li>独立な二群なら、もともと一対一の対応がありません。二群の値を合わせて順位を付け、一方の群の順位の合計を使います。</li><li>符号付き順位検定では、差の分布が対称という条件が関係します。対応のない二群では、無理に差を作らず、二群まとめた順位の分布を比べます。</li></ol></details>
     </details>
 </section>
 
 <section id="incomplete-data" data-topic="incomplete-data"><h2>4.5　欠測・打ち切り・切断</h2><p class="topic-keywords">欠測、欠損、MCAR、MAR、MNAR、打ち切り、トランケーション</p>
 <p class="reading"><strong>まず押さえる：</strong> 対象は記録にいるが値がないのが欠測、範囲だけ分かるのが打ち切り、そもそも選抜条件の外にいる対象が記録に入らないのが切断です。</p>
+<!-- textbook diagram: viz-missing-censored-truncated -->
+<figure id="viz-missing-censored-truncated" class="snapshot textbook-viz">
+<strong>値がない、範囲だけある、行がない：違いはどこ？</strong>
+<svg role="img" aria-label="同じ機械の故障時刻を例に3種類を比較。欠測は機械の行があり時刻は空欄。右打ち切りは行があり時刻は5時間より後。右切断は5時間より後の故障なら行が作られない。" viewBox="0 0 340 193" data-panel="viz-missing-censored-truncated" focusable="false">
+<text x="26" y="28" text-anchor="start" class="tv-label">記録された故障時刻の情報</text>
+<text x="25" y="55" text-anchor="start" class="tv-label">欠測</text>
+<text x="25" y="77" text-anchor="start">記録あり・T は空欄</text>
+<line x1="244" y1="63" x2="313" y2="63" class="tv-axis"/>
+<line x1="278" y1="59" x2="278" y2="67" class="tv-axis"/>
+<text x="278" y="83" text-anchor="middle" class="tv-tick">5 h</text>
+<rect x="254" y="45" width="46" height="13" class="tv-primary tv-highlight" rx="3"/>
+<text x="277" y="56" text-anchor="middle" class="tv-number">？</text>
+<text x="25" y="105" text-anchor="start" class="tv-label">右打ち切り</text>
+<text x="25" y="127" text-anchor="start">5時間まで故障なし</text>
+<line x1="244" y1="113" x2="313" y2="113" class="tv-axis"/>
+<line x1="278" y1="109" x2="278" y2="117" class="tv-axis"/>
+<text x="278" y="133" text-anchor="middle" class="tv-tick">5 h</text>
+<line x1="278" y1="101" x2="309" y2="101" class="tv-secondary tv-line tv-alternate"/>
+<polyline points="303,96 309,101 303,106" class="tv-secondary tv-line"/>
+<circle cx="278" cy="101" r="3.8" class="tv-secondary tv-open"/>
+<text x="25" y="155" text-anchor="start" class="tv-label">右切断</text>
+<text x="25" y="177" text-anchor="start">5時間までの故障だけ登録</text>
+<line x1="244" y1="163" x2="313" y2="163" class="tv-axis"/>
+<line x1="278" y1="159" x2="278" y2="167" class="tv-axis"/>
+<text x="278" y="183" text-anchor="middle" class="tv-tick">5 h</text>
+<line x1="245" y1="151" x2="278" y2="151" class="tv-alert tv-line"/>
+<line x1="285" y1="151" x2="311" y2="151" class="tv-guide"/>
+<polyline points="293,146 301,154" class="tv-alert tv-line"/>
+<polyline points="301,146 293,154" class="tv-alert tv-line"/>
+</svg>
+<figcaption><p>機械の故障時刻を <span class="inline-math" data-tex="T">T</span> とします。欠測では、一覧にその機械がいても時刻の欄に情報がありません。5時間で右打ち切る調査は、まだ動いている機械も一覧に残し、<span class="inline-math" data-tex="T&gt;5">T&gt;5</span> と記録します。5時間までの故障だけを登録する右切断では、<span class="inline-math" data-tex="T&gt;5">T&gt;5</span> の機械はそもそも一覧に入りません。</p><p>打ち切りの「5時間より後」と、切断の「後の機械は記録に入らない」を区別すると、尤度に入れる確率が違う理由を追いやすくなります。</p></figcaption>
+</figure>
 <h3>欠測の仕組みと、観測したデータだけで分かること</h3>
 <p>登録者の年齢 <span class="inline-math" data-tex="A">A</span> は全員分あり、年収 <span class="inline-math" data-tex="Y">Y</span> が未記入の人がいるとします。年収を記入したら <span class="inline-math" data-tex="R=1">R=1</span>、未記入なら <span class="inline-math" data-tex="R=0">R=0</span> とします。</p>
 <ul>
@@ -280,7 +399,7 @@ P(B\ge8)
         <track kind="captions" src="media/incomplete-data.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/incomplete-data.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>調査に参加した人は分かるけれど、答えが空欄になっている。これが欠測の一例です。何が分かっていれば未回答を説明できるかで、対処が変わります。</li><li>観察は時点三で終わり、そこまでに故障は起きませんでした。いつ故障したかは未観測ですから、尤度には、三を超えて生き残る確率を入れます。</li><li>一方、登録より前に故障したものが最初から記録に現れない場合は、左切断です。登録時まで生き残った、という条件の下の密度を使います。</li></ol></details>
+      <p class="film-chapters"><a href="media/incomplete-data.mp4#t=0.000">欠測・打ち切り・切断 (0:00)</a> ／ <a href="media/incomplete-data.mp4#t=80.667">記録別の尤度と仮定 (1:20)</a></p><details class="film-transcript"><summary>音声の文字版</summary><ol><li>観測されなかった時間を、0や故障として記録してよい？</li><li>調査に参加した人は分かるけれど、答えが空欄になっている。これが欠測の一例です。何が分かっていれば未回答を説明できるかで、対処が変わります。</li><li>点検を三年で終えて故障しなかった部品は、時刻三で壊れたのではありません。真の故障時刻が三より先と分かっています。</li><li>欠測は値が空欄。打ち切りは範囲だけ分かる。切断は条件外が最初から件数に入らない。</li><li>観察は時点三で終わり、そこまでに故障は起きませんでした。いつ故障したかは未観測ですから、尤度には、三を超えて生き残る確率を入れます。</li><li>指数分布の生存関数に三年と、一年あたり零点五を入れます。記録は三より先の確率が二十二点三パーセントという情報を加えます。</li><li>一方、登録より前に故障したものが最初から記録に現れない場合は、左切断です。登録時まで生き残った、という条件の下の密度を使います。</li><li>登録時点の三年をすでに超えた人たちだけなら、分母も三年の生存確率になります。打ち切りの生存確率と、切断で条件付きにし直す操作を分けます。</li><li>三年で故障した記録なら、その時刻付近の密度です。三年で追跡だけが終了した記録なら、三年を超える生存確率です。</li><li>三年まで動いたものだけを登録し、四年で故障した記録なら、四年の密度を三年の生存確率で割ります。どれも三年が出ますが、入る場所が違います。</li><li>欠測について、ある属性を固定すれば回答したかどうかと真の値が独立だ、と置く場合があります。観測した範囲で似ているだけでは、その仮定は証明できません。</li><li>追跡から外れる人のリスクが異なるのに、同様に扱っては危険です。なぜ観測されなかったかを、欠測・打ち切り・切断ごとに確認します。</li></ol></details>
     </details>
 </section>
 
@@ -320,7 +439,7 @@ P(B\ge8)
         <track kind="captions" src="media/simulation.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/simulation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一の間で、一様な乱数を一つ出します。ゼロ点三より小さいときだけ成功にすれば、成功確率が三割の試行を作れます。</li><li>この例の候補は、四割の確率で採択します。採択しなかったら、今いる点にとどまります。繰り返した点は独立ではありませんが、訪れる頻度で目標の分布を近似します。</li><li>元のデータは一と三です。選んだ値を戻しながら二回取ると、平均は一、二、三のどれか。取り直した平均のばらつきから、元の平均の不確かさを調べます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>確率3割の試行や、平均の不確かさをコンピューターで作る。</li><li>ゼロから一の間で、一様な乱数を一つ出します。ゼロ点三より小さいときだけ成功にすれば、成功確率が三割の試行を作れます。</li><li>独立に確率三割の成功を作るなら、一様乱数の零点三までを成功とします。連続したマルコフ連鎖とはここが違います。</li><li>一様乱数を境目で分ければ成功確率を作り、復元抽出では経験分布を使います。</li><li>一様乱数を千回、独立に作ります。成功の割合の期待値は零点三ですが、ある実行で必ず三百回になるという意味ではありません。</li><li>標準誤差は約一点四五パーセントポイント。回数を四倍にすればこの幅は半分です。乱数で計算した誤差も見積もれます。</li><li>この例の候補は、四割の確率で採択します。採択しなかったら、今いる点にとどまります。繰り返した点は独立ではありませんが、訪れる頻度で目標の分布を近似します。</li><li>提案が対称なら、行きと帰りの提案確率が打ち消し合います。乱数が零点四未満なら採用し、そうでなければ今の値も繰り返し記録します。</li><li>元のデータは一と三です。選んだ値を戻しながら二回取ると、平均は一、二、三のどれか。取り直した平均のばらつきから、元の平均の不確かさを調べます。</li><li>一と三から戻しながら二回選ぶと、同じ値が二回選ばれることがあります。四つの並びのうち、平均が二になるのは二通りです。</li><li>候補を棄却したら今の点に残ります。動いたときだけを記録すると、滞在する時間が反映されず、目標の分布とは違う結果になる場合があります。</li><li>連続した値の相関があるので、独立なモンテカルロの標準誤差を、同じ反復回数だけで使うわけにはいきません。</li></ol></details>
     </details>
 </section>
 
@@ -365,7 +484,7 @@ E[p_j\mid a,b,x_j]
         <track kind="captions" src="media/bayesian.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/bayesian.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>データを見る前の分布に、各パラメータでそのデータが出やすい度合い、つまり尤度を掛けます。全体の面積が一になるように整えると、事後分布になります。</li><li>一様な事前分布で、三回成功し、一回失敗しました。ベータ分布の二つのパラメータは、四と二になります。次の一回の成功確率は、事後平均の三分の二です。</li><li>施設ごとに成功率は違うと考えます。ただし、同じ母集団から来たと仮定すれば、観測の少ない施設にも、ほかの施設のデータを推定に反映できます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>4回中3回の成功。未知の成功率と、次の一回をどう分ける？</li><li>データを見る前の分布に、各パラメータでそのデータが出やすい度合い、つまり尤度を掛けます。全体の面積が一になるように整えると、事後分布になります。</li><li>事前の密度と尤度を掛けると、観測データに合うピーに重みが増えます。定数で割って面積を一に直します。</li><li>観測成功回数と、次の成功を予測するための母数の分布を分けます。</li><li>一様な事前分布で、三回成功し、一回失敗しました。ベータ分布の二つのパラメータは、四と二になります。次の一回の成功確率は、事後平均の三分の二です。</li><li>次の一回の予測は、ピーを山のてっぺんで決めるのでなく、事後分布全体で平均します。ここでは三分の二です。</li><li>施設ごとに成功率は違うと考えます。ただし、同じ母集団から来たと仮定すれば、観測の少ない施設にも、ほかの施設のデータを推定に反映できます。</li><li>施設を分けても、各施設の確率が同じ母集団から来たという仮定なら、データが少ない施設に情報が届きます。施設が全く異なるなら、共有の前提を確認します。</li></ol></details>
     </details>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../testing/">前の章：検定</a><a class="tree-next" href="../applied-common/">次の章：統計応用・共通 →</a><a href="../">1級の目次</a></nav>

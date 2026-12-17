@@ -13,6 +13,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body>
 <main class="course-frame">
@@ -72,6 +73,42 @@
 <p>これは事前平均 <span class="inline-math" data-tex="1/2">1/2</span> と観測合格率 <span class="inline-math" data-tex="3/4">3/4</span> を、今回は重み <span class="inline-math" data-tex="4:4">4:4</span> で混ぜた値です。<span class="inline-math" data-tex="5/8">5/8</span> は次の人の予測確率で、「真の合格確率が必ず <span class="inline-math" data-tex="5/8">5/8</span>」という意味ではありません。</p>
     <p>事前平均の分母を <span class="inline-math" data-tex="a+b">a+b</span>、観測合格率の分母を <span class="inline-math" data-tex="n">n</span> のまま取り出すと、重みの出所が見えます（<span class="inline-math" data-tex="n&gt;0">n&gt;0</span>）。</p>
     <div class="equation" data-tex="\begin{aligned}\frac{a+x}{a+b+n}&amp;=\frac{a+b}{a+b+n}\frac{a}{a+b}\\&amp;\quad+\frac{n}{a+b+n}\frac{x}{n}\\&amp;=\frac48\cdot\frac12+\frac48\cdot\frac34\\&amp;=\frac28+\frac38=\frac58.\end{aligned}">\begin{aligned}\frac{a+x}{a+b+n}&amp;=\frac{a+b}{a+b+n}\frac{a}{a+b}\\&amp;\quad+\frac{n}{a+b+n}\frac{x}{n}\\&amp;=\frac48\cdot\frac12+\frac48\cdot\frac34\\&amp;=\frac28+\frac38=\frac58.\end{aligned}</div>
+<!-- textbook diagram: viz-beta-prior-posterior -->
+<figure id="viz-beta-prior-posterior" class="snapshot textbook-viz">
+<strong>4人の観測を加えると、未知の合格確率の分布が変わる</strong>
+<svg role="img" aria-label="合格確率の候補に対する密度。破線のBeta(2,2)事前分布の平均は0.50、実線のBeta(5,3)事後分布の平均は0.625。各印は平均で、曲線の最高点とは限らない。" viewBox="0 0 340 205" data-panel="viz-beta-prior-posterior" focusable="false">
+<line x1="42" y1="163" x2="317" y2="163" class="tv-grid"/>
+<text x="35" y="167" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="111.08" x2="317" y2="111.08" class="tv-grid"/>
+<text x="35" y="115.08" text-anchor="end" class="tv-tick">1</text>
+<line x1="42" y1="59.15" x2="317" y2="59.15" class="tv-grid"/>
+<text x="35" y="63.15" text-anchor="end" class="tv-tick">2</text>
+<line x1="42" y1="163" x2="42" y2="167" class="tv-axis"/>
+<text x="42" y="182" text-anchor="middle" class="tv-tick">0</text>
+<line x1="110.75" y1="163" x2="110.75" y2="167" class="tv-axis"/>
+<text x="110.75" y="182" text-anchor="middle" class="tv-tick">0.25</text>
+<line x1="179.5" y1="163" x2="179.5" y2="167" class="tv-axis"/>
+<text x="179.5" y="182" text-anchor="middle" class="tv-tick">0.50</text>
+<line x1="213.88" y1="163" x2="213.88" y2="167" class="tv-axis"/>
+<text x="213.88" y="182" text-anchor="middle" class="tv-tick">0.625</text>
+<line x1="248.25" y1="163" x2="248.25" y2="167" class="tv-axis"/>
+<text x="248.25" y="182" text-anchor="middle" class="tv-tick">0.75</text>
+<line x1="317" y1="163" x2="317" y2="167" class="tv-axis"/>
+<text x="317" y="182" text-anchor="middle" class="tv-tick">1</text>
+<path d="M42 28V163H317" class="tv-axis" fill="none"/>
+<text x="317" y="200" text-anchor="end" class="tv-label">合格確率 θ の候補</text>
+<text x="42" y="18" text-anchor="start" class="tv-label">密度</text>
+<polyline points="42,163 44.75,159.92 47.5,156.89 50.25,153.93 53,151.04 55.75,148.2 58.5,145.43 61.25,142.72 64,140.07 66.75,137.48 69.5,134.96 72.25,132.5 75,130.1 77.75,127.77 80.5,125.49 83.25,123.28 86,121.13 88.75,119.04 91.5,117.02 94.25,115.05 97,113.15 99.75,111.32 102.5,109.54 105.25,107.83 108,106.18 110.75,104.59 113.5,103.06 116.25,101.6 119,100.19 121.75,98.85 124.5,97.58 127.25,96.36 130,95.21 132.75,94.12 135.5,93.09 138.25,92.13 141,91.22 143.75,90.38 146.5,89.6 149.25,88.89 152,88.23 154.75,87.64 157.5,87.11 160.25,86.64 163,86.24 165.75,85.89 168.5,85.61 171.25,85.4 174,85.24 176.75,85.15 179.5,85.12 182.25,85.15 185,85.24 187.75,85.4 190.5,85.61 193.25,85.89 196,86.24 198.75,86.64 201.5,87.11 204.25,87.64 207,88.23 209.75,88.89 212.5,89.6 215.25,90.38 218,91.22 220.75,92.12 223.5,93.09 226.25,94.12 229,95.21 231.75,96.36 234.5,97.58 237.25,98.85 240,100.19 242.75,101.6 245.5,103.06 248.25,104.59 251,106.18 253.75,107.83 256.5,109.54 259.25,111.32 262,113.15 264.75,115.05 267.5,117.02 270.25,119.04 273,121.13 275.75,123.28 278.5,125.49 281.25,127.77 284,130.1 286.75,132.5 289.5,134.96 292.25,137.49 295,140.07 297.75,142.72 300.5,145.43 303.25,148.2 306,151.04 308.75,153.93 311.5,156.89 314.25,159.92 317,163" class="tv-secondary tv-line tv-alternate" data-density="prior"/>
+<polyline points="42,163 44.75,163 47.5,163 50.25,163 53,162.99 55.75,162.97 58.5,162.94 61.25,162.89 64,162.81 66.75,162.7 69.5,162.56 72.25,162.37 75,162.12 77.75,161.82 80.5,161.45 83.25,161.01 86,160.48 88.75,159.86 91.5,159.15 94.25,158.34 97,157.42 99.75,156.38 102.5,155.23 105.25,153.95 108,152.55 110.75,151.02 113.5,149.36 116.25,147.56 119,145.63 121.75,143.56 124.5,141.36 127.25,139.03 130,136.57 132.75,133.98 135.5,131.26 138.25,128.43 141,125.49 143.75,122.45 146.5,119.3 149.25,116.07 152,112.76 154.75,109.37 157.5,105.93 160.25,102.44 163,98.92 165.75,95.37 168.5,91.82 171.25,88.27 174,84.74 176.75,81.25 179.5,77.81 182.25,74.44 185,71.16 187.75,67.97 190.5,64.91 193.25,61.98 196,59.2 198.75,56.59 201.5,54.17 204.25,51.95 207,49.95 209.75,48.19 212.5,46.67 215.25,45.42 218,44.46 220.75,43.78 223.5,43.41 226.25,43.36 229,43.63 231.75,44.24 234.5,45.19 237.25,46.49 240,48.13 242.75,50.13 245.5,52.48 248.25,55.19 251,58.23 253.75,61.62 256.5,65.33 259.25,69.35 262,73.68 264.75,78.28 267.5,83.14 270.25,88.22 273,93.51 275.75,98.97 278.5,104.55 281.25,110.21 284,115.92 286.75,121.61 289.5,127.23 292.25,132.72 295,138 297.75,143.02 300.5,147.68 303.25,151.9 306,155.59 308.75,158.66 311.5,160.99 314.25,162.48 317,163" class="tv-primary tv-line" data-density="posterior"/>
+<line x1="179.5" y1="163" x2="179.5" y2="85.12" class="tv-guide"/>
+<line x1="213.88" y1="163" x2="213.88" y2="46.01" class="tv-guide"/>
+<circle cx="179.5" cy="85.12" r="4" class="tv-secondary tv-open" data-center="prior" data-theta=".5"/>
+<circle cx="213.88" cy="46.01" r="4" class="tv-primary tv-dot" data-center="posterior" data-theta=".625"/>
+<text x="66.75" y="89.27" text-anchor="start" class="tv-label">事前 Beta(2,2)</text>
+<text x="248.25" y="37.35" text-anchor="middle" class="tv-label">事後 Beta(5,3)</text>
+</svg>
+<figcaption><p>ベータ分布の密度は <span class="inline-math" data-tex="f(\theta)=\theta^{a-1}(1-\theta)^{b-1}/B(a,b)">f(\theta)=\theta^{a-1}(1-\theta)^{b-1}/B(a,b)</span>（<span class="inline-math" data-tex="0&lt;\theta&lt;1">0&lt;\theta&lt;1</span>）。破線は事前の <span class="inline-math" data-tex="\operatorname{Beta}(2,2)">\operatorname{Beta}(2,2)</span> で、密度は <span class="inline-math" data-tex="6\theta(1-\theta)">6\theta(1-\theta)</span>。4人中3人の合格を観測した後、同じ <span class="inline-math" data-tex="\theta">\theta</span> に条件づけて独立という仮定のもと、実線は <span class="inline-math" data-tex="\operatorname{Beta}(2+3,\,2+4-3)=\operatorname{Beta}(5,3)">\operatorname{Beta}(2+3,\,2+4-3)=\operatorname{Beta}(5,3)</span>、密度は <span class="inline-math" data-tex="105\theta^4(1-\theta)^2">105\theta^4(1-\theta)^2</span> です。</p><p>印は密度の最高点ではなく、平均 <span class="inline-math" data-tex="a/(a+b)">a/(a+b)</span>。事前は <span class="inline-math" data-tex="2/(2+2)=0.50">2/(2+2)=0.50</span>、事後は <span class="inline-math" data-tex="5/(5+3)=0.625">5/(5+3)=0.625</span>。次の同じ集団の一人が合格する確率は、未知の <span class="inline-math" data-tex="\theta">\theta</span> を事後分布で平均したこの0.625です。密度曲線の高さを確率として読んでいるわけではありません。</p></figcaption>
+</figure>
     <details>
       <summary>ベータ分布の期待値の導出</summary>
       <p>密度を正規化する積分を <span class="inline-math" data-tex="B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,\mathrm dt">B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,\mathrm dt</span> とします。<span class="inline-math" data-tex="T\sim\mathrm{Beta}(a,b)">T\sim\mathrm{Beta}(a,b)</span> の期待値は、値 <span class="inline-math" data-tex="t">t</span> に密度を掛けて積分することから、</p>
@@ -163,7 +200,7 @@
         <track kind="captions" src="media/bayes.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/bayes.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>四人のうち三人が合格しました。観測した割合は四分の三です。ただし、まだ四人分です。ここでは、合格率について、中心が二分の一のベータ分布を事前に置きます。</li><li>事前分布の二つの数は、どちらも二です。合格した三人は成功の側に、不合格の一人は失敗の側に足します。すると五と三になり、次の一人の合格予測は、合計八のうち五です。</li><li>四十人中三十人なら、観測の割合は同じ四分の三です。でも、同じ事前分布から出した次の一人の予測は、四十四分の三十二、約七十三パーセントです。観測が増えるほど、予測が観測割合に近づきます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>3/4と30/40、どちらも75%。ベータの事前を置くと、次の予測は？</li><li>四人のうち三人が合格しました。観測した割合は四分の三です。ただし、まだ四人分です。ここでは、合格率について、中心が二分の一のベータ分布を事前に置きます。</li><li>四人のうち三人が合格。観測割合は四分の三です。一方、事前はベータ二、二で中心が二分の一です。</li><li>事前の二つのパラメータと、実際に観測した成功・失敗の回数を分けます。</li><li>事前分布の二つの数は、どちらも二です。合格した三人は成功の側に、不合格の一人は失敗の側に足します。すると五と三になり、次の一人の合格予測は、合計八のうち五です。</li><li>合格三人と不合格一人をそれぞれの側に足します。次の一人に対する予測は、観測の四分の三ではなく、八分の五です。</li><li>四十人中三十人なら、観測の割合は同じ四分の三です。でも、同じ事前分布から出した次の一人の予測は、四十四分の三十二、約七十三パーセントです。観測が増えるほど、予測が観測割合に近づきます。</li><li>十倍の人数で同じ割合なら、予測は七十二点七パーセントです。事前が同じでも、実際に見た人数で推定の寄り方が変わります。</li></ol></details>
     </details>
 </section>
   <section id="simulation">
@@ -253,7 +290,7 @@
         <track kind="captions" src="media/simulation.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/simulation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一の範囲で、右へ行くほど高くなる密度から値を作ります。左端からエックスまでの面積は三角形です。底辺がエックス、高さが二エックスなので、面積はエックスの二乗です。</li><li>まず、ゼロから一の間の面積を同じように選びます。たとえば面積がゼロ点三六なら、平方根を取って位置はゼロ点六です。累積確率から元の位置に戻す方法です。</li><li>乱数で平均を近似すると、結果は実行するたびに少し動きます。独立なら、その揺れの標準誤差は試行数の平方根に反比例します。一万回から四万回に増やすと、標準誤差は半分になります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>密度が右上がりだと、どうやって正しい割合で値を作れる？</li><li>ゼロから一の範囲で、右へ行くほど高くなる密度から値を作ります。左端からエックスまでの面積は三角形です。底辺がエックス、高さが二エックスなので、面積はエックスの二乗です。</li><li>零からエックスまでの密度の下側は三角形です。底辺エックス、高さ二エックスなので面積はエックスの二乗です。</li><li>確率密度の高さでなく、累積確率を逆にたどって横軸の値に戻します。</li><li>まず、ゼロから一の間の面積を同じように選びます。たとえば面積がゼロ点三六なら、平方根を取って位置はゼロ点六です。累積確率から元の位置に戻す方法です。</li><li>乱数の零点三六は、横軸の値ではなく選んだ面積です。縦軸の累積確率から逆にたどると、零点六に着きます。</li><li>乱数で平均を近似すると、結果は実行するたびに少し動きます。独立なら、その揺れの標準誤差は試行数の平方根に反比例します。一万回から四万回に増やすと、標準誤差は半分になります。</li><li>独立な乱数の平均なら、ばらつきの幅は回数の平方根に反比例。四倍の反復で半分です。計算を増やすたびの精度の目安です。</li></ol></details>
     </details>
 </section>
   <section id="resampling">
@@ -324,6 +361,57 @@
  \end{aligned}</div>
 <p>3回の抽出は独立なので、平均の分散は一回分の分散を <span class="inline-math" data-tex="n">n</span> で割った値です。一般式 <span class="inline-math" data-tex="\operatorname{Var}_*(\bar X^*)=\operatorname{Var}_*(X^*)/n">\operatorname{Var}_*(\bar X^*)=\operatorname{Var}_*(X^*)/n</span> に代入して <span class="inline-math" data-tex="(2/3)/3=2/9">(2/3)/3=2/9</span>。標準誤差は <span class="inline-math" data-tex="\sqrt{2/9}\simeq0.471">\sqrt{2/9}\simeq0.471</span> 時間です。</p>
 <p>標本平均では、ブートストラップの平均の分散は偏差平方和を <span class="inline-math" data-tex="n^2">n^2</span> で割ったもの、先のジャックナイフ分散は同じ偏差平方和を <span class="inline-math" data-tex="n(n-1)">n(n-1)</span> で割ったものです。だから偏差平方和が正なら比は <span class="inline-math" data-tex="n(n-1)/n^2=(n-1)/n">n(n-1)/n^2=(n-1)/n</span>。この例でも <span class="inline-math" data-tex="(2/9)/(1/3)=2/3=(3-1)/3">(2/9)/(1/3)=2/3=(3-1)/3</span> です。再抽出の反復回数ではなく、同じ標本の分散の分母の違いなので、反復を増やしても消えません。他の統計量にこの比をそのまま使うことはできません。</p>
+<!-- textbook diagram: viz-bootstrap-exact -->
+<figure id="viz-bootstrap-exact" class="snapshot textbook-viz">
+<strong>復元抽出すると、平均2時間が最も多い</strong>
+<svg role="img" aria-label="元の値1,2,3をそれぞれ等確率で3回復元抽出する。平均1,4/3,5/3,2,7/3,8/3,3になる順序はそれぞれ1,3,6,7,6,3,1通りで、全27通り。" viewBox="0 0 340 218" data-panel="viz-bootstrap-exact" focusable="false">
+<line x1="45" y1="164" x2="321" y2="164" class="tv-grid"/>
+<text x="38" y="168" text-anchor="end" class="tv-tick">0</text>
+<line x1="45" y1="131.76" x2="321" y2="131.76" class="tv-grid"/>
+<text x="38" y="135.76" text-anchor="end" class="tv-tick">2</text>
+<line x1="45" y1="99.52" x2="321" y2="99.52" class="tv-grid"/>
+<text x="38" y="103.52" text-anchor="end" class="tv-tick">4</text>
+<line x1="45" y1="67.27" x2="321" y2="67.27" class="tv-grid"/>
+<text x="38" y="71.27" text-anchor="end" class="tv-tick">6</text>
+<line x1="45" y1="35.03" x2="321" y2="35.03" class="tv-grid"/>
+<text x="38" y="39.03" text-anchor="end" class="tv-tick">8</text>
+<line x1="68" y1="164" x2="68" y2="168" class="tv-axis"/>
+<text x="68" y="183" text-anchor="middle" class="tv-tick">1</text>
+<line x1="106.33" y1="164" x2="106.33" y2="168" class="tv-axis"/>
+<text x="106.33" y="183" text-anchor="middle" class="tv-tick">4/3</text>
+<line x1="144.67" y1="164" x2="144.67" y2="168" class="tv-axis"/>
+<text x="144.67" y="183" text-anchor="middle" class="tv-tick">5/3</text>
+<line x1="183" y1="164" x2="183" y2="168" class="tv-axis"/>
+<text x="183" y="183" text-anchor="middle" class="tv-tick">2</text>
+<line x1="221.33" y1="164" x2="221.33" y2="168" class="tv-axis"/>
+<text x="221.33" y="183" text-anchor="middle" class="tv-tick">7/3</text>
+<line x1="259.67" y1="164" x2="259.67" y2="168" class="tv-axis"/>
+<text x="259.67" y="183" text-anchor="middle" class="tv-tick">8/3</text>
+<line x1="298" y1="164" x2="298" y2="168" class="tv-axis"/>
+<text x="298" y="183" text-anchor="middle" class="tv-tick">3</text>
+<path d="M45 31V164H321" class="tv-axis" fill="none"/>
+<text x="321" y="201" text-anchor="end" class="tv-label">再抽出の平均（時間）</text>
+<text x="45" y="21" text-anchor="start" class="tv-label">その平均になる順序の数</text>
+<rect x="58" y="147.88" width="20" height="16.12" class="tv-primary tv-highlight" data-sum="3" data-count="1"/>
+<text x="68" y="140.88" text-anchor="middle" class="tv-number">1</text>
+<rect x="96.33" y="115.64" width="20" height="48.36" class="tv-primary tv-highlight" data-sum="4" data-count="3"/>
+<text x="106.33" y="108.64" text-anchor="middle" class="tv-number">3</text>
+<rect x="134.67" y="67.27" width="20" height="96.73" class="tv-primary tv-highlight" data-sum="5" data-count="6"/>
+<text x="144.67" y="60.27" text-anchor="middle" class="tv-number">6</text>
+<rect x="173" y="51.15" width="20" height="112.85" class="tv-secondary tv-highlight" data-sum="6" data-count="7"/>
+<text x="183" y="44.15" text-anchor="middle" class="tv-number">7</text>
+<rect x="211.33" y="67.27" width="20" height="96.73" class="tv-primary tv-highlight" data-sum="7" data-count="6"/>
+<text x="221.33" y="60.27" text-anchor="middle" class="tv-number">6</text>
+<rect x="249.67" y="115.64" width="20" height="48.36" class="tv-primary tv-highlight" data-sum="8" data-count="3"/>
+<text x="259.67" y="108.64" text-anchor="middle" class="tv-number">3</text>
+<rect x="288" y="147.88" width="20" height="16.12" class="tv-primary tv-highlight" data-sum="9" data-count="1"/>
+<text x="298" y="140.88" text-anchor="middle" class="tv-number">1</text>
+</svg>
+<figcaption><p>元の標本 <span class="inline-math" data-tex="(1,2,3)">(1,2,3)</span> 時間を固定し、毎回3値から独立に1つ選んで、計3回選びます。1つの順序を取る確率は <span class="inline-math" data-tex="(1/3)^3=1/27">(1/3)^3=1/27</span>。棒は確率そのものではなく、平均が同じになる順序を足した数です。確率は棒の高さを27で割った値です。</p><p>平均2時間は、和が <span class="inline-math" data-tex="3\cdot 2=6">3\cdot 2=6</span> になる順序。<span class="inline-math" data-tex="1,2,3">1,2,3</span> の並び替え6通りに <span class="inline-math" data-tex="2,2,2">2,2,2</span> の1通りを足して7通りなので <span class="inline-math" data-tex="P_*(\bar X^*=2)=7/27">P_*(\bar X^*=2)=7/27</span>。1時間は <span class="inline-math" data-tex="1,1,1">1,1,1</span> の1通りだけです。この分布は母集団そのものではなく、元の3値から作った再抽出の分布です。</p></figcaption>
+</figure>
+<details class="review textbook-transfer"><summary>図で確認：同じ人を引き直せないルールに変えると？</summary>
+<p>手元は1・2・3時間の3人だけなので、3回とも戻さずに引くと毎回全員が含まれ、平均の式 <span class="inline-math" data-tex="\bar X^*=(X_1^*+X_2^*+X_3^*)/3">\bar X^*=(X_1^*+X_2^*+X_3^*)/3</span> にどの順序を入れても <span class="inline-math" data-tex="(1+2+3)/3=2">(1+2+3)/3=2</span> 時間です。再抽出の平均が全く動かず、元の統計量の標本変動をこの方法では表せません。</p>
+</details>
 <details>
       <summary>ブートストラップ標本の大きさと反復回数</summary>
       <p>1組の中で選んだ3回の値を <span class="inline-math" data-tex="X_1^*,X_2^*,X_3^*">X_1^*,X_2^*,X_3^*</span> とします。観測した3人を固定したうえで毎回引き直すので、同じ人が選ばれることがあっても抽出は独立です。</p>
@@ -356,7 +444,7 @@
         <track kind="captions" src="media/resampling.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/resampling.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>学習時間が一、二、三時間の三人で、平均は二時間です。別の三人を選んだら平均はどれくらい変わるか、いま手元にある三人のデータから見積もります。</li><li>ジャックナイフは一人ずつ外します。残った二人の平均は、二点五、二、一点五です。中心の二からのずれを二乗して足し、調整の三分の二を掛けます。得られた分散の平方根が、標準誤差の推定値です。</li><li>ブートストラップでは元に戻しながら三回引きます。元の三つの値から一回引いた値の分散は三分の二。三回の平均ではさらに三で割るので、分散は九分の二です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>1、2、3時間の標本だけで、平均の揺れをどう見積もる？</li><li>学習時間が一、二、三時間の三人で、平均は二時間です。別の三人を選んだら平均はどれくらい変わるか、いま手元にある三人のデータから見積もります。</li><li>一時間の人を外すと二点五、二時間を外すと二、三時間を外すと一点五。三つの平均の中心は元の二と同じです。</li><li>ジャックナイフは一つずつ外し、ブートストラップは同じ値が再び入ることを許します。</li><li>ジャックナイフは一人ずつ外します。残った二人の平均は、二点五、二、一点五です。中心の二からのずれを二乗して足し、調整の三分の二を掛けます。得られた分散の平方根が、標準誤差の推定値です。</li><li>平均からのずれの二乗和が二分の一。それに三分の二を掛けて三分の一を出し、平方根を取ります。</li><li>ブートストラップでは元に戻しながら三回引きます。元の三つの値から一回引いた値の分散は三分の二。三回の平均ではさらに三で割るので、分散は九分の二です。</li><li>復元抽出した一回の分散が三分の二。独立に三回引いた平均では、さらに三で割ります。二つの規則は、同じ結果になる必要はありません。</li><li>毎回三通りの候補から選び直せるので、並びは二十七通りです。順番は違っても平均が同じなら、同じ棒へまとめます。</li><li>平均二には、一、二、三を並べた六通りと、二が三つの一通り。合わせて七通りです。重複を捨てるジャックナイフとは違います。</li><li>復元標本の平均の分散が九分の二なので、標準誤差は約零点四七一時間です。この少人数の例では、ジャックナイフの零点五七七と一致しません。</li><li>同じ人を三回測ったデータなら、三人を独立に測ったのとは違います。引き直しの単位を人にそろえるなど、データの依存を残す設計にします。</li></ol></details>
     </details>
 </section>
   <section id="causal">
@@ -609,7 +697,7 @@
         <track kind="captions" src="media/causal.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/causal.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>新教材の合格率は八十二パーセント、従来教材は四十八パーセントです。差は三十四ポイント。でも、新教材を選んだ人には、もともと経験者が多くいました。</li><li>経験だけが教材選択と合否に影響すると仮定します。経験者と初学者を、両方の教材で半分ずつにそろえます。合格率は、新教材が七割、従来教材が六割。差は十ポイントです。</li><li>観測できなかった意欲も、選択と合否に影響するなら、経験をそろえただけでは足りません。演習の完了を測っただけでも不十分です。効果がその経路を通ることなど、図にあるフロントドア調整の条件を確認します。</li></ol></details>
+      <p class="film-chapters"><a href="media/causal.mp4#t=0.000">層別とバックドア調整 (0:00)</a> ／ <a href="media/causal.mp4#t=89.333">フロントドア調整の条件 (1:29)</a></p><details class="film-transcript"><summary>音声の文字版</summary><ol><li>新教材82%、従来48%。経験が偏っていれば、34ポイントを全て効果とは言えない。</li><li>新教材の合格率は八十二パーセント、従来教材は四十八パーセントです。差は三十四ポイント。でも、新教材を選んだ人には、もともと経験者が多くいました。</li><li>新教材を使う人に経験者が多いと、全体の成績はそれだけで高くなりえます。経験ごとに見直すと、差はどちらも十ポイントです。</li><li>両群の経験の構成を、比較したい共通の集団の割合にそろえます。</li><li>経験だけが教材選択と合否に影響すると仮定します。経験者と初学者を、両方の教材で半分ずつにそろえます。合格率は、新教材が七割、従来教材が六割。差は十ポイントです。</li><li>半分ずつにそろえた新教材は七割、従来は六割です。全体の三十四ポイントと、同じ集団での十ポイントは、別の比較です。</li><li>経験ゼットが教材の選択エックスと得点ワイの両方につながるなら、比較したい関係以外に、経験を通る裏道があります。</li><li>経験を固定するとこの道は閉じます。一方で教材のあとに変わる意欲や演習を無条件で調整すると、本来知りたい効果の経路まで消す場合があります。</li><li>最初の足し算は、教材によって変わる演習の量を平均します。効果がすべてこの媒介を通り、教材と媒介に裏道がなければ、この部分を観察から読めます。</li><li>次は、媒介が同じときの結果を、全体の教材割合で平均します。媒介と結果の裏道を教材で塞げることが、この内側の式を使う条件です。</li><li>観測できなかった意欲も、選択と合否に影響するなら、経験をそろえただけでは足りません。演習の完了を測っただけでも不十分です。効果がその経路を通ることなど、図にあるフロントドア調整の条件を確認します。</li><li>全効果が媒介を通ること、教材から媒介への交絡がないこと、媒介から合否への交絡を教材で遮断できることを確かめてから使います。媒介を測っただけでは足りません。</li></ol></details>
     </details>
 </section>
   <footer>

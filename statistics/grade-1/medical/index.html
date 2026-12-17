@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="../specialty.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../textbook-viz.css">
+  <script defer src="../../textbook-viz.js"></script>
 </head>
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第9章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第9章　医薬生物学</h1><p class="lead">同じ架空データでも、対象をどう集め、何を分母にするかで答えは変わります。研究の設計から効果の比較、生存時間、検査の評価までを、表と小さな計算でつなぎます。医療判断ではなく統計の演習です。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">研究デザイン：介入研究と観察研究</a></li><li><a href="#allocation">無作為抽出・無作為割付・盲検化</a></li><li><a href="#effect-design">処置効果・代替評価項目・標本サイズ</a></li><li><a href="#effect-measures">効果指標：リスク差・リスク比・オッズ比・ハザード比</a></li><li><a href="#categorical">カテゴリデータの解析</a></li><li><a href="#ranks-pairs">ノンパラメトリック検定と対応のあるデータ</a></li><li><a href="#confounding">層別解析と標準化</a></li><li><a href="#survival">生存時間解析と繰り返し測定</a></li><li><a href="#diagnostics">検査の感度・特異度とROC曲線</a></li></ol></details>
@@ -56,7 +58,7 @@
         <track kind="captions" src="media/design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>研究者が、誰にどの処置を行うか決めるなら、介入研究です。観察研究では、要因にさらされたかどうかを記録しますが、研究者がそれを割り付けるわけではありません。</li><li>コホート研究では、要因にさらされた人と、そうでない人を追い、その後に何が起きたか比べます。この例のリスクは、百人中二十件と百人中十件。比は二です。</li><li>症例対照研究では反対に、事象が起きた人と起きなかった人を先に選び、過去の曝露を比べます。この選び方では、二つのグループの人数比から、母集団のリスクは直接求められません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>曝露した100人中20件、しなかった100人中10件。いつリスク比を直接計算できる？</li><li>研究者が、誰にどの処置を行うか決めるなら、介入研究です。観察研究では、要因にさらされたかどうかを記録しますが、研究者がそれを割り付けるわけではありません。</li><li>コホート研究では、最初に曝露の有無が分かる対象を集めます。それから、決めた期間にどのくらい事象が起きたか集めます。</li><li>コホートでは追跡した曝露群を分母にする。症例対照では転帰で先に選ぶ。</li><li>コホート研究では、要因にさらされた人と、そうでない人を追い、その後に何が起きたか比べます。この例のリスクは、百人中二十件と百人中十件。比は二です。</li><li>百人ずつが既知の分母なので、二割を一割で割って比は二です。観察データなので、因果を言うには交絡などを別に確認します。</li><li>症例対照研究では反対に、事象が起きた人と起きなかった人を先に選び、過去の曝露を比べます。この選び方では、二つのグループの人数比から、母集団のリスクは直接求められません。</li><li>転帰ありとなしから同数を選んでも、母集団で転帰が半分とは限りません。どちらを先に選んだかで、分母と推定できるものが変わります。</li></ol></details>
     </details>
 </section>
 
@@ -89,7 +91,7 @@
         <track kind="captions" src="media/allocation.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/allocation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>抽出は、研究に誰を入れるかを決めます。割付は、入った人をどの群に分けるかを決めます。どちらも無作為に行えますが、決めていることが違います。</li><li>四人のうち、二人を処置群に入れます。組み合わせは全部で六通り。そのうち、着目した一人が含まれるのは、もう一人の選び方が三通り。ですから処置群に入る確率は、二分の一です。</li><li>どちらの群か知っていると、報告や評価が変わることがあります。そこで、参加者や評価者に割付を知らせない設計を使います。誰に知らせなかったのかも確認します。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>4人のうち2人を無作為に処置群へ。選ばれる確率は？</li><li>抽出は、研究に誰を入れるかを決めます。割付は、入った人をどの群に分けるかを決めます。どちらも無作為に行えますが、決めていることが違います。</li><li>四人はすでに研究に入ったとします。全体の候補からこの四人を選ぶ話ではなく、ここから二人を選ぶ割付です。</li><li>無作為化と、誰が割付を知らないかという盲検化は、役割が異なります。</li><li>四人のうち、二人を処置群に入れます。組み合わせは全部で六通り。そのうち、着目した一人が含まれるのは、もう一人の選び方が三通り。ですから処置群に入る確率は、二分の一です。</li><li>エーと組める相手は三人です。六通りを均等に使うので、エーが入る確率は半分になります。</li><li>どちらの群か知っていると、報告や評価が変わることがあります。そこで、参加者や評価者に割付を知らせない設計を使います。誰に知らせなかったのかも確認します。</li><li>エーとビーが両方入る組は一つだけ。別々のコインを投げたのではなく、ちょうど二人と決めたからです。盲検化は割付の知識による影響を別に抑えます。</li></ol></details>
     </details>
 </section>
 
@@ -179,7 +181,7 @@
         <track kind="captions" src="media/effect-design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/effect-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>人数を計算する前に、何の差を測り、どの大きさなら意味があるかを決めます。測りやすい代替指標と、本当に知りたい結果が一致するとは限りません。</li><li>各群の人数を同じとします。各人の標準偏差が十なら、各群の平均の分散は、十の二乗を人数で割った値です。二つの群が独立なので、平均差でも分散は足し算。最後に平方根を取ります。</li><li>平均差が五だとします。両側五パーセントで、検出力を八割にするには、差を標準誤差で割った値がおよそ二点八になるようにします。人数を逆算すると、この例では各群六十三人です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均差5を見つけたい。個人のSDが10なら、各群の人数は？</li><li>人数を計算する前に、何の差を測り、どの大きさなら意味があるかを決めます。測りやすい代替指標と、本当に知りたい結果が一致するとは限りません。</li><li>本当に知りたい結果と、測りやすい代替の結果を区別します。意味がある差を五と置いたら、五をどれくらいの誤差で測る必要があるか考えます。</li><li>群の平均を引いても、独立なら分散は足し算。標本サイズは1群あたり。</li><li>各群の人数を同じとします。各人の標準偏差が十なら、各群の平均の分散は、十の二乗を人数で割った値です。二つの群が独立なので、平均差でも分散は足し算。最後に平方根を取ります。</li><li>差の五は固定です。検出力を八割にするには、これを標準誤差で割った値が約二点八。逆算した人数を切り上げ、各群六十三人となります。</li><li>平均差が五だとします。両側五パーセントで、検出力を八割にするには、差を標準誤差で割った値がおよそ二点八になるようにします。人数を逆算すると、この例では各群六十三人です。</li><li>小さな差をより確かに見つけるには、観測数を増やして誤差を縮めます。欠測や群内の相関がある実データでは、この教材の式をそのまま使うわけではありません。</li></ol></details>
     </details>
 </section>
 
@@ -201,6 +203,44 @@
 <tr><th scope="row">オッズ比</th><td><span class="inline-math" data-tex="\dfrac{p_A/(1-p_A)}{p_B/(1-p_B)}">\dfrac{p_A/(1-p_A)}{p_B/(1-p_B)}</span></td><td><span class="inline-math" data-tex="\frac{0.20/0.80}{0.10/0.90}=2.25">\frac{0.20/0.80}{0.10/0.90}=2.25</span></td></tr>
 </tbody></table></div>
 <p>オッズの分母は「起きなかった」確率です。対数オッズ比はオッズ比の自然対数なので、<span class="inline-math" data-tex="\log(\mathrm{OR})=\log(2.25)\simeq0.811">\log(\mathrm{OR})=\log(2.25)\simeq0.811</span> です。表のオッズ比の分数を整理すると、確率の比 <span class="inline-math" data-tex="\mathrm{RR}=p_A/p_B">\mathrm{RR}=p_A/p_B</span> に、非発生確率の比 <span class="inline-math" data-tex="{(1-p_B)}/{(1-p_A)}">{(1-p_B)}/{(1-p_A)}</span> が掛かった形です。両群とも事象がまれならこの係数は1に近づきますが、ここでは <span class="inline-math" data-tex="(1-0.10)/(1-0.20)=0.90/0.80=1.125">(1-0.10)/(1-0.20)=0.90/0.80=1.125</span> なので、<span class="inline-math" data-tex="\mathrm{OR}=2\cdot1.125=2.25">\mathrm{OR}=2\cdot1.125=2.25</span> になります。</p>
+<!-- textbook diagram: viz-risk-odds-denominators -->
+<figure id="viz-risk-odds-denominators" class="snapshot textbook-viz">
+<strong>同じ発生者数でも、リスクとオッズは分母が違う</strong>
+<svg role="img" aria-label="1マス10人。A群は100人中20人が発生し、残りは80人。B群は100人中10人が発生し、残りは90人。リスクは列全体、オッズは白抜き部分を分母とする。" viewBox="0 0 340 177" data-panel="viz-risk-odds-denominators" focusable="false">
+<text x="35" y="28" text-anchor="start" class="tv-label">塗り＝発生、白抜き＝非発生</text>
+<text x="21" y="70" text-anchor="start" class="tv-label">A群</text>
+<rect x="60" y="56" width="17" height="18" class="tv-alert tv-fill" rx="3" data-group="A群" data-event="true"/>
+<rect x="85" y="56" width="17" height="18" class="tv-alert tv-fill" rx="3" data-group="A群" data-event="true"/>
+<rect x="110" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<rect x="135" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<rect x="160" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<rect x="185" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<rect x="210" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<rect x="235" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<rect x="260" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<rect x="285" y="56" width="17" height="18" class="tv-open" rx="3" data-group="A群" data-event="false"/>
+<line x1="60" y1="81" x2="302" y2="81" class="tv-axis"/>
+<line x1="60" y1="77" x2="60" y2="85" class="tv-axis"/>
+<line x1="302" y1="77" x2="302" y2="85" class="tv-axis"/>
+<text x="181" y="100" text-anchor="middle" class="tv-number">全体100人</text>
+<text x="21" y="132" text-anchor="start" class="tv-label">B群</text>
+<rect x="60" y="118" width="17" height="18" class="tv-alert tv-fill" rx="3" data-group="B群" data-event="true"/>
+<rect x="85" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="110" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="135" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="160" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="185" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="210" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="235" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="260" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<rect x="285" y="118" width="17" height="18" class="tv-open" rx="3" data-group="B群" data-event="false"/>
+<line x1="60" y1="143" x2="302" y2="143" class="tv-axis"/>
+<line x1="60" y1="139" x2="60" y2="147" class="tv-axis"/>
+<line x1="302" y1="139" x2="302" y2="147" class="tv-axis"/>
+<text x="181" y="162" text-anchor="middle" class="tv-number">全体100人</text>
+</svg>
+<figcaption><p>上の確率を100人ずつの仮想データで描いた図です（1マス10人）。リスクは <span class="inline-math" data-tex="p=\text{発生者数}/\text{全体の人数}">p=\text{発生者数}/\text{全体の人数}</span>、オッズは <span class="inline-math" data-tex="p/(1-p)=\text{発生者数}/\text{非発生者数}">p/(1-p)=\text{発生者数}/\text{非発生者数}</span>。分子はどちらも塗った部分ですが、リスクは列全体、オッズは白抜きだけを分母にします。</p><p>A群はリスク <span class="inline-math" data-tex="20/100=0.20">20/100=0.20</span>・オッズ <span class="inline-math" data-tex="20/80=0.25">20/80=0.25</span>、B群はリスク <span class="inline-math" data-tex="10/100=0.10">10/100=0.10</span>・オッズ <span class="inline-math" data-tex="10/90=1/9">10/90=1/9</span>。Aを分子にして比べるとリスク比 <span class="inline-math" data-tex="0.20/0.10=2">0.20/0.10=2</span>、オッズ比 <span class="inline-math" data-tex="0.25/(1/9)=2.25">0.25/(1/9)=2.25</span> になります。</p></figcaption>
+</figure>
 <h3>ハザード比は累積リスク比ではない</h3>
 <p>事象時刻を <span class="inline-math" data-tex="T">T</span>（日）、時点 <span class="inline-math" data-tex="t">t</span> から測る短い長さを <span class="inline-math" data-tex="u&gt;0">u&gt;0</span> とします。時点 <span class="inline-math" data-tex="t">t</span> の生存確率を <span class="inline-math" data-tex="S(t)=P(T&gt;t)&gt;0">S(t)=P(T&gt;t)&gt;0</span> とすると、ハザードは <span class="inline-math" data-tex="t">t</span> まで事象のない対象に絞って、直後の発生確率を区間の長さで割った極限です。事象 <span class="inline-math" data-tex="t&lt;T\le t+u">t&lt;T\le t+u</span> は条件 <span class="inline-math" data-tex="T&gt;t">T&gt;t</span> に含まれるので、条件付き確率の分子は <span class="inline-math" data-tex="S(t)-S(t+u)">S(t)-S(t+u)</span> です。</p>
 <div class="equation" data-tex="\begin{aligned}
@@ -239,6 +279,38 @@
  &amp;=1+e^{-0.01t}.
  \end{aligned}</div>
 <p>最後は分子を <span class="inline-math" data-tex="1-x^2=(1-x)(1+x)">1-x^2=(1-x)(1+x)</span> と分け、<span class="inline-math" data-tex="x=e^{-0.01t}&lt;1">x=e^{-0.01t}&lt;1</span> なので <span class="inline-math" data-tex="1-x">1-x</span> を約分しました。<span class="inline-math" data-tex="t=50">t=50</span> 日では <span class="inline-math" data-tex="\mathrm{RR}(50)=1+e^{-0.01\cdot50}=1+e^{-0.5}\simeq1.607">\mathrm{RR}(50)=1+e^{-0.01\cdot50}=1+e^{-0.5}\simeq1.607</span>。ハザード比2とは違います。</p>
+<!-- textbook diagram: viz-hazard-risk-ratio -->
+<figure id="viz-hazard-risk-ratio" class="snapshot textbook-viz">
+<strong>ハザード比が一定でも、累積リスク比は動く</strong>
+<svg role="img" aria-label="横軸は日、縦軸は比。ハザード比は2で一定。累積リスク比は時刻0では未定義で、正の時刻で2から下がり、50日で約1.607、長期で1に近づく。" viewBox="0 0 340 205" data-panel="viz-hazard-risk-ratio" focusable="false">
+<line x1="42" y1="163" x2="317" y2="163" class="tv-grid"/>
+<text x="35" y="167" text-anchor="end" class="tv-tick">1</text>
+<line x1="42" y1="102.82" x2="317" y2="102.82" class="tv-grid"/>
+<text x="35" y="106.82" text-anchor="end" class="tv-tick">1.5</text>
+<line x1="42" y1="42.65" x2="317" y2="42.65" class="tv-grid"/>
+<text x="35" y="46.65" text-anchor="end" class="tv-tick">2</text>
+<line x1="42" y1="163" x2="42" y2="167" class="tv-axis"/>
+<text x="42" y="182" text-anchor="middle" class="tv-tick">0</text>
+<line x1="133.67" y1="163" x2="133.67" y2="167" class="tv-axis"/>
+<text x="133.67" y="182" text-anchor="middle" class="tv-tick">50</text>
+<line x1="225.33" y1="163" x2="225.33" y2="167" class="tv-axis"/>
+<text x="225.33" y="182" text-anchor="middle" class="tv-tick">100</text>
+<line x1="317" y1="163" x2="317" y2="167" class="tv-axis"/>
+<text x="317" y="182" text-anchor="middle" class="tv-tick">150</text>
+<path d="M42 27V163H317" class="tv-axis" fill="none"/>
+<text x="317" y="200" text-anchor="end" class="tv-label">追跡時間 t（日）</text>
+<text x="42" y="17" text-anchor="start" class="tv-label">比（単位なし）</text>
+<line x1="42" y1="42.65" x2="317" y2="42.65" class="tv-secondary tv-line tv-alternate"/>
+<text x="313" y="32.65" text-anchor="end" class="tv-label">ハザード比 2</text>
+<polyline points="42.46,42.95 45.2,44.73 47.95,46.49 50.69,48.22 53.44,49.93 56.19,51.61 58.93,53.26 61.68,54.89 64.42,56.5 67.17,58.08 69.91,59.64 72.66,61.18 75.4,62.69 78.15,64.18 80.89,65.65 83.64,67.1 86.39,68.52 89.13,69.93 91.88,71.31 94.62,72.68 97.37,74.02 100.11,75.34 102.86,76.64 105.6,77.93 108.35,79.19 111.09,80.44 113.84,81.66 116.58,82.87 119.33,84.06 122.08,85.24 124.82,86.39 127.57,87.53 130.31,88.65 133.06,89.76 135.8,90.85 138.55,91.92 141.29,92.98 144.04,94.02 146.78,95.04 149.53,96.05 152.27,97.05 155.02,98.03 157.77,98.99 160.51,99.94 163.26,100.88 166,101.81 168.75,102.71 171.49,103.61 174.24,104.49 176.98,105.36 179.73,106.22 182.47,107.06 185.22,107.9 187.97,108.71 190.71,109.52 193.46,110.32 196.2,111.1 198.95,111.87 201.69,112.63 204.44,113.38 207.18,114.12 209.93,114.84 212.67,115.56 215.42,116.26 218.17,116.96 220.91,117.64 223.66,118.32 226.4,118.98 229.15,119.64 231.89,120.28 234.64,120.92 237.38,121.54 240.13,122.16 242.87,122.76 245.62,123.36 248.36,123.95 251.11,124.53 253.86,125.1 256.6,125.67 259.35,126.22 262.09,126.77 264.84,127.31 267.58,127.84 270.33,128.36 273.07,128.87 275.82,129.38 278.56,129.88 281.31,130.37 284.06,130.86 286.8,131.34 289.55,131.81 292.29,132.27 295.04,132.73 297.78,133.18 300.53,133.62 303.27,134.06 306.02,134.49 308.76,134.91 311.51,135.33 314.25,135.74 317,136.15" class="tv-primary tv-line"/>
+<circle cx="42" cy="42.65" r="4.5" class="tv-primary tv-open"/>
+<line x1="133.67" y1="163" x2="133.67" y2="90" class="tv-guide"/>
+<circle cx="133.67" cy="90" r="4" class="tv-primary tv-dot" data-t="50" data-risk-ratio="1.606531"/>
+<text x="146.67" y="86" text-anchor="start" class="tv-number">50日：1.607</text>
+<text x="317" y="125.15" text-anchor="end" class="tv-label">累積リスク比</text>
+</svg>
+<figcaption><p>同じ例で、A群・B群の一定ハザードは <span class="inline-math" data-tex="\lambda_A=0.02,\lambda_B=0.01">\lambda_A=0.02,\lambda_B=0.01</span>（日あたり）。破線は同時点のハザード比 <span class="inline-math" data-tex="\lambda_A/\lambda_B=0.02/0.01=2">\lambda_A/\lambda_B=0.02/0.01=2</span> です。実線は開始から <span class="inline-math" data-tex="t">t</span> 日までの累積リスクの比。指数生存関数 <span class="inline-math" data-tex="S(t)=e^{-\lambda t}">S(t)=e^{-\lambda t}</span> を使うと <span class="inline-math" data-tex="\mathrm{RR}(t)=(1-S_A(t))/(1-S_B(t))=1+e^{-0.01t}">\mathrm{RR}(t)=(1-S_A(t))/(1-S_B(t))=1+e^{-0.01t}</span> で、<span class="inline-math" data-tex="t=50">t=50</span> を入れると <span class="inline-math" data-tex="1+e^{-0.01\cdot50}\simeq1.607">1+e^{-0.01\cdot50}\simeq1.607</span> です。</p><p>白丸の <span class="inline-math" data-tex="t=0">t=0</span> では両群ともまだ発生していないので、分母も0となり累積リスク比は定義されません。2は右から近づいた極限です。</p></figcaption>
+</figure>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="効果指標：差・比・オッズ・ハザードの動画">
@@ -246,7 +318,7 @@
         <track kind="captions" src="media/effect-measures.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/effect-measures.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>八十から六十に下がると、値の差はマイナス二十です。元の八十を基準に割合で表すと、マイナス二十五パーセント。差と変化率では、単位が違います。</li><li>同じ期間に、エー群の二割とビー群の一割で起きたなら、リスクの比は二です。オッズは、起きた割合を、起きなかった割合で割ったもの。そのオッズ同士を比べると、二点二五です。</li><li>ハザードは、その時点まで事象が起きなかった人に絞って、その直後に起きる速さを表します。ハザード比と期間全体のリスク比は、見ている時間も分母も違います。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ期間に2割対1割。リスク比、差、オッズ比はどう違う？</li><li>八十から六十に下がると、値の差はマイナス二十です。元の八十を基準に割合で表すと、マイナス二十五パーセント。差と変化率では、単位が違います。</li><li>平均値が八十から六十に減る例では、差はマイナス二十、元を基準にした変化率はマイナス二十五パーセント。同じ変化でも答え方が違います。</li><li>割合の差と、リスクの比と、事象対非事象の比をもう一度割ったものは別です。</li><li>同じ期間に、エー群の二割とビー群の一割で起きたなら、リスクの比は二です。オッズは、起きた割合を、起きなかった割合で割ったもの。そのオッズ同士を比べると、二点二五です。</li><li>発生しない側も分母にするので、オッズ比は二点二五です。リスク比の二と、たまたま一致するわけではありません。</li><li>ハザードは、その時点まで事象が起きなかった人に絞って、その直後に起きる速さを表します。ハザード比と期間全体のリスク比は、見ている時間も分母も違います。</li><li>ハザードの分母にいる人は、これまで事象が起きていない人だけです。決めた期間全体のリスク比と同じ数として使うことはできません。</li></ol></details>
     </details>
 </section>
 
@@ -322,7 +394,7 @@
         <track kind="captions" src="media/categorical.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/categorical.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>もし行と列が独立なら、この行で事象が起きる割合も、全体と同じと見込みます。行の合計と列の合計を掛け、全体の百で割ると期待度数は二十五。実際が三十なので、差はプラス五です。</li><li>五の二乗を、期待した二十五で割ります。一マス当たり一なので、同じずれの四マスを足した値は四です。期待度数が小さいときは、周辺の合計を固定するフィッシャー検定も考えます。</li><li>ロジスティック回帰は、一人ごとの事象確率に注目します。対数線形モデルは、表の各マスに何人入ると見込むかを扱います。順序があるデータなら、その順番を生かす方法もあります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>観測30人、期待25人。4マスのずれから何が言える？</li><li>もし行と列が独立なら、この行で事象が起きる割合も、全体と同じと見込みます。行の合計と列の合計を掛け、全体の百で割ると期待度数は二十五。実際が三十なので、差はプラス五です。</li><li>行の合計と列の合計がどちらも五十、全体は百です。独立のもとでは、五十人の半分の二十五人がこのマスに入ります。</li><li>カイ二乗の近似がよいか、周辺を固定した正確な検定が必要かを区別します。</li><li>五の二乗を、期待した二十五で割ります。一マス当たり一なので、同じずれの四マスを足した値は四です。期待度数が小さいときは、周辺の合計を固定するフィッシャー検定も考えます。</li><li>残りのマスの差はプラスかマイナス五。符号は二乗で消え、それぞれ一。四つで四になります。</li><li>ロジスティック回帰は、一人ごとの事象確率に注目します。対数線形モデルは、表の各マスに何人入ると見込むかを扱います。順序があるデータなら、その順番を生かす方法もあります。</li><li>ロジスティックは一人の事象確率で、対数線形は表のマスの期待人数を説明します。小さな期待度数には、前提を変えた正確な検定も検討します。</li></ol></details>
     </details>
 </section>
 
@@ -369,7 +441,7 @@
         <track kind="captions" src="media/ranks-pairs.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/ranks-pairs.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>独立な二つの群を混ぜて、小さい順に順位を付けます。エー群の順位が一、四、五なら、合計は十です。取り得る最小の合計である六を引くと、エーの値がビーを上回る組み合わせは四つです。</li><li>同じ人の前後を比べるなら、まず一人ずつ差を取ります。差の大きさに順位をつけ、最後に元の符号を戻します。符号付き順位和検定が使うのは、この順位です。</li><li>陽性と陰性で結果が変わったのは、十二組。陰性から陽性が九組、逆が三組です。マクネマー検定では、変わらなかった組は分母に入れず、この十二組で向きが半々かを調べます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ人の前後なら対応。別の人の二群なら順位をまとめる。</li><li>独立な二つの群を混ぜて、小さい順に順位を付けます。エー群の順位が一、四、五なら、合計は十です。取り得る最小の合計である六を引くと、エーの値がビーを上回る組み合わせは四つです。</li><li>二群を一緒に並べたとき、エーの順位が一、四、五です。エーの観測の順位を足し、エーの内部で出来る並びのぶんを引きます。</li><li>差の符号と絶対値の順位を使うには、一対一の対応が必要です。</li><li>一と四と五を足すと十です。もしエーが全て下なら、順位の和は一、二、三の計六です。</li><li>最低限の六を引いて四。九つの比較ペアのうち、エーがビーを上回る組が四つということです。</li><li>陽性と陰性で結果が変わったのは、十二組。陰性から陽性が九組、逆が三組です。マクネマー検定では、変わらなかった組は分母に入れず、この十二組で向きが半々かを調べます。</li><li>同じ人の数字なら差の絶対値に順位を付けます。陰性と陽性の二値で前後を比べるなら、九対三の不一致だけで方向が半々かを見ます。</li><li>同じ人の前後の差が、プラス一、プラス二、マイナス四とします。絶対値の順位は一、二、三で、プラスの順位を足して三です。</li><li>同じプラス二件でも、大きな差がどちらにあるかは変わります。この順位の検定には、差の分布の対称性などにも注意します。</li><li>片側では、十二件のうち九件、十件、十一件、全部が同じ方向という確率を足します。両側なら、逆の方向も同じ量だけ足します。</li><li>約十四点六パーセントです。群が同じだと証明したのではなく、この人数で五パーセントの基準を満たすほど離れてはいなかった、という意味です。</li></ol></details>
     </details>
 </section>
 
@@ -424,7 +496,7 @@
         <track kind="captions" src="media/confounding.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/confounding.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>若い層では、どちらの群も一割。年齢の高い層は、どちらも四割です。でも、エー群のほうに年齢の高い人が多いので、群全体の率だけでは差があるように見えます。</li><li>年齢構成を両群で同じにして比べます。二つの年齢層を半分ずつにそろえると、一割と四割の平均で、どちらの群も二十五パーセントです。</li><li>間接標準化では、参照集団の年齢別の死亡率を、対象集団の各年齢層の人数に当てはめます。期待した三十七件で実際の四十件を割ると、標準化死亡比は約一点ゼロ八です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>群Aは37%、群Bは13%。どちらの年齢層でも差がないことがある？</li><li>若い層では、どちらの群も一割。年齢の高い層は、どちらも四割です。でも、エー群のほうに年齢の高い人が多いので、群全体の率だけでは差があるように見えます。</li><li>若い層は両群で一割、高い層は四割。エー群に高い層が九割、ビー群には一割なら、混ぜた値には差が見えます。</li><li>直接標準化では、別々の年齢構成でなく、同じ参照の重みを両群に使います。</li><li>年齢構成を両群で同じにして比べます。二つの年齢層を半分ずつにそろえると、一割と四割の平均で、どちらの群も二十五パーセントです。</li><li>若い層と高い層に半分ずつ重みをそろえると、両群とも二十五パーセントになります。同じ年齢構成の集団ならどう見えるか、という比較です。</li><li>間接標準化では、参照集団の年齢別の死亡率を、対象集団の各年齢層の人数に当てはめます。期待した三十七件で実際の四十件を割ると、標準化死亡比は約一点ゼロ八です。</li><li>観測の四十件を、参照の年齢別率で作った期待三十七件で割ります。どちらの標準化かによって、固定するものと答えの単位が変わります。</li></ol></details>
     </details>
 </section>
 
@@ -496,7 +568,7 @@
         <track kind="captions" src="media/survival.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/survival.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>最初に、事象が起きる直前の五人を見ます。そのうち一人に事象が起きたので、残った割合は五分の四。この時点で、生存率の推定値が一段下がります。</li><li>次に一人の観測が終わりますが、事象が起きたとは数えません。その場では曲線は下がらず、次に事象を数えるときの分母だけが、三人になります。前の五分の四に、次の三分の二を掛けます。</li><li>比例ハザードモデルでは、群の間のハザードの比が時間を通じて同じだと仮定します。一方、同じ人を繰り返し測るデータでは、観測同士の相関があります。欠測値を前回の値で埋めるだけでは、その問題は解決しません。</li></ol></details>
+      <p class="film-chapters"><a href="media/survival.mp4#t=0.000">生存率と打ち切り (0:00)</a> ／ <a href="media/survival.mp4#t=88.000">比例ハザードと繰り返し測定 (1:28)</a></p><details class="film-transcript"><summary>音声の文字版</summary><ol><li>5人の追跡の途中で、観察をやめた人を事象として数える？</li><li>最初に、事象が起きる直前の五人を見ます。そのうち一人に事象が起きたので、残った割合は五分の四。この時点で、生存率の推定値が一段下がります。</li><li>一時点目に五人中一人が事象を起こしたので、曲線は五分の四に下がります。二時点目では、観察が終わっただけなので下がりません。</li><li>打ち切り時刻では曲線を下げず、次の事象を数える分母から外します。</li><li>次に一人の観測が終わりますが、事象が起きたとは数えません。その場では曲線は下がらず、次に事象を数えるときの分母だけが、三人になります。前の五分の四に、次の三分の二を掛けます。</li><li>次の事象時点で分母は、元の五から事象の一人と観察終了の一人を引いて三人です。その時点では三分の二を掛けます。</li><li>比例ハザードモデルでは、群の間のハザードの比が時間を通じて同じだと仮定します。一方、同じ人を繰り返し測るデータでは、観測同士の相関があります。欠測値を前回の値で埋めるだけでは、その問題は解決しません。</li><li>比例ハザードは、瞬間の率の比が一定という別の仮定です。同じ人の値を繰り返し測る場合は、その相関も別にモデルへ入れます。</li><li>比例ハザードというのは、基準群での故障の速さが一定という意味ではありません。両群に共通する時刻ごとの基準が、割り算で消えるという意味です。</li><li>例えば比が二でも、追跡期間内で起きる確率が常に二倍というわけではありません。割合は時間を通して積み重なった結果です。</li><li>同じ人で何度か測ると、個人ごとの高め、低めが、その人の測定に共通して入ります。時点が違っても、同じビーアイを共有しています。</li><li>別の時点の測定誤差が独立でも、この共通項の分散が共分散として残ります。最後に観察した値を繰り越して埋めても、その構造を扱ったことにはなりません。</li></ol></details>
     </details>
 </section>
 
@@ -532,6 +604,30 @@
  &amp;=\frac{0.08}{0.08+0.18}\simeq0.308.
  \end{aligned}</div>
 <p>全体を1,000人に換算すると、分子の <span class="inline-math" data-tex="0.08\times1000=80">0.08\times1000=80</span> 人が真陽性、追加で分母に入る <span class="inline-math" data-tex="0.18\times1000=180">0.18\times1000=180</span> 人が偽陽性です。感度は同じでも、陽性判定の内訳が変わります。</p>
+<!-- textbook diagram: viz-diagnostic-conditional-direction -->
+<figure id="viz-diagnostic-conditional-direction" class="snapshot textbook-viz" data-textbook-viz="diagnostic">
+<strong>感度が同じでも、陽性判定の内訳は母集団で変わる</strong>
+<div class="tv-controls" data-viz-control="" hidden="hidden"><label for="diagnostic-prevalence">真の陽性者の割合</label><input id="diagnostic-prevalence" type="range" min="1" max="90" step="1" value="10" aria-valuetext="真の陽性者の割合 10%" aria-describedby="diagnostic-readout"/></div><svg role="img" aria-label="架空の千人。真の陽性者100人中80人が陽性判定、真の陰性者900人中180人が偽陽性判定。下段は検査陽性260人を分母とし、真陽性80人の割合は約30.8パーセント。" viewBox="0 0 340 231" data-panel="viz-diagnostic-conditional-direction" focusable="false">
+<text x="28" y="30" text-anchor="start" class="tv-label">分母①：集団全体1,000人</text>
+<rect x="55" y="43" width="26.1" height="26" class="tv-primary tv-fill" data-diagnostic-truth=""/>
+<rect x="81.1" y="43" width="234.9" height="26" class="tv-secondary tv-area" data-diagnostic-not=""/>
+<rect x="55" y="43" width="261" height="26" class="tv-axis" fill="none"/>
+<text x="186" y="89" text-anchor="middle" class="tv-number" data-diagnostic-pop-label="">真の陽性 100 ｜ 真の陰性 900</text>
+<text x="28" y="124" text-anchor="start" class="tv-label">分母②：検査で陽性になった人だけ</text>
+<rect x="55" y="137" width="80.31" height="26" class="tv-primary tv-fill" data-diagnostic-tp=""/>
+<rect x="135.31" y="137" width="180.69" height="26" class="tv-secondary tv-highlight" data-diagnostic-fp=""/>
+<rect x="55" y="137" width="261" height="26" class="tv-axis" fill="none"/>
+<text x="186" y="183" text-anchor="middle" class="tv-number" data-diagnostic-positive-label="">真陽性 80 ｜ 偽陽性 180</text>
+<line x1="55" y1="197" x2="316" y2="197" class="tv-axis"/>
+<line x1="55" y1="193" x2="55" y2="202" class="tv-axis"/>
+<text x="55" y="217" text-anchor="middle" class="tv-tick">0%</text>
+<line x1="185.5" y1="193" x2="185.5" y2="202" class="tv-axis"/>
+<text x="185.5" y="217" text-anchor="middle" class="tv-tick">50%</text>
+<line x1="316" y1="193" x2="316" y2="202" class="tv-axis"/>
+<text x="316" y="217" text-anchor="middle" class="tv-tick">100%</text>
+</svg>
+<ul id="diagnostic-readout" class="tv-results" aria-live="polite"><li data-diagnostic-rate="">感度80%、特異度80%（固定）。真の陽性者は全体の10%。</li><li data-diagnostic-result="">陽性的中率：80 ÷ (80 + 180) ≈ 30.8%</li></ul><figcaption><p>ここでいう「真」は、検査とは別に分かっている状態です。例の検査は、感度 <span class="inline-math" data-tex="P(A=1\mid D=1)=0.8">P(A=1\mid D=1)=0.8</span> と特異度 <span class="inline-math" data-tex="P(A=0\mid D=0)=0.8">P(A=0\mid D=0)=0.8</span> を固定し、真の陽性者の割合だけを変えます。真の陽性が10%なら、1,000人中で真陽性が <span class="inline-math" data-tex="100\cdot0.8=80">100\cdot0.8=80</span> 人、偽陽性は <span class="inline-math" data-tex="900\cdot(1-0.8)=180">900\cdot(1-0.8)=180</span> 人です。</p><p>上の帯は集団全体。下の帯では<strong>検査陽性だけ</strong>を100%に取り直します。陽性的中率の式は <span class="inline-math" data-tex="P(D=1\mid A=1)=\text{真陽性}/(\text{真陽性}+\text{偽陽性})">P(D=1\mid A=1)=\text{真陽性}/(\text{真陽性}+\text{偽陽性})</span>。ここでは <span class="inline-math" data-tex="80/(80+180)\simeq0.308">80/(80+180)\simeq0.308</span> です。感度と陽性的中率では、条件づけている集団が逆です。</p></figcaption>
+</figure>
 <h3>ROC曲線：しきい値ごとの偽陽性率と感度</h3>
 <p>高いスコアほど陽性とする判定で、しきい値 <span class="inline-math" data-tex="c">c</span> だけを変えます。真の陽性・陰性の総数をそれぞれ <span class="inline-math" data-tex="N_+,N_-">N_+,N_-</span>、しきい値 <span class="inline-math" data-tex="c">c</span> で検査陽性となる真の陽性・陰性の人数を <span class="inline-math" data-tex="T(c),F(c)">T(c),F(c)</span> とします。ROCの横座標は <span class="inline-math" data-tex="x=F(c)/N_-">x=F(c)/N_-</span>（偽陽性率）、縦座標は <span class="inline-math" data-tex="y=T(c)/N_+">y=T(c)/N_+</span>（感度）です。この例では <span class="inline-math" data-tex="N_+=N_-=50">N_+=N_-=50</span> を変えず、陽性と判定する人数だけを替えます。</p>
 <div class="equation" data-tex="\begin{aligned}
@@ -586,7 +682,7 @@
         <track kind="captions" src="media/diagnostics.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/diagnostics.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>実際に陽性の五十人のうち、検査で陽性になったのは四十人。これが感度の八割です。特異度では、実際に陰性の五十人のうち、陰性だと正しく分かった四十人を見ます。</li><li>アール・オー・シー曲線の横は、陰性の人を誤って陽性とした割合。ここでは、特異度の八割を一から引いた二割です。縦は感度の八割。しきい値一つが、一つの点になります。</li><li>しきい値を下げると、陽性と判定する範囲が広がります。この例では、感度は八割から九割になりますが、偽陽性率も二割から四割に増えます。見逃しを減らすとき、何が増えるかも一緒に読みます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>見逃しを減らそうとして判定を緩めると、何が増える？</li><li>実際に陽性の五十人のうち、検査で陽性になったのは四十人。これが感度の八割です。特異度では、実際に陰性の五十人のうち、陰性だと正しく分かった四十人を見ます。</li><li>陽性の五十人のうち四十人に陽性が出たので感度は八割。実際に陰性の五十人のうち四十人を陰性としたので、特異度も八割です。</li><li>感度と特異度は真の状態から見た割合。検査陽性と分かった後の確率とは逆です。</li><li>アール・オー・シー曲線の横は、陰性の人を誤って陽性とした割合。ここでは、特異度の八割を一から引いた二割です。縦は感度の八割。しきい値一つが、一つの点になります。</li><li>しきい値を下げると、見逃しは十人から五人に減り、偽陽性は十人から二十人に増えます。図の矢印は二点間の比較で、中間曲線は分かりません。</li><li>しきい値を下げると、陽性と判定する範囲が広がります。この例では、感度は八割から九割になりますが、偽陽性率も二割から四割に増えます。見逃しを減らすとき、何が増えるかも一緒に読みます。</li><li>感度と特異度が同じでも、陽性が少ない集団では陽性と判定された中の内訳が変わります。この例では、約三十点八パーセントです。</li><li>千人で考えると、真の陽性が百人で、その八割が陽性と判定されます。真の陰性は九百人で、その二割も陽性と誤判定されます。</li><li>検査陽性の計二百六十人のうち、真の陽性は八十人です。三十点八パーセントとなり、感度の八割とは違います。</li><li>別の例で、真の陽性二人の点数が零点九と零点六、真の陰性二人は零点七と零点一。すべての組を比べます。</li><li>陽性が上なのは四組のうち三組なので、この段階でのエーユーシーは四分の三です。しきい値二点だけの図から、曲線全体の面積が分かったわけではありません。</li></ol></details>
     </details>
 </section>
 <details class="specialty-sources"><summary>定義や方法の参照資料</summary><ul><li><a href="https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html">CDC：コホートと症例対照研究</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9-statistical-principles-clinical-trials">FDA／ICH：臨床試験の統計原則</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/apr/section2/apr215.htm">NIST：カプラン・マイヤー法</a></li></ul></details>

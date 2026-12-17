@@ -7,6 +7,7 @@ const root = join(__dirname,'..');
 const load = path => readFileSync(join(root,path),'utf8');
 const page = path => new JSDOM(load(path)).window.document;
 const video = JSON.parse(load('statistics/grade-1/video-scripts.json'));
+const longform=new Map(JSON.parse(load('statistics/grade-1/video-lessons.json')).map(x=>[x.path,x]));
 const chapters = ['probability','estimation','testing','methods','applied-common','humanities','social-science','science','medical'];
 const pre = ['probability','inference','regression','multivariate','survey','computation'];
 const lessonPath = c => c==='probability' ? 'statistics/probability/' : 'statistics/grade-1/'+c+'/';
@@ -24,7 +25,7 @@ test('map names each current page exactly once; the same Grade 1 order appears i
   assert.deepEqual(paths.sort(),walk().sort());
   const hub=page('statistics/grade-1/index.html');
   const routes=[...hub.querySelectorAll('.tree-cards a')].map(a=>a.getAttribute('href'));
-  assert.deepEqual(routes,['theory/','applied/','foundations/']);
+  assert.deepEqual(routes,['theory/','applied/','foundations/','memorization/']);
   const branchLinks=routes.map(r=>tree.querySelector('[data-tree-node="statistics/grade-1/'+r+'"]'));
   assert.ok(branchLinks.every(a=>a && a.closest('li').parentElement===branchLinks[0].closest('li').parentElement));
   const taught=routes.slice(0,2).flatMap(r=>[...page('statistics/grade-1/'+r+'index.html').querySelectorAll('.tree-cards a')].map(a=>a.getAttribute('href')));
@@ -76,7 +77,7 @@ test('all Grade 1 and Pre-1 main topics have an embedded MP4 and narration trans
       assert.ok(existsSync(join(root,src)),src);
       assert.ok(statSync(join(root,src)).size>4000,src);
       assert.ok(readFileSync(join(root,src)).includes(Buffer.from('mp4a')), src+' must include narration audio');
-      assert.equal(f.querySelectorAll('.film-transcript li').length,3,src);
+      assert.equal(f.querySelectorAll('.film-transcript li').length,longform.get(src)?.transcript.length??3,src);
       expected.add(src);
     }
   }

@@ -13,6 +13,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body>
 <main class="course-frame">
@@ -84,6 +85,66 @@
       <li><strong>集落抽出（クラスター抽出）</strong>：複数日の公演からいくつかを抽出し、選んだ公演の全員を調べます。同じ公演の人が似ていれば、同じ総標本数でも独立な情報が少なくなります。</li>
       <li><strong>多段抽出</strong>：公演を抽出し、その中からさらに人を抽出します。例えば公演が選ばれる確率が <span class="inline-math" data-tex="1/4">1/4</span>、選ばれた公演内で個人が選ばれる条件付き確率が <span class="inline-math" data-tex="1/5">1/5</span> なら、両段階を通る確率は <span class="inline-math" data-tex="\frac14\times\frac15=\frac1{20}">\frac14\times\frac15=\frac1{20}</span> です。</li>
     </ul>
+<!-- textbook diagram: viz-sampling-units -->
+<figure id="viz-sampling-units" class="snapshot textbook-viz">
+<strong>同じ6人を選んでも、無作為化の単位が違う</strong>
+<svg role="img" aria-label="三校のそれぞれに6人。層化は各校から2人ずつ選び合計6人。クラスター抽出は一校を選び、その学校の6人全員を観測。他校は選ばれない。" viewBox="0 0 340 259" data-panel="viz-sampling-units" focusable="false">
+<text x="23" y="29" text-anchor="start" class="tv-label">層化：どの学校からも2人を抽出</text>
+<rect x="24" y="42" width="94" height="88" class="tv-axis" fill="none" rx="6"/>
+<text x="71" y="62" text-anchor="middle" class="tv-label">学校 A</text>
+<circle cx="46" cy="83" r="5" class="tv-primary tv-dot" data-scheme="0" data-school="0" data-selected="true"/>
+<circle cx="71" cy="83" r="5" class="tv-open" data-scheme="0" data-school="0" data-selected="false"/>
+<circle cx="96" cy="83" r="5" class="tv-open" data-scheme="0" data-school="0" data-selected="false"/>
+<circle cx="46" cy="108" r="5" class="tv-primary tv-dot" data-scheme="0" data-school="0" data-selected="true"/>
+<circle cx="71" cy="108" r="5" class="tv-open" data-scheme="0" data-school="0" data-selected="false"/>
+<circle cx="96" cy="108" r="5" class="tv-open" data-scheme="0" data-school="0" data-selected="false"/>
+<rect x="127" y="42" width="94" height="88" class="tv-axis" fill="none" rx="6"/>
+<text x="174" y="62" text-anchor="middle" class="tv-label">学校 B</text>
+<circle cx="149" cy="83" r="5" class="tv-open" data-scheme="0" data-school="1" data-selected="false"/>
+<circle cx="174" cy="83" r="5" class="tv-primary tv-dot" data-scheme="0" data-school="1" data-selected="true"/>
+<circle cx="199" cy="83" r="5" class="tv-open" data-scheme="0" data-school="1" data-selected="false"/>
+<circle cx="149" cy="108" r="5" class="tv-open" data-scheme="0" data-school="1" data-selected="false"/>
+<circle cx="174" cy="108" r="5" class="tv-primary tv-dot" data-scheme="0" data-school="1" data-selected="true"/>
+<circle cx="199" cy="108" r="5" class="tv-open" data-scheme="0" data-school="1" data-selected="false"/>
+<rect x="230" y="42" width="94" height="88" class="tv-axis" fill="none" rx="6"/>
+<text x="277" y="62" text-anchor="middle" class="tv-label">学校 C</text>
+<circle cx="252" cy="83" r="5" class="tv-open" data-scheme="0" data-school="2" data-selected="false"/>
+<circle cx="277" cy="83" r="5" class="tv-open" data-scheme="0" data-school="2" data-selected="false"/>
+<circle cx="302" cy="83" r="5" class="tv-primary tv-dot" data-scheme="0" data-school="2" data-selected="true"/>
+<circle cx="252" cy="108" r="5" class="tv-open" data-scheme="0" data-school="2" data-selected="false"/>
+<circle cx="277" cy="108" r="5" class="tv-open" data-scheme="0" data-school="2" data-selected="false"/>
+<circle cx="302" cy="108" r="5" class="tv-primary tv-dot" data-scheme="0" data-school="2" data-selected="true"/>
+<text x="23" y="150" text-anchor="start" class="tv-label">クラスター：一つの学校から全員</text>
+<rect x="24" y="163" width="94" height="88" class="tv-axis" fill="none" rx="6"/>
+<text x="71" y="183" text-anchor="middle" class="tv-label">学校 A</text>
+<circle cx="46" cy="204" r="5" class="tv-open" data-scheme="1" data-school="0" data-selected="false"/>
+<circle cx="71" cy="204" r="5" class="tv-open" data-scheme="1" data-school="0" data-selected="false"/>
+<circle cx="96" cy="204" r="5" class="tv-open" data-scheme="1" data-school="0" data-selected="false"/>
+<circle cx="46" cy="229" r="5" class="tv-open" data-scheme="1" data-school="0" data-selected="false"/>
+<circle cx="71" cy="229" r="5" class="tv-open" data-scheme="1" data-school="0" data-selected="false"/>
+<circle cx="96" cy="229" r="5" class="tv-open" data-scheme="1" data-school="0" data-selected="false"/>
+<rect x="127" y="163" width="94" height="88" class="tv-axis" fill="none" rx="6"/>
+<text x="174" y="183" text-anchor="middle" class="tv-label">学校 B</text>
+<circle cx="149" cy="204" r="5" class="tv-primary tv-dot" data-scheme="1" data-school="1" data-selected="true"/>
+<circle cx="174" cy="204" r="5" class="tv-primary tv-dot" data-scheme="1" data-school="1" data-selected="true"/>
+<circle cx="199" cy="204" r="5" class="tv-primary tv-dot" data-scheme="1" data-school="1" data-selected="true"/>
+<circle cx="149" cy="229" r="5" class="tv-primary tv-dot" data-scheme="1" data-school="1" data-selected="true"/>
+<circle cx="174" cy="229" r="5" class="tv-primary tv-dot" data-scheme="1" data-school="1" data-selected="true"/>
+<circle cx="199" cy="229" r="5" class="tv-primary tv-dot" data-scheme="1" data-school="1" data-selected="true"/>
+<rect x="230" y="163" width="94" height="88" class="tv-axis" fill="none" rx="6"/>
+<text x="277" y="183" text-anchor="middle" class="tv-label">学校 C</text>
+<circle cx="252" cy="204" r="5" class="tv-open" data-scheme="1" data-school="2" data-selected="false"/>
+<circle cx="277" cy="204" r="5" class="tv-open" data-scheme="1" data-school="2" data-selected="false"/>
+<circle cx="302" cy="204" r="5" class="tv-open" data-scheme="1" data-school="2" data-selected="false"/>
+<circle cx="252" cy="229" r="5" class="tv-open" data-scheme="1" data-school="2" data-selected="false"/>
+<circle cx="277" cy="229" r="5" class="tv-open" data-scheme="1" data-school="2" data-selected="false"/>
+<circle cx="302" cy="229" r="5" class="tv-open" data-scheme="1" data-school="2" data-selected="false"/>
+</svg>
+<figcaption><p>塗った丸が選ばれた人です。この18人の例で、層化抽出は三つの学校それぞれから無作為に2人ずつ。各人の抽出確率は <span class="inline-math" data-tex="2/6=1/3">2/6=1/3</span>。一段のクラスター抽出では、学校を一つ無作為に選び、その学校の6人全員を観測するので、各人の抽出確率は学校が選ばれる <span class="inline-math" data-tex="1/3">1/3</span> です。</p><p>各人の抽出確率と標本サイズは同じですが、誰と誰が一緒に選ばれるかが違います。下では同じ学校の二人は必ず一緒に選ばれます。この組み合わせ方が、標本平均のばらつきや標準誤差の計算に効きます。</p></figcaption>
+</figure>
+<details class="review textbook-transfer"><summary>図で確認：同じ学校のAさん・Bさんが両方選ばれる確率は？</summary>
+<p>同じ学校では6人から2人を戻さず選びます。層化では、元の積の式 <span class="inline-math" data-tex="P(A\text{と}B)=P(A)P(B\mid A)">P(A\text{と}B)=P(A)P(B\mid A)</span> に <span class="inline-math" data-tex="P(A)=2/6">P(A)=2/6</span>、<span class="inline-math" data-tex="P(B\mid A)=1/5">P(B\mid A)=1/5</span> を入れて <span class="inline-math" data-tex="1/15">1/15</span>。クラスター抽出では、二人がいる学校を選んだときは全員を観測するので <span class="inline-math" data-tex="(1/3)\cdot1=1/3">(1/3)\cdot1=1/3</span> です。一人ずつの抽出確率が同じでも、二人の同時確率は同じとは限りません。</p>
+</details>
     <h3>有限母集団修正</h3>
     <p>次は、固定された有限母集団から重複なく選ぶことが精度にどう効くかを見ます。来場者 <span class="inline-math" data-tex="i">i</span> の入場待ち時間を <span class="inline-math" data-tex="y_i">y_i</span> 分とし、母平均と、分母を <span class="inline-math" data-tex="N-1">N-1</span> とする母集団分散を次で定めます。</p>
     <div class="equation" data-tex="\begin{aligned}\mu&amp;=\frac1N\sum_{i=1}^N y_i,\\ S^2&amp;=\frac{\sum_{i=1}^N(y_i-\mu)^2}{N-1}.\end{aligned}">\begin{aligned}\mu&amp;=\frac1N\sum_{i=1}^N y_i,\\ S^2&amp;=\frac{\sum_{i=1}^N(y_i-\mu)^2}{N-1}.\end{aligned}</div>
@@ -141,7 +202,7 @@
         <track kind="captions" src="media/sampling.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/sampling.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ホールの昼公演と夜公演から、四十人ずつ選びました。再来場したのは、昼が八人で二割。夜は二十四人で六割です。</li><li>回答をそのまま集計すると、八十人中三十二人で四割ですが、標本では昼と夜を半分ずつ選んでいます。名簿を見ると、実際には夜の人が八割います。</li><li>昼の再来場率には二割の重み、夜の再来場率には八割の重みを付けます。二割掛ける二割と、八割掛ける六割を足して、全体の推定値は五十二パーセントです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>昼と夜から同じ人数を選んでも、名簿では夜の人が多い。</li><li>ホールの昼公演と夜公演から、四十人ずつ選びました。再来場したのは、昼が八人で二割。夜は二十四人で六割です。</li><li>昼も夜も四十人。一緒に足すと八十人中三十二人です。これは昼夜が半々の集団を要約した値です。</li><li>単純な標本平均は標本の構成、重み付き平均は知りたい母集団の構成を使います。</li><li>回答をそのまま集計すると、八十人中三十二人で四割ですが、標本では昼と夜を半分ずつ選んでいます。名簿を見ると、実際には夜の人が八割います。</li><li>名簿で見ると、全員のうち昼は二割、夜は八割です。昼の二割を重み零点二で、夜の六割を零点八で平均します。</li><li>昼の再来場率には二割の重み、夜の再来場率には八割の重みを付けます。二割掛ける二割と、八割掛ける六割を足して、全体の推定値は五十二パーセントです。</li><li>もし知りたい集団が本当に半々なら、四十パーセントで合っています。重みは調査の見た目ではなく、誰について答えるかで決まります。</li></ol></details>
     </details>
 </section>
 
@@ -248,7 +309,7 @@
         <track kind="captions" src="media/contingency.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/contingency.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありでは十人中八人が再来場しました。案内なしでは、同じ十人中二人です。再来場した確率同士を比べると、八割を二割で割って四倍です。</li><li>オッズの分母は全員ではなく、再来場しなかった人数です。案内ありでは八人を二人で割り、案内なしでは二人を八人で割ります。二つのオッズの比は十六です。</li><li>案内と再来場が独立と仮定し、行と列の合計から期待人数を計算すると、四つのマスは五人ずつです。そこからのずれは三人。二乗して期待した五人で割り、四つを足すと七点二になります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内あり8/10、なし2/10。再来場をどう比べる？</li><li>案内ありでは十人中八人が再来場しました。案内なしでは、同じ十人中二人です。再来場した確率同士を比べると、八割を二割で割って四倍です。</li><li>再来場した割合は八割対二割なので、確率の比は四です。一方、オッズは、来た人と来なかった人の比を先に作ります。</li><li>確率の分母は群全体。オッズの分母は、再来場しなかった人だけです。</li><li>オッズの分母は全員ではなく、再来場しなかった人数です。案内ありでは八人を二人で割り、案内なしでは二人を八人で割ります。二つのオッズの比は十六です。</li><li>案内ありは来た八人と来なかった二人。なしは来た二人と来なかった八人。四を四分の一で割るので十六です。</li><li>案内と再来場が独立と仮定し、行と列の合計から期待人数を計算すると、四つのマスは五人ずつです。そこからのずれは三人。二乗して期待した五人で割り、四つを足すと七点二になります。</li><li>独立なら各マスは五人です。観測との差プラスかマイナス三を二乗して五で割り、四つのマスの分を足します。効果の比と検定統計量は別です。</li></ol></details>
     </details>
 </section>
   <section id="loglinear">
@@ -331,7 +392,7 @@
         <track kind="captions" src="media/loglinear.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/loglinear.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>案内ありとなしを全体で比べると、再来場率は六十八パーセントと三十二パーセントです。でも、会員に絞るとどちらも八割。非会員に絞ると、どちらも二割です。</li><li>違っていたのは、会員が占める割合でした。案内ありのうち会員が八割、案内なしでは二割です。再来場しやすい会員がどのくらい混ざるかで、全体の値が動きます。</li><li>会員かどうかを固定すると、案内があってもなくても再来場率は変わりません。その条件でのオッズ比は一です。条件をそろえた場合の独立であり、全体でそのまま比べた独立ではありません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>全体68%対32%。会員かどうかをそろえると差は残る？</li><li>案内ありとなしを全体で比べると、再来場率は六十八パーセントと三十二パーセントです。でも、会員に絞るとどちらも八割。非会員に絞ると、どちらも二割です。</li><li>会員は両群で八割、非会員は両群で二割の再来場です。案内ありの集団には、もともと再来場しやすい会員が多く含まれます。</li><li>層別で再来場率が同じでも、層の構成が異なると全体の率は変わります。</li><li>違っていたのは、会員が占める割合でした。案内ありのうち会員が八割、案内なしでは二割です。再来場しやすい会員がどのくらい混ざるかで、全体の値が動きます。</li><li>片方の群で会員が八割、もう片方では二割なので、平均を混ぜる重みが違います。しかし会員資格を固定したオッズ比は両方一です。</li><li>会員かどうかを固定すると、案内があってもなくても再来場率は変わりません。その条件でのオッズ比は一です。条件をそろえた場合の独立であり、全体でそのまま比べた独立ではありません。</li><li>会員内で独立という条件の右側を外してはいけません。全体の関連が消えるとは限らないので、答えにはどの層を固定したかを書きます。</li></ol></details>
     </details>
 </section>
 
@@ -377,6 +438,51 @@
     <div class="equation" data-tex="\begin{aligned}\text{会員分}&amp;:10\times0.8=8,\\\text{非会員分}&amp;:40\times0.2=8,\\\hat p&amp;=\frac{34+8+8}{100}=0.50.\end{aligned}">\begin{aligned}\text{会員分}&amp;:10\times0.8=8,\\\text{非会員分}&amp;:40\times0.2=8,\\\hat p&amp;=\frac{34+8+8}{100}=0.50.\end{aligned}</div>
     <p>これは<a href="#sampling">層の人数比に戻す計算</a>と同じ <span class="inline-math" data-tex="0.5\times0.8+0.5\times0.2">0.5\times0.8+0.5\times0.2</span> です。回答者だけでは会員を重く見すぎたため、68%との差が生じました。0.8や0.2は、個々人の事実ではありません。</p>
     <p>同じ計算を回答の逆確率でも確認できます。会員の回答率は <span class="inline-math" data-tex="40/50=0.8">40/50=0.8</span>、非会員は <span class="inline-math" data-tex="10/50=0.2">10/50=0.2</span>。観測された再来場者をそれぞれ補正すると <span class="inline-math" data-tex="32/0.8+2/0.2=40+10=50">32/0.8+2/0.2=40+10=50</span> 人です。ここで掛けたのは会員資格ごとの<strong>回答しやすさ</strong>の逆数で、再来場率0.8・0.2の逆数ではありません。この例では二組の値がたまたま同じです。</p>
+<!-- textbook diagram: viz-survey-missing-expectation -->
+<figure id="viz-survey-missing-expectation" class="snapshot textbook-viz">
+<strong>無回答の区画に、観測とは別に8人ずつを見積もる</strong>
+<svg role="img" aria-label="上下とも会員50人と非会員50人の横棒。上で濃い部分が観測された再来場者、淡い部分が観測された非再来場者、破線枠が無回答。下では各会員資格の無回答について再来場の期待人数8を別の破線枠で追加。会員は32と8、非会員は2と8。" viewBox="0 0 340 314" data-panel="viz-survey-missing-expectation" focusable="false">
+<text x="22" y="34" text-anchor="start" class="tv-label">観測された回答と、値のないところ</text>
+<text x="22" y="171" text-anchor="start" class="tv-label">MARを仮定して再来場の期待人数を補う</text>
+<text x="23" y="68" text-anchor="start" class="tv-label">会員</text>
+<rect x="89" y="53" width="143.36" height="23" class="tv-primary tv-fill"/>
+<rect x="232.36" y="53" width="35.84" height="23" class="tv-primary tv-area"/>
+<rect x="268.2" y="53" width="44.8" height="23" class="tv-guide" fill="none"/>
+<text x="290.6" y="69" text-anchor="middle" class="tv-label">空欄</text>
+<text x="316" y="47" text-anchor="end" class="tv-number">回答 40 人</text>
+<text x="23" y="206" text-anchor="start" class="tv-label">会員</text>
+<rect x="89" y="191" width="143.36" height="23" class="tv-primary tv-fill" data-group="会員" data-observed="32"/>
+<rect x="232.36" y="191" width="35.84" height="23" class="tv-secondary tv-highlight tv-alternate" data-group="会員" data-expected="8"/>
+<rect x="268.2" y="191" width="44.8" height="23" class="tv-axis" fill="none"/>
+<text x="318" y="207" text-anchor="end" class="tv-number">32 + 8 人</text>
+<text x="23" y="110" text-anchor="start" class="tv-label">非会員</text>
+<rect x="89" y="95" width="8.96" height="23" class="tv-primary tv-fill"/>
+<rect x="97.96" y="95" width="35.84" height="23" class="tv-primary tv-area"/>
+<rect x="133.8" y="95" width="179.2" height="23" class="tv-guide" fill="none"/>
+<text x="223.4" y="111" text-anchor="middle" class="tv-label">空欄</text>
+<text x="316" y="89" text-anchor="end" class="tv-number">回答 10 人</text>
+<text x="23" y="248" text-anchor="start" class="tv-label">非会員</text>
+<rect x="89" y="233" width="8.96" height="23" class="tv-primary tv-fill" data-group="非会員" data-observed="2"/>
+<rect x="97.96" y="233" width="35.84" height="23" class="tv-secondary tv-highlight tv-alternate" data-group="非会員" data-expected="8"/>
+<rect x="133.8" y="233" width="179.2" height="23" class="tv-axis" fill="none"/>
+<text x="137.8" y="249" text-anchor="start" class="tv-number">2 + 8 人</text>
+<line x1="89" y1="265" x2="89" y2="270" class="tv-axis"/>
+<text x="89" y="285" text-anchor="middle" class="tv-tick">0</text>
+<line x1="133.8" y1="265" x2="133.8" y2="270" class="tv-axis"/>
+<text x="133.8" y="285" text-anchor="middle" class="tv-tick">10</text>
+<line x1="178.6" y1="265" x2="178.6" y2="270" class="tv-axis"/>
+<text x="178.6" y="285" text-anchor="middle" class="tv-tick">20</text>
+<line x1="223.4" y1="265" x2="223.4" y2="270" class="tv-axis"/>
+<text x="223.4" y="285" text-anchor="middle" class="tv-tick">30</text>
+<line x1="268.2" y1="265" x2="268.2" y2="270" class="tv-axis"/>
+<text x="268.2" y="285" text-anchor="middle" class="tv-tick">40</text>
+<line x1="313" y1="265" x2="313" y2="270" class="tv-axis"/>
+<text x="313" y="285" text-anchor="middle" class="tv-tick">50</text>
+<line x1="89" y1="265" x2="313" y2="265" class="tv-axis"/>
+<text x="313" y="306" text-anchor="end" class="tv-label">各資格の人数（人）</text>
+</svg>
+<figcaption><p>濃い部分は実際に再来場と回答した人数、上の淡い部分は再来場しなかったと回答した人数です。上の破線枠は値がない区画、下の色付き破線枠はその区画で見積もった再来場者だけを数えた部分です。</p><p>同じ資格内で回答の有無と再来場が独立（MAR）で、回答確率が正と仮定します。無回答者の再来場の期待人数は <span class="inline-math" data-tex="\text{無回答人数}\times\text{その資格の回答者の再来場率}">\text{無回答人数}\times\text{その資格の回答者の再来場率}</span>。会員は <span class="inline-math" data-tex="10\cdot(32/40)=8">10\cdot(32/40)=8</span> 人、非会員は <span class="inline-math" data-tex="40\cdot(2/10)=8">40\cdot(2/10)=8</span> 人です。全体の推定値は <span class="inline-math" data-tex="(32+8+2+8)/(50+50)=0.50">(32+8+2+8)/(50+50)=0.50</span>。この8人ずつは集団の見積もりで、どの人が再来場したかを埋めたわけではありません。</p></figcaption>
+</figure>
     <details class="review"><summary>感度分析｜無回答者は、同じ資格の回答者より再来場が10ポイント少ないとしたら？</summary>
       <p>無回答者の率だけを、会員 <span class="inline-math" data-tex="0.8-0.1=0.7">0.8-0.1=0.7</span>、非会員 <span class="inline-math" data-tex="0.2-0.1=0.1">0.2-0.1=0.1</span> に変えます。回答済みの再来場者34人は変えません。全体の率は <span class="inline-math" data-tex="(34+10\cdot0.7+40\cdot0.1)/100=45\%">(34+10\cdot0.7+40\cdot0.1)/100=45\%</span> です。仮定を10ポイントずらしたときの全体への影響は、ずらした人数が半分なので5ポイント。この計算は、45%が正しいという証明ではありません。</p>
     </details>
@@ -415,7 +521,7 @@
         <track kind="captions" src="media/missing.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/missing.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>百人に聞いて、答えたのは五十人。そのうち三十四人が再来場しました。回答者だけでは六十八パーセントですが、無回答の人も同じ割合だとはまだ言えません。</li><li>会員の中では、答えるかどうかと再来場は独立だと仮定します。非会員の中でも同じように仮定します。すると無回答の会員と非会員に、それぞれ再来場した人を八人ずつ見込めます。合わせて百人中五十人です。</li><li>会員だけで考え、最初は再来場率を五割と仮置きします。観測された三十二人に、無回答十人のうち期待する五人を足し、会員五十人で割ります。ゼロ点七四が新しい推定値です。これを使って、期待人数を作り直します。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>100人のうち回答50人。再来場34人は、全員の何割といえる？</li><li>百人に聞いて、答えたのは五十人。そのうち三十四人が再来場しました。回答者だけでは六十八パーセントですが、無回答の人も同じ割合だとはまだ言えません。</li><li>会員は四十人の回答中三十二人が再来場。非会員では十人の回答中二人です。同じ資格の無回答者にも、この比を使えると仮定します。</li><li>無回答は0ではありません。推定値は、未回答を説明できるという仮定に依存します。</li><li>会員の中では、答えるかどうかと再来場は独立だと仮定します。非会員の中でも同じように仮定します。すると無回答の会員と非会員に、それぞれ再来場した人を八人ずつ見込めます。合わせて百人中五十人です。</li><li>無回答の会員十人には八人、非会員四十人にも八人を見込みます。観測した三十四人に足して五十人です。</li><li>会員だけで考え、最初は再来場率を五割と仮置きします。観測された三十二人に、無回答十人のうち期待する五人を足し、会員五十人で割ります。ゼロ点七四が新しい推定値です。これを使って、期待人数を作り直します。</li><li>仮の五割で会員の未回答十人から五人を見込みます。その更新を同じ式で繰り返すと、八割へ近づきます。仮定が違えば解釈も変わります。</li></ol></details>
     </details>
 </section>
   <section id="selection">
@@ -490,7 +596,7 @@
         <track kind="captions" src="media/selection.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/selection.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ百人について、案内だけのモデルに、会員資格を追加します。最大対数尤度は一点五改善したので、そのマイナス二倍で表す当てはまりの項は、三だけ小さくなります。</li><li>係数が一つ増えます。エー・アイ・シーの罰則は二なので、改善の三のほうが大きくなります。ビー・アイ・シーの罰則は約四点六一なので、この例では反対の結論になります。</li><li>百人を五組に分け、四組でモデルを作り、残りの組で確かめます。この役割を交代すれば、全員が一度ずつ、学習に使っていないデータとして評価されます。平均した予測誤差は、この例では会員資格を入れると少し下がります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>会員資格を足すと対数尤度が上がる。複雑なモデルを選ぶべき？</li><li>同じ百人について、案内だけのモデルに、会員資格を追加します。最大対数尤度は一点五改善したので、そのマイナス二倍で表す当てはまりの項は、三だけ小さくなります。</li><li>対数尤度がマイナス六十からマイナス五十八点五へ上がると、良くなったのは一点五。そのマイナス二倍は、規準値を三だけ下げます。</li><li>当てはまりの改善が罰則を上回るかを見る。予測性能は未学習データでも確認。</li><li>係数が一つ増えます。エー・アイ・シーの罰則は二なので、改善の三のほうが大きくなります。ビー・アイ・シーの罰則は約四点六一なので、この例では反対の結論になります。</li><li>エーアイシーは小さくなるので追加。ビーアイシーは大きくなるので、同じデータでも追加しない比較になります。</li><li>百人を五組に分け、四組でモデルを作り、残りの組で確かめます。この役割を交代すれば、全員が一度ずつ、学習に使っていないデータとして評価されます。平均した予測誤差は、この例では会員資格を入れると少し下がります。</li><li>百人を五組にし、一組ずつ外して予測します。今回の零点零一の改善は小さいため、ばらつきや分け方の影響も点検します。</li></ol></details>
     </details>
 </section>
   <footer>

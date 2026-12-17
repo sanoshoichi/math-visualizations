@@ -21,7 +21,10 @@ test('the probability lesson offers inline video and a readable alternative with
   assert.ok(captions);
   const vtt = readFileSync(join(chapter, captions.getAttribute('src')), 'utf8');
   assert.match(vtt, /^WEBVTT\n/);
-  assert.equal((vtt.match(/ --> /g) || []).length, 9);
+  const films = JSON.parse(readFileSync(join(chapter, '../../grade-1/video-lessons.json'), 'utf8'));
+  const intro = films.find(z => z.path === 'statistics/pre-1/probability/'+source);
+  assert.ok(intro && intro.durationSeconds >= 60);
+  assert.equal((vtt.match(/ --> /g) || []).length, intro.cues.length);
   assert.match(vtt, /ポアソン近似/);
   assert.ok(doc.getElementById(video.getAttribute('aria-labelledby')).textContent.trim());
   const text = doc.getElementById(video.getAttribute('aria-details'));

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第6章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第6章　人文科学</h1><p class="lead">教育・心理の研究を題材に、データを集める → 表や地図で特徴を捉える → 直接見えない能力を測る、の順に進みます。計算した数値が同じ問いに答えているか、使った仮定と一緒に確認します。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">実験・準実験・質問紙調査</a></li><li><a href="#cross-tab">クロス集計・独立性の検定・連関</a></li><li><a href="#categorical-maps">数量化理論とコレスポンデンス分析</a></li><li><a href="#mds">多次元尺度構成法</a></li><li><a href="#sem">パス解析と構造方程式モデル</a></li><li><a href="#factor">探索的・確証的因子分析</a></li><li><a href="#latent">潜在特性モデルと潜在クラス分析</a></li><li><a href="#reliability">テストの信頼性と妥当性</a></li><li><a href="#irt">項目反応理論</a></li></ol></details>
@@ -21,6 +22,46 @@
 <p>導入校は60→72点なので <span class="inline-math" data-tex="\bar y_{A,0}=60,\bar y_{A,1}=72">\bar y_{A,0}=60,\bar y_{A,1}=72</span>、未導入校は58→64点なので <span class="inline-math" data-tex="\bar y_{B,0}=58,\bar y_{B,1}=64">\bar y_{B,0}=58,\bar y_{B,1}=64</span>。まず未導入校で教材なしの伸びを求め、導入校の前の成績に足します。</p>
 <div class="equation" data-tex="\begin{aligned}  \text{未導入校の伸び}&amp;=64-58=6\ \text{点}\\  \text{教材なしの予測}&amp;=60+6=66\ \text{点}\\  \text{差の差}&amp;=72-66=6\ \text{点} \end{aligned}">\begin{aligned}  \text{未導入校の伸び}&amp;=64-58=6\ \text{点}\\  \text{教材なしの予測}&amp;=60+6=66\ \text{点}\\  \text{差の差}&amp;=72-66=6\ \text{点} \end{aligned}</div>
 <p>先に「導入校も、教材なしなら未導入校と同じだけ伸びた」と仮定しました。これが<strong>平行トレンド</strong>です。二校の出発点は同じでなくても構いません。同時期に導入校だけ別の教育改革があった、構成人数や入試条件が変わった、教材が未導入校にも広まった、という場合はこの解釈を疑います。導入前の複数時点を比べることは手掛かりになりますが、この仮定を証明はできません。</p>
+<!-- textbook diagram: viz-did-counterfactual -->
+<figure id="viz-did-counterfactual" class="snapshot textbook-viz">
+<strong>平行トレンドの仮定で、観測できない線を描く</strong>
+<svg role="img" aria-label="導入校は60点から72点、未導入校は58点から64点。教材なしだったと仮定した導入校は、導入前60点から未導入校と同じ6点伸びる破線で66点。実際の72点との差は6点。" viewBox="0 0 340 226" data-panel="viz-did-counterfactual" focusable="false">
+<line x1="43" y1="174" x2="273" y2="174" class="tv-grid"/>
+<text x="36" y="178" text-anchor="end" class="tv-tick">55</text>
+<line x1="43" y1="138.25" x2="273" y2="138.25" class="tv-grid"/>
+<text x="36" y="142.25" text-anchor="end" class="tv-tick">60</text>
+<line x1="43" y1="102.5" x2="273" y2="102.5" class="tv-grid"/>
+<text x="36" y="106.5" text-anchor="end" class="tv-tick">65</text>
+<line x1="43" y1="66.75" x2="273" y2="66.75" class="tv-grid"/>
+<text x="36" y="70.75" text-anchor="end" class="tv-tick">70</text>
+<line x1="43" y1="31" x2="273" y2="31" class="tv-grid"/>
+<text x="36" y="35" text-anchor="end" class="tv-tick">75</text>
+<line x1="68.18" y1="174" x2="68.18" y2="178" class="tv-axis"/>
+<text x="68.18" y="193" text-anchor="middle" class="tv-tick">導入前</text>
+<line x1="236.07" y1="174" x2="236.07" y2="178" class="tv-axis"/>
+<text x="236.07" y="193" text-anchor="middle" class="tv-tick">導入後</text>
+<path d="M43 31V174H273" class="tv-axis" fill="none"/>
+<text x="273" y="211" text-anchor="end" class="tv-label">時点</text>
+<text x="43" y="21" text-anchor="start" class="tv-label">平均点（点）</text>
+<line x1="68.18" y1="138.25" x2="236.07" y2="52.45" class="tv-primary tv-line"/>
+<line x1="68.18" y1="152.55" x2="236.07" y2="109.65" class="tv-secondary tv-line"/>
+<line x1="68.18" y1="138.25" x2="236.07" y2="95.35" class="tv-alert tv-line tv-alternate"/>
+<circle cx="68.18" cy="138.25" r="4" class="tv-primary tv-dot" data-series="A0" data-score="60"/>
+<circle cx="236.07" cy="52.45" r="4" class="tv-primary tv-dot" data-series="A1" data-score="72"/>
+<circle cx="68.18" cy="152.55" r="4" class="tv-secondary tv-dot" data-series="B0" data-score="58"/>
+<circle cx="236.07" cy="109.65" r="4" class="tv-secondary tv-dot" data-series="B1" data-score="64"/>
+<circle cx="236.07" cy="95.35" r="4" class="tv-alert tv-open" data-series="A0-counterfactual" data-score="66"/>
+<text x="245.07" y="45.45" text-anchor="start" class="tv-label">導入校 72</text>
+<text x="245.07" y="92.35" text-anchor="start" class="tv-label">予測 66</text>
+<text x="245.07" y="123.65" text-anchor="start" class="tv-label">未導入校 64</text>
+<text x="79.18" y="129.25" text-anchor="start" class="tv-number">60</text>
+<text x="73.18" y="170.55" text-anchor="start" class="tv-number">58</text>
+</svg>
+<details class="review textbook-transfer"><summary>図で確認：導入前の点数が2点違うだけなら、仮定は崩れる？</summary>
+<p>いいえ。そろえるのは教材がなかった場合の出発点ではなく、その後の<strong>変化</strong>です。導入前から傾きが違っていたり、同時期にAだけ別の対策をしたりした場合は、この破線の置き方を疑います。</p>
+</details>
+<figcaption><p>塗った丸は観測した平均点です。教材を導入しなかった学校Bの変化は <span class="inline-math" data-tex="\bar y_{B,1}-\bar y_{B,0}=64-58=6">\bar y_{B,1}-\bar y_{B,0}=64-58=6</span> 点。教材がなければ導入校Aも同じだけ伸びた、という平行トレンドの仮定で、Aの前の点 <span class="inline-math" data-tex="\bar y_{A,0}=60">\bar y_{A,0}=60</span> から同じ傾きの破線を引き、<span class="inline-math" data-tex="60+6=66">60+6=66</span> を置きます。</p><p>差の差の元の式は <span class="inline-math" data-tex="D=(\bar y_{A,1}-\bar y_{A,0})-(\bar y_{B,1}-\bar y_{B,0})">D=(\bar y_{A,1}-\bar y_{A,0})-(\bar y_{B,1}-\bar y_{B,0})</span>。この例は <span class="inline-math" data-tex="(72-60)-(64-58)=6">(72-60)-(64-58)=6</span> 点で、図の右側の塗った丸72と白丸66の縦の差と同じです。白丸の値を実際に観測したわけではありません。</p></figcaption>
+</figure>
 <h3>質問紙調査</h3>
 <p>「誰の何を知りたいか」と「実際に誰に聞けるか」を分けます。例えば全在校生を対象とし、連絡できる名簿を抽出枠とするなら、名簿にいない生徒や無回答者を識別できる集計を残します。「授業は分かりやすく楽しかったか」は二つの質問に分け、誘導を避け、予備調査で言葉の受け取り方を確かめます。回収率が高いだけでは代表性は保証されません。</p>
 <p>次の節では、集めた回答の比率がグループによって違うかを調べます。率に差があっても、この節で見た設計上の条件なしに因果とは言えません。</p>
@@ -31,7 +72,7 @@
         <track kind="captions" src="media/design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>教材を取り入れた学校では、平均点が十二点上がりました。でも、教材を入れなくても伸びていた分がありそうです。何と比べれば、それが分かるでしょうか。</li><li>教材を入れなかった学校も、六点伸びました。教材がなければ両校で同じだけ伸びたと仮定し、十二点から六点を引きます。この差の差は六点です。</li><li>質問紙では、聞き方で答えが変わらないか、少人数で先に試します。回答しなかった人がどんな人かも、結果を読むための情報です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>教材を導入して12点上がった。本当に教材のおかげ？</li><li>教材を取り入れた学校では、平均点が十二点上がりました。でも、教材を入れなくても伸びていた分がありそうです。何と比べれば、それが分かるでしょうか。</li><li>導入校の前後だけを比べると、時間がたって自然に伸びた分も教材の効果に混ざります。未導入校の伸びが一つの比較になります。</li><li>観測した伸びそのものではなく、比較群でも起きた伸びを差し引きます。</li><li>教材を入れなかった学校も、六点伸びました。教材がなければ両校で同じだけ伸びたと仮定し、十二点から六点を引きます。この差の差は六点です。</li><li>もし比較群と同じ自然な伸びがあったと考えるなら、導入校の十二点からその六点を引き、残る六点が推定値です。</li><li>質問紙では、聞き方で答えが変わらないか、少人数で先に試します。回答しなかった人がどんな人かも、結果を読むための情報です。</li><li>六点という数字には、比較群を自然な伸びの目安にできるという仮定が入っています。アンケートでも、答え方や未回答の偏りを別に確認します。</li></ol></details>
     </details>
 </section>
 
@@ -66,7 +107,7 @@
         <track kind="captions" src="media/cross-tab.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/cross-tab.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>学習会の参加者は五十人で、そのうち三十人が合格しました。不参加者も五十人で、合格は二十人。合格率は、六割と四割です。参加と合否に関係がなくても、これくらいの差は出るでしょうか。</li><li>関係がなければ、全体と同じ半分が合格すると見込みます。どちらの群も五十人なので、合格と不合格が二十五人ずつ。四つのマスは、そこから五人ずつずれています。差を二乗し、期待した二十五人で割ると、一マスにつき一。四つを足した四が、カイ二乗統計量です。</li><li>ファイ係数は、観測した参加と合否を、それぞれゼロと一で表した相関です。この表ではゼロ点二です。一方、四分相関は、その二値を生んだ背後に、連続した量があると仮定して求める相関です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>参加者の6割と不参加者の4割。違いを人数と割合に分けて読む。</li><li>学習会の参加者は五十人で、そのうち三十人が合格しました。不参加者も五十人で、合格は二十人。合格率は、六割と四割です。参加と合否に関係がなくても、これくらいの差は出るでしょうか。</li><li>どちらも五十人で、全部では百人中五十人が合格です。独立なら、どちらの五十人にも同じ半分、二十五人の合格を見込みます。</li><li>独立のもとで期待する人数は、行と列の合計を掛けて総数で割ります。</li><li>関係がなければ、全体と同じ半分が合格すると見込みます。どちらの群も五十人なので、合格と不合格が二十五人ずつ。四つのマスは、そこから五人ずつずれています。差を二乗し、期待した二十五人で割ると、一マスにつき一。四つを足した四が、カイ二乗統計量です。</li><li>観測マイナス期待は、マスごとにプラス五かマイナス五です。符号を打ち消さず、二乗して二十五で割ると、それぞれ一になります。</li><li>ファイ係数は、観測した参加と合否を、それぞれゼロと一で表した相関です。この表ではゼロ点二です。一方、四分相関は、その二値を生んだ背後に、連続した量があると仮定して求める相関です。</li><li>ファイは観測した二値の相関です。四分相関は、連続的な二つの量をしきい値で区切ったという追加のモデルが必要です。</li></ol></details>
     </details>
 </section>
 
@@ -85,6 +126,33 @@
 <div class="equation" data-tex="\begin{aligned}  d^2(r_1,r_2)&amp;=\frac{(0.7-0.3)^2}{0.5}\\  &amp;\quad+\frac{(0.3-0.7)^2}{0.5}\\  &amp;=0.32+0.32=0.64,\\ d&amp;=\sqrt{0.64}=0.8 . \end{aligned}">\begin{aligned}  d^2(r_1,r_2)&amp;=\frac{(0.7-0.3)^2}{0.5}\\  &amp;\quad+\frac{(0.3-0.7)^2}{0.5}\\  &amp;=0.32+0.32=0.64,\\ d&amp;=\sqrt{0.64}=0.8 . \end{aligned}</div>
 <p>同じ大きさの比率差なら、全体で珍しいカテゴリの差を強く重み付けする距離です。この例では平均プロファイル <span class="inline-math" data-tex="(0.5,0.5)">(0.5,0.5)</span> を原点にすると、1軸上の行座標は <span class="inline-math" data-tex="+0.4,-0.4">+0.4,-0.4</span>（符号は逆でも可）。2行は同じ人数なので、慣性（原点からの二乗距離の重み付き平均）は <span class="inline-math" data-tex="0.5(0.4^2)+0.5(0.4^2)=0.16">0.5(0.4^2)+0.5(0.4^2)=0.16</span>。2行2列では独立でない方向は高々1本なので、この1軸ですべてを表せます。</p>
 <p>一般の表で地図を読むときは、図の軸に残った慣性の割合を見ます。行どうしの距離と、行点から列点までの距離を同じ意味で読みません（後者は表示方式にも依存します）。次は分割表ではなく、最初から対象間の非類似度が与えられた場合です。</p>
+<!-- textbook diagram: viz-ca-rare-category -->
+<figure id="viz-ca-rare-category" class="snapshot textbook-viz">
+<strong>同じ10ポイント差でも、珍しいカテゴリの寄与が大きい</strong>
+<svg role="img" aria-label="別の学校例で、徒歩は全体の95%、電車は5%。学校ごとの構成比の差はどちらも10ポイント。カイ二乗距離の二乗への寄与は徒歩約0.011、電車0.200。" viewBox="0 0 340 205" data-panel="viz-ca-rare-category" focusable="false">
+<text x="32" y="25" text-anchor="start" class="tv-label">全体の割合：徒歩95%、電車5%</text>
+<text x="32" y="47" text-anchor="start" class="tv-tick">学校間の構成比の差：どちらも10ポイント</text>
+<text x="28" y="87" text-anchor="start" class="tv-label">徒歩</text>
+<rect x="74" y="72" width="12.58" height="22" class="tv-primary tv-highlight" rx="2" data-category="徒歩" data-share="0.95" data-contrib="0.010526"/>
+<text x="94.58" y="87" text-anchor="start" class="tv-number">0.011</text>
+<text x="28" y="134" text-anchor="start" class="tv-label">電車</text>
+<rect x="74" y="119" width="239" height="22" class="tv-secondary tv-highlight" rx="2" data-category="電車" data-share="0.05" data-contrib="0.200000"/>
+<text x="305" y="134" text-anchor="end" class="tv-number">0.200</text>
+<line x1="74" y1="160" x2="313" y2="160" class="tv-axis"/>
+<text x="313" y="198" text-anchor="end" class="tv-label">カイ二乗距離（二乗）への寄与</text>
+<line x1="74" y1="156" x2="74" y2="164" class="tv-axis"/>
+<text x="74" y="180" text-anchor="middle" class="tv-tick">0.00</text>
+<line x1="133.75" y1="156" x2="133.75" y2="164" class="tv-axis"/>
+<text x="133.75" y="180" text-anchor="middle" class="tv-tick">0.05</text>
+<line x1="193.5" y1="156" x2="193.5" y2="164" class="tv-axis"/>
+<text x="193.5" y="180" text-anchor="middle" class="tv-tick">0.10</text>
+<line x1="253.25" y1="156" x2="253.25" y2="164" class="tv-axis"/>
+<text x="253.25" y="180" text-anchor="middle" class="tv-tick">0.15</text>
+<line x1="313" y1="156" x2="313" y2="164" class="tv-axis"/>
+<text x="313" y="180" text-anchor="middle" class="tv-tick">0.20</text>
+</svg>
+<figcaption><p>別の二校の例で、徒歩・電車の行プロファイルを <span class="inline-math" data-tex="(0.90,0.10)">(0.90,0.10)</span> と <span class="inline-math" data-tex="(1,0)">(1,0)</span> とします。各校を同数調べたとき、全体の割合は徒歩 <span class="inline-math" data-tex="(0.90+1)/2=0.95">(0.90+1)/2=0.95</span>、電車 <span class="inline-math" data-tex="(0.10+0)/2=0.05">(0.10+0)/2=0.05</span>。どちらのカテゴリも学校間の差は絶対値で0.10です。</p><p>カイ二乗距離の二乗 <span class="inline-math" data-tex="d^2=\sum_j(r_{1j}-r_{2j})^2/c_j">d^2=\sum_j(r_{1j}-r_{2j})^2/c_j</span> の各項に入れると、徒歩は <span class="inline-math" data-tex="0.10^2/0.95\simeq0.011">0.10^2/0.95\simeq0.011</span>、電車は <span class="inline-math" data-tex="0.10^2/0.05=0.200">0.10^2/0.05=0.200</span>。棒は人数や割合でなく、この<strong>二乗距離への寄与</strong>です。分母の周辺比率が小さいカテゴリほど、同じ割合の違いを大きく数えます。</p></figcaption>
+</figure>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="数量化理論と対応分析：回答の傾向を図にするの動画">
@@ -92,7 +160,7 @@
         <track kind="captions" src="media/categorical-maps.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/categorical-maps.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>通学方法ごとに勉強時間の平均を出します。この例では、四十分と六十分。通学方法という言葉が、そのまま何分を意味するのではなく、観測した勉強時間から違いをつかみます。</li><li>予測したい値が勉強時間なら、数値の予測です。正解が合格か不合格かなら分類です。正解を決めずに、似た回答を近くに並べたいときは、配置が目的になります。</li><li>対応分析では、たとえば学校の人数が違っても、徒歩の人数そのものではなく、徒歩やバスの割合の組み合わせを比べます。どの学校が似ているかを、配置で見せます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>通学方法が違う2群の平均は40分と60分。カテゴリ自体は何分でもない。</li><li>通学方法ごとに勉強時間の平均を出します。この例では、四十分と六十分。通学方法という言葉が、そのまま何分を意味するのではなく、観測した勉強時間から違いをつかみます。</li><li>徒歩とバスに一、二という数字を振っても、その差が一分でも一メートルでもありません。ここで数値化するのは、観測した勉強時間です。</li><li>カテゴリの度数を比べるときは、各行の総人数と各条件の割合を区別します。</li><li>予測したい値が勉強時間なら、数値の予測です。正解が合格か不合格かなら分類です。正解を決めずに、似た回答を近くに並べたいときは、配置が目的になります。</li><li>予測するものが時間なら数値、合否なら分類です。二つの学校の通学方法の構成が似ているかなら、正解ラベルではなく配置を見ます。</li><li>対応分析では、たとえば学校の人数が違っても、徒歩の人数そのものではなく、徒歩やバスの割合の組み合わせを比べます。どの学校が似ているかを、配置で見せます。</li><li>徒歩の人数が四十人と二十人でも、全校が百人と五十人なら、どちらも四割です。対応分析ではほかの通学方法も含めた割合の形を比べます。</li></ol></details>
     </details>
 </section>
 
@@ -101,6 +169,53 @@
 <p>三つの文学作品の非類似度だけから、どれが近いかを地図にできるでしょうか。作品を <span class="inline-math" data-tex="A,B,C">A,B,C</span> とし、与えられた非類似度を <span class="inline-math" data-tex="d_{AB}=1,\ d_{AC}=3,\ d_{BC}=2">d_{AB}=1,\ d_{AC}=3,\ d_{BC}=2</span> とします。<span class="inline-math" data-tex="A">A</span> と <span class="inline-math" data-tex="C">C</span> は3離れ、<span class="inline-math" data-tex="B">B</span> は <span class="inline-math" data-tex="A">A</span> から1、<span class="inline-math" data-tex="C">C</span> から2なので、その間に置けます。</p>
 <div class="equation" data-tex="\begin{aligned}  (x_A,x_B,x_C)&amp;=(0,1,3),\\  |x_A-x_B|&amp;=|0-1|=1,\\  |x_A-x_C|&amp;=|0-3|=3,\\  |x_B-x_C|&amp;=|1-3|=2 . \end{aligned}">\begin{aligned}  (x_A,x_B,x_C)&amp;=(0,1,3),\\  |x_A-x_B|&amp;=|0-1|=1,\\  |x_A-x_C|&amp;=|0-3|=3,\\  |x_B-x_C|&amp;=|1-3|=2 . \end{aligned}</div>
 <p>座標平均 <span class="inline-math" data-tex="(0+1+3)/3=4/3">(0+1+3)/3=4/3</span> を全点から引けば、座標は <span class="inline-math" data-tex="(-4/3,-1/3,5/3)">(-4/3,-1/3,5/3)</span>。平行移動は点間の差を変えません。この例は一次元で誤差なく表せます。</p>
+<!-- textbook diagram: viz-mds-translation -->
+<figure id="viz-mds-translation" class="snapshot textbook-viz">
+<strong>位置を動かしても、作品どうしの距離は同じ</strong>
+<svg role="img" aria-label="上段の作品A,B,Cの位置は0,1,3。下段は全てから3分の4を引き、マイナス3分の4、マイナス3分の1、3分の5。同じ横尺度で、AとBの距離1、BとCの距離2は変わらない。" viewBox="0 0 340 216" data-panel="viz-mds-translation" focusable="false">
+<text x="42" y="32" text-anchor="start" class="tv-label">元の位置</text>
+<line x1="41" y1="63" x2="319" y2="63" class="tv-axis"/>
+<line x1="135.19" y1="50" x2="135.19" y2="74" class="tv-guide"/>
+<circle cx="135.19" cy="63" r="4.4" class="tv-primary tv-dot" data-item="A" data-position="0"/>
+<text x="135.19" y="52" text-anchor="middle" class="tv-label">A</text>
+<text x="135.19" y="82" text-anchor="middle" class="tv-tick">0</text>
+<circle cx="192.27" cy="63" r="4.4" class="tv-primary tv-dot" data-item="B" data-position="1"/>
+<text x="192.27" y="52" text-anchor="middle" class="tv-label">B</text>
+<text x="192.27" y="82" text-anchor="middle" class="tv-tick">1</text>
+<circle cx="306.44" cy="63" r="4.4" class="tv-primary tv-dot" data-item="C" data-position="3"/>
+<text x="306.44" y="52" text-anchor="middle" class="tv-label">C</text>
+<text x="306.44" y="82" text-anchor="middle" class="tv-tick">3</text>
+<line x1="135.19" y1="92" x2="192.27" y2="92" class="tv-primary tv-line"/>
+<line x1="135.19" y1="88" x2="135.19" y2="96" class="tv-primary tv-line"/>
+<line x1="192.27" y1="88" x2="192.27" y2="96" class="tv-primary tv-line"/>
+<text x="163.73" y="108" text-anchor="middle" class="tv-number">1</text>
+<line x1="192.27" y1="92" x2="306.44" y2="92" class="tv-primary tv-line"/>
+<line x1="192.27" y1="88" x2="192.27" y2="96" class="tv-primary tv-line"/>
+<line x1="306.44" y1="88" x2="306.44" y2="96" class="tv-primary tv-line"/>
+<text x="249.36" y="108" text-anchor="middle" class="tv-number">2</text>
+<text x="42" y="122" text-anchor="start" class="tv-label">平均を引いた位置</text>
+<line x1="41" y1="153" x2="319" y2="153" class="tv-axis"/>
+<line x1="135.19" y1="140" x2="135.19" y2="164" class="tv-guide"/>
+<circle cx="59.08" cy="153" r="4.4" class="tv-secondary tv-dot" data-item="A" data-position="-4/3"/>
+<text x="59.08" y="142" text-anchor="middle" class="tv-label">A</text>
+<text x="59.08" y="172" text-anchor="middle" class="tv-tick">−4/3</text>
+<circle cx="116.16" cy="153" r="4.4" class="tv-secondary tv-dot" data-item="B" data-position="-1/3"/>
+<text x="116.16" y="142" text-anchor="middle" class="tv-label">B</text>
+<text x="116.16" y="172" text-anchor="middle" class="tv-tick">−1/3</text>
+<circle cx="230.33" cy="153" r="4.4" class="tv-secondary tv-dot" data-item="C" data-position="5/3"/>
+<text x="230.33" y="142" text-anchor="middle" class="tv-label">C</text>
+<text x="230.33" y="172" text-anchor="middle" class="tv-tick">5/3</text>
+<line x1="59.08" y1="182" x2="116.16" y2="182" class="tv-secondary tv-line"/>
+<line x1="59.08" y1="178" x2="59.08" y2="186" class="tv-secondary tv-line"/>
+<line x1="116.16" y1="178" x2="116.16" y2="186" class="tv-secondary tv-line"/>
+<text x="87.62" y="198" text-anchor="middle" class="tv-number">1</text>
+<line x1="116.16" y1="182" x2="230.33" y2="182" class="tv-secondary tv-line"/>
+<line x1="116.16" y1="178" x2="116.16" y2="186" class="tv-secondary tv-line"/>
+<line x1="230.33" y1="178" x2="230.33" y2="186" class="tv-secondary tv-line"/>
+<text x="173.25" y="198" text-anchor="middle" class="tv-number">2</text>
+</svg>
+<figcaption><p>点 <span class="inline-math" data-tex="i,j">i,j</span> の一次元距離は <span class="inline-math" data-tex="|x_i-x_j|">|x_i-x_j|</span>。元の位置ならA・Bは <span class="inline-math" data-tex="|0-1|=1">|0-1|=1</span>。全点の座標から平均 <span class="inline-math" data-tex="(0+1+3)/3=4/3">(0+1+3)/3=4/3</span> を引いても、A・Bは <span class="inline-math" data-tex="|(-4/3)-(-1/3)|=1">|(-4/3)-(-1/3)|=1</span> のままです。B・Cも2、A・Cも3のままです。</p><p>図の上下では座標は違いますが、点どうしの距離は同じなので、与えられた非類似度には同じように適合します。図上の原点自体に作品についての意味があるとは限りません。</p></figcaption>
+</figure>
 <details><summary>古典的MDS：距離の表から座標を計算する</summary>
 <p>中心化済みの座標ベクトルを <span class="inline-math" data-tex="x_i">x_i</span>、点 <span class="inline-math" data-tex="i,j">i,j</span> の内積を <span class="inline-math" data-tex="B_{ij}=x_i^\top x_j">B_{ij}=x_i^\top x_j</span> とします。<span class="inline-math" data-tex="D^{(2)}_{ij}=d_{ij}^2">D^{(2)}_{ij}=d_{ij}^2</span> は距離の二乗を成分とする行列です。距離を内積で展開すると、<span class="inline-math" data-tex="d_{ij}^2=B_{ii}+B_{jj}-2B_{ij}">d_{ij}^2=B_{ii}+B_{jj}-2B_{ij}</span>。中心を原点に置くと <span class="inline-math" data-tex="\sum_j x_j=0">\sum_j x_j=0</span> で、<span class="inline-math" data-tex="B">B</span> の各行・各列の平均は0です。そこで距離の二乗の表から行平均と列平均を引き、二度引いた総平均を戻せば、<span class="inline-math" data-tex="B_{ii}">B_{ii}</span> と <span class="inline-math" data-tex="B_{jj}">B_{jj}</span> に由来する項が消えて <span class="inline-math" data-tex="-2B_{ij}">-2B_{ij}</span> だけ残ります。</p>
 <div class="equation" data-tex="B_{ij}=-\tfrac12\bigl(d_{ij}^2-\bar d^2_{i\cdot}-\bar d^2_{\cdot j}+\bar d^2_{\cdot\cdot}\bigr).">B_{ij}=-\tfrac12\bigl(d_{ij}^2-\bar d^2_{i\cdot}-\bar d^2_{\cdot j}+\bar d^2_{\cdot\cdot}\bigr).</div>
@@ -121,7 +236,7 @@
         <track kind="captions" src="media/mds.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/mds.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとシーの離れぐあいを三とします。ビーは、エーから一、シーから二だけ離れています。ビーをどこに置けば、三つの関係が保てるでしょう。</li><li>一直線の上で、エーをゼロ、シーを三に置きます。その間の一にビーを置けば、エーから一、シーから二。三つの距離が同じ図で再現できます。</li><li>非計量の多次元尺度構成法では、距離の大きさそのものではなく、どちらの組がより離れているかという順番を守ります。元の数が正確な距離と見なせないときに使います。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>AとCは距離3。BはAから1、Cから2。どこに置けばいい？</li><li>エーとシーの離れぐあいを三とします。ビーは、エーから一、シーから二だけ離れています。ビーをどこに置けば、三つの関係が保てるでしょう。</li><li>エーとシーの位置を零と三に決めます。ビーはエーから一離れるので候補は一とマイナス一。シーとの距離が二になるのは一です。</li><li>配置の回転・原点・向きは、距離が同じなら任意です。</li><li>一直線の上で、エーをゼロ、シーを三に置きます。その間の一にビーを置けば、エーから一、シーから二。三つの距離が同じ図で再現できます。</li><li>三つとも元の離れ具合を再現したので、この例では距離のずれの二乗和はゼロです。</li><li>非計量の多次元尺度構成法では、距離の大きさそのものではなく、どちらの組がより離れているかという順番を守ります。元の数が正確な距離と見なせないときに使います。</li><li>図を左右反対にしても距離は同じです。点の絶対位置ではなく、まず組同士がどれだけ近いかを読むのが大切です。</li></ol></details>
     </details>
 </section>
 
@@ -144,7 +259,7 @@
         <track kind="captions" src="media/sem.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/sem.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>授業時間が増えると意欲が変わり、その意欲が成績に関係するかもしれません。図には、それとは別に、意欲を通らず授業時間から成績に向かう矢印もあります。</li><li>図のモデルでは、授業時間を一単位増やすと、意欲はゼロ点五変わります。意欲一単位につき成績がゼロ点六動くので、間接の係数は、二つを掛けたゼロ点三です。直接の係数は、別の矢印のゼロ点二です。</li><li>観測した共分散を計算で再現できても、矢印の向きが正しいとは限りません。因果の向きを言うには、データの取り方と、どんな仮定を置いたかも必要です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>授業時間は成績へ直接効く？ 意欲を経由した分は？</li><li>授業時間が増えると意欲が変わり、その意欲が成績に関係するかもしれません。図には、それとは別に、意欲を通らず授業時間から成績に向かう矢印もあります。</li><li>授業時間エックスから意欲エムへ行く道と、意欲を通らず成績ワイに行く道があります。どの矢印がどの量に作用するか追います。</li><li>経由した道は層ごとの係数を掛け、直接と間接の二つの道は足します。</li><li>図のモデルでは、授業時間を一単位増やすと、意欲はゼロ点五変わります。意欲一単位につき成績がゼロ点六動くので、間接の係数は、二つを掛けたゼロ点三です。直接の係数は、別の矢印のゼロ点二です。</li><li>授業時間を一増やすと意欲が零点五。意欲一あたり成績が零点六なので、間接は零点三。直接零点二と合わせて総効果に相当する係数は零点五です。</li><li>観測した共分散を計算で再現できても、矢印の向きが正しいとは限りません。因果の向きを言うには、データの取り方と、どんな仮定を置いたかも必要です。</li><li>意欲への矢印がゼロなら、この経路の分だけが消えます。因果という意味で読むためには、時間の順序や交絡が制御されているかなども確認します。</li></ol></details>
     </details>
 </section>
 
@@ -159,6 +274,44 @@
 <p>項目1の全分散は標準化により1。共分散の交差項はゼロなので、<span class="inline-math" data-tex="\operatorname{Var}(X_1)=0.8^2\operatorname{Var}(F)+\operatorname{Var}(e_1)">\operatorname{Var}(X_1)=0.8^2\operatorname{Var}(F)+\operatorname{Var}(e_1)</span> です。因子が説明する分散（共通性）は <span class="inline-math" data-tex="0.8^2\times1=0.64">0.8^2\times1=0.64</span>、項目固有の独自分散は <span class="inline-math" data-tex="1-0.64=0.36">1-0.64=0.36</span> です。</p>
 <div class="equation" data-tex="\begin{aligned}  &amp;\operatorname{Cov}(X_1,X_2)\\  &amp;=\operatorname{Cov}(0.8F+e_1,0.6F+e_2)\\  &amp;=0.8\cdot0.6\operatorname{Var}(F)\\  &amp;\quad+0.8\operatorname{Cov}(F,e_2)\\  &amp;\quad+0.6\operatorname{Cov}(e_1,F)\\  &amp;\quad+\operatorname{Cov}(e_1,e_2)\\  &amp;=0.48+0+0+0=0.48 . \end{aligned}">\begin{aligned}  &amp;\operatorname{Cov}(X_1,X_2)\\  &amp;=\operatorname{Cov}(0.8F+e_1,0.6F+e_2)\\  &amp;=0.8\cdot0.6\operatorname{Var}(F)\\  &amp;\quad+0.8\operatorname{Cov}(F,e_2)\\  &amp;\quad+0.6\operatorname{Cov}(e_1,F)\\  &amp;\quad+\operatorname{Cov}(e_1,e_2)\\  &amp;=0.48+0+0+0=0.48 . \end{aligned}</div>
 <p>両項目の標準偏差が1なので、相関も0.48。「0.8は負荷量」「0.64は一つの項目の説明分散」「0.48は二項目の相関」と、何と何の量かを区別します。</p>
+<!-- textbook diagram: viz-factor-shared-arrows -->
+<figure id="viz-factor-shared-arrows" class="snapshot textbook-viz">
+<strong>一本の矢印では共通性、二本つなぐと共分散</strong>
+<svg role="img" aria-label="共通因子Fから項目1に0.8、項目2に0.6。誤差は互いにもFとも無相関。下の帯の色付きは共通性で項目1が0.64、項目2が0.36。両方に共通する経路の積は0.48で項目間相関。" viewBox="0 0 340 302" data-panel="viz-factor-shared-arrows" focusable="false">
+<rect x="29" y="71" width="90" height="43" class="tv-primary tv-highlight" rx="10"/>
+<text x="74" y="89" text-anchor="middle" class="tv-label">共通因子 F</text>
+<text x="74" y="106" text-anchor="middle" class="tv-tick">分散 1</text>
+<line x1="120" y1="92" x2="213" y2="55" class="tv-primary tv-line"/>
+<polyline points="205.02,53.87 213,55 207.97,61.3" class="tv-primary tv-line"/>
+<text x="166" y="59.5" text-anchor="middle" class="tv-number" data-loading="0.8">0.8</text>
+<rect x="215" y="38" width="100" height="34" class="tv-primary tv-highlight" rx="6"/>
+<text x="265" y="59" text-anchor="middle" class="tv-label">項目 1：X1</text>
+<line x1="265" y1="24" x2="265" y2="38" class="tv-primary tv-line"/>
+<polyline points="269,31 265,38 261,31" class="tv-primary tv-line"/>
+<text x="265" y="19" text-anchor="middle" class="tv-label">固有誤差 e1</text>
+<line x1="120" y1="92" x2="213" y2="146" class="tv-secondary tv-line tv-alternate"/>
+<polyline points="208.96,139.03 213,146 204.94,145.94" class="tv-secondary tv-line tv-alternate"/>
+<text x="166" y="137" text-anchor="middle" class="tv-number" data-loading="0.6">0.6</text>
+<rect x="215" y="129" width="100" height="34" class="tv-secondary tv-highlight" rx="6"/>
+<text x="265" y="150" text-anchor="middle" class="tv-label">項目 2：X2</text>
+<line x1="265" y1="179" x2="265" y2="163" class="tv-secondary tv-line"/>
+<polyline points="261,170 265,163 269,170" class="tv-secondary tv-line"/>
+<text x="265" y="185" text-anchor="middle" class="tv-label">固有誤差 e2</text>
+<line x1="25" y1="205" x2="319" y2="205" class="tv-grid"/>
+<text x="31" y="223" text-anchor="start" class="tv-label">各項目の分散を分ける（全体は1）</text>
+<text x="35" y="250" text-anchor="start" class="tv-label">X1</text>
+<rect x="77" y="235" width="147.84" height="23" class="tv-primary tv-area" data-item="1" data-common="0.64"/>
+<rect x="224.84" y="235" width="83.16" height="23" class="tv-guide" fill="none" data-item="1" data-unique="0.36"/>
+<text x="150.92" y="251" text-anchor="middle" class="tv-number">0.64</text>
+<text x="266.42" y="251" text-anchor="middle" class="tv-number">0.36</text>
+<text x="35" y="285" text-anchor="start" class="tv-label">X2</text>
+<rect x="77" y="270" width="83.16" height="23" class="tv-primary tv-area" data-item="2" data-common="0.36"/>
+<rect x="160.16" y="270" width="147.84" height="23" class="tv-guide" fill="none" data-item="2" data-unique="0.64"/>
+<text x="118.58" y="286" text-anchor="middle" class="tv-number">0.36</text>
+<text x="234.08" y="286" text-anchor="middle" class="tv-number">0.64</text>
+</svg>
+<figcaption><p>標準化済みの項目は <span class="inline-math" data-tex="X_j=\ell_jF+e_j">X_j=\ell_jF+e_j</span>。共通因子の分散は <span class="inline-math" data-tex="\mathrm{Var}(F)=1">\mathrm{Var}(F)=1</span> で、誤差どうしも誤差と因子も無相関です。帯の色付きは単一項目の共通性 <span class="inline-math" data-tex="\ell_j^2\mathrm{Var}(F)">\ell_j^2\mathrm{Var}(F)</span>。項目1で <span class="inline-math" data-tex="0.8^2\cdot1=0.64">0.8^2\cdot1=0.64</span>、項目2で <span class="inline-math" data-tex="0.6^2\cdot1=0.36">0.6^2\cdot1=0.36</span> です。残りが各項目の独自分散。</p><p>項目間で一緒に動く部分は共通因子を通る二本です。他の共分散が0なので <span class="inline-math" data-tex="\operatorname{Cov}(X_1,X_2)=\ell_1\ell_2\operatorname{Var}(F)=0.8\cdot0.6\cdot1=0.48">\operatorname{Cov}(X_1,X_2)=\ell_1\ell_2\operatorname{Var}(F)=0.8\cdot0.6\cdot1=0.48</span>。各得点の標準偏差は1だから、相関も0.48です。矢印の係数・一項目の分散・二項目の相関は別の量です。</p></figcaption>
+</figure>
 <h3>探索的因子分析と確証的因子分析</h3>
 <p>探索的因子分析（EFA）は何因子があるか、どの項目がまとまるかを探ります。回転は負荷の配置を読みやすくするためで、直交回転は因子の無相関を保ち、斜交回転は因子の相関を許します。確証的因子分析（CFA）では、例えば「読解項目の計算因子に対する負荷は0」と先に測定仮説を置き、標本共分散をモデルが再現するか調べます。</p>
 <details><summary>出力表の読み方：直交と斜交で共通性がどう違うか</summary>
@@ -177,7 +330,7 @@
         <track kind="captions" src="media/factor.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/factor.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>いくつかの読解問題の点が一緒に動くのは、共通する能力のためかもしれません。因子分析では、その共通部分と、項目ごとに残る部分を分けます。</li><li>得点を標準化し、因子の分散を一とします。因子と誤差が無相関なら、負荷ゼロ点八の項目で共通部分の分散は、その二乗のゼロ点六四です。項目間の誤差も無相関なら、負荷ゼロ点八とゼロ点六を掛けて、予測相関はゼロ点四八です。</li><li>探索的因子分析では、どの問題が一緒に動くかを、データから探します。確証的因子分析では、どの問題がまとまるかを先に決め、その構造が観測結果に合うかを調べます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>問題の点数が一緒に上下するのは、共通する能力のせい？</li><li>いくつかの読解問題の点が一緒に動くのは、共通する能力のためかもしれません。因子分析では、その共通部分と、項目ごとに残る部分を分けます。</li><li>共通する読解力をエフと置きます。得点にどれくらい表れるかが因子負荷。残りには問題固有の技能や誤差が入ります。</li><li>項目間の誤差も無相関のとき、二項目の共分散は負荷の積で説明できます。</li><li>得点を標準化し、因子の分散を一とします。因子と誤差が無相関なら、負荷ゼロ点八の項目で共通部分の分散は、その二乗のゼロ点六四です。項目間の誤差も無相関なら、負荷ゼロ点八とゼロ点六を掛けて、予測相関はゼロ点四八です。</li><li>標準化した一つ目の点の分散の六割四分を共通因子が説明します。二問目も同じ因子に負荷を持つので、零点四八の相関を予測します。</li><li>探索的因子分析では、どの問題が一緒に動くかを、データから探します。確証的因子分析では、どの問題がまとまるかを先に決め、その構造が観測結果に合うかを調べます。</li><li>二問の文面が似ていて誤差も一緒に動くなら、その共分散が残ります。負荷の積だけで現実の相関を説明できるとは限りません。</li></ol></details>
     </details>
 </section>
 
@@ -196,6 +349,30 @@
 <div class="equation" data-tex="\begin{aligned}&amp;P(C=1\mid B)\\&amp;=\frac{P(C=1)P(B\mid C=1)}{P(B)}\\&amp;=\frac{0.4(0.40)}{0.19}\\&amp;=\frac{0.16}{0.19}\approx0.842.\end{aligned}">\begin{aligned}&amp;P(C=1\mid B)\\&amp;=\frac{P(C=1)P(B\mid C=1)}{P(B)}\\&amp;=\frac{0.4(0.40)}{0.19}\\&amp;=\frac{0.16}{0.19}\approx0.842.\end{aligned}</div>
 <p>両方正答した19%が分母、そのうちクラス1かつ正答した16%が分子です。84.2%は所属の確率で、所属の確定ではありません。</p>
 <p>ここでクラスの比率と正答確率は既知とした計算例です。二問の表には独立な度数比率が三つしかなく、仮定なく二クラスの混合割合一つと正答確率四つを自由に求められません。実際は項目を増やし、モデルの適合と解釈を見ながら、設問を増やしても局所独立が自然か確認します。</p>
+<!-- textbook diagram: viz-latent-condition-reverse -->
+<figure id="viz-latent-condition-reverse" class="snapshot textbook-viz">
+<strong>クラス内で掛け、クラスを混ぜ、結果を条件に戻る</strong>
+<svg role="img" aria-label="千人相当でクラス1は400人中160人が両問正解、クラス2は600人中30人。下の帯は両問に正解した190人だけを分母に直し、そのうち160人がクラス1。" viewBox="0 0 340 213" data-panel="viz-latent-condition-reverse" focusable="false">
+<text x="31" y="29" text-anchor="start" class="tv-label">受験者1,000人に換算してみる</text>
+<text x="23" y="69" text-anchor="start" class="tv-label">クラス1</text>
+<rect x="92" y="53" width="91.6" height="23" class="tv-primary tv-highlight"/>
+<rect x="92" y="53" width="36.64" height="23" class="tv-primary tv-fill" data-class="クラス1" data-population="400" data-both="160"/>
+<text x="190.6" y="68" text-anchor="start" class="tv-number">160 / 400 人</text>
+<text x="23" y="117" text-anchor="start" class="tv-label">クラス2</text>
+<rect x="92" y="101" width="137.4" height="23" class="tv-secondary tv-highlight"/>
+<rect x="92" y="101" width="6.87" height="23" class="tv-secondary tv-fill" data-class="クラス2" data-population="600" data-both="30"/>
+<text x="236.4" y="116" text-anchor="start" class="tv-number">30 / 600 人</text>
+<text x="31" y="160" text-anchor="start" class="tv-label">両問正解の190人の中だけを見る</text>
+<rect x="92" y="177" width="192.84" height="25" class="tv-primary tv-area"/>
+<rect x="284.84" y="177" width="36.16" height="25" class="tv-secondary tv-highlight"/>
+<text x="188.42" y="195" text-anchor="middle" class="tv-label">クラス1：160人</text>
+<text x="304" y="195" text-anchor="middle" class="tv-number">30</text>
+</svg>
+<figcaption><p>上の短い濃い部分は、各クラスで二問に正答する人数です。同じクラス <span class="inline-math" data-tex="C=c">C=c</span> の中で二問の正誤が独立と仮定し、<span class="inline-math" data-tex="P(Y_1=1,Y_2=1\mid C=c)=p_{1c}p_{2c}">P(Y_1=1,Y_2=1\mid C=c)=p_{1c}p_{2c}</span> と掛けます。1000人換算でクラス1は <span class="inline-math" data-tex="400(0.8\cdot0.5)=160">400(0.8\cdot0.5)=160</span> 人、クラス2は <span class="inline-math" data-tex="600(0.2\cdot0.25)=30">600(0.2\cdot0.25)=30</span> 人です。</p><p>二問正答した人だけに条件を替えると、下の帯の全体は <span class="inline-math" data-tex="160+30=190">160+30=190</span> 人。条件付き確率は <span class="inline-math" data-tex="P(C=1\mid B)=P(C=1,B)/P(B)">P(C=1\mid B)=P(C=1,B)/P(B)</span> なので、両問正答 <span class="inline-math" data-tex="B">B</span> の中でクラス1の割合は <span class="inline-math" data-tex="160/190\simeq0.842">160/190\simeq0.842</span>。もとのクラス1の割合40%とは分母が違います。</p></figcaption>
+</figure>
+<details class="review textbook-transfer"><summary>図で確認：第2問だけ正解と分かったら、クラス1の確率は？</summary>
+<p>今回は分母に「第2問の正答者すべて」を置きます。クラス1で第2問正答の確率は <span class="inline-math" data-tex="P(C=1,Y_2=1)=0.4\cdot0.5=0.20">P(C=1,Y_2=1)=0.4\cdot0.5=0.20</span>、クラス2では <span class="inline-math" data-tex="0.6\cdot0.25=0.15">0.6\cdot0.25=0.15</span>。したがって <span class="inline-math" data-tex="P(C=1\mid Y_2=1)=0.20/(0.20+0.15)=4/7\simeq0.571">P(C=1\mid Y_2=1)=0.20/(0.20+0.15)=4/7\simeq0.571</span> です。第1問を条件に含めないので、両問正答の約84.2%とは違います。</p>
+</details>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="連続的な潜在特性と潜在クラスを区別するの動画">
@@ -203,7 +380,7 @@
         <track kind="captions" src="media/latent.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/latent.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>見えない能力を一つの連続した目盛りで表す方法もあれば、反応パターンの違ういくつかの群で表す方法もあります。ここでは後者を使います。</li><li>百人に換算すると、両方の問題に正解するのは、第一のクラスから十六人相当、第二のクラスから三人相当です。各クラスの中では二つの反応が独立だと仮定して、その確率を掛けます。</li><li>両方正解した人だけに絞ると、分母は十九人相当です。そのうち十六人相当が第一のクラスなので、約八十四パーセント。もっともらしい所属であって、所属が確定したわけではありません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>両問正解した人が、第1クラスに属する確率は？</li><li>見えない能力を一つの連続した目盛りで表す方法もあれば、反応パターンの違ういくつかの群で表す方法もあります。ここでは後者を使います。</li><li>全体の四割が第一クラス、六割が第二クラスです。まず各クラスの中だけで、二つの正答確率を掛けます。</li><li>百人の割合に直しても、所属は推定確率であり、確定したラベルではありません。</li><li>百人に換算すると、両方の問題に正解するのは、第一のクラスから十六人相当、第二のクラスから三人相当です。各クラスの中では二つの反応が独立だと仮定して、その確率を掛けます。</li><li>両問が正解のうち、百人換算で十六人相当と三人相当です。全体十九で割るので、第一クラスの確率は約八十四点二パーセント。</li><li>両方正解した人だけに絞ると、分母は十九人相当です。そのうち十六人相当が第一のクラスなので、約八十四パーセント。もっともらしい所属であって、所属が確定したわけではありません。</li><li>クラスを混ぜてから、周辺の正答率を掛けると零点一五四です。局所とは、どの情報に絞って独立としたかという意味です。</li></ol></details>
     </details>
 </section>
 
@@ -225,7 +402,7 @@
         <track kind="captions" src="media/reliability.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/reliability.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じような結果が安定して出ることと、本当に測りたい力を測っていることは別です。結果の安定性を見るのが信頼性で、測りたいものに合っているかは妥当性の問題です。</li><li>各項目の分散は一で、二つの項目分散を足すと二です。合計点の分散には、共分散ゼロ点六を二回足すので三点二になります。この二つをアルファの式に入れると、ゼロ点七五です。</li><li>研究の中で、結果の差を本当に処置のせいと言えるか。別の学校や学年にも、その結果を当てはめられるか。この二つも、別々に確かめます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの項目が一緒に動くとき、合計点はどの程度一貫する？</li><li>同じような結果が安定して出ることと、本当に測りたい力を測っていることは別です。結果の安定性を見るのが信頼性で、測りたいものに合っているかは妥当性の問題です。</li><li>それぞれの分散が一なら、もし共分散が零なら合計の分散は二です。今回は一緒に増えるため、共分散零点六が両方から加わります。</li><li>合計点の分散は、各項目の分散に共分散を二回加えます。</li><li>各項目の分散は一で、二つの項目分散を足すと二です。合計点の分散には、共分散ゼロ点六を二回足すので三点二になります。この二つをアルファの式に入れると、ゼロ点七五です。</li><li>項目分散の合計二と、合計点の分散三点二を比べます。前の係数は二割る一なので、結果は零点七五です。</li><li>研究の中で、結果の差を本当に処置のせいと言えるか。別の学校や学年にも、その結果を当てはめられるか。この二つも、別々に確かめます。</li><li>共分散が零なら、この二項目のアルファは零になります。逆に値が高くても、似すぎた設問で同じものを繰り返し測るだけの可能性が残るので、妥当性は別に確認します。</li></ol></details>
     </details>
 </section>
 
@@ -267,7 +444,7 @@
         <track kind="captions" src="media/irt.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/irt.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>このモデルで困難度がゼロ点五とは、能力がゼロ点五の人の正答率が、半分になるという意味です。この位置を基準に、二つの曲線を比べましょう。</li><li>二つの問題の難しさが同じでも、能力の違いを見分けやすいとは限りません。境目で曲線が急なほうが、能力が少し変わっただけで、正答率が大きく変わります。</li><li>能力一点五は、困難度ゼロ点五より一だけ右です。この図で識別力を二にすると、曲線に沿って読む正答率は、およそ八十八パーセントです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>問題の難しさが同じでも、能力の差をどれほど見分けられる？</li><li>このモデルで困難度がゼロ点五とは、能力がゼロ点五の人の正答率が、半分になるという意味です。この位置を基準に、二つの曲線を比べましょう。</li><li>能力と困難度が同じなら、差がゼロで、識別力を掛けてもゼロです。だからどちらの曲線も正答率五割を通ります。</li><li>このモデルでは困難度 b が正答確率0.5の横位置、識別力 a がその付近の傾きを決めます。</li><li>二つの問題の難しさが同じでも、能力の違いを見分けやすいとは限りません。境目で曲線が急なほうが、能力が少し変わっただけで、正答率が大きく変わります。</li><li>識別力を二にすると、能力と困難度の差一が指数で二になります。曲線では、能力一点五の縦線が正答確率約八十八点一パーセントに当たります。</li><li>能力一点五は、困難度ゼロ点五より一だけ右です。この図で識別力を二にすると、曲線に沿って読む正答率は、およそ八十八パーセントです。</li><li>図の破線では、同じ位置で七十三点一パーセントです。境目は同じなので、ここで違うのは項目の難しさでなく、境目付近の反応の強さです。</li></ol></details>
     </details>
 </section>
 <section aria-labelledby="humanities-choices-title">

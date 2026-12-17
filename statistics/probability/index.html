@@ -18,11 +18,24 @@
     .lab.survivor svg text { font-size: 15px }
     .lab.spread svg text { font-size: 14px }
     .lab.survivor svg text.inside { fill: var(--paper); font-weight: 650 }
+    #guide .dist-usage {
+      margin: .75rem 0 1rem;
+      padding: .75rem .9rem;
+      border: 1px solid #c6dfd9;
+      border-inline-start: .25rem solid #27796f;
+      border-radius: .55rem;
+      background: #edf6f3;
+      color: #173d38;
+    }
+    #guide .dist-usage p { margin: 0; }
+    #guide .dist-usage p + p { margin-block-start: .4rem; }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../assets/lesson.js"></script>
   <script defer src="../probability.js?v=954453b927"></script>
 <link rel="stylesheet" href="../../assets/site-tree.css">
+  <link rel="stylesheet" href="../textbook-viz.css">
+  <script defer src="../textbook-viz.js"></script>
 </head>
 <body>
 <main>
@@ -98,7 +111,7 @@
         <track kind="captions" src="media/counts.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/counts.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>公平なコインを八回投げます。「表がちょうど三回」と、「表が三回以下」。似ていますが、数える結果が違います。</li><li>表がちょうど三回なら、八か所のうち表にする三か所を選びます。選び方は五十六通り。全部の並びは、二の八乗で二百五十六通りです。</li><li>三回以下なら、ゼロ回、一回、二回、三回の棒を足します。三回の位置で階段が上がる幅は、表がちょうど三回の確率です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>コインを八回投げます。おもてがちょうど三回出る確率と、三回以下の確率。この二つを比べます。</li><li>横軸におもての回数、縦軸にその回数になる確率を置きます。ちょうどと書いたら、三の棒だけで、ほかには手を伸ばしません。</li><li>どの結果の並びも、公平なので確率は二の八乗分の一です。とはいえ、おもて三回になる並びは一つではありません。</li><li>八か所のうち三か所を選ぶと、八掛ける七掛ける六を、三掛ける二掛ける一で割り五十六通り。二百五十六分の五十六が棒の高さです。</li><li>三回以下には、ぜんぶうらだった零回や、おもて一回、二回も入ります。通り数が、一、八、二十八、五十六。</li><li>棒の高さを全部集めると、二百五十六分の九十三。三回ちょうどより、大きな確率になりました。</li><li>累積分布関数のグラフは階段です。二の段までは二回以下で、三の位置に着いたところで、ちょうど三回の棒が入ります。</li><li>二つの段の高さを引けば、三回ちょうどの確率が戻ります。点が塗られた側が、その位置も含むという約束です。</li><li>最後に、三回以上を求めましょう。三回が入る以上、反対側は三回以下ではなく、二回以下です。</li><li>零回から二回までの計三十七通りを全体から引くと、二百五十六分の二百十九。まず境目を含む側を決めると、式を取り違えません。</li></ol></details>
     </details>
 </section>
   <section id="events">
@@ -127,7 +140,7 @@
         <track kind="captions" src="media/events.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/events.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>事象エーが起きたと分かったら、候補をエーの中だけに絞ります。その中にビーも入っている割合が、エーを条件にしたビーの確率です。</li><li>エーかビーの少なくとも一方が起きる確率は、いったん二つを足します。重なった部分を二度数えたので、そこを一回引きます。</li><li>エーとビーの重なりを、どちらから見ても、中身は変わりません。その重なりをビー全体で割ると、ビーを知ったあとのエーの確率になります。 独立であれば、ビーを知ってもエーの確率は変わりません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二枚のコインから一枚を選びます。一方は公平、もう一方はおもてが四分の三で出ます。コインを選ぶ確率はどちらも半分です。</li><li>おもてが出たと分かったとき、偏ったコインを選んでいた確率はどう変わるでしょう。偏った方がエー、おもてがビーです。</li><li>偏ったコインを選んで、おもてを出す場合は、まず偏った方を半分の確率で選ぶ必要があります。</li><li>そのうち四分の三がおもて。掛けると八分の三です。最初からすべてのおもてが偏ったコインから出るわけではありません。</li><li>おもての列を全部集めます。偏った方では八分の三、公平な方は、半分掛ける半分で八分の二。</li><li>どちらのコインを選んだかは重ならないので、そのまま足して八分の五です。</li><li>最初は、偏ったコインを選ぶ確率は半分でした。おもてが出たという情報が入ると、分母は全体の一ではなく、おもての八分の五になります。</li><li>そのうち偏ったコインの結果は八分の三。割って五分の三です。おもてが出る確率四分の三と、逆向きの質問なのがポイントです。</li><li>またはなら、表の列と、偏ったコインの行を両方使います。交わった八分の三を二回数えないよう、一回だけ引きます。</li><li>仮に二枚がどちらも公平なら、おもてが出ても選んだ方は分かりません。実際は半分が五分の三に変わったので、今のエーとビーは独立ではありません。</li></ol></details>
     </details>
 </section>
   <section id="waiting">
@@ -201,7 +214,7 @@
         <track kind="captions" src="media/waiting.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/waiting.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>待ち時間が、ちょうど一点になる確率はゼロです。区間に入る確率は、密度の曲線の下にある面積として読みます。</li><li>一分あたりの率が一の指数分布を考えます。一分経ってもまだ起きていない確率は、イーのマイナス一乗。一分以内に起きる確率は、一からそれを引いた約六十三パーセントです。</li><li>危険率を見るときは、その時点まで起きていないものだけに絞ります。指数分布では密度を生存確率で割ると、時間の項が消えるので、危険率は一定です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>次の客が来るまでの時間を考えます。一分来なかったと言うのと、一分間の件数がゼロと言うのは、同じ状況です。</li><li>到着は一定の率で続き、今後の件数は過去の別の区間に左右されないとします。このときは件数から待ち時間を計算できます。</li><li>ポアソン分布の件数にゼロを入れます。正の数の零乗は一、零の階乗も一。イーのマイナスラムダティー乗だけ残ります。</li><li>零分は別にたしかめます。零分間に来た件数は必ずゼロなので、生存確率は一です。式の端とも一致します。</li><li>時刻までに来た確率は、一から今の生存確率を引きます。時刻で微分すると、密度になります。</li><li>グラフの高さは、この例では生存確率と同じ数字に見えます。でも縦軸の単位が違います。密度では一分までを塗った面積が、およそ六十三点二パーセントです。</li><li>危険率は、まだ来ていない中で、直後にどのくらい起きるかという率です。だから、密度を生存確率で割ります。</li><li>指数分布では時刻にかかった指数が消えます。生存が少なくなっても、残ったものに絞った到着率は同じ、毎分一件です。</li><li>一分で、まだ起きていない確率は零点三六八。密度の高さもたまたま同じ数ですが、一分あたりです。</li><li>危険率は、さらにまだ起きていない人を分母にした一分あたりの率。何を分母にしたかと、面積か高さかを合わせて覚えましょう。</li></ol></details>
     </details>
 </section>
   <section id="moments">
@@ -286,7 +299,7 @@
         <track kind="captions" src="media/moments.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/moments.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均を求めるには、値に、その値が出る確率を掛けて足します。分散は、平均からのずれを二乗して平均したもの。平方根を取ると、元の値と同じ単位に戻ります。</li><li>失敗をゼロ、成功を一とすると、どちらも二乗して値が変わりません。ですから二乗の平均も成功確率です。そこから、平均の二乗を引くと分散です。</li><li>分位点は、並べたときの位置を見ます。ゆがみや裾を調べるときは、標準化した値の三乗や四乗の平均です。変動係数で比べる前に、平均が正の比率尺度かも確かめます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>公平なコインを八回投げる組を何度も繰り返します。表の回数は組によって違いますが、どのあたりに集まるでしょう。</li><li>単に横軸の値を平均するのではなく、出やすい値ほど重く平均します。この例の重心は四回です。</li><li>平均からの距離を符号付きで足すと、上と下で打ち消します。二乗してから重み付きに平均すれば、遠くまで散るほど大きくなります。</li><li>二乗すると単位も二乗になります。元の長さや回数と比べたいときは、平方根を取った標準偏差を使います。</li><li>一回ずつをおもてなら一、うらなら零と記録します。どちらも二乗して同じなので、二乗の平均も表の確率です。</li><li>そこから平均の二乗を引きます。表が半分なら、二分の一引く四分の一で四分の一になります。</li><li>合計の平均は、各回の平均を足すので四回です。各回が独立なら、ずれの積の共分散が零になり、分散も足せて二になります。</li><li>平均を足すときと違い、分散をそのまま足すには条件がいります。元と同じ単位で散り方を言うなら、標準偏差はルート二回です。</li><li>左右に同じように広がるとは限りません。標準化して三乗すると、符号が残って左右のかたよりを見るのに使えます。</li><li>四乗すると、離れた値ほど強く効きます。必要な積率が有限という条件を忘れず、平均と分散に何を追加するか決めます。</li></ol></details>
     </details>
 </section>
   <section id="joint">
@@ -349,7 +362,7 @@
         <track kind="captions" src="media/joint.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/joint.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同時分布の表には、エックスとワイの組ごとの確率が入っています。片方だけの分布が知りたければ、もう片方の値について足し上げます。</li><li>ワイの値をすでに知っているなら、対応する一行に絞ります。その行の各マスを行の合計で割ると、行の中だけで確率の合計が一になります。</li><li>相関は、二つの変数のずれが一緒に動く度合いを、単位をそろえて見たものです。第三の変数で線形に説明できる分を先に引き、残り同士を比べると、偏相関になります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一人分の結果を記録するように、選んだコインと、おもてかうらかを一組にします。この分割表の一つ一つのマスは、二つが一緒に起きた確率です。</li><li>たとえばエックスが一でワイが一は、偏ったコインを選んでおもて。確率は八分の三です。</li><li>表が出た確率が欲しいだけなら、選んだコインはどちらでもかまいません。ワイが一の列を縦に足します。</li><li>結果は八分の五です。表のふちに出るので、これをワイの周辺分布と呼びます。</li><li>すでにおもてが出たと聞いた場合は、おもての列だけを新しい全体と考えます。列の総量は、もとの全体のうち八分の五です。</li><li>偏ったものを選んだマスは八分の三。列の合計で割って五分の三です。足す周辺分布と、絞ってから割る条件付きは、別の操作です。</li><li>積が一になるのは、偏ったコインを選んでおもてが出たときだけです。だから積の平均は八分の三。</li><li>エックスの平均の二分の一と、ワイの平均の八分の五を掛けて引くと、十六分の一です。同じ方向に動く関係が、この小さな正の値に現れています。</li><li>相関は標準偏差で割るので、たとえば長さの単位を変えても維持されます。分母の標準偏差は両方とも正であることが必要です。</li><li>第三の量が両方に影響するなら、その量で線形に説明できる分を引く手もあります。説明しきれなかった部分同士の相関が、偏相関です。</li></ol></details>
     </details>
 </section>
   <section id="transforms">
@@ -412,7 +425,7 @@
         <track kind="captions" src="media/transforms.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/transforms.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ワイはエックスの二倍とします。ワイがある値以下に入るのは、エックスがその値の半分以下に入るときです。まず、確率を取る範囲を直します。</li><li>累積確率を微分すると、内側の変数の微分から二分の一が付きます。横幅が二倍になっても面積が一のままになるよう、密度の高さは半分です。</li><li>独立な確率変数を足したときは、母関数は掛け算になります。和の分散を求める場合は、独立でないと共分散の項が残ることを忘れないでください。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>待ち時間ティーの代わりに、その二乗を記録します。二分は四に、三分は九に移ります。</li><li>元の値は負ではないので、二乗しても順番は変わりません。新しい値が四以下の出来事は、待ち時間が二分以下と同じです。</li><li>元のエフティーは一引く、イーのマイナスラムダティー乗でした。ティーをルートワイに置き換えると、新しい累積分布関数です。</li><li>四を入れたら、ルート四は二。率が一の例なので、元の二分と同じ確率、およそ八十六点五パーセントになります。</li><li>累積確率をワイで微分します。根号ワイの微分、二ルートワイ分の一を最後に掛ける必要があります。</li><li>四の位置では四分の一。元の密度の高さを四で割ります。高さと単位は変わりますが、同じ出来事の確率はそのままです。</li><li>二乗では、どの位置かによって横幅の伸びが変わりました。二倍なら、どこでも同じ割合で横に伸びます。</li><li>エフの中の二分の一だけでなく、外にも微分した二分の一が出ます。密度の面積が一から変わらない、という別の見方でも説明できます。</li><li>変換が和なら、指数の中の足し算を掛け算にできます。さらに二つの変数が独立なら、その掛け算の平均を二つの平均に分けます。</li><li>独立でなければ二つの平均の積にはできません。変換の式だけでなく、使った条件を話し直せるようにしてください。</li></ol></details>
     </details>
 </section>
   <section id="approximation">
@@ -467,7 +480,7 @@
         <track kind="captions" src="media/approximation.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/approximation.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>大数の弱法則は、標本平均が母平均の近くに集まる話です。中心極限定理では、標本平均そのものではなく、誤差を標準化してから、その分布の形を見ます。</li><li>成功と失敗の期待回数が十分大きいときは、二項分布を正規分布で近似できます。一つの整数の棒は、その左右に半分ずつ広げた幅一の面積に置き換えます。</li><li>一回ではめったに起きず、試行回数を増やして平均の件数を保つなら、ポアソン分布に近づきます。平均が二件なら、ゼロ件の確率は、イーのマイナス二乗に近づきます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二項分布を近似するとき、正規分布とポアソン分布のどちらを選ぶのでしょう。試行が多い、だけでは決まりません。</li><li>公平なコインを四十回投げる例と、百回のうち一回ごとの確率が二パーセントの例を比べます。両方とも二項分布ですが、残る形は違います。</li><li>公平なコインを増やすと、おもての回数そのものは、むしろ広い範囲を動きます。一方、試行回数で割った割合の幅は狭くなります。</li><li>二十五回なら割合の標準偏差は零点一、百回なら零点零五。大数の法則は割合の落ち着き。中心極限定理は、広がりを標準化した後の形です。</li><li>公平で四十回なら、成功も失敗も平均二十回。中心付近はなめらかな山になります。二十回の棒を、幅一の帯と読み替えます。</li><li>平均は二十、分散は十。両端の平均との差を標準偏差ルート十で割り、その二つの間の面積を求めます。約零点一二六です。</li><li>二項の元の式から直接計算すれば、およそ零点一二五四。帯の面積は零点一二五六で、この設定では近い値です。</li><li>正規分布では、一点だけの確率は零です。整数の棒を連続近似するとき、幅の補正をしないと違う質問になってしまいます。</li><li>今度は一回の発生が、百回に二回くらいのまれさです。平均件数は二。二項の元の式でゼロ件を求めると、約十三点二六パーセント。</li><li>ポアソンの平均に二を入れ、同じゼロ件を求めると、十三点五三パーセントほど。この例では小さな差です。</li><li>公平な四十回は、両方が十分に起きるので正規近似。まれな百回は、数としての発生件数が少なく、ポアソン近似が合いやすい。</li><li>近似は前提と狙う範囲が大切です。裾の小さな確率や境界付近が重要なら、元の二項の計算とも比べてから使いましょう。</li></ol></details>
     </details>
 </section>
   <section id="guide" class="guide">
@@ -487,6 +500,11 @@
     <h3 id="discrete">離散型分布</h3>
     <details id="uniform-discrete">
       <summary>離散一様分布 <span>等確率の整数</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 公平な6面サイコロを1回投げ、出た目 X を記録する。</p>
+        <p><strong>使える条件：</strong> 取り得る値は1〜6の6つ。毎回どの目も同じ確率なので、1つの目あたり1/6になる。</p>
+        <p><strong>使い分け：</strong> サイコロを2個振った「和」は一様ではない。和が7になる組合せは、和が2になる組合せより多い。</p>
+      </div>
       <p><span class="inline-math" data-tex="m">m</span> は1以上の整数です。</p>
 <div class="distribution-formulas"><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="p_X(k)=1/m,\quad k=1,\ldots,m">p_X(k)=1/m,\quad k=1,\ldots,m</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\min(m,\max(0,\lfloor x\rfloor))/m">F_X(x)=\min(m,\max(0,\lfloor x\rfloor))/m</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="m=6,\ x=3">m=6,\ x=3</span>：目3の確率は <span class="inline-math" data-tex="1/6">1/6</span>。3以下は目1・2・3の3本なので <span class="inline-math" data-tex="F_X(3)=3/6=1/2">F_X(3)=3/6=1/2</span>。</p></div>
 
@@ -501,11 +519,16 @@
         <track kind="captions" src="media/uniform-discrete.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/uniform-discrete.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>公平なサイコロを一回振ります。出る目は一から六まで。棒の高さはどの目も同じで、一つの目が出る確率は六分の一です。</li><li>三以下なら、一、二、三の棒を足します。六分の一が三つなので、二分の一です。</li><li>三のすぐ右に境目を動かしても、次の目はまだ入りません。四に着いて初めて、四の棒の分だけ、累積確率が増えます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>公平なサイコロを一回振ります。出る目は一から六まで。棒の高さはどの目も同じで、一つの目が出る確率は六分の一です。</li><li>ただ目が六つあることと、全部が同じ出やすさであることは別です。公平と分かって初めて、六本を同じ高さにします。</li><li>一から六までに両端を含めるので、六引く一足す一、六つです。公平という条件があるので、どの棒にも全体の六分の一を割り当てます。</li><li>この図の横軸は、答えとしてありうる値です。縦軸は、その値になる確率。棒を一つずつ、別の事象として読みます。</li><li>三以下なら、一、二、三の棒を足します。六分の一が三つなので、二分の一です。</li><li>式の最後の数と、図で選んだ棒の範囲をつなげてください。境目と同じ値も、以下には入ります。</li><li>三のすぐ右に境目を動かしても、次の目はまだ入りません。四に着いて初めて、四の棒の分だけ、累積確率が増えます。</li><li>棒の図では一つの値の高さでした。階段の図では、左側に集めた確率が高さです。同じ高さだとは限りません。</li><li>境目を四に移すと、四の棒が一つ増えます。六分の三に六分の一を足すと、三分の二です。目の数と確率を混同しないでください。</li><li>最後に分布の名前より、何を固定したかを思い出してください。そこが別のモデルとの分かれ目です。</li></ol></details>
     </details>
 </details>
     <details id="bernoulli">
       <summary>ベルヌーイ分布 <span>1回の成否</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> ひとつの製品を検査し、合格なら X＝1、不合格なら X＝0 と記録する。</p>
+        <p><strong>使える条件：</strong> 同じ基準で、ひとつの試行に結果は2通りだけ。合格確率 p が決まれば、不合格の確率も1−pに決まる。</p>
+        <p><strong>使い分け：</strong> 製品10個の合格数を数えるなら、各検査が独立で合格率が共通のときに二項分布。1件に複数の区分があるなら、0と1だけでは区別できない。</p>
+      </div>
       <p>成功確率は <span class="inline-math" data-tex="0\le p\le1">0\le p\le1</span> です。</p>
 <div class="distribution-formulas"><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="p_X(0)=1-p,\quad p_X(1)=p">p_X(0)=1-p,\quad p_X(1)=p</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\begin{cases}0&amp;x&lt;0\\1-p&amp;0\le x&lt;1\\1&amp;1\le x\end{cases}">F_X(x)=\begin{cases}0&amp;x&lt;0\\1-p&amp;0\le x&lt;1\\1&amp;1\le x\end{cases}</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="p=0.3">p=0.3</span>：0以下の台には0しかないので <span class="inline-math" data-tex="F_X(0)=p_X(0)=1-0.3=0.7">F_X(0)=p_X(0)=1-0.3=0.7</span>。</p></div>
 
@@ -517,11 +540,16 @@
         <track kind="captions" src="media/bernoulli.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/bernoulli.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>試すのは一回だけです。失敗はゼロ、成功は一とします。成功する確率を三割とすると、ゼロの棒が七割、一の棒が三割です。</li><li>境目がゼロなら、失敗の棒だけが入るので七割。境目を一に動かすと成功の棒も入り、合計が一になります。</li><li>ゼロと一の間に境目を置いても、新しく入る棒はありません。ですから、その区間は七割のままです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>試すのは一回だけです。失敗はゼロ、成功は一とします。成功する確率を三割とすると、ゼロの棒が七割、一の棒が三割です。</li><li>このモデルには試行の回数を増やす話は出てきません。一人がクリックしたかを一つのゼロ、または一に置き換えると考えると分かります。</li><li>成功が三割なら、残る七割は全部失敗です。ゼロや一という記号は得点ではなく、失敗と成功を記録する名前です。</li><li>この図の横軸は、答えとしてありうる値です。縦軸は、その値になる確率。棒を一つずつ、別の事象として読みます。</li><li>境目がゼロなら、失敗の棒だけが入るので七割。境目を一に動かすと成功の棒も入り、合計が一になります。</li><li>式の最後の数と、図で選んだ棒の範囲をつなげてください。境目と同じ値も、以下には入ります。</li><li>ゼロと一の間に境目を置いても、新しく入る棒はありません。ですから、その区間は七割のままです。</li><li>棒の図では一つの値の高さでした。階段の図では、左側に集めた確率が高さです。同じ高さだとは限りません。</li><li>境目を零点五にしても、成功を表す一はまだ左に入りません。だから、零点五以下でも確率は七割です。</li><li>最後に分布の名前より、何を固定したかを思い出してください。そこが別のモデルとの分かれ目です。</li></ol></details>
     </details>
 </details>
     <details id="binomial-guide">
       <summary>二項分布 <span>固定した試行回数の中の成功数</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> コインをあらかじめ10回投げると決め、最後に表の数 X を数える。</p>
+        <p><strong>使える条件：</strong> 投げる回数は先に固定し、表の確率は毎回同じ。ほかの回の結果は今回の表の出やすさを変えない。</p>
+        <p><strong>使い分け：</strong> 表が出たら止め、何回目だったかを記録するなら幾何分布。戻さずくじを引くなら、残りの当たりの割合が変わるので超幾何分布。</p>
+      </div>
       <p><span class="inline-math" data-tex="n">n</span> は試行回数、<span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> は各試行の成功確率。<span class="inline-math" data-tex="p=0">p=0</span> なら成功数は0、<span class="inline-math" data-tex="p=1">p=1</span> なら <span class="inline-math" data-tex="n">n</span> に固定です。</p>
 <div class="distribution-formulas"><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="\begin{gathered}p_X(k)=\binom nk p^k(1-p)^{n-k},\\0\le k\le n.\end{gathered}">\begin{gathered}p_X(k)=\binom nk p^k(1-p)^{n-k},\\0\le k\le n.\end{gathered}</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\sum_{k=0}^{\min(n,\lfloor x\rfloor)}p_X(k)">F_X(x)=\sum_{k=0}^{\min(n,\lfloor x\rfloor)}p_X(k)</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="n=3,\ p=1/2">n=3,\ p=1/2</span>：<span class="inline-math" data-tex="p_X(0)=\binom30(1/2)^0(1/2)^3=1/8">p_X(0)=\binom30(1/2)^0(1/2)^3=1/8</span>、<span class="inline-math" data-tex="p_X(1)=\binom31(1/2)^1(1/2)^2=3/8">p_X(1)=\binom31(1/2)^1(1/2)^2=3/8</span>。したがって <span class="inline-math" data-tex="F_X(1)=1/8+3/8=1/2">F_X(1)=1/8+3/8=1/2</span>。</p></div>
 
@@ -533,11 +561,16 @@
         <track kind="captions" src="media/binomial-guide.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/binomial-guide.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>公平なコインを三回投げ、表の回数を数えます。一回以下の確率を見るので、まずゼロ回の棒と一回の棒に注目します。</li><li>ゼロ回は、三回とも裏の一通り。一回は、表の位置を変えた三通り。全部で八通りなので、合わせると八分の四です。</li><li>境目が一回のすぐ右でも、二回の棒はまだ入りません。二回に達したところで、初めて次の確率が加わります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>公平なコインを三回投げ、表の回数を数えます。一回以下の確率を見るので、まずゼロ回の棒と一回の棒に注目します。</li><li>三回は最初に固定します。表の回数が多くても少なくても、途中ではやめません。各回で同じ確率が保たれるのも条件です。</li><li>表の位置を決める組み合わせの数を掛けます。たとえば三回のうち一回だけ表なら、表は最初、真ん中、最後の三通りです。</li><li>この図の横軸は、答えとしてありうる値です。縦軸は、その値になる確率。棒を一つずつ、別の事象として読みます。</li><li>ゼロ回は、三回とも裏の一通り。一回は、表の位置を変えた三通り。全部で八通りなので、合わせると八分の四です。</li><li>式の最後の数と、図で選んだ棒の範囲をつなげてください。境目と同じ値も、以下には入ります。</li><li>境目が一回のすぐ右でも、二回の棒はまだ入りません。二回に達したところで、初めて次の確率が加わります。</li><li>棒の図では一つの値の高さでした。階段の図では、左側に集めた確率が高さです。同じ高さだとは限りません。</li><li>境目が二になれば、表二回の三通りが新しく入ります。さっきの八分の四に八分の三を足し、八分の七です。</li><li>最後に分布の名前より、何を固定したかを思い出してください。そこが別のモデルとの分かれ目です。</li></ol></details>
     </details>
 </details>
     <details id="hypergeometric">
       <summary>超幾何分布 <span>戻さずに引いたときの当たり数</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 当たりが2枚入った6枚のくじから、2枚を戻さずに引き、当たりの数 X を数える。</p>
+        <p><strong>使える条件：</strong> 6枚の内訳はあらかじめ決まっており、同じ枚数の選び方はどれも同じ確率。当たりを引いた後は、残りの当たり割合が下がる。</p>
+        <p><strong>使い分け：</strong> 引いたくじを戻して毎回よく混ぜるなら、当たり確率は元に戻って二項分布。戻さなくても、母集団に比べて引く割合が小さければ二項分布で近似できる場合がある。</p>
+      </div>
       <p>母集団の個数 <span class="inline-math" data-tex="N\ge1">N\ge1</span>、当たりの個数 <span class="inline-math" data-tex="0\le K\le N">0\le K\le N</span>、戻さず引く個数 <span class="inline-math" data-tex="0\le n\le N">0\le n\le N</span> はすべて整数です。</p>
 <div class="distribution-formulas"><p>台：<span class="inline-math" data-tex="\max(0,n-N+K)\le k\le\min(n,K)">\max(0,n-N+K)\le k\le\min(n,K)</span>。</p><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="p_X(k)=\dfrac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}">p_X(k)=\dfrac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\sum_{\substack{k\le x\\k\text{ は台の整数}}}p_X(k)">F_X(x)=\sum_{\substack{k\le x\\k\text{ は台の整数}}}p_X(k)</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="N=5,\ K=2,\ n=2">N=5,\ K=2,\ n=2</span>：当たりは0以上。外れ3個だけから2個引く組が3通り、全10通りなので <span class="inline-math" data-tex="F_X(0)=p_X(0)=\binom20\binom32/\binom52=3/10">F_X(0)=p_X(0)=\binom20\binom32/\binom52=3/10</span>。</p></div>
 
@@ -555,11 +588,16 @@
         <track kind="captions" src="media/hypergeometric.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/hypergeometric.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>五枚のカードに当たりが二枚あります。二枚を、戻さずに引きます。ここで知りたいのは、当たりを一枚も引かない確率です。</li><li>五枚から二枚を選ぶ方法は十通り。そのうち外れ三枚から二枚を選ぶ方法は三通りです。ですから、当たりゼロの確率は三割です。</li><li>もう一枚引くたびにカードを戻す設定なら、後の確率も同じになります。この例では戻さないので、五枚の中から組として選んでいます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>五枚のカードに当たりが二枚あります。二枚を、戻さずに引きます。ここで知りたいのは、当たりを一枚も引かない確率です。</li><li>一枚引いて外れなら、次は外れが二枚しか残りません。外れが続く確率は、五分の三掛ける四分の二で三割。組で数えた値と一致します。</li><li>全体は五枚から二枚を選んだ組です。分子では当たりからゼロ枚、外れから二枚。順番は数えず、同じ二枚の組を一つとして数えます。</li><li>この図の横軸は、答えとしてありうる値です。縦軸は、その値になる確率。棒を一つずつ、別の事象として読みます。</li><li>五枚から二枚を選ぶ方法は十通り。そのうち外れ三枚から二枚を選ぶ方法は三通りです。ですから、当たりゼロの確率は三割です。</li><li>式の最後の数と、図で選んだ棒の範囲をつなげてください。境目と同じ値も、以下には入ります。</li><li>もう一枚引くたびにカードを戻す設定なら、後の確率も同じになります。この例では戻さないので、五枚の中から組として選んでいます。</li><li>棒の図では一つの値の高さでした。階段の図では、左側に集めた確率が高さです。同じ高さだとは限りません。</li><li>一枚以下に範囲を広げましょう。当たり一枚と外れ一枚は、二掛ける三の六組です。外れ二枚の三組と合わせると、十分の九です。</li><li>最後に分布の名前より、何を固定したかを思い出してください。そこが別のモデルとの分かれ目です。</li></ol></details>
     </details>
 </details>
     <details id="geometric-guide">
       <summary>幾何分布 <span>初成功までの試行数</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 独立にコインを投げ、最初に表が出た投げ方が何回目だったか G を記録する。</p>
+        <p><strong>使える条件：</strong> 表の確率 p は毎回同じ。G＝3 なら「裏、裏、表」で、3回目の成功も回数に含む。</p>
+        <p><strong>使い分け：</strong> 失敗だけを数える定義では G−1 なので、最小値は1ではなく0。最初から投げる総回数を決めておく二項分布とは、止めるルールが違う。</p>
+      </div>
       <p>ここでは <span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> として初成功までの試行数を数えます。<span class="inline-math" data-tex="p=1">p=1</span> なら常に1試行、<span class="inline-math" data-tex="p=0">p=0</span> なら成功までの有限な試行数を定義できません。</p>
 <div class="distribution-formulas"><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="p_X(k)=p(1-p)^{k-1},\quad k=1,2,\ldots">p_X(k)=p(1-p)^{k-1},\quad k=1,2,\ldots</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=1-(1-p)^{\max(0,\lfloor x\rfloor)}">F_X(x)=1-(1-p)^{\max(0,\lfloor x\rfloor)}</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="p=1/2">p=1/2</span>：<span class="inline-math" data-tex="p_X(2)=(1/2)(1/2)=1/4">p_X(2)=(1/2)(1/2)=1/4</span>。2回以内の成功は2回とも失敗の補集合なので <span class="inline-math" data-tex="F_X(2)=1-(1/2)^2=3/4">F_X(2)=1-(1/2)^2=3/4</span>。</p></div>
 
@@ -571,11 +609,16 @@
         <track kind="captions" src="media/geometric-guide.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/geometric-guide.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>毎回、成功の確率は二分の一とします。図の一の棒は一回で終わる確率、二の棒は二回目で初めて成功する確率です。</li><li>二回以内に成功しないのは、二回とも失敗するときです。その確率が四分の一なので、一から引くと、二回以内の成功は四分の三です。</li><li>「二回目で初めて」と「二回以内」は別です。前者は一本の棒。後者には、一回で終わった場合も含まれます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>毎回、成功の確率は二分の一とします。図の一の棒は一回で終わる確率、二の棒は二回目で初めて成功する確率です。</li><li>ここでは成功した回を含めて数えるので、最小は一回です。失敗の回数だけを数える本では、最小がゼロで、数字が一つずれます。</li><li>二回目の棒は、一回目に失敗し、そのあと成功した場合だけです。成功も失敗も二分の一なので、掛けて四分の一になります。</li><li>この図の横軸は、答えとしてありうる値です。縦軸は、その値になる確率。棒を一つずつ、別の事象として読みます。</li><li>二回以内に成功しないのは、二回とも失敗するときです。その確率が四分の一なので、一から引くと、二回以内の成功は四分の三です。</li><li>式の最後の数と、図で選んだ棒の範囲をつなげてください。境目と同じ値も、以下には入ります。</li><li>「二回目で初めて」と「二回以内」は別です。前者は一本の棒。後者には、一回で終わった場合も含まれます。</li><li>棒の図では一つの値の高さでした。階段の図では、左側に集めた確率が高さです。同じ高さだとは限りません。</li><li>三回以内に成功するかも同じです。三回全部失敗は八分の一なので、少なくとも一回成功する確率は八分の七です。</li><li>最後に分布の名前より、何を固定したかを思い出してください。そこが別のモデルとの分かれ目です。</li></ol></details>
     </details>
 </details>
     <details id="poisson-guide">
       <summary>ポアソン分布 <span>一定区間の件数</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 一定時間の受付に、問い合わせが何件届くか X を数える。たとえば毎分平均2件なら、5分では平均10件。</p>
+        <p><strong>使える条件：</strong> 到着が独立で、離れた区間の件数が独立、単位時間の率が安定し、ごく短い間に到着が重なる確率が十分小さいポアソン過程なら、区間の件数は正確にこの分布に従う。λは毎分の率ではなく区間全体の平均件数。</p>
+        <p><strong>使い分け：</strong> 午前と午後で混み方が違うなら、一つの一定率はそのまま当てはめられない。試行回数が固定されたまれな成功の件数は元々二項分布で、試行数が多く成功確率が小さいときにポアソン近似を使える。</p>
+      </div>
       <p><span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> は観測区間全体での期待件数です。毎分の率と混同しないよう、区間が <span class="inline-math" data-tex="t">t</span> 分なら「毎分の率 × <span class="inline-math" data-tex="t">t</span>」を入れます。</p>
 <div class="distribution-formulas"><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="p_X(k)=e^{-\lambda}\lambda^k/k!,\quad k=0,1,\ldots">p_X(k)=e^{-\lambda}\lambda^k/k!,\quad k=0,1,\ldots</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\sum_{k=0}^{\lfloor x\rfloor}p_X(k)">F_X(x)=\sum_{k=0}^{\lfloor x\rfloor}p_X(k)</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\lambda=2">\lambda=2</span>：<span class="inline-math" data-tex="p_X(0)=e^{-2}2^0/0!=e^{-2}">p_X(0)=e^{-2}2^0/0!=e^{-2}</span>、<span class="inline-math" data-tex="p_X(1)=e^{-2}2^1/1!=2e^{-2}">p_X(1)=e^{-2}2^1/1!=2e^{-2}</span>。ゆえに <span class="inline-math" data-tex="F_X(1)=3e^{-2}\approx0.4060">F_X(1)=3e^{-2}\approx0.4060</span>。</p></div>
 
@@ -587,11 +630,16 @@
         <track kind="captions" src="media/poisson-guide.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/poisson-guide.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ある区間で、平均二件起きるとします。棒はゼロ件、一件、二件と、それぞれちょうどその件数になる確率です。</li><li>ゼロ件の確率は、イーのマイナス二乗です。一件の確率は、その二倍。合わせて約四十点六パーセントです。</li><li>ここで足したのは、ゼロ件と一件の二本です。境目を二にするなら、二件ちょうどの棒も加えます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ある区間で、平均二件起きるとします。棒はゼロ件、一件、二件と、それぞれちょうどその件数になる確率です。</li><li>区間を固定し、何件来るかを数えます。時間帯によって率が大きく変わるときは、その変化を無視してよいかを先に確認します。</li><li>平均二件というのは、毎回二件になる意味ではありません。ゼロの階乗は一。式にゼロを入れるとイーのマイナス二乗だけ残ります。</li><li>この図の横軸は、答えとしてありうる値です。縦軸は、その値になる確率。棒を一つずつ、別の事象として読みます。</li><li>ゼロ件の確率は、イーのマイナス二乗です。一件の確率は、その二倍。合わせて約四十点六パーセントです。</li><li>式の最後の数と、図で選んだ棒の範囲をつなげてください。境目と同じ値も、以下には入ります。</li><li>ここで足したのは、ゼロ件と一件の二本です。境目を二にするなら、二件ちょうどの棒も加えます。</li><li>棒の図では一つの値の高さでした。階段の図では、左側に集めた確率が高さです。同じ高さだとは限りません。</li><li>二件目の棒も足すと、二件以下です。二の二乗を二の階乗で割ると二。三掛けるイーのマイナス二乗に加え、約六十七点七パーセントです。</li><li>最後に分布の名前より、何を固定したかを思い出してください。そこが別のモデルとの分かれ目です。</li></ol></details>
     </details>
 </details>
     <details id="negative-binomial">
       <summary>負の二項分布 <span>第 r 成功までの試行数または失敗数</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 当たりが3回出たら抽選をやめ、3回目の当たりまでの総試行数 X を記録する。</p>
+        <p><strong>使える条件：</strong> 1回ずつ結果が独立で、当たり確率 p が共通。必ず3回の成功を含むので、外れの数だけを記録するなら Y＝X−3。</p>
+        <p><strong>使い分け：</strong> 3回当たるまで待つのではなく、10回引くと決めておいて当たりの数を記録するなら二項分布。成功1回で止める特別な場合が幾何分布。</p>
+      </div>
       <p><span class="inline-math" data-tex="r\ge1">r\ge1</span> は整数、<span class="inline-math" data-tex="0&lt;p&lt;1">0&lt;p&lt;1</span> は共通の成功確率。まず総試行数を <span class="inline-math" data-tex="X">X</span> として、その確率関数を示します。</p>
 <div class="distribution-formulas"><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="\begin{gathered}p_X(k)=\binom{k-1}{r-1}p^r(1-p)^{k-r},\\ k=r,r+1,\ldots .\end{gathered}">\begin{gathered}p_X(k)=\binom{k-1}{r-1}p^r(1-p)^{k-r},\\ k=r,r+1,\ldots .\end{gathered}</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\sum_{k=r}^{\lfloor x\rfloor}p_X(k)">F_X(x)=\sum_{k=r}^{\lfloor x\rfloor}p_X(k)</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="r=2,\ p=1/2">r=2,\ p=1/2</span>：2試行で終わる確率は <span class="inline-math" data-tex="p_X(2)=1/4">p_X(2)=1/4</span>。3試行で終わる場合は先頭の2回のうちどちらか1回だけ成功し、<span class="inline-math" data-tex="p_X(3)=2/8=1/4">p_X(3)=2/8=1/4</span>。したがって <span class="inline-math" data-tex="F_X(3)=1/2">F_X(3)=1/2</span>。</p></div>
 
@@ -605,11 +653,16 @@
         <track kind="captions" src="media/negative-binomial.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/negative-binomial.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今度は、一回の成功では終わりません。独立で成功確率が二分の一の試行を続け、二回目の成功までに何回かかったかを数えます。</li><li>三回目で終わるなら、最初の二回のどちらかが成功で、最後も成功です。この確率は四分の一。二回で終わる四分の一も足すと、三回以内は二分の一です。</li><li>試行回数が三と決まっている二項分布とは、先に決める量が逆です。こちらは、必要な成功回数を先に決めて、試行回数を数えます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今度は、一回の成功では終わりません。独立で成功確率が二分の一の試行を続け、二回目の成功までに何回かかったかを数えます。</li><li>ここでは二回目の成功を含めた試行回数です。失敗回数だけを数える流儀では、ここでの数字から、固定した成功二回を引きます。</li><li>三回目に終わるなら、最後の成功は動かせません。最初の二回に成功が一つなら、成功、失敗、成功と、失敗、成功、成功の二通りです。</li><li>この図の横軸は、答えとしてありうる値です。縦軸は、その値になる確率。棒を一つずつ、別の事象として読みます。</li><li>三回目で終わるなら、最初の二回のどちらかが成功で、最後も成功です。この確率は四分の一。二回で終わる四分の一も足すと、三回以内は二分の一です。</li><li>式の最後の数と、図で選んだ棒の範囲をつなげてください。境目と同じ値も、以下には入ります。</li><li>試行回数が三と決まっている二項分布とは、先に決める量が逆です。こちらは、必要な成功回数を先に決めて、試行回数を数えます。</li><li>棒の図では一つの値の高さでした。階段の図では、左側に集めた確率が高さです。同じ高さだとは限りません。</li><li>四回までなら、四回目で終わる組も入れます。最後は成功、最初の三回の中に成功が一つ。十六分の三を加え、十六分の十一です。</li><li>最後に分布の名前より、何を固定したかを思い出してください。そこが別のモデルとの分かれ目です。</li></ol></details>
     </details>
 </details>
     <details id="multinomial">
       <summary>多項分布 <span>複数カテゴリの件数</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 100人がA・B・Cのいずれか一つを選び、選択肢ごとの人数をまとめて記録する。</p>
+        <p><strong>使える条件：</strong> 各人の選択は独立で、選ぶ確率は人によらず共通とする。1人は1区分にだけ入るので、3区分の人数を足すと常に100人。</p>
+        <p><strong>使い分け：</strong> 複数回答では1人が複数の区分に入るので、そのままでは使えない。Aだけ対それ以外にまとめてAの人数を数えるなら二項分布。</p>
+      </div>
       <p>カテゴリ数は <span class="inline-math" data-tex="d">d</span>、各カテゴリの確率は <span class="inline-math" data-tex="p_i\ge0">p_i\ge0</span>、<span class="inline-math" data-tex="\sum_{i=1}^d p_i=1">\sum_{i=1}^d p_i=1</span>。<span class="inline-math" data-tex="\boldsymbol X=(X_1,\ldots,X_d)">\boldsymbol X=(X_1,\ldots,X_d)</span> は各カテゴリの件数を横に並べたものです。</p>
 <div class="distribution-formulas"><p>台：<span class="inline-math" data-tex="k_i\in\mathbb Z_{\ge0},\ \sum_i k_i=n">k_i\in\mathbb Z_{\ge0},\ \sum_i k_i=n</span>。</p><p><strong>確率関数（質量）</strong></p><div class="equation" data-tex="p_{\boldsymbol X}(\boldsymbol k)=\dfrac{n!}{\prod_i k_i!}\prod_i p_i^{k_i}">p_{\boldsymbol X}(\boldsymbol k)=\dfrac{n!}{\prod_i k_i!}\prod_i p_i^{k_i}</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_{\boldsymbol X}(\boldsymbol x)=\sum_{\substack{\sum_i k_i=n\\0\le k_i\le\lfloor x_i\rfloor\ (\forall i)}}p_{\boldsymbol X}(\boldsymbol k)">F_{\boldsymbol X}(\boldsymbol x)=\sum_{\substack{\sum_i k_i=n\\0\le k_i\le\lfloor x_i\rfloor\ (\forall i)}}p_{\boldsymbol X}(\boldsymbol k)</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="n=2">n=2</span>、赤・青・緑が各 <span class="inline-math" data-tex="1/3">1/3</span>。境界 <span class="inline-math" data-tex="(1,1,2)">(1,1,2)</span> で除くのは「赤2回」と「青2回」だけなのでCDFは <span class="inline-math" data-tex="1-(1/9+1/9)=7/9">1-(1/9+1/9)=7/9</span>。一つの組 <span class="inline-math" data-tex="(1,1,0)">(1,1,0)</span> の質量なら、赤青・青赤の2通りで <span class="inline-math" data-tex="2/9">2/9</span>。</p></div>
 
@@ -624,12 +677,17 @@
         <track kind="captions" src="media/multinomial.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/multinomial.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>赤、青、緑が同じ確率で出ます。独立に二回選びます。赤も青も一回以下、という条件なら、図のどの組を残すでしょうか。</li><li>除くのは、赤が二回の場合と、青が二回の場合です。それぞれ九分の一で、二つは重なりません。残るのは九分の七です。</li><li>赤も青も一回ずつ、なら、赤のあとに青、青のあとに赤の二通りです。確率は九分の二。数えた事象がさっきと違うので、答えも変わります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一回ごとに赤、青、緑のうち一色が出ます。二回繰り返すとき、三色の個数をまとめて見たいとします。</li><li>個数の合計は決められた二回です。赤が増えるほど青か緑の枠が減ります。三つの個数には共通の制約があります。</li><li>赤一回、青一回、緑ゼロ回なら、赤のあとに青と、青のあとに赤の二通りです。</li><li>一通りは、独立なので三分の一掛ける三分の一。一般式に個数を入れても、並びの数が二、掛ける確率は九分の一となります。</li><li>赤も青も一回以下には、たとえば緑が二回でも入ります。赤一回、青一回の二マスだけでは足りません。</li><li>入らないのは、赤が二回と、青が二回の二マスです。それぞれ九分の一なので、一から二つ引くと九分の七です。</li><li>最後に赤だけを観測します。赤以外なら青でも緑でもかまわないので、青と緑とを区別しません。</li><li>一回ごとに赤でない確率が三分の二。これを二回掛けて九分の四です。表でも、青と緑が行と列に入る四マスが残ります。</li></ol></details>
     </details>
 </details>
     <h3 id="continuous">連続型分布</h3>
     <details id="uniform">
       <summary>連続一様分布 <span>区間上で密度が一定</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 10分間のうち一時点を、どの時刻にも偏らないように選び、開始からの経過時間 X を測る。</p>
+        <p><strong>使える条件：</strong> 同じ長さの区間なら、前半でも後半でも選ばれる確率が同じ。たとえば0〜1分と8〜9分は、どちらも10分の1。</p>
+        <p><strong>使い分け：</strong> 1分刻みの候補から選ぶなら離散一様分布。連続一様では、ある一点に確率1/10があるのではなく、1分幅の区間に確率1/10がある。</p>
+      </div>
       <p><span class="inline-math" data-tex="a&lt;b">a&lt;b</span> は区間の両端です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=1/(b-a),\quad a&lt;x&lt;b">f_X(x)=1/(b-a),\quad a&lt;x&lt;b</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\begin{cases}0&amp;x\le a\\ \dfrac{x-a}{b-a}&amp;a&lt;x&lt;b\\1&amp;x\ge b\end{cases}">F_X(x)=\begin{cases}0&amp;x\le a\\ \dfrac{x-a}{b-a}&amp;a&lt;x&lt;b\\1&amp;x\ge b\end{cases}</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="a=0,\ b=4">a=0,\ b=4</span>：高さ <span class="inline-math" data-tex="f_X(1)=1/4">f_X(1)=1/4</span> の長方形。1までの幅は <span class="inline-math" data-tex="1-0=1">1-0=1</span> なので、面積 <span class="inline-math" data-tex="F_X(1)=1\cdot(1/4)=1/4">F_X(1)=1\cdot(1/4)=1/4</span>。</p></div>
 
@@ -644,11 +702,16 @@
         <track kind="captions" src="media/uniform.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/uniform.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから四までの連続一様分布です。どこでも密度は同じですが、区間が長くなると、その区間に入る確率は増えます。</li><li>図の縦線は一の位置です。左側の色が付いた部分は、幅が一、高さが四分の一。面積は四分の一で、これが一以下の確率です。</li><li>縦線を右に一目盛り動かすと、同じ大きさの長方形が加わります。ゼロから四の間では、幅に比例して累積確率が増えます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>四分間のどこかで、いま待っている人が来ます。もし区間の中でどこにも偏らないなら、最初の一分に来る確率はどうなるでしょう。</li><li>決まっているのは零分から四分という区間だけです。そこから先は起きません。区間の中は、同じ長さだけ切り出せば確率も同じです。</li><li>曲線が一定なので、グラフは長方形です。底辺の長さが四、それを掛けて面積が一になる高さは四分の一。</li><li>横は到着までの分数、縦は一分あたりの密度です。零分ちょうどの確率が四分の一、という意味ではありません。</li><li>境目を一分に置くと、塗られた幅は一です。一般式に左端を零、右端を四、境目を一として入れ、四分の一が出ます。</li><li>ここでは始点より前に来ないので、左端から境目までの確率を考えます。図の幅を見れば、全体の四分の一と目で確かめられます。</li><li>密度の線は水平でした。一方、累積確率は、境目が右へ動いたぶん、新しい面積を毎回足していきます。</li><li>途中で一分ずつ動かすかぎり、増えるのは毎回四分の一です。ただし零分より前、四分より後には、新しい確率は増えません。</li><li>三分までは、同じ高さの長方形を三つ分。幸運が三回起きるのではなく、区間の長さが三倍になっただけです。</li><li>幅が同じ区間には同じ確率。これが連続一様分布です。時刻に偏りがありそうなら、この考え方をそのまま使わないようにします。</li></ol></details>
     </details>
 </details>
     <details id="normal">
       <summary>正規分布（ガウス分布） <span>平均を中心に左右対称な釣鐘形</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 同じ品を繰り返し測り、目標寸法からの測定誤差 X を記録する。</p>
+        <p><strong>使える条件：</strong> 温度や読み取りなど、独立とみなせる小さなずれが多数足し合わされ、一つが支配的でなければ、誤差の分布が正規に近づくことがある。平均を中心に左右のずれを比較できる。</p>
+        <p><strong>使い分け：</strong> 正の量で右側だけに大きな値が続く場合や、数個の原因に支配される場合に、形を見ず正規と決めない。足し算のずれと、倍率の掛け算によるずれも分ける。</p>
+      </div>
       <p><span class="inline-math" data-tex="\mu">\mu</span> は位置（平均）、<span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span> は標準偏差。<span class="inline-math" data-tex="N(\mu,\sigma^2)">N(\mu,\sigma^2)</span> の第2引数は分散です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\varphi(z)/\sigma,\quad z=(x-\mu)/\sigma">f_X(x)=\varphi(z)/\sigma,\quad z=(x-\mu)/\sigma</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\Phi(z),\quad \Phi(z)=\int_{-\infty}^z\varphi(t)\,dt">F_X(x)=\Phi(z),\quad \Phi(z)=\int_{-\infty}^z\varphi(t)\,dt</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\mu=10,\ \sigma=2">\mu=10,\ \sigma=2</span>：<span class="inline-math" data-tex="z=(12-10)/2=1">z=(12-10)/2=1</span>。高さは <span class="inline-math" data-tex="\varphi(1)/2\approx0.1210">\varphi(1)/2\approx0.1210</span>、左側の面積は <span class="inline-math" data-tex="\Phi(1)\approx0.8413">\Phi(1)\approx0.8413</span>。</p></div>
 
@@ -657,7 +720,84 @@
       <p><span class="inline-math" data-tex="Z=(X-\mu)/\sigma">Z=(X-\mu)/\sigma</span> とおくと <span class="inline-math" data-tex="x=\mu+\sigma z">x=\mu+\sigma z</span>、<span class="inline-math" data-tex="dx=\sigma\,dz">dx=\sigma\,dz</span>。密度の <span class="inline-math" data-tex="1/\sigma">1/\sigma</span> が消え、<span class="inline-math" data-tex="Z">Z</span> は標準正規分布になります。<span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span> なので不等号の向きは同じです。</p>
       <div class="equation" data-tex="\begin{aligned}f_Z(z)&amp;=f_X(\mu+\sigma z)\left|\frac{dx}{dz}\right|\\&amp;=\frac{e^{-z^2/2}}{\sqrt{2\pi}\sigma}\cdot\sigma\\&amp;=\frac{e^{-z^2/2}}{\sqrt{2\pi}}=\varphi(z).\end{aligned}">\begin{aligned}f_Z(z)&amp;=f_X(\mu+\sigma z)\left|\frac{dx}{dz}\right|\\&amp;=\frac{e^{-z^2/2}}{\sqrt{2\pi}\sigma}\cdot\sigma\\&amp;=\frac{e^{-z^2/2}}{\sqrt{2\pi}}=\varphi(z).\end{aligned}</div>
       <div class="equation" data-tex="\begin{aligned}F_X(x)&amp;=P\left(Z\le\frac{x-\mu}\sigma\right)\\&amp;=\Phi\left(\frac{x-\mu}\sigma\right).\end{aligned}">\begin{aligned}F_X(x)&amp;=P\left(Z\le\frac{x-\mu}\sigma\right)\\&amp;=\Phi\left(\frac{x-\mu}\sigma\right).\end{aligned}</div>
-      <p><a href="#approximation">二項分布の正規近似</a></p>
+
+<!-- textbook diagram: viz-normal-location-scale -->
+<figure id="viz-normal-location-scale" class="snapshot textbook-viz" data-textbook-viz="normal">
+<strong>正規密度を作り直す：横に伸ばした分だけ、低くする</strong>
+<div hidden="hidden" data-viz-control="">
+<div class="tv-controls"><label for="normal-mean">平均 μ</label><input id="normal-mean" type="range" min="-1" max="3" step="0.5" value="2" aria-valuetext="平均 μ 2" aria-describedby="normal-transform-readout"/></div>
+<div class="tv-controls"><label for="normal-scale">標準偏差 σ</label><input id="normal-scale" type="range" min="0.5" max="2.5" step="0.25" value="2" aria-valuetext="標準偏差 σ 2" aria-describedby="normal-transform-readout"/></div>
+</div><svg role="img" aria-label="同じ座標の縮尺で上下を比較。上は標準正規で中心0・標準偏差1・ピーク約0.3989。下は平均2・標準偏差2で中心2・幅が2倍・ピーク約0.1995。塗った範囲の確率はどちらも約68.27パーセント。" viewBox="0 0 340 367" data-panel="viz-normal-location-scale" focusable="false">
+<line x1="42" y1="140" x2="318" y2="140" class="tv-grid"/>
+<text x="35" y="144" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="114.42" x2="318" y2="114.42" class="tv-grid"/>
+<text x="35" y="118.42" text-anchor="end" class="tv-tick">0.2</text>
+<line x1="42" y1="88.84" x2="318" y2="88.84" class="tv-grid"/>
+<text x="35" y="92.84" text-anchor="end" class="tv-tick">0.4</text>
+<line x1="42" y1="63.26" x2="318" y2="63.26" class="tv-grid"/>
+<text x="35" y="67.26" text-anchor="end" class="tv-tick">0.6</text>
+<line x1="42" y1="37.67" x2="318" y2="37.67" class="tv-grid"/>
+<text x="35" y="41.67" text-anchor="end" class="tv-tick">0.8</text>
+<line x1="63.23" y1="140" x2="63.23" y2="144" class="tv-axis"/>
+<text x="63.23" y="159" text-anchor="middle" class="tv-tick">−4</text>
+<line x1="105.69" y1="140" x2="105.69" y2="144" class="tv-axis"/>
+<text x="105.69" y="159" text-anchor="middle" class="tv-tick">−2</text>
+<line x1="148.15" y1="140" x2="148.15" y2="144" class="tv-axis"/>
+<text x="148.15" y="159" text-anchor="middle" class="tv-tick">0</text>
+<line x1="190.62" y1="140" x2="190.62" y2="144" class="tv-axis"/>
+<text x="190.62" y="159" text-anchor="middle" class="tv-tick">2</text>
+<line x1="233.08" y1="140" x2="233.08" y2="144" class="tv-axis"/>
+<text x="233.08" y="159" text-anchor="middle" class="tv-tick">4</text>
+<line x1="275.54" y1="140" x2="275.54" y2="144" class="tv-axis"/>
+<text x="275.54" y="159" text-anchor="middle" class="tv-tick">6</text>
+<line x1="318" y1="140" x2="318" y2="144" class="tv-axis"/>
+<text x="318" y="159" text-anchor="middle" class="tv-tick">8</text>
+<path d="M42 30V140H318" class="tv-axis" fill="none"/>
+<text x="318" y="177" text-anchor="end" class="tv-label">z（標準化した値）</text>
+<text x="42" y="20" text-anchor="start" class="tv-label"></text>
+<text x="42" y="20" text-anchor="start" class="tv-label">標準正規：中心0・標準偏差1</text>
+<polygon points="126.92,140 126.92,109.05 127.63,108.02 128.34,106.99 129.05,105.97 129.75,104.95 130.46,103.94 131.17,102.95 131.88,101.97 132.58,101 133.29,100.06 134,99.14 134.71,98.25 135.42,97.38 136.12,96.54 136.83,95.74 137.54,94.97 138.25,94.24 138.95,93.55 139.66,92.9 140.37,92.29 141.08,91.73 141.78,91.22 142.49,90.75 143.2,90.34 143.91,89.98 144.62,89.68 145.32,89.42 146.03,89.23 146.74,89.09 147.45,89 148.15,88.97 148.86,89 149.57,89.09 150.28,89.23 150.98,89.42 151.69,89.68 152.4,89.98 153.11,90.34 153.82,90.75 154.52,91.22 155.23,91.73 155.94,92.29 156.65,92.9 157.35,93.55 158.06,94.24 158.77,94.97 159.48,95.74 160.18,96.54 160.89,97.38 161.6,98.25 162.31,99.14 163.02,100.06 163.72,101 164.43,101.97 165.14,102.95 165.85,103.94 166.55,104.95 167.26,105.97 167.97,106.99 168.68,108.02 169.38,109.05 169.38,140" class="tv-primary tv-area"/>
+<polyline points="42,140 44.03,140 46.06,140 48.09,140 50.12,140 52.15,140 54.18,140 56.21,140 58.24,139.99 60.26,139.99 62.29,139.99 64.32,139.98 66.35,139.97 68.38,139.96 70.41,139.94 72.44,139.91 74.47,139.88 76.5,139.83 78.53,139.76 80.56,139.68 82.59,139.57 84.62,139.42 86.65,139.23 88.68,138.99 90.71,138.69 92.74,138.31 94.76,137.84 96.79,137.26 98.82,136.57 100.85,135.73 102.88,134.75 104.91,133.59 106.94,132.25 108.97,130.71 111,128.96 113.03,127.01 115.06,124.86 117.09,122.51 119.12,119.97 121.15,117.28 123.18,114.46 125.21,111.55 127.24,108.6 129.26,105.65 131.29,102.77 133.32,100.02 135.35,97.45 137.38,95.13 139.41,93.12 141.44,91.46 143.47,90.2 145.5,89.37 147.53,88.99 149.56,89.08 151.59,89.64 153.62,90.63 155.65,92.05 157.68,93.86 159.71,95.99 161.74,98.41 163.76,101.06 165.79,103.87 167.82,106.78 169.85,109.73 171.88,112.68 173.91,115.56 175.94,118.33 177.97,120.97 180,123.43 182.03,125.71 184.06,127.79 186.09,129.66 188.12,131.32 190.15,132.78 192.18,134.05 194.21,135.15 196.24,136.07 198.26,136.85 200.29,137.5 202.32,138.03 204.35,138.46 206.38,138.81 208.41,139.09 210.44,139.31 212.47,139.48 214.5,139.61 216.53,139.71 218.56,139.79 220.59,139.85 222.62,139.89 224.65,139.92 226.68,139.95 228.71,139.96 230.74,139.97 232.76,139.98 234.79,139.99 236.82,139.99 238.85,139.99 240.88,140 242.91,140 244.94,140 246.97,140 249,140 251.03,140 253.06,140 255.09,140 257.12,140 259.15,140 261.18,140 263.21,140 265.24,140 267.26,140 269.29,140 271.32,140 273.35,140 275.38,140 277.41,140 279.44,140 281.47,140 283.5,140 285.53,140 287.56,140 289.59,140 291.62,140 293.65,140 295.68,140 297.71,140 299.74,140 301.76,140 303.79,140 305.82,140 307.85,140 309.88,140 311.91,140 313.94,140 315.97,140 318,140" class="tv-primary tv-line"/>
+<line x1="148.15" y1="140" x2="148.15" y2="88.97" class="tv-guide"/>
+<circle cx="148.15" cy="88.97" r="4" class="tv-primary tv-dot"/>
+<text x="157.15" y="77.97" text-anchor="start" class="tv-number">0.3989</text>
+<line x1="42" y1="321" x2="318" y2="321" class="tv-grid"/>
+<text x="35" y="325" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="295.42" x2="318" y2="295.42" class="tv-grid"/>
+<text x="35" y="299.42" text-anchor="end" class="tv-tick">0.2</text>
+<line x1="42" y1="269.84" x2="318" y2="269.84" class="tv-grid"/>
+<text x="35" y="273.84" text-anchor="end" class="tv-tick">0.4</text>
+<line x1="42" y1="244.26" x2="318" y2="244.26" class="tv-grid"/>
+<text x="35" y="248.26" text-anchor="end" class="tv-tick">0.6</text>
+<line x1="42" y1="218.67" x2="318" y2="218.67" class="tv-grid"/>
+<text x="35" y="222.67" text-anchor="end" class="tv-tick">0.8</text>
+<line x1="63.23" y1="321" x2="63.23" y2="325" class="tv-axis"/>
+<text x="63.23" y="340" text-anchor="middle" class="tv-tick">−4</text>
+<line x1="105.69" y1="321" x2="105.69" y2="325" class="tv-axis"/>
+<text x="105.69" y="340" text-anchor="middle" class="tv-tick">−2</text>
+<line x1="148.15" y1="321" x2="148.15" y2="325" class="tv-axis"/>
+<text x="148.15" y="340" text-anchor="middle" class="tv-tick">0</text>
+<line x1="190.62" y1="321" x2="190.62" y2="325" class="tv-axis"/>
+<text x="190.62" y="340" text-anchor="middle" class="tv-tick">2</text>
+<line x1="233.08" y1="321" x2="233.08" y2="325" class="tv-axis"/>
+<text x="233.08" y="340" text-anchor="middle" class="tv-tick">4</text>
+<line x1="275.54" y1="321" x2="275.54" y2="325" class="tv-axis"/>
+<text x="275.54" y="340" text-anchor="middle" class="tv-tick">6</text>
+<line x1="318" y1="321" x2="318" y2="325" class="tv-axis"/>
+<text x="318" y="340" text-anchor="middle" class="tv-tick">8</text>
+<path d="M42 211V321H318" class="tv-axis" fill="none"/>
+<text x="318" y="358" text-anchor="end" class="tv-label">x（元の尺度）</text>
+<text x="42" y="201" text-anchor="start" class="tv-label"></text>
+<text x="42" y="201" text-anchor="start" class="tv-label" data-normal-title="">変換後：中心2・標準偏差2</text>
+<polygon points="148.15,321 148.15,305.53 149.57,305.01 150.98,304.5 152.4,303.98 153.82,303.47 155.23,302.97 156.65,302.47 158.06,301.98 159.48,301.5 160.89,301.03 162.31,300.57 163.72,300.12 165.14,299.69 166.55,299.27 167.97,298.87 169.38,298.48 170.8,298.12 172.22,297.77 173.63,297.45 175.05,297.14 176.46,296.87 177.88,296.61 179.29,296.38 180.71,296.17 182.12,295.99 183.54,295.84 184.95,295.71 186.37,295.61 187.78,295.54 189.2,295.5 190.62,295.49 192.03,295.5 193.45,295.54 194.86,295.61 196.28,295.71 197.69,295.84 199.11,295.99 200.52,296.17 201.94,296.38 203.35,296.61 204.77,296.87 206.18,297.14 207.6,297.45 209.02,297.77 210.43,298.12 211.85,298.48 213.26,298.87 214.68,299.27 216.09,299.69 217.51,300.12 218.92,300.57 220.34,301.03 221.75,301.5 223.17,301.98 224.58,302.47 226,302.97 227.42,303.47 228.83,303.98 230.25,304.5 231.66,305.01 233.08,305.53 233.08,321" class="tv-secondary tv-area" data-normal-area=""/>
+<polyline points="42,320.94 44.03,320.93 46.06,320.92 48.09,320.91 50.12,320.89 52.15,320.87 54.18,320.85 56.21,320.83 58.24,320.8 60.26,320.77 62.29,320.73 64.32,320.69 66.35,320.65 68.38,320.6 70.41,320.54 72.44,320.47 74.47,320.39 76.5,320.31 78.53,320.22 80.56,320.11 82.59,320 84.62,319.87 86.65,319.73 88.68,319.57 90.71,319.4 92.74,319.21 94.76,319 96.79,318.78 98.82,318.53 100.85,318.27 102.88,317.98 104.91,317.67 106.94,317.34 108.97,316.98 111,316.6 113.03,316.19 115.06,315.76 117.09,315.3 119.12,314.82 121.15,314.31 123.18,313.77 125.21,313.21 127.24,312.63 129.26,312.02 131.29,311.38 133.32,310.73 135.35,310.06 137.38,309.37 139.41,308.67 141.44,307.95 143.47,307.23 145.5,306.49 147.53,305.75 149.56,305.01 151.59,304.28 153.62,303.55 155.65,302.82 157.68,302.12 159.71,301.42 161.74,300.75 163.76,300.11 165.79,299.49 167.82,298.91 169.85,298.36 171.88,297.85 173.91,297.39 175.94,296.97 177.97,296.59 180,296.27 182.03,296 184.06,295.79 186.09,295.63 188.12,295.53 190.15,295.49 192.18,295.5 194.21,295.58 196.24,295.71 198.26,295.9 200.29,296.14 202.32,296.44 204.35,296.79 206.38,297.19 208.41,297.63 210.44,298.12 212.47,298.65 214.5,299.22 216.53,299.82 218.56,300.45 220.59,301.11 222.62,301.79 224.65,302.5 226.68,303.21 228.71,303.94 230.74,304.67 232.76,305.41 234.79,306.15 236.82,306.89 238.85,307.62 240.88,308.34 242.91,309.05 244.94,309.75 246.97,310.43 249,311.09 251.03,311.73 253.06,312.35 255.09,312.94 257.12,313.52 259.15,314.06 261.18,314.59 263.21,315.08 265.24,315.55 267.26,316 269.29,316.42 271.32,316.81 273.35,317.18 275.38,317.52 277.41,317.84 279.44,318.14 281.47,318.41 283.5,318.67 285.53,318.9 287.56,319.12 289.59,319.31 291.62,319.49 293.65,319.66 295.68,319.8 297.71,319.94 299.74,320.06 301.76,320.17 303.79,320.27 305.82,320.36 307.85,320.44 309.88,320.51 311.91,320.57 313.94,320.62 315.97,320.67 318,320.72" class="tv-secondary tv-line tv-alternate" data-normal-curve=""/>
+<line x1="190.62" y1="321" x2="190.62" y2="295.49" class="tv-guide" data-normal-center=""/>
+<circle cx="190.62" cy="295.49" r="4" class="tv-secondary tv-dot" data-normal-peak=""/>
+<text x="199.62" y="284.49" text-anchor="start" class="tv-number" data-normal-height="">0.1995</text>
+</svg>
+<ul id="normal-transform-readout" class="tv-results" aria-live="polite"><li data-normal-interval="">上の−1〜1に、下の0〜4が対応します。</li><li data-normal-substitution="">中心での密度：0.3989 ÷ 2 ≈ 0.1995。塗った範囲は上下とも約68.27%。</li></ul><figcaption><p>標準正規の密度は <span class="inline-math" data-tex="\varphi(z)=e^{-z^2/2}/\sqrt{2\pi}">\varphi(z)=e^{-z^2/2}/\sqrt{2\pi}</span>。平均 <span class="inline-math" data-tex="\mu">\mu</span>、標準偏差 <span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span> の正規分布に直すには、<span class="inline-math" data-tex="x=\mu+\sigma z">x=\mu+\sigma z</span> として横の幅を <span class="inline-math" data-tex="\sigma">\sigma</span> 倍にし、同じ面積を保つため高さを <span class="inline-math" data-tex="1/\sigma">1/\sigma</span> 倍にします。だから <span class="inline-math" data-tex="z=(x-\mu)/\sigma">z=(x-\mu)/\sigma</span> を使って <span class="inline-math" data-tex="f_X(x)=\varphi(z)/\sigma">f_X(x)=\varphi(z)/\sigma</span> です。</p><p>例えば <span class="inline-math" data-tex="\mu=2,\sigma=2">\mu=2,\sigma=2</span> では標準正規の <span class="inline-math" data-tex="-1\le z\le1">-1\le z\le1</span> に <span class="inline-math" data-tex="2+2(-1)=0">2+2(-1)=0</span> から <span class="inline-math" data-tex="2+2(1)=4">2+2(1)=4</span> が対応します。中心 <span class="inline-math" data-tex="x=2">x=2</span> では <span class="inline-math" data-tex="z=(2-2)/2=0">z=(2-2)/2=0</span> なので、密度は <span class="inline-math" data-tex="\varphi(0)/2=1/(2\sqrt{2\pi})\simeq0.1995">\varphi(0)/2=1/(2\sqrt{2\pi})\simeq0.1995</span>。幅が2倍、高さが半分でも、塗った部分の確率は <span class="inline-math" data-tex="\Phi(1)-\Phi(-1)\simeq0.6827">\Phi(1)-\Phi(-1)\simeq0.6827</span> で同じです。</p><p>上下で横の目盛り幅と縦の密度の目盛り幅をそろえました。平均だけを変えると曲線が横にずれ、幅と高さはそのまま。標準偏差を変えると幅・高さが一緒に変わり、塗った範囲の面積は変わりません。表示の左右の外にも密度は続きます。</p></figcaption>
+</figure>
+<p><a href="#approximation">二項分布の正規近似</a></p>
     <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="正規分布（ガウス分布）の動画">
@@ -665,11 +805,16 @@
         <track kind="captions" src="media/normal.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/normal.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均が十で、標準偏差が二の正規分布を見ます。知りたいのは、十二以下の確率。曲線の高さではなく、十二より左の面積を読みます。</li><li>十二は、平均の十より二大きいですね。この差を標準偏差の二で割ると一です。標準正規分布の一より左の面積は、約八十四パーセントです。</li><li>十二の少し前と少し後を比べると、増える確率はその細い帯の面積です。曲線の高さは、この増え方の目安になります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均が十、標準偏差が二の測定値です。十二は平均より二大きい。では全体の何パーセントが、十二以下に入るでしょう。</li><li>足し合わせた小さな誤差など、真ん中を中心に片側だけへ偏りにくいときに使いやすいモデルです。平均と標準偏差を、別々に押さえます。</li><li>平均を十にすると、山は十のところに移ります。一方、標準偏差を大きくすると、広がって山が低くなります。全体の面積は一のままです。</li><li>十二で言う確率は、線のその高さではありません。左端から十二まで、すべての高さを集めた面積を見ます。</li><li>十二から平均の十を引くと二です。標準偏差の二で割り、右へ標準偏差一個分。標準正規の一以下は、約八十四点一パーセントです。</li><li>平均を引いても確率の箱はずれません。正の標準偏差で割るので、境目より左にいた値は、標準化しても境目より左のままです。</li><li>十で左右半分なので、平均以下はちょうど二分の一です。十二と十の間は、残りのうち三十四点一パーセントほど。</li><li>積み上げの図では、曲線がもっとも急なところが平均付近です。元の密度の図で山が高いところほど、境目を少し動かした面積が大きくなります。</li><li>八は今度は標準偏差一個分だけ左です。左右対称なので、十二より大きい確率と同じ。およそ十五点九パーセントです。</li><li>元の値をいきなり表に入れず、平均から何個分の標準偏差かに直す。正規分布の計算の目印です。</li></ol></details>
     </details>
 </details>
     <details id="exponential">
       <summary>指数分布 <span>次の到着までの時間</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 問い合わせが届く窓口で、いまから次の1件が届くまでの時間 T を測る。</p>
+        <p><strong>使える条件：</strong> 同じ率で独立に届くポアソン過程なら待ち時間は指数分布。ここまで待っても、次の短い時間に届く出やすさは変わらない。</p>
+        <p><strong>使い分け：</strong> 機器が古くなるほど故障しやすいなど、経過時間で危険率が変わるなら無記憶性は成り立たない。同じ到着過程でも、10分間の件数を数えるならポアソン分布。</p>
+      </div>
       <p><span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span> は時間1単位あたりの率です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\lambda e^{-\lambda x},\quad x&gt;0">f_X(x)=\lambda e^{-\lambda x},\quad x&gt;0</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=1-e^{-\lambda x},\quad x\ge0">F_X(x)=1-e^{-\lambda x},\quad x\ge0</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\lambda=1">\lambda=1</span>：<span class="inline-math" data-tex="f_X(1)=1\cdot e^{-1}\approx0.3679">f_X(1)=1\cdot e^{-1}\approx0.3679</span>、<span class="inline-math" data-tex="F_X(1)=1-e^{-1}\approx0.6321">F_X(1)=1-e^{-1}\approx0.6321</span>。密度と残りの確率の数値が同じなのは、率が1のためです。</p></div>
 
@@ -681,11 +826,88 @@
         <track kind="captions" src="media/exponential.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/exponential.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一分あたりの率が一で起きる出来事を考えます。一分以内に起きる確率は、まだ起きていない側から考えると簡単です。</li><li>一分経ってもまだ起きていない確率は、イーのマイナス一乗。起きた確率は一からそれを引いた値で、約六十三パーセントです。</li><li>色が付いたのは、初めから一分までに起きた側です。縦線を右へ動かすほど、起きたものが増えて、累積確率が一に近づきます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均して一分に一件届くとします。今から一分以内に、最初の一件が届く確率は何でしょう。</li><li>決まった一分間の件数なら、ポアソン分布です。ここで測るのは時間。一定の到着率のとき、最初の一件までの待ち時間は指数分布になります。</li><li>横軸は待った分数です。平均到着率が一件毎分でも、毎分きっかり一件ではありません。零分に近い短い待ち時間もあります。</li><li>線はずっと下がります。時間が経つほど最初の到着は少なく見えますが、まだ待っている人に絞れば、起こりやすさは変わりません。</li><li>一分まで届かないのは、その一分の到着がゼロ件の場合です。平均が一のポアソン分布にゼロ件を入れると、イーのマイナス一乗が残ります。</li><li>欲しい側は反対です。一から引けばおよそ六十三点二パーセント。図では始点から一分までの面積に当たります。</li><li>すでにエス分待った人だけを考えます。この人たちが、さらに一分以上待つ割合は、二つの生存確率を割ったものです。</li><li>分子と分母で、すでに待ったエス分のぶんが消えます。到着の率が時間帯によらず一定というモデルだから使えます。</li><li>二分を境目にすると、平均件数が二になります。ゼロ件の確率はイーのマイナス二乗。届く確率は、およそ八十六点五パーセントです。</li><li>どのくらい起こるかの率と、何分待つかの時間。この二つを掛けると、区間内の平均件数になり、計算をつなげられます。</li></ol></details>
     </details>
 </details>
     <details id="gamma-guide">
       <summary>ガンマ分布 <span>同じ率での待ち時間の和</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 一定の率で問い合わせが届く窓口で、今から3件目が届くまでの時間 T を測る。</p>
+        <p><strong>使える条件：</strong> ポアソン過程の1件ごとの間隔は、同じ率の独立な指数分布。3件目までの時間は、その3つを足した形状3のガンマ分布。率 λ と尺度 θ は θ＝1/λ の関係。</p>
+        <p><strong>使い分け：</strong> 形状が正の整数でないガンマ分布も、正の量や待ち時間のモデルに使える。ただし「何件目か」という解釈は整数の場合だけ。次の1件だけなら形状1の指数分布。</p>
+        <p><strong>数値で確かめる：</strong> 平均して1分に1件が一定の率で届くとします。2件目までの時間を <span class="inline-math" data-tex="X">X</span>、<span class="inline-math" data-tex="t">t</span> 分までの件数を <span class="inline-math" data-tex="N_t">N_t</span> とします。<span class="inline-math" data-tex="X\le t">X ≤ t</span> は、<span class="inline-math" data-tex="N_t\ge 2">Nₜ ≥ 2</span> と同じ出来事。1分以内に2件目が届く確率は、ポアソン分布で0件と1件の確率を引くと求まります。</p>
+        <p><span class="inline-math" data-tex="P(N_t=k)=e^{-m}m^k/k!">P(Nₜ=k) = exp(−m) mᵏ/k!</span>（<span class="inline-math" data-tex="m=\lambda t">m=\lambda t</span>）に <span class="inline-math" data-tex="m=1,\ k=0,1">m=1,\ k=0,1</span> を入れると、<span class="inline-math" data-tex="P(X\le1)=1-e^{-1}(1+1)\approx0.264">P(X ≤ 1) ≈ 0.264</span>。率 <span class="inline-math" data-tex="\lambda=1">\lambda=1</span> 件/分の逆数 <span class="inline-math" data-tex="1/\lambda=1">1/\lambda=1</span> 分が尺度です。1件目までなら指数分布、形状が整数でないときは「何件目まで」という読み方はしません。</p>
+      </div>
+<!-- textbook diagram: viz-gamma-height-area -->
+<figure id="viz-gamma-height-area" class="snapshot textbook-viz">
+<strong>2件目の到着：曲線の高さと面積は何が違う？</strong>
+<svg role="img" aria-label="上はガンマ分布の密度、下は同じ分布の累積確率。1分で密度は0.368毎分、1分までの面積は0.264。" viewBox="0 0 340 313" data-panel="viz-gamma-height-area" focusable="false">
+<line x1="42" y1="118" x2="317" y2="118" class="tv-grid"/>
+<text x="35" y="122" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="73" x2="317" y2="73" class="tv-grid"/>
+<text x="35" y="77" text-anchor="end" class="tv-tick">0.2</text>
+<line x1="42" y1="28" x2="317" y2="28" class="tv-grid"/>
+<text x="35" y="32" text-anchor="end" class="tv-tick">0.4</text>
+<line x1="42" y1="118" x2="42" y2="122" class="tv-axis"/>
+<text x="42" y="137" text-anchor="middle" class="tv-tick">0</text>
+<line x1="87.83" y1="118" x2="87.83" y2="122" class="tv-axis"/>
+<text x="87.83" y="137" text-anchor="middle" class="tv-tick">1</text>
+<line x1="133.67" y1="118" x2="133.67" y2="122" class="tv-axis"/>
+<text x="133.67" y="137" text-anchor="middle" class="tv-tick">2</text>
+<line x1="225.33" y1="118" x2="225.33" y2="122" class="tv-axis"/>
+<text x="225.33" y="137" text-anchor="middle" class="tv-tick">4</text>
+<line x1="317" y1="118" x2="317" y2="122" class="tv-axis"/>
+<text x="317" y="137" text-anchor="middle" class="tv-tick">6</text>
+<path d="M42 28V118H317" class="tv-axis" fill="none"/>
+<text x="317" y="155" text-anchor="end" class="tv-label">待ち時間 t（分）</text>
+<text x="42" y="18" text-anchor="start" class="tv-label">密度 f(t)（毎分）</text>
+<polygon points="42,118 42,118 42.76,114.31 43.53,110.75 44.29,107.3 45.06,103.97 45.82,100.75 46.58,97.64 47.35,94.64 48.11,91.74 48.88,88.95 49.64,86.26 50.4,83.66 51.17,81.16 51.93,78.75 52.69,76.43 53.46,74.19 54.22,72.04 54.99,69.98 55.75,67.99 56.51,66.09 57.28,64.26 58.04,62.51 58.81,60.82 59.57,59.21 60.33,57.67 61.1,56.2 61.86,54.79 62.62,53.44 63.39,52.16 64.15,50.93 64.92,49.77 65.68,48.66 66.44,47.6 67.21,46.6 67.97,45.65 68.74,44.76 69.5,43.91 70.26,43.11 71.03,42.36 71.79,41.65 72.56,40.99 73.32,40.37 74.08,39.79 74.85,39.25 75.61,38.75 76.38,38.29 77.14,37.86 77.9,37.47 78.67,37.12 79.43,36.8 80.19,36.51 80.96,36.26 81.72,36.03 82.49,35.84 83.25,35.67 84.01,35.53 84.78,35.42 85.54,35.33 86.31,35.27 87.07,35.24 87.83,35.23 87.83,118" class="tv-primary tv-area"/>
+<polyline points="42,118 44.75,105.29 47.5,94.05 50.25,84.17 53,75.52 55.75,67.99 58.5,61.49 61.25,55.91 64,51.17 66.75,47.2 69.5,43.91 72.25,41.25 75,39.15 77.75,37.55 80.5,36.41 83.25,35.67 86,35.3 88.75,35.24 91.5,35.48 94.25,35.97 97,36.68 99.75,37.58 102.5,38.66 105.25,39.88 108,41.24 110.75,42.69 113.5,44.24 116.25,45.87 119,47.55 121.75,49.28 124.5,51.05 127.25,52.85 130,54.67 132.75,56.49 135.5,58.32 138.25,60.14 141,61.95 143.75,63.75 146.5,65.53 149.25,67.28 152,69.01 154.75,70.71 157.5,72.38 160.25,74.01 163,75.61 165.75,77.17 168.5,78.7 171.25,80.18 174,81.62 176.75,83.03 179.5,84.39 182.25,85.72 185,87 187.75,88.25 190.5,89.45 193.25,90.61 196,91.74 198.75,92.83 201.5,93.88 204.25,94.89 207,95.87 209.75,96.81 212.5,97.72 215.25,98.59 218,99.43 220.75,100.24 223.5,101.01 226.25,101.76 229,102.48 231.75,103.17 234.5,103.83 237.25,104.46 240,105.07 242.75,105.66 245.5,106.22 248.25,106.75 251,107.27 253.75,107.76 256.5,108.23 259.25,108.68 262,109.11 264.75,109.52 267.5,109.92 270.25,110.3 273,110.66 275.75,111 278.5,111.33 281.25,111.65 284,111.95 286.75,112.24 289.5,112.51 292.25,112.77 295,113.02 297.75,113.26 300.5,113.49 303.25,113.71 306,113.92 308.75,114.11 311.5,114.3 314.25,114.48 317,114.65" class="tv-primary tv-line"/>
+<line x1="87.83" y1="118" x2="87.83" y2="35.23" class="tv-guide"/>
+<circle cx="87.83" cy="35.23" r="4" class="tv-primary tv-dot"/>
+<text x="98.83" y="47.23" text-anchor="start" class="tv-value">高さ 0.368</text>
+<line x1="42" y1="271" x2="317" y2="271" class="tv-grid"/>
+<text x="35" y="275" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="248.5" x2="317" y2="248.5" class="tv-grid"/>
+<text x="35" y="252.5" text-anchor="end" class="tv-tick">0.25</text>
+<line x1="42" y1="226" x2="317" y2="226" class="tv-grid"/>
+<text x="35" y="230" text-anchor="end" class="tv-tick">0.5</text>
+<line x1="42" y1="181" x2="317" y2="181" class="tv-grid"/>
+<text x="35" y="185" text-anchor="end" class="tv-tick">1</text>
+<line x1="42" y1="271" x2="42" y2="275" class="tv-axis"/>
+<text x="42" y="290" text-anchor="middle" class="tv-tick">0</text>
+<line x1="87.83" y1="271" x2="87.83" y2="275" class="tv-axis"/>
+<text x="87.83" y="290" text-anchor="middle" class="tv-tick">1</text>
+<line x1="133.67" y1="271" x2="133.67" y2="275" class="tv-axis"/>
+<text x="133.67" y="290" text-anchor="middle" class="tv-tick">2</text>
+<line x1="225.33" y1="271" x2="225.33" y2="275" class="tv-axis"/>
+<text x="225.33" y="290" text-anchor="middle" class="tv-tick">4</text>
+<line x1="317" y1="271" x2="317" y2="275" class="tv-axis"/>
+<text x="317" y="290" text-anchor="middle" class="tv-tick">6</text>
+<path d="M42 181V271H317" class="tv-axis" fill="none"/>
+<text x="317" y="308" text-anchor="end" class="tv-label">待ち時間 t（分）</text>
+<text x="42" y="171" text-anchor="start" class="tv-label">累積確率 F(t)</text>
+<polyline points="42,271 44.75,270.84 47.5,270.4 50.25,269.71 53,268.79 55.75,267.68 58.5,266.4 61.25,264.97 64,263.42 66.75,261.77 69.5,260.03 72.25,258.22 75,256.35 77.75,254.44 80.5,252.49 83.25,250.52 86,248.54 88.75,246.56 91.5,244.57 94.25,242.6 97,240.64 99.75,238.7 102.5,236.78 105.25,234.89 108,233.03 110.75,231.2 113.5,229.42 116.25,227.66 119,225.95 121.75,224.28 124.5,222.66 127.25,221.07 130,219.53 132.75,218.03 135.5,216.58 138.25,215.17 141,213.8 143.75,212.47 146.5,211.19 149.25,209.96 152,208.76 154.75,207.6 157.5,206.49 160.25,205.41 163,204.38 165.75,203.38 168.5,202.42 171.25,201.49 174,200.6 176.75,199.75 179.5,198.92 182.25,198.13 185,197.37 187.75,196.64 190.5,195.94 193.25,195.27 196,194.63 198.75,194.01 201.5,193.42 204.25,192.85 207,192.31 209.75,191.79 212.5,191.29 215.25,190.82 218,190.36 220.75,189.93 223.5,189.51 226.25,189.11 229,188.73 231.75,188.37 234.5,188.02 237.25,187.69 240,187.37 242.75,187.06 245.5,186.78 248.25,186.5 251,186.24 253.75,185.98 256.5,185.74 259.25,185.51 262,185.3 264.75,185.09 267.5,184.89 270.25,184.7 273,184.52 275.75,184.35 278.5,184.18 281.25,184.03 284,183.88 286.75,183.74 289.5,183.6 292.25,183.47 295,183.35 297.75,183.23 300.5,183.12 303.25,183.02 306,182.92 308.75,182.82 311.5,182.73 314.25,182.64 317,182.56" class="tv-secondary tv-line"/>
+<line x1="87.83" y1="271" x2="87.83" y2="247.22" class="tv-guide"/>
+<line x1="42" y1="247.22" x2="87.83" y2="247.22" class="tv-guide"/>
+<circle cx="87.83" cy="247.22" r="4" class="tv-secondary tv-dot"/>
+<text x="97.83" y="261.22" text-anchor="start" class="tv-value">面積 0.264</text>
+</svg>
+<figcaption><p>到着は毎分平均1件のポアソン過程に従い、<span class="inline-math" data-tex="T">T</span> は2件目までの待ち時間（分）。形状2・率1のガンマ分布です。上の点は横軸 <span class="inline-math" data-tex="t=1">t=1</span> での<strong>密度の高さ</strong>、下の点は上の塗りつぶした<strong>面積</strong>です。</p>
+<div class="equation" data-tex="\begin{aligned}
+f(t)&amp;=te^{-t},\\
+f(1)&amp;=1\cdot e^{-1}\approx0.368,\\
+F(t)&amp;=1-(1+t)e^{-t},\\
+F(1)&amp;=1-(1+1)e^{-1}\approx0.264 .
+\end{aligned}">\begin{aligned}
+f(t)&amp;=te^{-t},\\
+f(1)&amp;=1\cdot e^{-1}\approx0.368,\\
+F(t)&amp;=1-(1+t)e^{-t},\\
+F(1)&amp;=1-(1+1)e^{-1}\approx0.264 .
+\end{aligned}</div>
+<p>上の面積は「1分以内に2件以上」の確率。同じ時刻の高さ0.368とは違います。描画は6分までですが、分布はそれ以降も続きます。</p></figcaption>
+</figure>
+
       <p>形状は <span class="inline-math" data-tex="\alpha&gt;0">\alpha&gt;0</span>、率は <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span>。尺度で与えられた場合は、その逆数を率にします。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\dfrac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)},\quad x&gt;0">f_X(x)=\dfrac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)},\quad x&gt;0</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\dfrac{1}{\Gamma(\alpha)}\int_0^{\lambda x}u^{\alpha-1}e^{-u}\,du">F_X(x)=\dfrac{1}{\Gamma(\alpha)}\int_0^{\lambda x}u^{\alpha-1}e^{-u}\,du</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\alpha=2,\ \lambda=1">\alpha=2,\ \lambda=1</span>：<span class="inline-math" data-tex="\Gamma(2)=1">\Gamma(2)=1</span> より、密度は <span class="inline-math" data-tex="f_X(1)=1^2\,1^{2-1}e^{-1}/1=e^{-1}">f_X(1)=1^2\,1^{2-1}e^{-1}/1=e^{-1}</span>。CDFに同じ値を入れると <span class="inline-math" data-tex="F_X(1)=\int_0^{1\cdot1}u\,e^{-u}\,du">F_X(1)=\int_0^{1\cdot1}u\,e^{-u}\,du</span>。部分積分で <span class="inline-math" data-tex="[-(u+1)e^{-u}]_0^1=1-2e^{-1}\approx0.2642">[-(u+1)e^{-u}]_0^1=1-2e^{-1}\approx0.2642</span>。1分以内に2件来る確率と同じです。</p></div>
 
@@ -702,11 +924,80 @@
         <track kind="captions" src="media/gamma-guide.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/gamma-guide.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一分あたりの率が一の過程で、二件目まで待つ時間を見ます。図は、形状が二で、率が一のガンマ分布です。</li><li>二件目が一分以内に来るのは、一分間の件数が二件以上のときです。ゼロ件と一件はともに、イーのマイナス一乗。両方を除くと、約二十六点四パーセントです。</li><li>いまは、待ち時間の確率を、決まった時間内の件数の確率に直しました。何を固定して、何を数えたかを見直すと、この対応を思い出せます。</li></ol></details>
+      <p class="film-chapters"><a href="media/gamma-guide.mp4#t=0.000">待ち時間と到着件数 (0:00)</a> ／ <a href="media/gamma-guide.mp4#t=69.750">1分以内の確率 (1:09)</a> ／ <a href="media/gamma-guide.mp4#t=122.583">密度・形状・率 (2:02)</a></p><details class="film-transcript"><summary>音声の文字版</summary><ol><li>窓口で、問い合わせが二件届いたら作業を始めることにします。今知りたいのは、二件目が来るまで、何分待つかです。</li><li>この時間をエックスと呼びます。反対に、観測の時間を先に決めて届いた件数を数えるなら、別の量です。同じ到着の記録から、二通りの見方ができます。</li><li>ある記録では、始めてから零点四分で一件目、そして一点七分で二件目が届きました。最初の間隔は零点四分。</li><li>二番目の間隔は、二件目の時刻から一件目の時刻を引いて一点三分です。二件目までの時間は、二つの間隔を足して一点七分。このように、待ち時間は一つずつつなげられます。</li><li>毎分の平均到着件数はラムダ。率が一定で、別々の区間の到着が独立なポアソン過程とします。</li><li>次までの待ちがティー分より長いのは、そのティー分間に一件も届かないときです。これが指数分布の生存確率。次の間隔も同じ率で独立なので、二つを足すと形状二のガンマ分布になります。</li><li>では、二件目が一分以内に届く確率はどう求めましょう。一分のところで止めて、そこまでの到着件数だけを見ます。</li><li>零件なら二件目はまだ。一件でもまだ。二件かそれ以上なら、二件目は一分までに到着済みです。時間の不等号は以下ですが、件数側は以上になります。同じ出来事を言い換えただけです。</li><li>一分間の平均件数は、毎分一件に一分を掛けて一件です。ポアソン分布の式に、平均一を入れます。</li><li>零件なら一の零乗を零の階乗で割る。一件なら一の一乗を一の階乗で割る。どちらも一なので、確率はそれぞれイーのマイナス一乗。</li><li>全体の一から、この二本の分を除きます。二件目が一分以内に届くのは、およそ二十六点四パーセントです。</li><li>今度は件数の棒ではなく、待ち時間の曲線を見ます。さっきの式の一分をティー分に戻すと、累積確率は、一引く、指数と一足すティーの積です。</li><li>微分すると、指数だけの項が打ち消され、ティー掛けるイーのマイナスティー乗が密度になります。</li><li>一分の位置の高さは約零点三六八ですが、これは確率ではありません。零分から一分までの、色の付いた面積が、先ほどの二十六点四パーセントです。</li><li>率が一件毎分なら、次の一件まで平均一分。二つの待ち時間を足すので、二件目までは平均二分です。</li><li>テキストによっては率ではなく、待ち時間の単位を持つ尺度を使います。尺度は率の逆数です。形状一なら次の一件なので指数分布。</li><li>形状は正の実数まで広げて使えます。ただし、形状二点五は二点五件目という意味ではありません。到着回数で説明できるのは、形状が正の整数のときです。</li><li>最後に一つ確かめます。届く率を毎分二件にすると、一分以内に二件集まる確率は、さっきより大きいでしょうか。</li><li>一分間の平均件数は二件に変わります。同じ式に二を入れると、一引く三掛けるイーのマイナス二乗。およそ五十九点四パーセントです。</li><li>図では、曲線が短い待ち時間の側に集まり、一分までの面積が増えています。何件待つかと、どれくらいの率で届くか。この二つから分布を思い出せます。</li></ol></details>
     </details>
 </details>
     <details id="beta">
       <summary>ベータ分布 <span>0と1の間の割合</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 広告がクリックされる確率 p が未知のとき、「p の候補はどのあたりか」という不確かさを表す。</p>
+        <p><strong>使える条件：</strong> 候補は0〜1の連続量。ベータ分布を事前モデルに選び、同じ p で独立な成否を観測すると、成功と失敗の数を足す形で事後分布を更新できる。</p>
+        <p><strong>使い分け：</strong> クリック数そのものは0、1、2…と数えるので二項分布。標本割合が0〜1にあるというだけで、ベータ分布になるわけではない。</p>
+        <p><strong>数値で確かめる：</strong> たとえば、同じ成功確率 <span class="inline-math" data-tex="p">p</span> の試行を独立に10回行い、7回成功を観測します。未知の <span class="inline-math" data-tex="p">p</span> を初めは一様（ベータ分布 <span class="inline-math" data-tex="\mathrm{Beta}(1,1)">Beta(1,1)</span>）と置くなら、観測後は <span class="inline-math" data-tex="f(p\mid\text{観測})\propto p^7(1-p)^3">f(p|観測) ∝ p⁷(1−p)³</span>、つまり <span class="inline-math" data-tex="\mathrm{Beta}(8,4)">Beta(8,4)</span>。成功7回に加え、失敗3回も判断材料です。</p>
+        <p>密度の山の位置は <span class="inline-math" data-tex="(8-1)/(8+4-2)=0.7">(8-1)/(8+4-2)=0.7</span>、平均は <span class="inline-math" data-tex="8/(8+4)=2/3">8/(8+4)=2/3</span>。一様なとき <span class="inline-math" data-tex="P(p\le 0.5)=1/2">P(p ≤ 0.5) = 1/2</span> ですが、成功1回を見て <span class="inline-math" data-tex="\mathrm{Beta}(2,1)">Beta(2,1)</span> なら密度 <span class="inline-math" data-tex="f(p)=2p">f(p)=2p</span> の左半分の面積 <span class="inline-math" data-tex="\int_0^{1/2}2p\,dp=1/4">∫₀¹ᐟ² 2p dp = 1/4</span> です。点での密度の高さではありません。</p>
+      </div>
+<!-- textbook diagram: viz-beta-height-area -->
+<figure id="viz-beta-height-area" class="snapshot textbook-viz">
+<strong>同じ高さの点でも、左側の確率は違う？</strong>
+<svg role="img" aria-label="ベータ分布の二つの密度を同じ軸で比べる。x＝0.5で両方の高さは1。左の面積は上0.25、下0.75。" viewBox="0 0 340 313" data-panel="viz-beta-height-area" focusable="false">
+<line x1="42" y1="120" x2="317" y2="120" class="tv-grid"/>
+<text x="35" y="124" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="75" x2="317" y2="75" class="tv-grid"/>
+<text x="35" y="79" text-anchor="end" class="tv-tick">1</text>
+<line x1="42" y1="30" x2="317" y2="30" class="tv-grid"/>
+<text x="35" y="34" text-anchor="end" class="tv-tick">2</text>
+<line x1="42" y1="120" x2="42" y2="124" class="tv-axis"/>
+<text x="42" y="139" text-anchor="middle" class="tv-tick">0</text>
+<line x1="179.5" y1="120" x2="179.5" y2="124" class="tv-axis"/>
+<text x="179.5" y="139" text-anchor="middle" class="tv-tick">0.5</text>
+<line x1="317" y1="120" x2="317" y2="124" class="tv-axis"/>
+<text x="317" y="139" text-anchor="middle" class="tv-tick">1</text>
+<path d="M42 30V120H317" class="tv-axis" fill="none"/>
+<text x="317" y="157" text-anchor="end" class="tv-label">割合 x</text>
+<text x="42" y="20" text-anchor="start" class="tv-label">Beta(2,1) の密度</text>
+<polygon points="42,120 42,120 44.29,119.25 46.58,118.5 48.88,117.75 51.17,117 53.46,116.25 55.75,115.5 58.04,114.75 60.33,114 62.62,113.25 64.92,112.5 67.21,111.75 69.5,111 71.79,110.25 74.08,109.5 76.38,108.75 78.67,108 80.96,107.25 83.25,106.5 85.54,105.75 87.83,105 90.12,104.25 92.42,103.5 94.71,102.75 97,102 99.29,101.25 101.58,100.5 103.88,99.75 106.17,99 108.46,98.25 110.75,97.5 113.04,96.75 115.33,96 117.62,95.25 119.92,94.5 122.21,93.75 124.5,93 126.79,92.25 129.08,91.5 131.38,90.75 133.67,90 135.96,89.25 138.25,88.5 140.54,87.75 142.83,87 145.12,86.25 147.42,85.5 149.71,84.75 152,84 154.29,83.25 156.58,82.5 158.88,81.75 161.17,81 163.46,80.25 165.75,79.5 168.04,78.75 170.33,78 172.62,77.25 174.92,76.5 177.21,75.75 179.5,75 179.5,120" class="tv-primary tv-area"/>
+<polyline points="42,120 44.75,119.1 47.5,118.2 50.25,117.3 53,116.4 55.75,115.5 58.5,114.6 61.25,113.7 64,112.8 66.75,111.9 69.5,111 72.25,110.1 75,109.2 77.75,108.3 80.5,107.4 83.25,106.5 86,105.6 88.75,104.7 91.5,103.8 94.25,102.9 97,102 99.75,101.1 102.5,100.2 105.25,99.3 108,98.4 110.75,97.5 113.5,96.6 116.25,95.7 119,94.8 121.75,93.9 124.5,93 127.25,92.1 130,91.2 132.75,90.3 135.5,89.4 138.25,88.5 141,87.6 143.75,86.7 146.5,85.8 149.25,84.9 152,84 154.75,83.1 157.5,82.2 160.25,81.3 163,80.4 165.75,79.5 168.5,78.6 171.25,77.7 174,76.8 176.75,75.9 179.5,75 182.25,74.1 185,73.2 187.75,72.3 190.5,71.4 193.25,70.5 196,69.6 198.75,68.7 201.5,67.8 204.25,66.9 207,66 209.75,65.1 212.5,64.2 215.25,63.3 218,62.4 220.75,61.5 223.5,60.6 226.25,59.7 229,58.8 231.75,57.9 234.5,57 237.25,56.1 240,55.2 242.75,54.3 245.5,53.4 248.25,52.5 251,51.6 253.75,50.7 256.5,49.8 259.25,48.9 262,48 264.75,47.1 267.5,46.2 270.25,45.3 273,44.4 275.75,43.5 278.5,42.6 281.25,41.7 284,40.8 286.75,39.9 289.5,39 292.25,38.1 295,37.2 297.75,36.3 300.5,35.4 303.25,34.5 306,33.6 308.75,32.7 311.5,31.8 314.25,30.9 317,30" class="tv-primary tv-line"/>
+<line x1="179.5" y1="120" x2="179.5" y2="75" class="tv-guide"/>
+<circle cx="179.5" cy="75" r="4" class="tv-primary tv-dot"/>
+<text x="189.5" y="68" text-anchor="start" class="tv-value">高さ 1</text>
+<text x="312" y="115" text-anchor="end" class="tv-label">左の面積 0.25</text>
+<line x1="42" y1="271" x2="317" y2="271" class="tv-grid"/>
+<text x="35" y="275" text-anchor="end" class="tv-tick">0</text>
+<line x1="42" y1="226" x2="317" y2="226" class="tv-grid"/>
+<text x="35" y="230" text-anchor="end" class="tv-tick">1</text>
+<line x1="42" y1="181" x2="317" y2="181" class="tv-grid"/>
+<text x="35" y="185" text-anchor="end" class="tv-tick">2</text>
+<line x1="42" y1="271" x2="42" y2="275" class="tv-axis"/>
+<text x="42" y="290" text-anchor="middle" class="tv-tick">0</text>
+<line x1="179.5" y1="271" x2="179.5" y2="275" class="tv-axis"/>
+<text x="179.5" y="290" text-anchor="middle" class="tv-tick">0.5</text>
+<line x1="317" y1="271" x2="317" y2="275" class="tv-axis"/>
+<text x="317" y="290" text-anchor="middle" class="tv-tick">1</text>
+<path d="M42 181V271H317" class="tv-axis" fill="none"/>
+<text x="317" y="308" text-anchor="end" class="tv-label">割合 x</text>
+<text x="42" y="171" text-anchor="start" class="tv-label">Beta(1,2) の密度</text>
+<polygon points="42,271 42,181 44.29,181.75 46.58,182.5 48.88,183.25 51.17,184 53.46,184.75 55.75,185.5 58.04,186.25 60.33,187 62.62,187.75 64.92,188.5 67.21,189.25 69.5,190 71.79,190.75 74.08,191.5 76.38,192.25 78.67,193 80.96,193.75 83.25,194.5 85.54,195.25 87.83,196 90.12,196.75 92.42,197.5 94.71,198.25 97,199 99.29,199.75 101.58,200.5 103.88,201.25 106.17,202 108.46,202.75 110.75,203.5 113.04,204.25 115.33,205 117.62,205.75 119.92,206.5 122.21,207.25 124.5,208 126.79,208.75 129.08,209.5 131.38,210.25 133.67,211 135.96,211.75 138.25,212.5 140.54,213.25 142.83,214 145.12,214.75 147.42,215.5 149.71,216.25 152,217 154.29,217.75 156.58,218.5 158.88,219.25 161.17,220 163.46,220.75 165.75,221.5 168.04,222.25 170.33,223 172.62,223.75 174.92,224.5 177.21,225.25 179.5,226 179.5,271" class="tv-secondary tv-area"/>
+<polyline points="42,181 44.75,181.9 47.5,182.8 50.25,183.7 53,184.6 55.75,185.5 58.5,186.4 61.25,187.3 64,188.2 66.75,189.1 69.5,190 72.25,190.9 75,191.8 77.75,192.7 80.5,193.6 83.25,194.5 86,195.4 88.75,196.3 91.5,197.2 94.25,198.1 97,199 99.75,199.9 102.5,200.8 105.25,201.7 108,202.6 110.75,203.5 113.5,204.4 116.25,205.3 119,206.2 121.75,207.1 124.5,208 127.25,208.9 130,209.8 132.75,210.7 135.5,211.6 138.25,212.5 141,213.4 143.75,214.3 146.5,215.2 149.25,216.1 152,217 154.75,217.9 157.5,218.8 160.25,219.7 163,220.6 165.75,221.5 168.5,222.4 171.25,223.3 174,224.2 176.75,225.1 179.5,226 182.25,226.9 185,227.8 187.75,228.7 190.5,229.6 193.25,230.5 196,231.4 198.75,232.3 201.5,233.2 204.25,234.1 207,235 209.75,235.9 212.5,236.8 215.25,237.7 218,238.6 220.75,239.5 223.5,240.4 226.25,241.3 229,242.2 231.75,243.1 234.5,244 237.25,244.9 240,245.8 242.75,246.7 245.5,247.6 248.25,248.5 251,249.4 253.75,250.3 256.5,251.2 259.25,252.1 262,253 264.75,253.9 267.5,254.8 270.25,255.7 273,256.6 275.75,257.5 278.5,258.4 281.25,259.3 284,260.2 286.75,261.1 289.5,262 292.25,262.9 295,263.8 297.75,264.7 300.5,265.6 303.25,266.5 306,267.4 308.75,268.3 311.5,269.2 314.25,270.1 317,271" class="tv-secondary tv-line"/>
+<line x1="179.5" y1="271" x2="179.5" y2="226" class="tv-guide"/>
+<circle cx="179.5" cy="226" r="4" class="tv-secondary tv-dot"/>
+<text x="189.5" y="219" text-anchor="start" class="tv-value">高さ 1</text>
+<text x="312" y="266" text-anchor="end" class="tv-label">左の面積 0.75</text>
+</svg>
+<figcaption><p>横軸 <span class="inline-math" data-tex="x">x</span> は0から1までの割合です。<span class="inline-math" data-tex="0&lt;x&lt;1">0&lt;x&lt;1</span> で、上は <span class="inline-math" data-tex="f_1(x)=2x">f_1(x)=2x</span>、下は <span class="inline-math" data-tex="f_2(x)=2(1-x)">f_2(x)=2(1-x)</span>。<span class="inline-math" data-tex="x=1/2">x=1/2</span> ではどちらも密度1ですが、左側にたまった面積は異なります。</p>
+<div class="equation" data-tex="\begin{aligned}
+F_1(1/2)&amp;=\int_0^{1/2}2x\,dx
+ =[x^2]_0^{1/2}=1/4,\\
+F_2(1/2)&amp;=\int_0^{1/2}2(1-x)\,dx\\
+ &amp;=[2x-x^2]_0^{1/2}=3/4 .
+\end{aligned}">\begin{aligned}
+F_1(1/2)&amp;=\int_0^{1/2}2x\,dx
+ =[x^2]_0^{1/2}=1/4,\\
+F_2(1/2)&amp;=\int_0^{1/2}2(1-x)\,dx\\
+ &amp;=[2x-x^2]_0^{1/2}=3/4 .
+\end{aligned}</div>
+<p>各図で塗った領域がCDFの値です。1点での密度が一致しても、「そこまで」の確率は一致しません。</p></figcaption>
+</figure>
+
       <p>形を決める2つのパラメータ <span class="inline-math" data-tex="a,b">a,b</span> はともに正です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\dfrac{x^{a-1}(1-x)^{b-1}}{B(a,b)},\quad 0&lt;x&lt;1">f_X(x)=\dfrac{x^{a-1}(1-x)^{b-1}}{B(a,b)},\quad 0&lt;x&lt;1</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\dfrac{1}{B(a,b)}\int_0^x u^{a-1}(1-u)^{b-1}\,du">F_X(x)=\dfrac{1}{B(a,b)}\int_0^x u^{a-1}(1-u)^{b-1}\,du</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="a=2,\ b=1">a=2,\ b=1</span>：<span class="inline-math" data-tex="B(2,1)=\int_0^1u\,du=1/2">B(2,1)=\int_0^1u\,du=1/2</span> なので密度は <span class="inline-math" data-tex="2x">2x</span>。<span class="inline-math" data-tex="f_X(0.5)=1">f_X(0.5)=1</span>、<span class="inline-math" data-tex="F_X(0.5)=[u^2]_0^{1/2}=1/4">F_X(0.5)=[u^2]_0^{1/2}=1/4</span>。</p></div>
 
@@ -728,11 +1019,16 @@
         <track kind="captions" src="media/beta.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/beta.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ゼロから一までのベータ分布です。この例は右のほうが高いので、左半分に入る確率は、半分より小さくなりそうです。</li><li>二つの形状パラメータが二と一なら、この範囲の密度は横軸の値の二倍です。左端から積分すると、その値の二乗。二分の一を入れると四分の一です。</li><li>幅は全体の半分でも、確率は四分の一でした。幅の割合から確率がそのまま分かるのは、密度が一定のときです。</li></ol></details>
+      <p class="film-chapters"><a href="media/beta.mp4#t=0.000">回数と成功確率 (0:00)</a> ／ <a href="media/beta.mp4#t=55.000">密度と面積 (0:55)</a> ／ <a href="media/beta.mp4#t=105.583">7回成功の事後分布 (1:45)</a></p><details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じコインを十回投げて、おもてが七回。では、おもての出やすさは、ちょうど七割だと言い切れるでしょうか。</li><li>七回は、すでに観測した回数です。これから考えたいのは、毎回おもてが出る、本当の確率です。</li><li>成功確率のピーを決めて回数を予測するのが二項分布。逆に、ピー自体のどこがもっともらしいか、という不確かさにはベータ分布を使えます。</li><li>話を簡単にするため、まず一回だけ観測します。観測する前は、どのピーも同じ密度になるとします。</li><li>一回試しておもてが出ました。ピーが零点八なら、その出来事は八割で起きます。ピーが零点二なら、二割です。</li><li>観測したおもてと相性のいい、右側の候補に重みが移ります。ただし、一回のおもてだけでピーを一つには決めません。</li><li>先ほど、ピーに比例するところまで分かりました。密度にするには、零から一までの面積を一にそろえます。</li><li>ピーのグラフは、底辺も高さも一の三角形。面積は二分の一です。そこで、ピーを二分の一で割ります。</li><li>これがベータ二、一の密度、二掛けるピーです。一般式でも、エーが二、ビーが一なら、分子はピーだけになります。</li><li>ここで、ピーが半分以下である確率を考えます。見るのは点の高さではなく、左半分の面積です。</li><li>破線の一様分布では、幅が二分の一、高さが一の長方形で、確率は二分の一。</li><li>実線のベータ分布では、同じ幅と同じ高さで、図の三角形になります。面積は四分の一です。</li><li>十回に戻りましょう。七回がおもて、三回がうら。各回が独立で確率が同じなら、二項分布です。</li><li>二項分布の式に十と七を入れると、ピーの七乗と、一引くピーの三乗が残ります。組み合わせの数は、どのピーでも同じです。</li><li>最初の密度が一様なら、観測後の形はこのまま。ベータ分布の指数は、引数より一小さいので、ベータ八、四になります。</li><li>山のてっぺんは、七割のところです。この設定では観測した七割と一致します。これは密度が一番高い位置です。</li><li>一方で、曲線全体を平均すると、八割る十二、つまり三分の二です。</li><li>どちらも同じ分布の要約ですが、山の位置と重心は、別の場所にあります。</li><li>たとえば、本当のおもての確率が五割から八割の間にあると考えてよいでしょうか。</li><li>ベータ八、四の密度の下で、零点五から零点八までを塗ります。ここを足した値は、およそ七十二点六パーセントです。</li><li>成功回数を数え上げた値ではありません。一様から始めて七回のおもてを観測した、このモデルでのピーの不確かさです。</li><li>次の一回については、どうでしょう。ピーが決まっていれば、おもての確率はそのピーです。</li><li>ピーがまだ分からないので、今のベータ分布で平均します。この例の予測は三分の二です。</li><li>覚える目印は、何が変わるか。固定したピーのもとで成功回数を考えるなら二項分布。未知のピー自体を知りたいなら、ベータ分布です。</li></ol></details>
     </details>
 </details>
     <details id="cauchy">
       <summary>コーシー分布 <span>左右対称だが平均が存在しない</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 互いに独立な標準正規のずれを2つ測り、一方をもう一方で割った比 X を記録する。</p>
+        <p><strong>使える条件：</strong> 分母が0のすぐ近くに来るだけで、大きな比が生じる。独立な標準正規同士の比は、左右対称でも裾が厚い標準コーシー分布になる。</p>
+        <p><strong>使い分け：</strong> 対称だからといって平均0とは言えない。この分布では平均・分散が存在せず、中心は中央値で見る。分母が0付近をほとんど取らない比まで、この分布とは限らない。</p>
+      </div>
       <p><span class="inline-math" data-tex="m">m</span> は位置、<span class="inline-math" data-tex="s&gt;0">s&gt;0</span> は尺度です。<span class="inline-math" data-tex="m">m</span> は中央値ですが、平均を表すわけではありません。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\dfrac{1}{\pi s(1+z^2)},\quad z=(x-m)/s">f_X(x)=\dfrac{1}{\pi s(1+z^2)},\quad z=(x-m)/s</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\tfrac12+\dfrac{\arctan z}{\pi}">F_X(x)=\tfrac12+\dfrac{\arctan z}{\pi}</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="m=0,\ s=1">m=0,\ s=1</span>：<span class="inline-math" data-tex="z=1">z=1</span>、高さは <span class="inline-math" data-tex="1/(2\pi)">1/(2\pi)</span>。<span class="inline-math" data-tex="\arctan 1=\pi/4">\arctan 1=\pi/4</span> なので <span class="inline-math" data-tex="F_X(1)=1/2+1/4=3/4">F_X(1)=1/2+1/4=3/4</span>。</p></div>
 
@@ -746,11 +1042,16 @@
         <track kind="captions" src="media/cauchy.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/cauchy.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>標準コーシー分布で、中心より一だけ右の点を見ます。図で求めているのは、ゼロから一までではなく、一より左の面積全部です。</li><li>左半分の確率は二分の一。ゼロから一までの面積は、アークタンジェントを使って四分の一です。合わせて四分の三になります。</li><li>山は左右対称ですが、裾がゆっくり減るので、標準コーシー分布の期待値は存在しません。対称だから平均がゼロ、と置かないようにします。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>標準正規に従う二つの値を割ります。分母がたまたま零にとても近いと、分子がふつうの値でも、比がとんでもなく大きくなります。</li><li>二つが独立な標準正規なら、この比は標準コーシー分布です。真ん中に山があり、左右対称ですが、遠いほうにも値が多く残ります。</li><li>横軸は二つの値を割った比です。縦軸はその候補付近の密度。遠いところでも、分母が小さかった例が残っています。</li><li>一以下の確率には、中心から一の間だけでなく、左半分全体も入ります。画面の左外にある薄い裾も、本当は含みます。</li><li>密度を積分するとアークタンジェントが出ます。一のアークタンジェントはパイ割る四。左半分に四分の一を足し、四分の三になります。</li><li>中央の点より左半分は、対称性で正確に二分の一です。利点は、基準となる半分に、必要なぶんの面積だけを足して考えられることです。</li><li>正の値だけで平均への寄与を調べます。遠いところまで足すと、対数が少しずつ増え続け、限りなく大きくなります。</li><li>負の側も、符号を逆にすれば同じように発散します。二つを足して平均が零、とはできません。中心の零は中央値です。</li><li>三まで塗った面積の反対側は、まだ十点二パーセントほどあります。標準正規で三を超える確率は、約零点一三パーセントです。</li><li>山が似て見えても、遠くに出やすいかでモデルは別です。コーシーの場合は、平均を代表値として当然のように使えません。</li></ol></details>
     </details>
 </details>
     <details id="lognormal">
       <summary>対数正規分布 <span>対数を取ると正規分布</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 同じ初期量から成長させた複数の培養で、終了時の正の量 X を測る。</p>
+        <p><strong>使える条件：</strong> 増え方が各段階の倍率の掛け算で、倍率の対数が小さな独立項として足し合わされるなら、log X が正規に近づくことがある。そのとき X は正で、元の尺度では右に長い裾を持つ。</p>
+        <p><strong>使い分け：</strong> 量そのものに小さな誤差が足される状況とは違う。ゼロや負の値が仕組み上あり得るなら、全体をそのまま対数正規分布で表せない。</p>
+      </div>
       <p><span class="inline-math" data-tex="\mu">\mu</span> と <span class="inline-math" data-tex="\sigma&gt;0">\sigma&gt;0</span> は <span class="inline-math" data-tex="X">X</span> 自体ではなく <span class="inline-math" data-tex="\log X">\log X</span> の平均と標準偏差です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\dfrac{\varphi((\log x-\mu)/\sigma)}{x\sigma},\quad x&gt;0">f_X(x)=\dfrac{\varphi((\log x-\mu)/\sigma)}{x\sigma},\quad x&gt;0</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\Phi((\log x-\mu)/\sigma),\quad x&gt;0">F_X(x)=\Phi((\log x-\mu)/\sigma),\quad x&gt;0</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\mu=0,\ \sigma=1">\mu=0,\ \sigma=1</span>：<span class="inline-math" data-tex="\log1=0">\log1=0</span> なので <span class="inline-math" data-tex="F_X(1)=\Phi(0)=1/2">F_X(1)=\Phi(0)=1/2</span>。変換後の密度は <span class="inline-math" data-tex="\varphi(0)/(1\cdot1)=1/\sqrt{2\pi}">\varphi(0)/(1\cdot1)=1/\sqrt{2\pi}</span>。</p></div>
 
@@ -769,11 +1070,16 @@
         <track kind="captions" src="media/lognormal.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/lognormal.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>対数正規分布では、元の値より、その対数を取った値の方が扱いやすくなります。この例では、対数を取ると標準正規分布です。</li><li>元の値が一以下であることは、対数がゼロ以下であることと同じです。標準正規分布の左半分なので、累積確率は二分の一です。</li><li>密度を求めるときは、累積確率を元の値で微分します。対数の微分から、元の値の逆数が掛かります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ある量が、一割増えたり二割減ったりします。同じ量を足すのではなく、毎回倍率を掛ける状況なら、どんな分布が自然でしょう。</li><li>対数を取ると掛け算が足し算に変わります。対数のほうを正規とみなせる条件なら、元の量は対数正規分布です。</li><li>元の値が一、二、三と動いても、対数では間隔が同じではありません。密度を元の尺度に戻すとき、対数の微分から、一割るエックスが付きます。</li><li>山が真ん中に見えなくてかまいません。左は零で止まりますが、右側へは細長く確率が伸びていきます。</li><li>元の値一以下は、対数を取ると零以下と同じです。平均が零、標準偏差が一の正規分布なら、中心の左半分です。</li><li>対数は、正の範囲で大小関係を保つので、不等号はそのままです。図で一より下の塗りが全体の半分になります。</li><li>対数が零を境に上下半分なので、元の中央値は一です。でも元の尺度で平均を取ると、右側の大きな値に引っ張られます。</li><li>平均はイーの二分の一乗、およそ一点六五。対数の平均の零を指数に戻した一とは異なります。</li><li>境目をイーに移すと、対数ではちょうど一になります。標準正規の一以下なので、およそ八十四点一パーセントです。</li><li>正の量で倍率が積み重なるとき、まず対数に直して考える。元の尺度の平均と、対数の平均は同じ役割ではありません。</li></ol></details>
     </details>
 </details>
     <details id="weibull">
       <summary>ワイブル分布 <span>時間とともに変わる危険率</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 同じ種類の部品を使い始め、初めて故障するまでの時間 T を測る。</p>
+        <p><strong>使える条件：</strong> 生き残っている部品だけを見た故障しやすさが、経過時間とともに単調に増える、または減るときの候補。たとえば摩耗で故障しやすくなるなら形状 b＞1 を検討する。</p>
+        <p><strong>使い分け：</strong> 故障しやすさが一定なら b＝1 の指数分布。初期不良が減った後に摩耗で増えるような、途中で向きが反転する危険率は、単一のワイブル分布では表せない。</p>
+      </div>
       <p><span class="inline-math" data-tex="a&gt;0">a&gt;0</span> が尺度、<span class="inline-math" data-tex="b&gt;0">b&gt;0</span> が形状です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\dfrac{b}{a}(x/a)^{b-1}e^{-(x/a)^b},\quad x&gt;0">f_X(x)=\dfrac{b}{a}(x/a)^{b-1}e^{-(x/a)^b},\quad x&gt;0</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=1-e^{-(x/a)^b},\quad x\ge0">F_X(x)=1-e^{-(x/a)^b},\quad x\ge0</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="a=2,\ b=2">a=2,\ b=2</span>：<span class="inline-math" data-tex="(1/2)^2=1/4">(1/2)^2=1/4</span> より <span class="inline-math" data-tex="F_X(1)=1-e^{-1/4}\approx0.2212">F_X(1)=1-e^{-1/4}\approx0.2212</span>。高さは <span class="inline-math" data-tex="(2/2)(1/2)e^{-1/4}\approx0.3894">(2/2)(1/2)e^{-1/4}\approx0.3894</span>。</p></div>
 
@@ -792,11 +1098,16 @@
         <track kind="captions" src="media/weibull.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/weibull.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ワイブル分布は、時間とともに故障の起きやすさが変わる場合にも使えます。この例では、尺度が二、形状が二です。</li><li>時点一では、時刻を尺度の二で割ってから二乗します。累積危険率は四分の一。まだ起きていない確率は、イーを、マイナス四分の一乗した値です。</li><li>図の累積確率は、ここまでに起きた側を表します。まだ起きていない確率が分かったので、一から引いて読み替えます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ種類の部品を取り付けます。新品の頃と、何年も使ったあとで、次に壊れる可能性は同じでしょうか。</li><li>まだ壊れていない部品のうち、次の短い期間にどのくらい故障するか。そこが時間とともに変わる場合に、ワイブル分布が使えます。</li><li>尺度エーは時間の単位を持ちます。今回は二年。形状ビーは、危険率がどう変わるかを決める、単位のない数字です。</li><li>密度の山が過ぎると、縦軸は下がります。これは残った部品の数も少ないからです。壊れやすさそのものが下がったとは限りません。</li><li>時刻一を尺度二で割ってから、形状の二乗をします。まだ壊れていない確率は、イーのマイナス四分の一乗。</li><li>欲しいのは壊れた側なので、一から引きます。約二十二点一パーセント。危険率の高さとは、違うものを答えています。</li><li>生存している部品の中での起きやすさは、危険率です。この例では、ビーが二、エーが二なので、一年後は零点五、二年後は一に増えます。</li><li>形状を一にすると、右側のべき乗が零乗になり、危険率はエーの逆数で一定です。ここが指数分布へのつながりです。</li><li>尺度と同じ二年を入れると、括弧の中が一になります。故障した割合は、およそ六十三点二パーセントです。</li><li>尺度は時間の伸び縮み。形状は、残ったものの危険率がどう変わるか。二つは別の役割です。</li></ol></details>
     </details>
 </details>
     <details id="logistic">
       <summary>ロジスティック分布 <span>累積確率のロジットが変数の一次式になる</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 室温の設定を基準から x 度変えたとき「十分暖かい」と答えるかを考え、各人の境目 T をモデル化する。</p>
+        <p><strong>使える条件：</strong> 境目 T が x 以下の人が「十分」と答えるとする。x を同じ幅だけ上げるたびに「十分／不十分」のオッズが同じ倍率になるなら、境目の累積確率をロジスティック曲線で表せる。</p>
+        <p><strong>使い分け：</strong> 実際に観測する「十分／不十分」は0か1のベルヌーイ変数。連続な境目の分布と、観測した回答の分布は別。</p>
+      </div>
       <p><span class="inline-math" data-tex="\mu">\mu</span> は位置、<span class="inline-math" data-tex="s&gt;0">s&gt;0</span> は尺度です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\dfrac{e^{-z}}{s(1+e^{-z})^2},\quad z=(x-\mu)/s">f_X(x)=\dfrac{e^{-z}}{s(1+e^{-z})^2},\quad z=(x-\mu)/s</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=1/(1+e^{-z})">F_X(x)=1/(1+e^{-z})</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\mu=0,\ s=1,\ x=\log3">\mu=0,\ s=1,\ x=\log3</span>：<span class="inline-math" data-tex="e^{-z}=1/3">e^{-z}=1/3</span> だから <span class="inline-math" data-tex="F_X(x)=1/(1+1/3)=3/4">F_X(x)=1/(1+1/3)=3/4</span>、<span class="inline-math" data-tex="f_X(x)=(3/4)(1/4)=3/16">f_X(x)=(3/4)(1/4)=3/16</span>。</p></div>
 
@@ -812,11 +1123,16 @@
         <track kind="captions" src="media/logistic.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/logistic.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ある点までに入る確率を、そこから先に残る確率と比べます。この比をオッズと呼びます。オッズが三なら、左と右が三対一です。</li><li>三対一を足すと全体が四。同じ単位でうち三が左側なので、ここまでの確率は四分の三です。</li><li>図の曲線は、境目を動かしたときの累積確率です。ある点で曲線がどれだけ急に増えるかを示すのが、その点の密度です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>ある値を境にした左と右の確率が、三対一だとします。左の確率は三倍と分かっても、実際の確率はいくつでしょう。</li><li>ロジスティック分布では、オッズの対数と境目の位置を、直線でつなげます。成功を一回観測した値とは違い、横軸は実数のしきい値です。</li><li>横の位置を動かすと、左に含める範囲が変わります。縦の密度は、その位置の近くで確率がどれくらい加わるかです。</li><li>一つの点で左が三、右が一の比なら、全部で四つぶん。その場所までの面積は、四分の三と分かります。</li><li>標準化した位置のゼットがログ三なら、オッズは三です。式のマイナスログ三の指数は三分の一。分母が一と三分の一になり、四分の三が出ます。</li><li>左の確率だけでなく、残った右が何割かを忘れないのがコツです。四分の三を四分の一で割り、元のオッズ三に戻せます。</li><li>表示を累積確率に切り替えると、曲線はエス字になります。端に行くほど、これ以上確率が加わる余地が小さくなるからです。</li><li>成功確率をこの曲線で説明する回帰でも、一回ずつのデータは零か一です。どのものにロジスティックという名前を付けているかを区別します。</li><li>今度は右が三、左が一。対数を取った位置はマイナスログ三になり、左の確率は式でも四分の一になります。</li><li>確率をそのまま比べるのと、残りに対する比で比べるのは違う。ロジスティック分布では、この行き来が簡単です。</li></ol></details>
     </details>
 </details>
     <details id="mvn">
       <summary>多変量正規分布 <span>どの方向に射影しても正規分布に従う</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 同じ部品の長さと幅を測り、2つの測定誤差を一組のベクトルとして記録する。</p>
+        <p><strong>使える条件：</strong> いくつかの共通要因が長さと幅の両方に小さな加法誤差を与えるとき、同時正規近似が候補になる。どの方向へ射影しても正規になり、共分散がばらつきの楕円の傾きを決める。</p>
+        <p><strong>使い分け：</strong> 長さだけ、幅だけが正規でも、組を作る仕組みまで同時正規とは限らない。機械が2種類混ざって点の集まりが分かれるなら、まず別々の集団を疑う。</p>
+      </div>
       <p><span class="inline-math" data-tex="d">d</span> は成分数、<span class="inline-math" data-tex="\boldsymbol\mu">\boldsymbol\mu</span> は平均ベクトル、<span class="inline-math" data-tex="\Sigma">\Sigma</span> は共分散行列。下の密度では <span class="inline-math" data-tex="\Sigma">\Sigma</span> が正定値で逆行列を持つ場合を扱います。<span class="inline-math" data-tex="I_2">I_2</span> は2次の単位行列です。</p>
 <div class="distribution-formulas"><p>台：<span class="inline-math" data-tex="\boldsymbol{x}\in\mathbb R^d,\quad \Sigma\text{ は正定値}">\boldsymbol{x}\in\mathbb R^d,\quad \Sigma\text{ は正定値}</span>。</p><p><strong>確率密度関数</strong></p><div class="equation" data-tex="\begin{gathered}\boldsymbol v=\boldsymbol x-\boldsymbol\mu,\\ f_{\boldsymbol X}(\boldsymbol x)=\dfrac{\exp[-\boldsymbol v^\top\Sigma^{-1}\boldsymbol v/2]}{(2\pi)^{d/2}\sqrt{\det\Sigma}}.\end{gathered}">\begin{gathered}\boldsymbol v=\boldsymbol x-\boldsymbol\mu,\\ f_{\boldsymbol X}(\boldsymbol x)=\dfrac{\exp[-\boldsymbol v^\top\Sigma^{-1}\boldsymbol v/2]}{(2\pi)^{d/2}\sqrt{\det\Sigma}}.\end{gathered}</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_{\boldsymbol X}(\boldsymbol x)=\int_{\{u_i\le x_i\ (\forall i)\}}f_{\boldsymbol X}(\boldsymbol u)\,d\boldsymbol u">F_{\boldsymbol X}(\boldsymbol x)=\int_{\{u_i\le x_i\ (\forall i)\}}f_{\boldsymbol X}(\boldsymbol u)\,d\boldsymbol u</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\boldsymbol\mu=(0,0),\ \Sigma=I_2">\boldsymbol\mu=(0,0),\ \Sigma=I_2</span>：中心での同時密度は <span class="inline-math" data-tex="1/(2\pi)">1/(2\pi)</span>。独立な標準正規の組なので、両方が0以下となる確率は <span class="inline-math" data-tex="(1/2)(1/2)=1/4">(1/2)(1/2)=1/4</span>。</p></div>
 
@@ -832,12 +1148,17 @@
         <track kind="captions" src="media/mvn.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/mvn.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの変数が同時に指定した値以下になる確率を考えます。この図では、どちらもゼロ以下なので、左下の領域です。</li><li>二つが独立な標準正規なら、それぞれゼロ以下になる確率は二分の一です。独立なので掛けられ、全体は四分の一です。</li><li>相関がある場合は、一方がゼロ以下という情報が、もう一方の確率にも影響します。片方ずつの確率を、ただ掛けることはできません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの測定値を、一点として図に置きます。エックスもワイも零以下、という条件に合うのは、どこでしょう。</li><li>左右のどちらかではなく、どちらも条件を満たす点です。図の左下だけが残ります。</li><li>二つが独立な標準正規なら、各軸の零以下が二分の一です。片方を知ってももう片方の確率は変わりません。</li><li>両方が零以下の確率は、二分の一掛ける二分の一。四分の一です。</li><li>相関を零点六にすると、形が右上がりに延びます。横軸だけ、縦軸だけの分布は、同じ標準正規のままです。</li><li>それでも、両方が低いことは一緒に起きやすくなります。二分の一を掛けるのではなく、同時分布で左下を集めると、約三十五点二パーセントです。</li><li>エックスがマイナス一なら、ワイの条件付き平均はマイナス零点六です。ワイの零以下が二分の一だったのは、エックスを知らないときの話です。</li><li>同時確率を計算するときは、エックスの範囲を動かしながら、それぞれで変わるワイの条件付き確率を掛けて集めます。</li><li>ワイの制限を外すと、左下だけでなく左上も対象です。するとエックスだけの分布に戻り、相関にかかわらず確率は二分の一です。</li><li>個々の軸が正規であることだけから、多変量正規とはいえません。分布全体の仮定を置いたうえで相関や条件を使います。</li></ol></details>
     </details>
 </details>
     <h3 id="sampling">標本分布：カイ二乗分布・t分布・F分布</h3>
     <details id="chi-square">
       <summary>カイ二乗分布 <span>独立な標準正規変数の二乗和</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 独立な正規の測定誤差を各々の標準偏差で割り、標準化したずれの二乗を足す。</p>
+        <p><strong>使える条件：</strong> 独立な標準正規のずれを ν 個二乗して足した、符号のない「総ずれ」はカイ二乗分布。正規標本で平均も推定する標本分散の検定では、独立なずれの自由度が一つ減って n−1。</p>
+        <p><strong>使い分け：</strong> 符号付きのずれをそのまま足す量はカイ二乗ではない。クロス集計の検定でのカイ二乗は、期待度数が十分ある場合などの近似で、正規誤差の二乗和とは成り立ち方が違う。</p>
+      </div>
       <p><span class="inline-math" data-tex="\nu&gt;0">\nu&gt;0</span> は自由度。標準正規変数の二乗和で作るときは正の整数です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="f_X(x)=\dfrac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)},\quad x&gt;0">f_X(x)=\dfrac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)},\quad x&gt;0</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\dfrac{1}{\Gamma(\nu/2)}\int_0^{x/2}u^{\nu/2-1}e^{-u}\,du">F_X(x)=\dfrac{1}{\Gamma(\nu/2)}\int_0^{x/2}u^{\nu/2-1}e^{-u}\,du</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\nu=2">\nu=2</span>：率 <span class="inline-math" data-tex="1/2">1/2</span> の指数分布だから、<span class="inline-math" data-tex="f_X(2)=(1/2)e^{-1}">f_X(2)=(1/2)e^{-1}</span>、<span class="inline-math" data-tex="F_X(2)=1-e^{-1}\approx0.6321">F_X(2)=1-e^{-1}\approx0.6321</span>。</p></div>
 
@@ -854,11 +1175,16 @@
         <track kind="captions" src="media/chi-square.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/chi-square.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>独立な標準正規変数を二乗して足した量を考えます。二つ足せば自由度二のカイ二乗分布。値が二以下になる確率を見ます。</li><li>自由度二のカイ二乗分布は、率が二分の一の指数分布でもあります。横軸の二に率を掛けると一なので、右に残る確率は、イーのマイナス一乗です。</li><li>求めたいのは、その反対の左側です。一から右側の確率を引くと、約六十三パーセントになります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>測定のずれがプラス一つと、マイナス一つだったとします。足すと零ですが、本当にずれがなかったわけではありません。</li><li>符号を消して大きさを集める方法が二乗です。標準正規のずれが独立なら、その二乗を何個足したかが自由度になります。</li><li>標準正規の二つの値を地図の縦横に置くと、二乗和は原点からの距離の二乗です。プラスの方向のずれも、マイナスの方向のずれも足し合わせます。</li><li>この密度は自由度二の例だけです。二乗を足す個数が変われば、山の位置や形は変わります。</li><li>自由度二のカイ二乗は、率が二分の一の指数分布と同じです。横軸の二に率を掛けると一。左の面積は、一引くイーのマイナス一乗です。</li><li>図で見ても、二より左のだいたい六割強です。この指数分布の形を、自由度が違う場合にそのまま当てはめないでください。</li><li>一個の標準正規の平均が零でも、二乗の平均は一です。したがって二個分で平均は二。ずれの符号が相殺されないためです。</li><li>元の変数が標準正規でも、互いに相関しているなら、同じ自由度のカイ二乗を当てないようにします。</li><li>四を代入すると、指数の中はマイナス二。確率はおよそ八十六点五パーセントで、二で区切ったときより増えます。</li><li>独立か、標準正規か、何個二乗しているか。ここを確かめてから、自由度とカイ二乗分布を結びます。</li></ol></details>
     </details>
 </details>
     <details id="student">
       <summary>t分布 <span>標準正規変数を、独立なカイ二乗変数から作った尺度で割った分布</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 少数の正規的な測定値から、母平均が目標値とどれだけ違うかを調べる。</p>
+        <p><strong>使える条件：</strong> 独立同分布の正規標本で母分散が未知なら、標本平均のずれを、標本標準偏差から求めた標準誤差で割る。分母も揺れるため、帰無仮説のもとで自由度 n−1 の t 分布になる。</p>
+        <p><strong>使い分け：</strong> 母標準偏差が既知なら、正規標本の平均を標準化した量は標準正規。元のデータが強く偏っている小標本に、正規母集団を前提とする t の厳密な結論をそのまま使えない。</p>
+      </div>
       <p><span class="inline-math" data-tex="\nu&gt;0">\nu&gt;0</span> は分母のカイ二乗変数の自由度です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="\begin{gathered}c_\nu=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)},\\ f_X(x)=c_\nu(1+x^2/\nu)^{-(\nu+1)/2}.\end{gathered}">\begin{gathered}c_\nu=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)},\\ f_X(x)=c_\nu(1+x^2/\nu)^{-(\nu+1)/2}.\end{gathered}</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="F_X(x)=\int_{-\infty}^x f_X(t)\,dt">F_X(x)=\int_{-\infty}^x f_X(t)\,dt</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="\nu=1">\nu=1</span> を密度に入れると、<span class="inline-math" data-tex="\Gamma(1)=1">\Gamma(1)=1</span>、<span class="inline-math" data-tex="\Gamma(1/2)=\sqrt\pi">\Gamma(1/2)=\sqrt\pi</span> より <span class="inline-math" data-tex="f_X(x)=1/\{\pi(1+x^2)\}">f_X(x)=1/\{\pi(1+x^2)\}</span>。標準コーシーと同じです。<span class="inline-math" data-tex="f_X(1)=1/(2\pi)">f_X(1)=1/(2\pi)</span>、<span class="inline-math" data-tex="F_X(1)=1/2+\arctan(1)/\pi=3/4">F_X(1)=1/2+\arctan(1)/\pi=3/4</span>。</p></div>
 
@@ -875,11 +1201,16 @@
         <track kind="captions" src="media/student.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/student.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>正規標本の平均から母平均を引き、推定した標準誤差で割ると、ティー分布が現れます。自由度が小さいほど、標準正規分布に比べて裾に確率があります。</li><li>この図は自由度一です。標準コーシー分布と同じなので、横軸の一までの確率は、四分の三です。</li><li>ティー分布はゼロを挟んで対称です。一より右に残る四分の一は、マイナス一より左に残る確率と同じです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>平均が基準より離れたとして、それは集めたデータでは大きなずれでしょうか。比べる物差しにも、同じデータから推定したばらつきを使います。</li><li>正規母集団から独立に観測した値なら、推定した標準誤差で割った統計量はティー分布になります。分母が未知だったことの影響が入ります。</li><li>分母の標準誤差の推定値は毎回変わります。小さめに出たときは、同じ分子のずれでも、割った結果が大きく出ます。</li><li>外れた値が残りやすいため、自由度が小さいときは、正規よりも広い範囲に確率が集まります。</li><li>自由度一では標準コーシー分布です。一より左は、対称な左半分と、零から一まで。累積の式に一を入れれば四分の三になります。</li><li>同じ一より左でも、標準正規なら約八十四パーセントでした。ティー分布では外側に確率が残るので、四分の一が右に残ります。</li><li>分母の中の、自由度で割ったカイ二乗変数は平均一。自由度が増えるとその分散は、自由度で二を割った値になります。</li><li>ばらつきが消えて一に近づけば、割り算の結果は分子の標準正規に近づきます。自由度一ではこの近似を急がないようにします。</li><li>二を境にしても、右側には十四点八パーセントほど残ります。標準正規で二を超える割合は二点三パーセントほどです。</li><li>平均を検定するとき、母標準偏差は分かるか。推定したなら、正規標本を前提に自由度も使う。この区別が入口です。</li></ol></details>
     </details>
 </details>
     <details id="fisher-f">
       <summary>F分布 <span>独立なカイ二乗変数を自由度で割って比を取る</span></summary>
+      <div class="dist-usage">
+        <p><strong>場面と観測する量：</strong> 別々に抽出した正規標本から、2つの装置の測定値のばらつきを比べる。</p>
+        <p><strong>使える条件：</strong> 2群が独立で、同じ母分散という帰無仮説のもとでは、標本分散の比が F 分布になる。自由度は分子側、分母側で別々に数える。</p>
+        <p><strong>使い分け：</strong> 平均の差を比較する分布ではない。ペア測定のように2群が独立でないと、通常の分散比の F の根拠が崩れる。分子と分母を入れ替えるなら自由度の順も逆。</p>
+      </div>
       <p><span class="inline-math" data-tex="m&gt;0">m&gt;0</span> は分子、<span class="inline-math" data-tex="n&gt;0">n&gt;0</span> は分母の自由度です。</p>
 <div class="distribution-formulas"><p><strong>確率密度関数</strong></p><div class="equation" data-tex="\begin{gathered}C_{m,n}=\frac{(m/n)^{m/2}}{B(m/2,n/2)},\\ f_X(x)=C_{m,n}\frac{x^{m/2-1}}{(1+mx/n)^{(m+n)/2}},\\ x&gt;0.\end{gathered}">\begin{gathered}C_{m,n}=\frac{(m/n)^{m/2}}{B(m/2,n/2)},\\ f_X(x)=C_{m,n}\frac{x^{m/2-1}}{(1+mx/n)^{(m+n)/2}},\\ x&gt;0.\end{gathered}</div><p><strong>累積分布関数</strong></p><div class="equation" data-tex="\begin{gathered}w=\frac{mx}{n+mx},\qquad a=\frac m2,\quad b=\frac n2,\\ F_X(x)=\frac{\int_0^w u^{a-1}(1-u)^{b-1}\,du}{B(a,b)}.\end{gathered}">\begin{gathered}w=\frac{mx}{n+mx},\qquad a=\frac m2,\quad b=\frac n2,\\ F_X(x)=\frac{\int_0^w u^{a-1}(1-u)^{b-1}\,du}{B(a,b)}.\end{gathered}</div><p class="dist-example"><strong>例：</strong><span class="inline-math" data-tex="m=n=2,\ x=1">m=n=2,\ x=1</span>：CDFの上端は <span class="inline-math" data-tex="2/(2+2)=1/2">2/(2+2)=1/2</span>、<span class="inline-math" data-tex="B(1,1)=1">B(1,1)=1</span> なのでCDFは <span class="inline-math" data-tex="1/2">1/2</span>。密度は <span class="inline-math" data-tex="1/(1+1)^2=1/4">1/(1+1)^2=1/4</span>。</p></div>
 
@@ -900,7 +1231,7 @@
         <track kind="captions" src="media/fisher-f.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/fisher-f.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エフ分布は、独立な二つのカイ二乗変数を、それぞれ自由度で割ってから比にしたものです。図では、分子と分母の自由度が同じです。</li><li>自由度が同じなら、分子と分母は同じ分布。分子の方が大きい場合と、分母の方が大きい場合には、同じ確率が入ります。</li><li>ぴったり等しくなる確率はゼロです。ですから、比が一以下になる確率は、半分です。曲線の形が左右対称だから、ではありません。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>二つの測定を比べるとき、ばらつきが同じだとして、推定した分散はどのくらい違って見えるのでしょう。</li><li>独立な正規標本なら、それぞれのばらつきは自由度で調整したカイ二乗として扱えます。その比の分布がエフ分布です。</li><li>同じ自由度でも密度の山は一を中心に左右対称ではありません。分母が小さく出ると、比がかなり大きくなるからです。</li><li>一以下に塗った範囲は、分子のほうが分母以下だった場合です。両方の自由度が同じなら、逆の場合と入れ替えられます。</li><li>分子と分母の自由度が同じなら、二つは独立で同じ分布です。どちらが大きくても同じ確率で、ぴったり等しい確率は零。</li><li>左の確率は二分の一です。これは曲線が左右対称という意味ではありません。比を逆にすると、値が一割るエックスへ移る対称性です。</li><li>自由度が四ずつなら、ユーをユーとブイの和で割った割合はベータ二、二になります。元のエフは範囲が零から無限大、割合は零から一です。</li><li>二以下という境目は、割合で二割る三以下に相当します。両方の大小関係が変わらないため、確率は同じです。</li><li>ベータ二、二の密度は、六掛ける、ワイ掛ける一引くワイ。零から三分の二までを積分すると、二十七分の二十です。</li><li>分子と分母に、何のばらつきを置いたか。自由度の順番を記録してから、エフ分布の確率を読みます。</li></ol></details>
     </details>
 </details>
   <details class="topic-film">
@@ -910,7 +1241,7 @@
         <track kind="captions" src="media/guide.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/guide.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>試行回数を決めて、独立な成功の回数を数えるなら二項分布です。一方、限りのある集団から、取ったものを戻さずに数えるなら、超幾何分布です。</li><li>初めて成功するまで何回か、なら幾何分布。一定の率で起こる次の出来事まで、どれだけ待つか、なら指数分布です。</li><li>正規標本で、未知の母標準偏差の代わりに標本標準偏差を使うと、平均の推測にティー分布が現れます。標準正規を二乗して足すとカイ二乗。その二つを自由度で割って比を取ると、エフ分布です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>いろいろな分布名が出てくると、最初から式を探したくなります。先に、数えているものか、時間を測るものか、未知の確率かを分けましょう。</li><li>同じ到着についてでも、十分間の件数と、次に来るまでの分数では、答えの単位も形も違います。</li><li>五枚中二枚が当たり。二枚引いてどちらも外れという同じ質問ですが、引いたカードを戻すかが分かれ目です。</li><li>戻せば毎回五分の三で外れるので二項分布。戻さなければ、一回目のあとに外れの数が減り、超幾何分布です。</li><li>成功まで何回なら、一回ずつ進む幾何分布。成功した回を含める流儀では、最初が一回です。</li><li>何分待つかなら、一定率の独立な到着では指数分布。何件待つかを二件などに増やすと、一定率ならガンマ分布へつながります。</li><li>おもてが十回中七回。回数の分布は、ピーを固定した二項分布です。一方、観測後にピー自体のどこが考えやすいかは、ベータ分布が表せます。</li><li>後者では最初にどんな密度を置くかも必要です。一様から開始した場合に、ベータ八、四。観測七回だけで、いつもこの形になるわけではありません。</li><li>正規標本で、推定した標準誤差を使って平均を比べる場合はティー。独立な標準正規のずれを二乗して足せば、カイ二乗です。</li><li>独立な二つのカイ二乗をそれぞれ自由度で割って比べるなら、エフです。公式の前に、分子と分母が何を表しているかを言ってみてください。</li></ol></details>
     </details>
 </section>
   <section id="problems">
@@ -957,7 +1288,7 @@
         <track kind="captions" src="media/problems.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/problems.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>表が三回以上には、三回ちょうどが入ります。反対は二回以下です。公平なコインを八回投げた例なら、ゼロ回、一回、二回の通り数を足し、全体で割ってから、一から引きます。</li><li>合計が決まっているなら、その条件を満たす配置だけを残します。残った全部が新しい分母。その中で、前半の回数の条件にも合うものを数えます。</li><li>最初のベルがまだ鳴っていないなら、二つともまだです。それぞれの待ち時間が独立なら、生存確率を掛けられます。二つが指数分布なら、指数に入る率は足し算になります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今回は三問。数字を計算する前に、何を数えるか、何が分かっているか、境目を含むか。この三つだけを書いてみます。</li><li>まず公平なコインを八回。おもてが三回以上になる確率です。三回そのものはどちらに入るか、少し考えてください。</li><li>三回以上には三回が入ります。反対は、零回、一回、二回です。三回を二重に扱わないようにします。</li><li>元の二項の式に零、一、二を入れると、通り数は一、八、二十八。合計三十七を二百五十六から引いて、二百五十六分の二百十九です。</li><li>合計が四と分かって、前半が一なら、後半は必ず三です。独立なので、両方の確率を掛けて分子にします。</li><li>分母は合計四件。独立なポアソンの和で平均五です。同じ指数の因子を約分すると、六百二十五分の二百十六、約三十四点六パーセントです。</li><li>最初のベルがまだ鳴っていないなら、どちらもまだ鳴っていません。独立なので、二つの生存確率を掛けます。</li><li>毎分一と毎分二を入れると、指数がマイナス三ティーになります。率は三で、平均はその逆数、三分の一分です。</li><li>試しに問一を三回より多い、と言い換えてください。今度は三回が欲しい側に入らないので、三回以下を一から引きます。</li><li>条件付きなら分母。最小のときは、まだ起きていない側。公式だけでなく、どんな出来事に置き換えたかを、自分で言えれば応用できます。</li></ol></details>
     </details>
 </section>
   <footer>

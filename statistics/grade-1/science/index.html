@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="../specialty.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
+  <link rel="stylesheet" href="../../textbook-viz.css">
 </head>
 <body><main>
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第8章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第8章　理工学</h1><p class="lead">製品の寸法・合否をどう測り、工程の変化と偶然のばらつきをどう区別するか。測定値の分布から出発し、時系列・推定を経て、工程管理と実験計画へ進みます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#multivariate-normal">多変量正規分布と共分散行列</a></li><li><a href="#stochastic-models">ランダムウォーク・マルコフ過程・ポアソン過程</a></li><li><a href="#time-series">時系列解析：AR・MA・ARIMA</a></li><li><a href="#linear-inference">線形モデル・線形対比・線形制約</a></li><li><a href="#large-sample">推定量の漸近理論</a></li><li><a href="#quality">品質管理・信頼性・保全性</a></li><li><a href="#experimental-design">実験計画：固定効果・変量効果・交絡</a></li></ol></details>
@@ -107,7 +108,7 @@
         <track kind="captions" src="media/multivariate-normal.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/multivariate-normal.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>同じ部品の縦と横を測ります。どちらの分散も四です。共分散は三なので、縦が大きい部品は、横も大きくなりやすいのです。</li><li>右上がりの向きに投影すると、二つの分散を足した八に、共分散の二倍の六を足します。方向の長さをそろえるため、二で割ると分散は七。右下がりでは、六を引くので分散は一です。</li><li>この二つの向きが固有ベクトルです。等高線の長さを比べるときは、分散ではなく、その平方根。右上がりの長さは、右下がりのルート七倍です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>分散4の寸法が2つ。共分散が3なら、どの方向がよく揺れる？</li><li>同じ部品の縦と横を測ります。どちらの分散も四です。共分散は三なので、縦が大きい部品は、横も大きくなりやすいのです。</li><li>両方の寸法が同じ方向に大きくなると、和を使う軸にばらつきが集まります。差を使う軸では、共通する揺れが一部取り除かれます。</li><li>方向ベクトルは単位長さにそろえ、投影の分散は v の転置とΣで計算します。</li><li>右上がりの向きに投影すると、二つの分散を足した八に、共分散の二倍の六を足します。方向の長さをそろえるため、二で割ると分散は七。右下がりでは、六を引くので分散は一です。</li><li>縦横の方向を同じ長さで比較するので、外側のルート二で分散は二で割ります。七対一は、曲線の長さではなく分散です。</li><li>この二つの向きが固有ベクトルです。等高線の長さを比べるときは、分散ではなく、その平方根。右上がりの長さは、右下がりのルート七倍です。</li><li>等密度線の同じ外周では、長い軸は短い軸のルート七倍です。グラフの縦横で一ミリを同じ長さにして初めて、この見た目と比べられます。</li></ol></details>
     </details>
 </section>
 
@@ -143,6 +144,41 @@
  &amp;=1-0^2=1.
  \end{aligned}</div>
 <p>位置 <span class="inline-math" data-tex="S_n=\sum_{i=1}^n Z_i">S_n=\sum_{i=1}^n Z_i</span> の平均は、歩の平均を足して0です。別々の歩の増分は独立なので分散の交差項は消え、<span class="inline-math" data-tex="\operatorname{Var}(S_n)=\sum_{i=1}^n\operatorname{Var}(Z_i)=n\cdot1=n">\operatorname{Var}(S_n)=\sum_{i=1}^n\operatorname{Var}(Z_i)=n\cdot1=n</span>。標準偏差はその平方根 <span class="inline-math" data-tex="\sqrt n">\sqrt n</span> です。</p>
+<!-- textbook diagram: viz-walk-two-paths -->
+<figure id="viz-walk-two-paths" class="snapshot textbook-viz">
+<strong>2歩で原点に戻る道は2本ある</strong>
+<svg role="img" aria-label="位置0から2回、左右に等確率で移動する分岐図。上の実線は右に行って左に戻り、下の破線は左に行って右に戻る。各道の確率は4分の1、両方の和は2分の1。" viewBox="0 0 340 210" data-panel="viz-walk-two-paths" focusable="false">
+<line x1="63" y1="99" x2="154" y2="57" class="tv-primary tv-line"/>
+<text x="108.5" y="70" text-anchor="middle" class="tv-number">1/2</text>
+<line x1="154" y1="57" x2="267" y2="99" class="tv-primary tv-line"/>
+<text x="210.5" y="70" text-anchor="middle" class="tv-number">1/2</text>
+<line x1="63" y1="99" x2="154" y2="141" class="tv-secondary tv-line tv-alternate"/>
+<text x="108.5" y="112" text-anchor="middle" class="tv-number">1/2</text>
+<line x1="154" y1="141" x2="267" y2="99" class="tv-secondary tv-line tv-alternate"/>
+<text x="210.5" y="112" text-anchor="middle" class="tv-number">1/2</text>
+<line x1="154" y1="57" x2="267" y2="32" class="tv-guide"/>
+<text x="210.5" y="36.5" text-anchor="middle" class="tv-number">1/2</text>
+<line x1="154" y1="141" x2="267" y2="165" class="tv-guide"/>
+<text x="210.5" y="145" text-anchor="middle" class="tv-number">1/2</text>
+<circle cx="63" cy="99" r="12" class="tv-open"/>
+<text x="63" y="104" text-anchor="middle" class="tv-label">0</text>
+<circle cx="154" cy="57" r="12" class="tv-open"/>
+<text x="154" y="62" text-anchor="middle" class="tv-label">1</text>
+<circle cx="154" cy="141" r="12" class="tv-open"/>
+<text x="154" y="146" text-anchor="middle" class="tv-label">−1</text>
+<circle cx="267" cy="32" r="12" class="tv-open"/>
+<text x="267" y="37" text-anchor="middle" class="tv-label">2</text>
+<circle cx="267" cy="99" r="12" class="tv-primary tv-open"/>
+<text x="267" y="104" text-anchor="middle" class="tv-label">0</text>
+<circle cx="267" cy="165" r="12" class="tv-open"/>
+<text x="267" y="170" text-anchor="middle" class="tv-label">−2</text>
+<text x="63" y="198" text-anchor="middle" class="tv-label">開始</text>
+<text x="154" y="198" text-anchor="middle" class="tv-label">1歩目</text>
+<text x="267" y="198" text-anchor="middle" class="tv-label">2歩目</text>
+<text x="288" y="104" text-anchor="start" class="tv-label">戻る</text>
+</svg>
+<figcaption><p>丸の数字は位置、線の1/2はその歩の移動確率です。独立な2歩で、上の実線は <span class="inline-math" data-tex="(Z_1,Z_2)=(+1,-1)">(Z_1,Z_2)=(+1,-1)</span>、下の破線は <span class="inline-math" data-tex="(Z_1,Z_2)=(-1,+1)">(Z_1,Z_2)=(-1,+1)</span>。どちらにも <span class="inline-math" data-tex="P(Z_1=a,Z_2=b)=P(Z_1=a)P(Z_2=b)">P(Z_1=a,Z_2=b)=P(Z_1=a)P(Z_2=b)</span> を使い、<span class="inline-math" data-tex="1/2\cdot1/2=1/4">1/2\cdot1/2=1/4</span> です。</p><p>どちらか一方しか通れないため、終点0へ入る確率は <span class="inline-math" data-tex="1/4+1/4=1/2">1/4+1/4=1/2</span>。位置 <span class="inline-math" data-tex="S_2">S_2</span> の確率を求めるときは、同じ終点に着く別々の経路を足します。</p></figcaption>
+</figure>
 <h3>ポアソン過程の増分と待ち時間</h3>
 <p>連続時刻 <span class="inline-math" data-tex="t\ge0">t\ge0</span> までの発生件数を <span class="inline-math" data-tex="N(t)">N(t)</span>、発生率を <span class="inline-math" data-tex="\lambda&gt;0">\lambda&gt;0</span>（件/分）とします。定常なポアソン過程では <span class="inline-math" data-tex="N(0)=0">N(0)=0</span>、重ならない時間区間の件数は独立です。長さ <span class="inline-math" data-tex="u">u</span> 分の区間で増えた件数 <span class="inline-math" data-tex="K=N(t+u)-N(t)">K=N(t+u)-N(t)</span> は平均 <span class="inline-math" data-tex="\lambda u">\lambda u</span> のポアソン分布なので、件数 <span class="inline-math" data-tex="k=0,1,\ldots">k=0,1,\ldots</span> の確率は次の式です。</p>
 <div class="equation" data-tex="P(K=k)=e^{-\lambda u}\frac{(\lambda u)^k}{k!}.">P(K=k)=e^{-\lambda u}\frac{(\lambda u)^k}{k!}.</div>
@@ -167,7 +203,7 @@
         <track kind="captions" src="media/stochastic-models.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/stochastic-models.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一歩ずつ、右と左を同じ確率で選びます。二歩で元に戻るのは、右、左の順か、左、右の順です。一通りが四分の一なので、合わせて二分の一です。</li><li>次に何が起きるかを考えるとき、ランダムウォークでは今いる位置、ポアソン過程ではそれまでの件数を状態として使います。位置は上下しますが、件数は増えるだけです。</li><li>毎分平均二件なら、三十秒は一分の半分なので、期待件数は一件です。でも、一件起きると決まってはいません。三十秒間にゼロ件の確率は、およそ三十七パーセントです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>2歩後に原点に戻る確率と、30秒で0件の確率は、数え方がどう違う？</li><li>一歩ずつ、右と左を同じ確率で選びます。二歩で元に戻るのは、右、左の順か、左、右の順です。一通りが四分の一なので、合わせて二分の一です。</li><li>右のあと左と、左のあと右。どちらも一歩ごとの確率を掛けて四分の一で、同時には起きません。</li><li>位置は戻れます。累積件数は減らず、0件の確率は待ち時間の生存確率になります。</li><li>二歩で元に戻ったという同じ結果でも、途中の道が二本あります。四分の一を二本分足して二分の一です。</li><li>右右なら位置がプラス二、左左ならマイナス二。件数のモデルでは、来た件数があとからマイナスになることはありません。</li><li>毎分平均二件なら、三十秒は一分の半分なので、期待件数は一件です。でも、一件起きると決まってはいません。三十秒間にゼロ件の確率は、およそ三十七パーセントです。</li><li>三十秒は半分なので平均一件。ゼロ件の確率はイーのマイナス一乗です。平均が一でも、一件が必ず来るとは限りません。</li></ol></details>
     </details>
 </section>
 
@@ -240,7 +276,7 @@
         <track kind="captions" src="media/time-series.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/time-series.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一度だけ、大きさ十の変化を加えます。自己回帰では、その影響が次の時点にも伝わります。係数がゼロ点六なら、次は六。その次は三点六です。</li><li>移動平均モデルが使うのは、前の観測値ではなく、直近のショックです。一期前までしか式に入らないので、二期後には、このショックの影響は残りません。</li><li>値が十、十三、十七なら、前の時点との差は三、四です。水準が安定しないとき、差を取ってからモデルを当てられます。エーアールアイエムエーの真ん中の数字が、何回差を取るかです。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>大きさ10のショックが一つ。二期後まで残るかを比べる。</li><li>一度だけ、大きさ十の変化を加えます。自己回帰では、その影響が次の時点にも伝わります。係数がゼロ点六なら、次は六。その次は三点六です。</li><li>最初のショックが十で、次に新しいショックがなければ、自己回帰では直前の値十に零点六を掛けます。その結果が次にも入ります。</li><li>ARでは観測値が次に入り、MAではショックが有限の期だけ入ります。</li><li>移動平均モデルが使うのは、前の観測値ではなく、直近のショックです。一期前までしか式に入らないので、二期後には、このショックの影響は残りません。</li><li>移動平均モデルは、一つ前のショックしか見ていません。元の十から二期後になれば、そのショックは式から外れます。</li><li>値が十、十三、十七なら、前の時点との差は三、四です。水準が安定しないとき、差を取ってからモデルを当てられます。エーアールアイエムエーの真ん中の数字が、何回差を取るかです。</li><li>差分が一回必要ならエーアールアイエムエーの真ん中は一です。差分を取ることは、自己回帰や移動平均の次数を増やすのと違います。</li></ol></details>
     </details>
 </section>
 
@@ -297,7 +333,7 @@
         <track kind="captions" src="media/linear-inference.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/linear-inference.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>エーとビーを平均して、シーを引きます。三つの平均が一斉に同じだけ上がっても、この差は変わりません。重みが足してゼロになる比較を、対比と呼びます。</li><li>十一と十三の平均は十二。シーの十を引くと対比は二です。各平均の分散が一で、それぞれが独立なら、ばらつきは重みを二乗して足します。結果は一点五です。</li><li>合格か不合格かを予測するとき、確率にそのまま直線を当てると、ゼロから一の範囲を外れることがあります。ロジスティック回帰では、オッズの対数を説明変数の線形結合にします。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>AとBの平均をまとめて、Cとの差をどう定義する？</li><li>エーとビーを平均して、シーを引きます。三つの平均が一斉に同じだけ上がっても、この差は変わりません。重みが足してゼロになる比較を、対比と呼びます。</li><li>エーとビーをまとめたいので、重みはそれぞれ二分の一。シーとの差を取りたいので、シーだけマイナス一です。</li><li>重みの合計が0なら、全群に共通の上昇分は差し引きで消えます。</li><li>十一と十三の平均は十二。シーの十を引くと対比は二です。各平均の分散が一で、それぞれが独立なら、ばらつきは重みを二乗して足します。結果は一点五です。</li><li>平均は重み付きで足しますが、分散では重みを二乗します。負の重みだから分散が減るという意味ではなく、三つの正の寄与を足します。</li><li>合格か不合格かを予測するとき、確率にそのまま直線を当てると、ゼロから一の範囲を外れることがあります。ロジスティック回帰では、オッズの対数を説明変数の線形結合にします。</li><li>合否のモデルでは、線形なのは変換後の対数オッズです。指定した対比も、どの尺度の差なのかを式で示してから解釈します。</li></ol></details>
     </details>
 </section>
 
@@ -380,7 +416,7 @@
         <track kind="captions" src="media/large-sample.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/large-sample.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>検査回数を増やすと、不合格の割合は真の不合格率に近づきます。推定値が真の値に近づくことを、一致性と呼びます。</li><li>真の不合格率が二割なら、一回の分散はゼロ点二掛けるゼロ点八です。独立な百回の平均の分散は、そこから百で割ります。その平方根、ゼロ点ゼロ四が標準誤差です。</li><li>割合を対数オッズに変えると、ゼロ点二の近くでは、誤差が六点二五倍に広がります。元の標準誤差、ゼロ点ゼロ四にこの傾きを掛けると、近似でゼロ点二五です。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>真の不合格率が2割。100回測るとどんな精度になる？</li><li>検査回数を増やすと、不合格の割合は真の不合格率に近づきます。推定値が真の値に近づくことを、一致性と呼びます。</li><li>データが増えれば割合が真の不合格率に近づきます。それだけでは、百回でどれくらいばらつくかは分からないので、分散から計算します。</li><li>割合と対数オッズの尺度が違うので、標準誤差も変換する必要があります。</li><li>真の不合格率が二割なら、一回の分散はゼロ点二掛けるゼロ点八です。独立な百回の平均の分散は、そこから百で割ります。その平方根、ゼロ点ゼロ四が標準誤差です。</li><li>各回のばらつきは零点一六です。百回の割合にするので百で割り、その平方根が標準誤差四パーセントポイントです。</li><li>割合を対数オッズに変えると、ゼロ点二の近くでは、誤差が六点二五倍に広がります。元の標準誤差、ゼロ点ゼロ四にこの傾きを掛けると、近似でゼロ点二五です。</li><li>ピーが二割の付近では、対数オッズの変化は割合の変化の約六点二五倍です。端に近い割合や、成功が一件もない場合はこの近似を点検します。</li></ol></details>
     </details>
 </section>
 
@@ -466,7 +502,7 @@
         <track kind="captions" src="media/quality.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/quality.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>一組に四個あるので、個々の測定値の標準偏差をルート四で割ります。組平均の標準偏差は、元の半分、ゼロ点ゼロ五ミリ。その三倍を、中心の十ミリの上下に取ります。</li><li>規格の境界は、一個ずつの合否に使う別の幅です。中心が十点一ミリなら、近い規格までゼロ点三ミリ。標準偏差の三倍で割ると、ずれも考慮した工程能力指数は一です。</li><li>百時間、壊れずに使えるか。壊れた後に、二時間以内で直せるか。前者は信頼性、後者は保全性です。何を管理したいかで、使う指標が変わります。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>組の平均が10.17 mm。工程を調べる合図と、個体の合否は同じ？</li><li>一組に四個あるので、個々の測定値の標準偏差をルート四で割ります。組平均の標準偏差は、元の半分、ゼロ点ゼロ五ミリ。その三倍を、中心の十ミリの上下に取ります。</li><li>工程を見るときは複数個の平均を測るので、元の個体より揺れが小さくなります。規格に個体を入れるときは、個体の寸法のばらつきを使います。</li><li>組平均の管理限界は工程の変化を調べる目安。個々の合否に使う規格とは別です。</li><li>個体の標準偏差は零点一ミリ。四個平均の標準偏差は零点零五ミリ。中心十ミリの上下に三つ分を取ります。</li><li>組平均十点一七は管理限界から外れています。個体規格の十点四以下だという理由だけで、工程の変化の合図を見逃さないようにします。</li><li>百時間、壊れずに使えるか。壊れた後に、二時間以内で直せるか。前者は信頼性、後者は保全性です。何を管理したいかで、使う指標が変わります。</li><li>近い規格までの零点三を、個体標準偏差の三倍で割ります。また壊れにくさと修理のしやすさの指標は、寸法の管理とは別に考えます。</li></ol></details>
     </details>
 </section>
 
@@ -487,6 +523,41 @@
  \end{aligned}</div>
 <div class="specialty-table" tabindex="0"><table><caption>各日をブロックにして、両設定を入れる</caption><thead><tr><th scope="col">日</th><th scope="col">低設定</th><th scope="col">高設定</th><th scope="col">日内差</th></tr></thead><tbody><tr><th scope="row">1日目</th><td>10</td><td>12</td><td>12−10 = 2</td></tr><tr><th scope="row">2日目</th><td>15</td><td>17</td><td>17−15 = 2</td></tr></tbody></table></div>
 <p>表の二日を等しく使った効果の推定値は、日内差の平均 <span class="inline-math" data-tex="\widehat\delta=(D_1+D_2)/2=(2+2)/2=2">\widehat\delta=(D_1+D_2)/2=(2+2)/2=2</span> です。日ごとに測定順を無作為化し、差のばらつきが推定できるよう反復を取ります。日と設定の交互作用があると、日によって設定効果そのものが違うので、加法的な日効果だけのこの式では表せません。</p>
+<!-- textbook diagram: viz-block-day-comparison -->
+<figure id="viz-block-day-comparison" class="snapshot textbook-viz">
+<strong>同じ日で引き算すると、日によるずれを混ぜずに比べられる</strong>
+<svg role="img" aria-label="横は低設定と高設定。1日目は10と12、2日目は15と17。同じ日で結ぶ2本はどちらも2上昇。1日目の低設定から2日目の高設定を見る破線では7上昇。" viewBox="0 0 340 226" data-panel="viz-block-day-comparison" focusable="false">
+<line x1="48" y1="152.88" x2="320" y2="152.88" class="tv-grid"/>
+<text x="41" y="156.88" text-anchor="end" class="tv-tick">10</text>
+<line x1="48" y1="123.38" x2="320" y2="123.38" class="tv-grid"/>
+<text x="41" y="127.38" text-anchor="end" class="tv-tick">12</text>
+<line x1="48" y1="93.89" x2="320" y2="93.89" class="tv-grid"/>
+<text x="41" y="97.89" text-anchor="end" class="tv-tick">14</text>
+<line x1="48" y1="64.39" x2="320" y2="64.39" class="tv-grid"/>
+<text x="41" y="68.39" text-anchor="end" class="tv-tick">16</text>
+<line x1="48" y1="34.9" x2="320" y2="34.9" class="tv-grid"/>
+<text x="41" y="38.9" text-anchor="end" class="tv-tick">18</text>
+<line x1="96" y1="175" x2="96" y2="179" class="tv-axis"/>
+<text x="96" y="194" text-anchor="middle" class="tv-tick">低設定</text>
+<line x1="256" y1="175" x2="256" y2="179" class="tv-axis"/>
+<text x="256" y="194" text-anchor="middle" class="tv-tick">高設定</text>
+<path d="M48 29V175H320" class="tv-axis" fill="none"/>
+<text x="320" y="212" text-anchor="end" class="tv-label">同じ炉の設定</text>
+<text x="48" y="19" text-anchor="start" class="tv-label">応答値（例の単位）</text>
+<line x1="96" y1="152.88" x2="256" y2="49.65" class="tv-alert tv-line tv-alternate"/>
+<line x1="96" y1="152.88" x2="256" y2="123.38" class="tv-primary tv-line"/>
+<line x1="96" y1="79.14" x2="256" y2="49.65" class="tv-secondary tv-line"/>
+<circle cx="96" cy="152.88" r="4" class="tv-primary tv-dot" data-day="1" data-level="0" data-y="10"/>
+<circle cx="256" cy="123.38" r="4" class="tv-primary tv-dot" data-day="1" data-level="1" data-y="12"/>
+<text x="267" y="127.38" text-anchor="start" class="tv-label">第1日</text>
+<circle cx="96" cy="79.14" r="4" class="tv-secondary tv-open" data-day="2" data-level="0" data-y="15"/>
+<circle cx="256" cy="49.65" r="4" class="tv-secondary tv-open" data-day="2" data-level="1" data-y="17"/>
+<text x="267" y="53.65" text-anchor="start" class="tv-label">第2日</text>
+<text x="180.8" y="99.41" text-anchor="middle" class="tv-number">日をまたぐと +7</text>
+<text x="184" y="143.33" text-anchor="middle" class="tv-number">同じ日なら +2</text>
+</svg>
+<figcaption><p>日 <span class="inline-math" data-tex="j">j</span> の加法的なモデル <span class="inline-math" data-tex="Y_{j,\ell}=\mu+\delta\ell+B_j+\varepsilon_{j,\ell}">Y_{j,\ell}=\mu+\delta\ell+B_j+\varepsilon_{j,\ell}</span> で、設定 <span class="inline-math" data-tex="\ell">\ell</span> は低が0、高が1です。実線は同じ日の差 <span class="inline-math" data-tex="D_j=Y_{j,1}-Y_{j,0}">D_j=Y_{j,1}-Y_{j,0}</span>。1日目は <span class="inline-math" data-tex="12-10=2">12-10=2</span>、2日目は <span class="inline-math" data-tex="17-15=2">17-15=2</span> なので、平均は <span class="inline-math" data-tex="(2+2)/2=2">(2+2)/2=2</span> です。</p><p>破線は1日目の低と2日目の高だけの比較 <span class="inline-math" data-tex="17-10=7">17-10=7</span>。この例では設定の差2に、2日目の全体の高さの差 <span class="inline-math" data-tex="15-10=5">15-10=5</span> が混ざります。同じ日の2測定に共通する <span class="inline-math" data-tex="B_j">B_j</span> は実線の引き算では消え、日をまたぐ破線では消えません。</p></figcaption>
+</figure>
 <h3>直交表と部分実施での交絡</h3>
 <p>別の実験で、因子 <span class="inline-math" data-tex="A">A</span>（炉）と <span class="inline-math" data-tex="B">B</span>（冷却）がそれぞれ低水準−1と高水準+1を取るとします。4通りをすべて試し、因子の列 <span class="inline-math" data-tex="A,B">A,B</span> と、行ごとに値を掛けた交互作用列 <span class="inline-math" data-tex="AB">AB</span> を並べます。</p>
 <div class="specialty-table" tabindex="0"><table><caption>二因子・二水準の4通り</caption><thead><tr><th scope="col">行</th><th scope="col">A</th><th scope="col">B</th><th scope="col">AB</th></tr></thead><tbody><tr><th scope="row">1</th><td>−1</td><td>−1</td><td>+1</td></tr><tr><th scope="row">2</th><td>−1</td><td>+1</td><td>−1</td></tr><tr><th scope="row">3</th><td>+1</td><td>−1</td><td>−1</td></tr><tr><th scope="row">4</th><td>+1</td><td>+1</td><td>+1</td></tr></tbody></table></div>
@@ -515,7 +586,7 @@
         <track kind="captions" src="media/experimental-design.ja.vtt" srclang="ja" label="日本語">
       </video>
       <p class="film-file"><a href="media/experimental-design.mp4">MP4を開く</a> · 音声：VOICEVOX Nemo</p>
-      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>測定値は日によって全体がずれます。そこで毎日、低い設定と高い設定を両方で試します。初日は十二から十を引いて二。二日目も十七から十五を引いて二です。</li><li>この直交表では、二つの因子のプラスとマイナスの組み合わせが、同じ回数ずつ現れます。対応する列を掛けて足すとゼロ。こうして主効果を分けて計算できます。</li><li>シーの列が、エーとビーの交互作用の列と同じなら、二つの効果は分けられません。少ない実験で何を分けて見たいかを、設計の段階で決めます。</li></ol></details>
+      <details class="film-transcript"><summary>音声の文字版</summary><ol><li>高設定を別の日にしか試さなかったら、設定と日付の違いを分けられる？</li><li>測定値は日によって全体がずれます。そこで毎日、低い設定と高い設定を両方で試します。初日は十二から十を引いて二。二日目も十七から十五を引いて二です。</li><li>日によって測定条件は違います。その日に両設定を試せば、高いほうから低いほうを引いたときに、両方に共通の日の効果が消えます。</li><li>固定効果は比較したい特定の設定。日効果の一般化は変量効果という仮定を置けます。</li><li>一日目は十と十二の差で二。二日目は十五と十七の差で二。別の日の測定と比較するのでなく、同じ日の差を作ります。</li><li>両日の差を平均して二です。はじめの日に低設定だけ、翌日に高設定だけなら、この効果と日付の違いが分離できません。</li><li>シーの列が、エーとビーの交互作用の列と同じなら、二つの効果は分けられません。少ない実験で何を分けて見たいかを、設計の段階で決めます。</li><li>直交表では、プラスとマイナスの積が相殺して内積が零です。一方、同じ列を与えてしまうと、どちらの効果が原因か推定からは見分けられません。</li></ol></details>
     </details>
 </section>
 <details class="specialty-sources"><summary>定義や方法の参照資料</summary><ul><li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm">NIST：工程能力指数</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm">NIST：部分実施要因計画</a></li></ul></details>
