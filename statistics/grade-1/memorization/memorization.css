@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: .25rem .9rem;
-  margin: 1.1rem 0;
+  margin: .55rem 0;
   padding: 0;
   list-style: none;
 }
@@ -18,15 +18,15 @@
 .memorization .memo-note { color: var(--muted); font-size: .94rem; }
 .memorization .memo-block {
   border-block-start: 1px solid var(--line);
-  padding-block-start: .7rem;
-  margin-block-start: 2rem;
+  padding-block-start: .42rem;
+  margin-block-start: 1.05rem;
   scroll-margin-top: 1.1rem;
 }
 .memorization .memo-prompt {
   border-inline-start: 3px solid var(--blue);
   background: var(--wash);
-  margin-block: .7rem .9rem;
-  padding: .65rem .78rem;
+  margin-block: .46rem .55rem;
+  padding: .45rem .68rem;
   overflow-wrap: anywhere;
 }
 .memorization .memo-steps {
@@ -34,7 +34,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: .45rem;
   list-style: none;
-  margin: .85rem 0;
+  margin: .55rem 0;
   padding: 0;
 }
 .memorization .memo-steps li {
@@ -46,11 +46,11 @@
 .memorization .memo-exercise {
   background: var(--wash);
   border: 1px solid var(--line);
-  margin-block: .85rem;
-  padding: .6rem .78rem .25rem;
+  margin-block: .55rem;
+  padding: .45rem .68rem .15rem;
   border-radius: .45rem;
 }
-.memorization .memo-exercise p { margin-block: .2rem .62rem; }
+.memorization .memo-exercise p { margin-block: .15rem .4rem; }
 .memorization .memo-exercise details { border: 0; margin: 0; padding: 0; background: transparent; }
 .memorization .memo-exercise summary {
   box-sizing: border-box;
@@ -64,5 +64,15 @@
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-.memorization .memo-next { font-size: .94rem; margin-block: .65rem 1.3rem; }
+.memorization .memo-next { font-size: .94rem; margin-block: .42rem .7rem; }
 .memorization .memo-return { border-block-start: 1px solid var(--line); padding-block-start: .8rem; }
+
+.memorization { line-height: 1.65; }
+.memorization h1 { margin-block: .65rem .36rem; }
+.memorization h2 { margin-block: .42rem .48rem; }
+.memorization h3 { margin-block: .76rem .32rem; }
+.memorization p { margin-block: .48rem; }
+.memorization .memo-block > .equation { padding-block: .08rem; }
+.memorization .memo-block > .equation > .katex-display { margin-block: .36em !important; }
+.memorization .memo-block > ul:not(.memo-steps) { margin-block: .45rem; padding-inline-start: 1.35rem; }
+.memorization .memo-block > ul:not(.memo-steps) > li + li { margin-block-start: .2rem; }

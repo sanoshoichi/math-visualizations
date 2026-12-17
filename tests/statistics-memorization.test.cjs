@@ -34,10 +34,12 @@ test('memorization is a peer of the Grade 1 branches and has one path back to it
 });
 test('every recall exercise starts with a prompt and its answer is closed by default',()=>study(doc=>{
   const units=[...doc.querySelectorAll('section.memo-block')];
-  assert.equal(units.length,6);
+  assert.equal(units.length,5);
+  assert.equal(doc.getElementById('pmf-pdf-cdf'),null);
   assert.equal(units[0].id,'normal-reconstruction');
   const nav=[...doc.querySelectorAll('.memo-toc a')].map(a=>a.hash.slice(1));
   assert.deepEqual(nav,units.map(el=>el.id));
+  assert.deepEqual([...doc.querySelectorAll('.memo-toc a')].map(a=>a.textContent),units.map(el=>el.querySelector('h2').textContent));
   for(const s of units) {
     assert.ok(s.querySelector('.memo-prompt').textContent.includes('最初に'),s.id);
     const challenge=s.querySelector('.memo-exercise');
@@ -60,9 +62,6 @@ test('memorization examples independently reproduce the normal scaling and count
   assert.match(chart.textContent,/0\.1210/);
   assert.match(chart.querySelector('details').textContent,/0\.0807/);
   assert.match(chart.textContent,/0\.8413/);
-  const mass=Array.from({length:4},(_,k)=>Array.from({length:8},(_,i)=>i.toString(2).padStart(3,'0')).filter(b=>[...b].filter(x=>x==='1').length===k).length/8);
-  near(mass[0]+mass[1],.5);
-  assert.match(doc.getElementById('pmf-pdf-cdf').textContent,/1\/8\+3\/8=1\/2/);
   const count=Math.exp(-1)*(1+1);
   near(count,2/Math.E);
   assert.match(doc.getElementById('count-and-wait').textContent,/2\/e/);
