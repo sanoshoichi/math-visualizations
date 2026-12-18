@@ -9,9 +9,11 @@
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
   <link rel="stylesheet" href="../../textbook-viz.css">
+<link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第4章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第4章　データ解析法</h1><p class="lead">同じ「差」でも、群平均、対応のあるデータ、推定量の揺れでは使う手法が違います。データの取り方を確認してから、何をどの分布と比べるかを決めます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#analysis-of-variance">分散分析・共分散分析・多重比較</a></li><li><a href="#linear-regression">線形回帰分析</a></li><li><a href="#contingency">分割表の解析</a></li><li><a href="#rank-tests">ノンパラメトリック検定と順位相関</a></li><li><a href="#incomplete-data">欠測・打ち切り・切断</a></li><li><a href="#simulation">シミュレーション・MCMC・ブートストラップ</a></li><li><a href="#bayesian">ベイズ法と階層ベイズモデル</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第4章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第4章　データ解析法</h1><p class="lead">同じ「差」でも、群平均、対応のあるデータ、推定量の揺れでは使う手法が違います。データの取り方を確認してから、何をどの分布と比べるかを決めます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#analysis-of-variance">4.1　分散分析・共分散分析・多重比較</a></li><li><a href="#linear-regression">4.2　線形回帰分析</a></li><li><a href="#contingency">4.3　分割表の解析</a></li><li><a href="#rank-tests">4.4　ノンパラメトリック検定と順位相関</a></li><li><a href="#incomplete-data">4.5　欠測・打ち切り・切断</a></li><li><a href="#simulation">4.6　シミュレーション・MCMC・ブートストラップ</a></li><li><a href="#bayesian">4.7　ベイズ法と階層ベイズモデル</a></li></ol></details>
+<aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>データの構造と仮定から適切な解析・推測方法を選ぶ。</p><ol><li>平均差を群内と群間の変動に分ける</li><li>説明変数との関係を残差で評価する</li><li>カテゴリの度数から独立性を調べる</li><li>分布の仮定を変え、符号・順位を使う</li><li>観測されなかった値が生む偏りを考える</li><li>反復計算で標本分布などを近似する</li><li>尤度と事前分布から事後分布を作る</li></ol><p class="prereq">前提を復習：<a href="../testing/#normal-tests">3.3　正規母集団の平均・分散と複数群の平均の検定</a></p></aside>
 <section id="analysis-of-variance" data-topic="analysis-of-variance"><h2>4.1　分散分析・共分散分析・多重比較</h2><p class="topic-keywords">一元配置分散分析、二元配置分散分析、交互作用、共分散分析、多重比較</p>
 <p class="reading"><strong>まず押さえる：</strong> 分散分析の分子は群平均のずれ、分母は同じ群の中でのばらつきです。何を自由度で割るかを確認しましょう。</p>
 <h3>一元配置分散分析：どの群の母平均も同じか</h3>
@@ -488,5 +490,6 @@ E[p_j\mid a,b,x_j]
     </details>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../testing/">前の章：検定</a><a class="tree-next" href="../applied-common/">次の章：統計応用・共通 →</a><a href="../">1級の目次</a></nav>
+<section class="study-recall-end"><h2>章の確認問題</h2><p>3群、各5人。1元配置分散分析の群間・群内自由度は？</p><details class="study-recall"><summary>解答と途中式</summary><p>出発点：</p><div class="equation" data-tex="df_B=k-1,\quad df_W=N-k">df_B=k-1,\quad df_W=N-k</div><div class="equation" data-tex="df_B=3-1=2,\quad df_W=15-3=12">df_B=3-1=2,\quad df_W=15-3=12</div><p>独立な正規誤差・等分散を仮定した通常の一元配置。群間と群内の平均平方の比を F 分布と比較する。</p></details></section>
 </main></body>
 </html>

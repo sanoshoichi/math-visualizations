@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="../specialty.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
   <link rel="stylesheet" href="../../textbook-viz.css">
+<link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第8章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第8章　理工学</h1><p class="lead">製品の寸法・合否をどう測り、工程の変化と偶然のばらつきをどう区別するか。測定値の分布から出発し、時系列・推定を経て、工程管理と実験計画へ進みます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#multivariate-normal">多変量正規分布と共分散行列</a></li><li><a href="#stochastic-models">ランダムウォーク・マルコフ過程・ポアソン過程</a></li><li><a href="#time-series">時系列解析：AR・MA・ARIMA</a></li><li><a href="#linear-inference">線形モデル・線形対比・線形制約</a></li><li><a href="#large-sample">推定量の漸近理論</a></li><li><a href="#quality">品質管理・信頼性・保全性</a></li><li><a href="#experimental-design">実験計画：固定効果・変量効果・交絡</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第8章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第8章　理工学</h1><p class="lead">製品の寸法・合否をどう測り、工程の変化と偶然のばらつきをどう区別するか。測定値の分布から出発し、時系列・推定を経て、工程管理と実験計画へ進みます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#multivariate-normal">8.1　多変量正規分布と共分散行列</a></li><li><a href="#stochastic-models">8.2　ランダムウォーク・マルコフ過程・ポアソン過程</a></li><li><a href="#time-series">8.3　時系列解析：AR・MA・ARIMA</a></li><li><a href="#linear-inference">8.4　線形モデル・線形対比・線形制約</a></li><li><a href="#large-sample">8.5　推定量の漸近理論</a></li><li><a href="#quality">8.6　品質管理・信頼性・保全性</a></li><li><a href="#experimental-design">8.7　実験計画：固定効果・変量効果・交絡</a></li></ol></details>
+<aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>測定値のばらつきから工程・実験の変動を分析する。</p><ol><li>共分散と線形結合の分布を計算する</li><li>時点間の動きをモデル化する</li><li>系列の予測と差分を使う</li><li>線形制約や対比を推測する</li><li>標本数増加に伴う精度を調べる</li><li>管理限界と規格限界を区別する</li><li>要因の効果と交絡を判別する</li></ol><p class="prereq">前提を復習：<a href="../estimation/#information">2.6　フィッシャー情報量・クラメール–ラオの不等式・漸近正規性</a> ・ <a href="../applied-common/#experimental-design">5.3　実験計画法</a></p></aside>
 <section id="multivariate-normal" data-topic="multivariate-normal"><h2>8.1　多変量正規分布と共分散行列</h2><p class="topic-keywords">多変量正規分布、平均ベクトル、分散共分散行列、相関行列、固有値・固有ベクトル</p>
 <p class="section-question">同じ部品の縦と横を測ったとき、どの方向にいちばんばらつくでしょうか。</p>
 <h3>多変量正規分布の線形結合</h3>
@@ -591,5 +593,6 @@
 </section>
 <details class="specialty-sources"><summary>定義や方法の参照資料</summary><ul><li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm">NIST：工程能力指数</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm">NIST：部分実施要因計画</a></li></ul></details>
 <nav class="tree-steps" aria-label="上位の目次"><a href="../applied/">統計応用の目次へ</a></nav>
+<section class="study-recall-end"><h2>章の確認問題</h2><p>工程の規格下限は9、上限は15、標準偏差は1。工程能力指数 Cp は？</p><details class="study-recall"><summary>解答と途中式</summary><p>出発点：</p><div class="equation" data-tex="C_p=\frac{USL-LSL}{6\sigma}">C_p=\frac{USL-LSL}{6\sigma}</div><div class="equation" data-tex="C_p=\frac{15-9}{6\cdot1}=1">C_p=\frac{15-9}{6\cdot1}=1</div><p>Cp は規格幅とばらつきの比。工程平均の中心からのずれは Cpk で評価する。</p></details></section>
 </main></body>
 </html>

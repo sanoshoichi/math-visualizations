@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="../../assets/site-tree.css">
   <link rel="stylesheet" href="../textbook-viz.css">
   <script defer src="../textbook-viz.js"></script>
+<link rel="stylesheet" href="../study-route.css">
 </head>
 <body>
 <main>
@@ -60,7 +61,8 @@
       <option value="problems">9. 演習：離散分布と待ち時間の分布</option>
     </select>
   </div>
-  <section id="counts">
+  <aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>確率のモデルを選び、観測から計算できる量を作る。</p><ol><li>事象の演算と条件付き確率を使う</li><li>離散・連続で確率の計算を分ける</li><li>期待値・分散を計算する</li><li>複数の変数を扱い、独立性を判断する</li><li>変換・和の分布を作る</li><li>標本平均の極限を使う</li></ol></aside>
+<section id="counts">
     <h2>1. 確率関数と累積分布関数</h2>
     <p>表の出る確率が毎回 <span class="inline-math" data-tex="p">p</span> のコインを独立に8回投げます。表の回数を確率変数 <span class="inline-math" data-tex="X">X</span>、図で選ぶ回数を整数 <span class="inline-math" data-tex="k">k</span> とします。図は、棒1本の確率 <span class="inline-math" data-tex="P(X=k)">P(X=k)</span> と、その棒までの合計 <span class="inline-math" data-tex="P(X\le k)">P(X\le k)</span> を同じ縦軸で比べます。まず <span class="inline-math" data-tex="k">k</span> だけを動かし、棒1本が階段のどの段差に当たるか見てください。</p>
     <figure class="lab" id="binomial-lab">
@@ -1291,7 +1293,8 @@ F_2(1/2)&amp;=\int_0^{1/2}2(1-x)\,dx\\
       <details class="film-transcript"><summary>音声の文字版</summary><ol><li>今回は三問。数字を計算する前に、何を数えるか、何が分かっているか、境目を含むか。この三つだけを書いてみます。</li><li>まず公平なコインを八回。おもてが三回以上になる確率です。三回そのものはどちらに入るか、少し考えてください。</li><li>三回以上には三回が入ります。反対は、零回、一回、二回です。三回を二重に扱わないようにします。</li><li>元の二項の式に零、一、二を入れると、通り数は一、八、二十八。合計三十七を二百五十六から引いて、二百五十六分の二百十九です。</li><li>合計が四と分かって、前半が一なら、後半は必ず三です。独立なので、両方の確率を掛けて分子にします。</li><li>分母は合計四件。独立なポアソンの和で平均五です。同じ指数の因子を約分すると、六百二十五分の二百十六、約三十四点六パーセントです。</li><li>最初のベルがまだ鳴っていないなら、どちらもまだ鳴っていません。独立なので、二つの生存確率を掛けます。</li><li>毎分一と毎分二を入れると、指数がマイナス三ティーになります。率は三で、平均はその逆数、三分の一分です。</li><li>試しに問一を三回より多い、と言い換えてください。今度は三回が欲しい側に入らないので、三回以下を一から引きます。</li><li>条件付きなら分母。最小のときは、まだ起きていない側。公式だけでなく、どんな出来事に置き換えたかを、自分で言えれば応用できます。</li></ol></details>
     </details>
 </section>
-  <footer>
+  <section class="study-recall-end"><h2>章の確認問題</h2><p>独立なベルヌーイ変数を4個足したとき、平均と分散は？</p><details class="study-recall"><summary>解答と途中式</summary><p>出発点：</p><div class="equation" data-tex="X_i\sim\mathrm{Bernoulli}(p),\quad K=\sum_{i=1}^4X_i">X_i\sim\mathrm{Bernoulli}(p),\quad K=\sum_{i=1}^4X_i</div><div class="equation" data-tex="E[K]=4p,\quad V[K]=4p(1-p)">E[K]=4p,\quad V[K]=4p(1-p)</div><p>独立だから共分散が0。標本平均の分散はさらに16で割る。</p></details></section>
+<footer>
     <p>学習範囲の参考：<a href="https://www.toukei-kentei.jp/hubfs/files/grade_range/grade1_hani_20150508_2.pdf#page=1">統計検定1級 出題範囲表（統計数理・1ページ目）</a>の「確率と確率変数」「種々の確率分布」。このページは独自の学習教材です。</p>
     <nav class="tree-steps" aria-label="学習順"><a class="tree-next" href="../grade-1/estimation/">次の章：推定 →</a><a href="../grade-1/">1級の目次</a></nav>
   </footer>

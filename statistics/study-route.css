@@ -1,0 +1,19 @@
+/* Compact reading goals and retrieval practice for Grade 1. */
+.study-route { margin: .6rem 0 1.2rem; padding: .65rem .8rem; border-inline-start: 3px solid var(--blue); background: var(--wash); min-width:0; }
+.study-route h2, .study-recall-end h2 { margin: 0 0 .4rem; font-size: 1.12rem; line-height: 1.5; }
+.study-route p, .study-route ol { margin: .2rem 0 .45rem; }
+.study-route ol { padding-inline-start: 1.25rem; }
+.study-route li { margin: .15rem 0; line-height: 1.55; }
+.study-route .prereq { font-size: .9rem; }
+.study-recall-end { margin: 1.25rem 0; }
+.study-recall { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: .35rem; }
+.study-recall summary { cursor: pointer; font-weight: 600; }
+.scope-keywords { font-size: .85em; color: var(--muted); }
+.projection-result { font-variant-numeric: tabular-nums; }
+.projection-result p { margin: .3rem 0; }
+.cr-legend { display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.9rem; }
+.cr-legend span { white-space:normal; }
+.cr-legend .sample::before { content:"— "; color:var(--blue); font-weight:700; }
+.cr-legend .single::before { content:"— "; color:var(--green); font-weight:700; }
+.cr-legend .orth::before { content:"┊ "; color:var(--gold); font-weight:700; }
+@media (max-width: 480px) { .study-route { padding:.5rem .65rem; } }
