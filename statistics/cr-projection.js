@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   function init() {
-    const host = document.getElementById('cr-projection-figure');
+    const host = document.getElementById('viz-cr-projection-figure');
     if (!host) return;
     const get = id => document.getElementById(id);
     const input = get('cr-n');

@@ -53,7 +53,7 @@ test('uniform likelihood maximum respects support and the figure uses actual den
  assert.equal(L(1),1);
  assert.ok(L(.8)>L(.81));
  const d=new JSDOM(read(page('estimation'))).window.document;
- const dot=d.querySelector('#uniform-likelihood-graph .tv-primary.tv-dot');
+ const dot=d.querySelector('#viz-uniform-likelihood-graph .tv-primary.tv-dot');
  assert.equal(Number(dot.getAttribute('cx')),150);
  assert.ok(Math.abs(Number(dot.getAttribute('cy'))-(180-L(.8)/2.2*145))<.01);
 });
