@@ -61,6 +61,13 @@ test('all Grade 1 and Pre-1 main topics have an embedded MP4 and narration trans
   for (const path of paths) {
     const doc=page(path+'index.html');
     for (const s of doc.querySelectorAll('main > section[id]:not(#video)')) {
+      // Chapter-wide decision charts are reference aids, not separate video lessons.
+      if ((path==='statistics/grade-1/estimation/' && s.id==='estimation-flow') ||
+          (path==='statistics/grade-1/testing/' && s.id==='testing-flow')) {
+        assert.ok(s.classList.contains('choice-section'),path+'#'+s.id);
+        assert.ok(s.querySelector('h2'),path+'#'+s.id);
+        continue;
+      }
       const videos=[...s.children].filter(el=>el.classList.contains('topic-film'));
       assert.equal(videos.length,1,path+'#'+s.id);
       if (path==='statistics/probability/' && s.id==='guide') {
