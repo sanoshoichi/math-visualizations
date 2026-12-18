@@ -17,3 +17,23 @@
 .cr-legend .single::before { content:"— "; color:var(--green); font-weight:700; }
 .cr-legend .orth::before { content:"┊ "; color:var(--gold); font-weight:700; }
 @media (max-width: 480px) { .study-route { padding:.5rem .65rem; } }
+
+/* Decision trees: branches remain complete and readable without JS. */
+.choice-section {margin:1.5rem 0 2rem; min-width:0;}
+.choice-tree {margin:1rem 0; font-size:.95rem;}
+.choice-node {border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; min-width:0; overflow-wrap:anywhere;}
+.choice-node p {margin:.3rem 0 0; line-height:1.5;}
+.choice-question {background:var(--wash); border-inline-start:4px solid var(--blue);}
+.choice-leaf {background:transparent; border-inline-start:3px solid var(--green);}
+.choice-children {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 19rem),1fr)); gap:.65rem; padding:.9rem 0 0 .7rem; border-inline-start:2px solid var(--line); margin:.1rem 0 .15rem .65rem; min-width:0;}
+.choice-children > * {position:relative; min-width:0;}
+.choice-children > *::before {content:"↓"; position:absolute; top:-1.03rem; left:.55rem; color:var(--muted); font-weight:700; font-size:.85rem;}
+.choice-node .equation {margin:.4rem 0; padding:.25rem 0; max-width:100%; overflow-x:auto;}
+.choice-rule {padding:.65rem .8rem; background:var(--wash); border-inline-start:3px solid var(--blue); margin:.85rem 0; min-width:0;}
+.choice-example {border:1px solid var(--line); padding:.65rem .8rem; border-radius:.45rem; margin:.8rem 0;}
+.choice-example summary {font-weight:600;cursor:pointer;}
+@media (max-width:600px) {.choice-children{grid-template-columns:minmax(0,1fr);padding-left:.4rem;margin-left:.3rem;gap:.65rem}.choice-node{padding:.45rem .5rem}.choice-node .equation{font-size:.92em;}}
+
+.choice-children:has(> .choice-branch) {grid-template-columns:minmax(0,1fr);}
+.choice-node .equation .katex-display {margin:.3em 0;}
+.choice-node .equation {text-align:left;}

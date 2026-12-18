@@ -57,3 +57,28 @@ test('uniform likelihood maximum respects support and the figure uses actual den
  assert.equal(Number(dot.getAttribute('cx')),150);
  assert.ok(Math.abs(Number(dot.getAttribute('cy'))-(180-L(.8)/2.2*145))<.01);
 });
+
+test('Inference choice trees retain the conditions and exact versus approximate distributions',()=>{
+ const e=new JSDOM(read(page('estimation'))).window.document;
+ const t=new JSDOM(read(page('testing'))).window.document;
+ for(const [d,id,count] of [[e,'estimation-flow',8],[t,'testing-flow',15]]){
+   const tree=d.querySelector('#'+id+' .choice-tree');
+   assert.ok(tree);
+   assert.ok(tree.querySelectorAll('.choice-leaf').length>=count);
+   for(const branch of tree.querySelectorAll('.choice-branch')){
+     assert.ok(branch.querySelector(':scope > .choice-question'));
+     assert.ok(branch.querySelector(':scope > .choice-children').children.length>=2);
+   }
+ }
+ assert.match(e.getElementById('normal-thread').textContent,/n−1/);
+ assert.match(t.getElementById('testing-flow').textContent,/二項検定/);
+ assert.match(t.getElementById('testing-flow').textContent,/ポアソン検定/);
+ assert.match(t.getElementById('testing-flow').textContent,/適合度/);
+ const x=[6,8,10,12,14],mean=x.reduce((a,b)=>a+b)/x.length;
+ const q=x.reduce((a,b)=>a+(b-mean)**2,0);
+ assert.equal(q,40);assert.equal(q/x.length,8);assert.equal(q/(x.length-1),10);
+ assert.ok(Math.abs((10-2.776*Math.sqrt(2))-6.07)<.01);
+ const choose=(n,k)=>{let result=1;for(let j=1;j<=k;j++)result=result*(n-j+1)/j;return result};
+ const tail=[16,17,18,19,20].reduce((sum,k)=>sum+choose(20,k)/2**20,0);
+ assert.ok(Math.abs(tail-.00591)<.00001);
+});
