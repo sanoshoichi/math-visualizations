@@ -25,7 +25,7 @@
   <ul>
     <li><a href="#normal-reconstruction">正規分布：標準の形から一般の密度を作る</a></li>
     <li><a href="#count-and-wait">二項・ポアソン・ガンマ・ベータ：まず何を数えているか</a></li>
-    <li><a href="#estimation-recall">推定：母数、推定量、実際に出た推定値を分ける</a></li>
+    <li><a href="#estimation-recall">推定量の期待値・分散を復元する</a></li>
     <li><a href="#testing-and-intervals">検定と信頼区間：差を標準誤差で割ってから考える</a></li>
     <li><a href="#applied-decisions">統計応用：数式より先に、観測の単位と分母を決める</a></li>
   </ul>
@@ -88,8 +88,8 @@
 </section>
 
 <section class="memo-block" id="estimation-recall">
-  <h2>推定：母数、推定量、実際に出た推定値を分ける</h2>
-  <div class="memo-prompt"><strong>最初に書く：</strong> 母数 <span class="inline-math" data-tex="\theta">\theta</span> は未知だが固定。推定量 <span class="inline-math" data-tex="\hat\theta">\hat\theta</span> は標本から作る確率変数。数値が出るのは標本を観測してから。</div>
+  <h2>推定量の期待値・分散を復元する</h2>
+
   <p>独立なベルヌーイ観測 <span class="inline-math" data-tex="X_i">X_i</span> の母比率 <span class="inline-math" data-tex="p">p</span> を推定するなら、表の総数 <span class="inline-math" data-tex="K=\sum_{i=1}^nX_i">K=\sum_{i=1}^nX_i</span> から <span class="inline-math" data-tex="\hat p=K/n">\hat p=K/n</span>。1回分の期待値 <span class="inline-math" data-tex="E_p[X_i]=p">E_p[X_i]=p</span>・分散 <span class="inline-math" data-tex="\operatorname{Var}_p(X_i)=p(1-p)">\operatorname{Var}_p(X_i)=p(1-p)</span> を出発点にします。</p>
   <div class="equation" data-tex="\begin{aligned}
   E_p[\hat p]&amp;=\frac{1}{n}\sum_i E_p[X_i]=p,\\

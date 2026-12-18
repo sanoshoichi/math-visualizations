@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="../../../assets/site-tree.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="../../../assets/lesson.js"></script>
   <link rel="stylesheet" href="../../textbook-viz.css">
+<link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">白紙での復習では、まず「何を固定し、どの量を比べるか」と入口の式を出します。数値は覚えるより、節末の例で代入し直して確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">標本調査法</a></li><li><a href="#experimental-design">実験計画法</a></li><li><a href="#regression-diagnostics">重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">多変量解析と分類</a></li><li><a href="#response-models">一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">確率過程</a></li><li><a href="#time-series">時系列解析と状態空間モデル</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">白紙での復習では、まず「何を固定し、どの量を比べるか」と入口の式を出します。数値は覚えるより、節末の例で代入し直して確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">5.1　研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">5.2　標本調査法</a></li><li><a href="#experimental-design">5.3　実験計画法</a></li><li><a href="#regression-diagnostics">5.4　重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">5.5　多変量解析と分類</a></li><li><a href="#response-models">5.6　一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">5.7　確率過程</a></li><li><a href="#time-series">5.8　時系列解析と状態空間モデル</a></li></ol></details>
+<aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>研究目的から収集方法・モデル・結果の読み方までを選ぶ。</p><ol><li>何を推定したいかと研究デザインを決める</li><li>母集団から誰を選ぶか決める</li><li>処置の割付と誤差を管理する</li><li>回帰モデルの仮定を点検する</li><li>複数の変数の構造を調べる</li><li>応答の型に合う分布を使う</li><li>時点間の依存を表す</li><li>過去の観測から予測する</li></ol><p class="prereq">前提を復習：<a href="../methods/#linear-regression">4.2　線形回帰分析</a></p></aside>
 <section id="research-design" data-topic="research-design"><h2>5.1　研究デザイン：実験・観察・調査</h2><p class="topic-keywords">実験研究、観察研究、調査、交絡</p>
 <p>「新しい教材で成績が上がるか」と「この学校で成績が何点くらいか」は別の問いです。最初に、<strong>介入の効果</strong>を測りたいのか、<strong>集団の実態</strong>を測りたいのかを決めます。</p>
 <ul>
@@ -485,5 +487,6 @@ m_{\mathrm{new}}&amp;=m+K(y-m)\\
     </details>
 </section>
 <nav class="tree-steps" aria-label="学習順"><a href="../methods/">前の章：データ解析法</a><a class="tree-next" href="../humanities/">次へ：人文科学 →</a></nav>
+<section class="study-recall-end"><h2>章の確認問題</h2><p>2層の平均が80点と60点、母集団構成比が0.25と0.75。全体平均は？</p><details class="study-recall"><summary>解答と途中式</summary><p>出発点：</p><div class="equation" data-tex="\mu=\sum_h W_h\mu_h">\mu=\sum_h W_h\mu_h</div><div class="equation" data-tex="\mu=0.25\cdot80+0.75\cdot60=65">\mu=0.25\cdot80+0.75\cdot60=65</div><p>人数の等しい層別標本であっても、母集団平均には母集団構成比を使う。</p></details></section>
 </main></body>
 </html>
