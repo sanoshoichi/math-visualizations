@@ -13,23 +13,24 @@
 <link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">白紙での復習では、まず「何を固定し、どの量を比べるか」と入口の式を出します。数値は覚えるより、節末の例で代入し直して確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">5.1　研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">5.2　標本調査法</a></li><li><a href="#experimental-design">5.3　実験計画法</a></li><li><a href="#regression-diagnostics">5.4　重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">5.5　多変量解析と分類</a></li><li><a href="#response-models">5.6　一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">5.7　確率過程</a></li><li><a href="#time-series">5.8　時系列解析と状態空間モデル</a></li></ol></details>
-<aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>研究目的から収集方法・モデル・結果の読み方までを選ぶ。</p><ol><li>何を推定したいかと研究デザインを決める</li><li>母集団から誰を選ぶか決める</li><li>処置の割付と誤差を管理する</li><li>回帰モデルの仮定を点検する</li><li>複数の変数の構造を調べる</li><li>応答の型に合う分布を使う</li><li>時点間の依存を表す</li><li>過去の観測から予測する</li></ol><p class="prereq">前提を復習：<a href="../methods/#linear-regression">4.2　線形回帰分析</a></p></aside>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">復習するときは、教科書を見ずに、まず「何を固定して、どの量を比べるか」と出発点の式を書き出します。数値は暗記せず、節末の例に代入し直して確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">5.1　研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">5.2　標本調査法</a></li><li><a href="#experimental-design">5.3　実験計画法</a></li><li><a href="#regression-diagnostics">5.4　重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">5.5　多変量解析と分類</a></li><li><a href="#response-models">5.6　一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">5.7　確率過程</a></li><li><a href="#time-series">5.8　時系列解析と状態空間モデル</a></li></ol></details>
+<aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>研究の目的に合わせて、データの集め方、モデル、結果の読み方を選べるようになります。</p><ol><li>何を推定したいかと研究デザインを決める</li><li>母集団から誰を選ぶか決める</li><li>処置の割付と誤差を管理する</li><li>回帰モデルの仮定を点検する</li><li>複数の変数の構造を調べる</li><li>応答の型に合う分布を使う</li><li>時点間の依存を表す</li><li>過去の観測から予測する</li></ol><p class="prereq">前提を復習：<a href="../methods/#linear-regression">4.2　線形回帰分析</a></p></aside>
 <section id="research-design" data-topic="research-design"><h2>5.1　研究デザイン：実験・観察・調査</h2><p class="topic-keywords">実験研究、観察研究、調査、交絡</p>
+<p>この節では、データの集め方（実験・観察・調査）によって、何が言えるかが変わることを学びます。また、群の差が介入の効果ではなく「交絡」から生じる例を、数値で確かめます。</p>
 <p>「新しい教材で成績が上がるか」と「この学校で成績が何点くらいか」は別の問いです。最初に、<strong>介入の効果</strong>を測りたいのか、<strong>集団の実態</strong>を測りたいのかを決めます。</p>
 <ul>
-  <li><strong>実験研究：</strong>研究者が教材を割り付ける。無作為割付では、介入前の条件が一方に偏らないようにする。有限の1回の実験で、すべての条件が必ず同じになるわけではない。</li>
-  <li><strong>観察研究：</strong>既に選ばれた教材を使った人どうしを比較する。教材の選択と成績の両方に関わる背景が違うと、単純な群差は介入効果ではない。</li>
-  <li><strong>調査：</strong>母集団の成績・回答の分布などを調べる。無作為抽出は「誰を観測するか」、無作為割付は「観測する人に何を割り当てるか」。片方をしても、もう片方をしたことにはならない。</li>
+  <li><strong>実験研究：</strong>研究者が、誰にどの教材を使わせるかを決める。くじ引きのような無作為割付をすると、介入前の条件（もともとの成績など）が一方の群に偏りにくくなる。ただし、1回の実験では偶然の偏りが残ることもあり、すべての条件が必ず同じになるわけではない。</li>
+  <li><strong>観察研究：</strong>研究者は割り付けず、すでに教材を使っている人と使っていない人を比べる。教材を選ぶ理由と成績の両方に関わる背景（もともとの成績など）が群で違うと、単純な群の差は教材の効果とはいえない。</li>
+  <li><strong>調査：</strong>集団全体の成績や回答の分布などを調べる。「誰を調べるか」を決めるのが無作為抽出、「調べる人に何を割り当てるか」を決めるのが無作為割付。片方をしても、もう片方をしたことにはならない。</li>
 </ul>
-<p>初期成績の高い層と低い層があり、どちらの層でも教材の効果はないとします。以下の表で、各層の平均点は固定し、<strong>教材を使った群に高い層が多い</strong>ことだけを変えます。</p>
+<p>次の例で、交絡がどう起きるかを見ます。生徒は初期成績が高い層と低い層に分かれ、どちらの層でも教材の効果はないとします。表では、各層の平均点は両群で同じにして、<strong>教材を使った群に高い層が多い</strong>ことだけを違えています。</p>
 <div class="table-wrap"><table>
   <caption>各層での群差は0点。異なるのは層の構成比。</caption>
   <thead><tr><th scope="col">初期成績</th><th scope="col">両群の層別平均</th><th scope="col">介入群の構成比</th><th scope="col">非介入群の構成比</th></tr></thead>
   <tbody><tr><th scope="row">高い</th><td>80点</td><td>80%</td><td>20%</td></tr>
   <tr><th scope="row">低い</th><td>60点</td><td>20%</td><td>80%</td></tr></tbody>
 </table></div>
-<p>介入の有無を <span class="inline-math" data-tex="A=1,0">A=1,0</span>、初期成績の層を <span class="inline-math" data-tex="C">C</span>、最終成績を <span class="inline-math" data-tex="Y">Y</span> と書きます。群 <span class="inline-math" data-tex="A=a">A=a</span> の中で層 <span class="inline-math" data-tex="C=c">C=c</span> が占める割合を <span class="inline-math" data-tex="w_{c\mid a}">w_{c\mid a}</span>、その層での平均を <span class="inline-math" data-tex="m_{c,a}">m_{c,a}</span> とします。群全体の平均は、群を固定して層を足したものです。</p>
+<p>介入の有無を <span class="inline-math" data-tex="A=1,0">A=1,0</span>、初期成績の層を <span class="inline-math" data-tex="C">C</span>、最終成績を <span class="inline-math" data-tex="Y">Y</span> と書きます。群 <span class="inline-math" data-tex="A=a">A=a</span> の中で層 <span class="inline-math" data-tex="C=c">C=c</span> が占める割合を <span class="inline-math" data-tex="w_{c\mid a}">w_{c\mid a}</span>、その層での平均を <span class="inline-math" data-tex="m_{c,a}">m_{c,a}</span> とします。群全体の平均は、その群の中で、各層の平均を層の割合で重みづけして足したものです。</p>
 <div class="equation" data-tex="\begin{aligned}
 E[Y\mid A=a]&amp;=\sum_c w_{c\mid a}m_{c,a},\\
 w_{c\mid a}&amp;=P(C=c\mid A=a),\\
@@ -40,9 +41,9 @@ w_{c\mid a}&amp;=P(C=c\mid A=a),\\
 m_{c,a}&amp;=E[Y\mid C=c,A=a].
 \end{aligned}</div>
 <p>この例では <span class="inline-math" data-tex="m_{c,1}=m_{c,0}">m_{c,1}=m_{c,0}</span> でも重みが違います。介入群の80%とは、介入した人の<strong>中で</strong>高い層が80%という意味です。</p>
-<p>全体の平均は「各層の平均 × その群での層の割合」を足した値です。</p>
+<p>実際に計算します。全体の平均は「各層の平均 × その群での層の割合」を足した値です。</p>
 <div class="equation" data-tex="\begin{aligned}\text{介入群 } &amp; 0.8\cdot80+0.2\cdot60=76,\\\text{非介入群 } &amp; 0.2\cdot80+0.8\cdot60=64.\end{aligned}">\begin{aligned}\text{介入群 } &amp; 0.8\cdot80+0.2\cdot60=76,\\\text{非介入群 } &amp; 0.2\cdot80+0.8\cdot60=64.\end{aligned}</div>
-<p>全体の差は <span class="inline-math" data-tex="76-64=12">76-64=12</span> 点。数がずれる理由は、介入の効果ではなく、初期成績の異なる人を別の割合で混ぜたことです。これが<strong>交絡</strong>の一例です。</p>
+<p>全体の差は <span class="inline-math" data-tex="76-64=12">76-64=12</span> 点。この差は教材の効果ではなく、初期成績の異なる人が、群ごとに違う割合で混ざっていることから生まれます。このように、「介入の有無」と「結果」の両方に関わる要因が比較をゆがめることを<strong>交絡</strong>といいます。</p>
 <details class="review"><summary>確認：両群を高い層50%、低い層50%にそろえたら？</summary><p>両群とも <span class="inline-math" data-tex="0.5\cdot80+0.5\cdot60=70">0.5\cdot80+0.5\cdot60=70</span> 点となり、差は0です。実データで一つの背景をそろえても、測っていない交絡までなくなったとはいえません。</p></details>
 <!-- textbook diagram: viz-design-compose -->
 <figure id="viz-design-compose" class="snapshot textbook-viz">
@@ -87,7 +88,7 @@ m_{c,a}&amp;=E[Y\mid C=c,A=a].
 <text x="154" y="194" text-anchor="middle" class="tv-label">高い層 →</text>
 <text x="277" y="194" text-anchor="middle" class="tv-label">← 低い層</text>
 </svg>
-<figcaption><p>白丸の層別平均は両群共通です。群全体の平均は <span class="inline-math" data-tex="\text{高い層の割合}\times80+\text{低い層の割合}\times60">\text{高い層の割合}\times80+\text{低い層の割合}\times60</span>。介入群は <span class="inline-math" data-tex="0.8\cdot80+0.2\cdot60=76">0.8\cdot80+0.2\cdot60=76</span> 点、非介入群は <span class="inline-math" data-tex="0.2\cdot80+0.8\cdot60=64">0.2\cdot80+0.8\cdot60=64</span> 点です。</p><p>帯で大きく占める層の平均に、全体平均（塗った丸）が近づきます。12点の違いは、この例では教材の効果ではなく、初期成績の構成の違いです。</p></figcaption>
+<figcaption><p>白丸の層別平均は両群共通です。群全体の平均は <span class="inline-math" data-tex="\text{高い層の割合}\times80+\text{低い層の割合}\times60">\text{高い層の割合}\times80+\text{低い層の割合}\times60</span>。介入群は <span class="inline-math" data-tex="0.8\cdot80+0.2\cdot60=76">0.8\cdot80+0.2\cdot60=76</span> 点、非介入群は <span class="inline-math" data-tex="0.2\cdot80+0.8\cdot60=64">0.2\cdot80+0.8\cdot60=64</span> 点です。</p><p>下の帯は、各群で高い層と低い層が占める割合です。大きく占める層の平均に、全体平均（塗った丸）が近づきます。12点の違いは、この例では教材の効果ではなく、初期成績の構成の違いです。</p></figcaption>
 </figure>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
