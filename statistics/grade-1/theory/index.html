@@ -7,11 +7,1064 @@
 <link rel="stylesheet" href="../../../assets/lesson.css">
 <link rel="stylesheet" href="../../../assets/math-layout.css">
 <link rel="stylesheet" href="../../../assets/site-tree.css">
+<style>
+  /* 統計数理ページ固有のスタイル（assets/lesson.css の変数を継承） */
+  :root {
+    --th-blue: var(--blue, #185c91);
+    --th-red: var(--red, #ac3c53);
+    --th-green: var(--green, #24765a);
+    --th-ink: var(--ink, #202e39);
+    --th-muted: var(--muted, #536571);
+    --th-line: var(--line, #d5dfe3);
+    --th-paper: var(--paper, #fff);
+    --th-wash: var(--wash, #f1f6f7);
+    --th-amber: #a86b15;
+    --th-amber-bg: #fcf6ea;
+    --th-blue-bg: #eef5fa;
+    --th-red-bg: #faeff1;
+    --th-green-bg: #edf6f2;
+  }
 
+  /* 単独プレビューでも同じ見た目になるための基本余白・フォント */
+  body {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1.1rem 1.2rem 4rem;
+    background: var(--th-paper);
+    color: var(--th-ink);
+    font: 16px/1.85 system-ui, -apple-system, 'Noto Sans JP', sans-serif;
+    overflow-wrap: break-word;
+  }
+
+  .theory-question {
+    background: var(--th-wash);
+    border-left: 4px solid var(--th-blue);
+    border-radius: 0 8px 8px 0;
+    padding: .9rem 1.1rem;
+    margin: 1rem 0 1.25rem;
+  }
+  .theory-question strong {
+    display: block;
+    color: var(--th-blue);
+    font-size: .88rem;
+    letter-spacing: .04em;
+    margin-bottom: .2rem;
+  }
+  .theory-question p {
+    margin: 0;
+    font-size: 1.03rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .theory-note {
+    font-size: .92rem;
+    color: var(--th-muted);
+    margin: .4rem 0 .8rem;
+  }
+
+  /* 循環マップ（インタラクティブ図1） */
+  .flow-box {
+    border: 1px solid var(--th-line);
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+    margin: 1rem 0 1.4rem;
+  }
+  .flow-svg-wrap {
+    margin: .2rem 0 .8rem;
+  }
+  .flow-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .flow-node {
+    cursor: pointer;
+    transition: opacity .15s ease;
+  }
+  .flow-node rect {
+    transition: fill .15s ease, stroke .15s ease, stroke-width .15s ease;
+  }
+  .flow-node:focus-visible {
+    outline: 3px solid #e7ac47;
+    outline-offset: 2px;
+  }
+  .flow-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .4rem;
+    margin: .2rem 0 .9rem;
+  }
+  .flow-tab {
+    font: inherit;
+    font-size: .86rem;
+    line-height: 1.35;
+    padding: .5rem .45rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--th-ink);
+    cursor: pointer;
+    text-align: center;
+    min-height: 44px;
+  }
+  .flow-tab[aria-selected="true"] {
+    background: var(--th-blue);
+    color: #fff;
+    border-color: var(--th-blue);
+    font-weight: 700;
+  }
+  .flow-panel {
+    background: var(--th-wash);
+    border-radius: 8px;
+    padding: .95rem 1.05rem;
+    border: 1px solid var(--th-line);
+  }
+  .flow-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .3rem .8rem;
+    margin-bottom: .45rem;
+  }
+  .flow-panel-head h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--th-blue);
+  }
+  .flow-panel-badge {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--th-green);
+    background: var(--th-green-bg);
+    padding: .15rem .55rem;
+    border-radius: 999px;
+  }
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem .9rem;
+    margin: .6rem 0;
+  }
+  .flow-cell {
+    background: #fff;
+    border: 1px solid var(--th-line);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+  .flow-cell-label {
+    display: block;
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--th-muted);
+    margin-bottom: .15rem;
+  }
+  .flow-math {
+    font-family: ui-serif, Georgia, 'Times New Roman', serif;
+    font-size: .98rem;
+  }
+  .flow-link-row {
+    margin-top: .7rem;
+    font-size: .92rem;
+    font-weight: 600;
+  }
+
+  /* ミニ実験（インタラクティブ図2） */
+  .lab-box {
+    border: 1px solid var(--th-line);
+    border-radius: 10px;
+    padding: 1rem 1.05rem;
+    background: #fff;
+    margin: 1rem 0 1.4rem;
+  }
+  .lab-goal {
+    font-size: .92rem;
+    color: var(--th-ink);
+    background: var(--th-amber-bg);
+    border-left: 3px solid var(--th-amber);
+    padding: .55rem .8rem;
+    border-radius: 0 6px 6px 0;
+    margin: 0 0 .9rem;
+    line-height: 1.6;
+  }
+  .lab-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 0 0 .95rem;
+  }
+  .lab-preset {
+    font: inherit;
+    font-size: .82rem;
+    line-height: 1.3;
+    padding: .38rem .65rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--th-ink);
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .lab-preset:hover {
+    border-color: var(--th-blue);
+    color: var(--th-blue);
+  }
+  .lab-preset[aria-pressed="true"] {
+    background: var(--th-blue-bg);
+    border-color: var(--th-blue);
+    color: var(--th-blue);
+    font-weight: 700;
+  }
+
+  .lab-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem 1rem;
+    padding: .75rem .85rem;
+    background: var(--th-wash);
+    border-radius: 8px;
+    margin-bottom: .9rem;
+    font-size: .9rem;
+  }
+  .lab-ctrl label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 600;
+    margin-bottom: .25rem;
+    gap: .4rem;
+  }
+  .lab-ctrl-val {
+    font-variant-numeric: tabular-nums;
+    color: var(--th-blue);
+    font-weight: 700;
+  }
+  .lab-ctrl input[type="range"] {
+    width: 100%;
+    accent-color: var(--th-blue);
+    min-height: 28px;
+    margin: 0;
+  }
+  .alpha-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35rem;
+    margin-top: .15rem;
+  }
+  .alpha-btn {
+    font: inherit;
+    font-size: .84rem;
+    min-height: 36px;
+    padding: .25rem .4rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--th-ink);
+    cursor: pointer;
+  }
+  .alpha-btn[aria-pressed="true"] {
+    background: var(--th-blue);
+    color: #fff;
+    border-color: var(--th-blue);
+    font-weight: 700;
+  }
+
+  .lab-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1rem;
+    font-size: .82rem;
+    color: var(--th-muted);
+    margin: .1rem 0 .45rem;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+  }
+  .legend-swatch {
+    width: 14px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .lab-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 判定バナー */
+  .lab-verdict {
+    margin: .75rem 0;
+    padding: .75rem .95rem;
+    border-radius: 8px;
+    border: 1px solid var(--th-line);
+    font-size: .95rem;
+    line-height: 1.65;
+  }
+  .lab-verdict.is-keep {
+    background: var(--th-green-bg);
+    border-color: #9ec9b8;
+  }
+  .lab-verdict.is-reject {
+    background: var(--th-red-bg);
+    border-color: #dfaab5;
+  }
+  .lab-verdict strong {
+    font-size: 1rem;
+  }
+
+  /* 一般式・代入・結果テーブル */
+  .lab-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    margin-top: .75rem;
+  }
+  .calc-card {
+    border: 1px solid var(--th-line);
+    border-radius: 7px;
+    padding: .6rem .75rem;
+    background: #fff;
+    font-size: .88rem;
+    line-height: 1.55;
+  }
+  .calc-card-title {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--th-muted);
+    margin-bottom: .15rem;
+  }
+  .calc-formula {
+    font-family: ui-serif, Georgia, 'Times New Roman', serif;
+    font-size: .95rem;
+    color: var(--th-ink);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .calc-result {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--th-blue);
+    margin-top: .15rem;
+  }
+  .calc-result.is-reject {
+    color: var(--th-red);
+  }
+  .calc-result.is-keep {
+    color: var(--th-green);
+  }
+
+  /* 4章の学習カード */
+  .chapter-route.tree-cards {
+    list-style: none;
+    padding: 0;
+    padding-inline-start: 0;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+  }
+  .chapter-route .chapter-card {
+    border: 1px solid var(--th-line);
+    border-radius: 9px;
+    padding: .9rem 1rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .chapter-card-num {
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--th-green);
+    letter-spacing: .06em;
+  }
+  .chapter-card a.chapter-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--th-blue);
+    text-decoration: none;
+  }
+  .chapter-card a.chapter-title:hover {
+    color: var(--th-red);
+    text-decoration: underline;
+  }
+  .chapter-route .chapter-q {
+    margin: 0;
+    font-size: .93rem;
+    font-weight: 600;
+    color: var(--th-ink);
+    line-height: 1.5;
+  }
+  .chapter-route .chapter-desc {
+    margin: 0;
+    font-size: .88rem;
+    color: var(--th-muted);
+    line-height: 1.6;
+  }
+  .chapter-route .chapter-io {
+    margin-top: auto;
+    padding-top: .45rem;
+    border-top: 1px dashed var(--th-line);
+    font-size: .8rem;
+    color: var(--th-muted);
+    line-height: 1.5;
+  }
+  .chapter-io b {
+    color: var(--th-ink);
+  }
+
+  @media (max-width: 680px) {
+    body {
+      padding: .75rem .85rem 3rem;
+      font-size: 15px;
+    }
+    .flow-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .flow-grid,
+    .lab-controls,
+    .lab-calc-grid,
+    .chapter-route.tree-cards {
+      grid-template-columns: 1fr;
+    }
+    .calc-formula {
+      white-space: normal;
+    }
+  }
+</style>
 </head>
-<body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span aria-current="page">統計数理</span></nav>
-<header><p class="eyebrow">統計検定1級</p><h1>統計数理</h1><p class="lead">統計数理では、データのばらつきを確率でモデル化し、そのモデルをもとに推定と検定を行う流れを学びます。第1章から順に進めてください。</p></header>
-<section><h2>学ぶ順番</h2><p>各章は、前の章で学んだことを使います。1→2→3→4の順に進めると、つながりが見えやすくなります。</p><ol class="tree-cards" start="1"><li><a href="../../probability/">第1章　確率と分布</a><p>データがどのようなばらつき方をするかを表す道具を学びます。事象と確率から始め、累積分布・同時分布・変数変換・近似へ進みます。公式範囲の21種類の分布を掲載しています。</p></li><li><a href="../estimation/">第2章　推定</a><p>第1章のモデルを使い、標本から母数（分布を決める数）を推測します。推定量の良し悪しの見方と、点推定・信頼区間を扱います。</p></li><li><a href="../testing/">第3章　検定</a><p>「ある主張のもとで、このデータが起こりにくいか」を調べて、主張を退けるかどうかを判断する方法です。仮説検定の仕組みを学び、目的に合った検定を選べるようにします。</p></li><li><a href="../methods/">第4章　データ解析法</a><p>第1〜3章の考え方を、データの形に合わせて使い分けます。分散分析・回帰から、分割表・欠測・シミュレーション・ベイズまで。</p></li></ol></section>
-<footer><a href="../">統計検定1級の目次</a> · <a href="../#scope">出題範囲と教材の対応表</a></footer>
-</main></body></html>
+<body>
+<main>
+  <nav class="course-crumb" aria-label="現在地">
+    <a href="../../../">トップ</a>
+    <span aria-hidden="true">›</span>
+    <a href="../../">統計学</a>
+    <span aria-hidden="true">›</span>
+    <a href="../">1級</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">統計数理</span>
+  </nav>
+
+  <header>
+    <p class="eyebrow">統計検定1級</p>
+    <h1>統計数理</h1>
+    <p class="lead">統計数理は、<strong>手元にある一部のデータ（標本）から、まだ見ぬ全体（母集団）のルールを推測し、その推測がどれくらい確かかを確率で評価する</strong>学問です。</p>
+    <div class="theory-question">
+      <strong>この分野が答えるひとつの問い</strong>
+      <p>「データがばらつくのに、なぜそこから母平均 μ や効果の有無について客観的な判断ができるのか？」</p>
+    </div>
+    <p class="theory-note">想定する前提：微分積分・線形代数（大学2年程度）と、基本的な確率の計算。スマホでも本文と図を行き来できるよう、1つの具体例に絞って第1〜4章のつながりを先に体験できます。</p>
+  </header>
+
+  <!-- セクション1：全体像（インタラクティブ図1） -->
+  <section id="overview">
+    <h2>1. まず全体像を1枚で掴む</h2>
+    <p>統計数理の第1〜4章はバラバラの分野ではありません。<strong>「見えない全体」と「手元のデータ」を行き来する1つの循環</strong>を、4つの役割に分けて学びます。図のブロックかボタンを選ぶと、その章で何を扱うかが表示されます。</p>
+
+    <div class="flow-box">
+      <div class="flow-svg-wrap" role="img" aria-label="母集団のルールから第1章の確率モデルを経て標本が得られ、第2章の推定・第3章の検定で母集団を推測し、第4章のデータ解析法で複雑なデータに広げる循環図">
+        <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#185c91"/>
+            </marker>
+            <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#536571"/>
+            </marker>
+          </defs>
+
+          <!-- 背景帯 -->
+          <rect x="10" y="10" width="700" height="170" rx="10" fill="#f9fbfc" stroke="#d5dfe3"/>
+
+          <!-- 矢印：左→中→右 -->
+          <line x1="158" y1="62" x2="196" y2="62" stroke="#185c91" stroke-width="2" marker-end="url(#arr-blue)"/>
+          <line x1="340" y1="62" x2="378" y2="62" stroke="#185c91" stroke-width="2" marker-end="url(#arr-blue)"/>
+          <line x1="522" y1="62" x2="558" y2="62" stroke="#185c91" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+          <!-- フィードバック矢印（推定・検定 → 母集団を推測） -->
+          <path d="M 450 96 L 450 144 L 88 144 L 88 100" fill="none" stroke="#536571" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
+          <text x="270" y="137" text-anchor="middle" font-size="11.5" fill="#536571">標本から「見えない母数 θ」を逆向きに推測し、判断する</text>
+
+          <!-- 矢印ラベル -->
+          <text x="177" y="51" text-anchor="middle" font-size="10.5" fill="#536571">抽出</text>
+          <text x="359" y="51" text-anchor="middle" font-size="10.5" fill="#536571">要約</text>
+          <text x="540" y="51" text-anchor="middle" font-size="10.5" fill="#536571">拡張</text>
+
+          <!-- Node 1: 確率と分布 -->
+          <g class="flow-node" data-step="0" tabindex="0" role="button" aria-label="第1章 確率と分布を選択">
+            <rect id="fnode-0" x="24" y="28" width="134" height="68" rx="8" fill="#185c91" stroke="#185c91" stroke-width="2"/>
+            <text id="ftxt-0a" x="91" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d9ebf8">第1章 · 順方向</text>
+            <text id="ftxt-0b" x="91" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">確率と分布</text>
+            <text id="ftxt-0c" x="91" y="88" text-anchor="middle" font-size="10.5" fill="#e8f3fa">モデルでばらつきを表す</text>
+          </g>
+
+          <!-- Node 2: 推定 -->
+          <g class="flow-node" data-step="1" tabindex="0" role="button" aria-label="第2章 推定を選択">
+            <rect id="fnode-1" x="198" y="28" width="142" height="68" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+            <text id="ftxt-1a" x="269" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#24765a">第2章 · 逆方向</text>
+            <text id="ftxt-1b" x="269" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39">推定</text>
+            <text id="ftxt-1c" x="269" y="88" text-anchor="middle" font-size="10.5" fill="#536571">母数を点と幅で当てる</text>
+          </g>
+
+          <!-- Node 3: 検定 -->
+          <g class="flow-node" data-step="2" tabindex="0" role="button" aria-label="第3章 検定を選択">
+            <rect id="fnode-2" x="380" y="28" width="142" height="68" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+            <text id="ftxt-2a" x="451" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ac3c53">第3章 · 判定</text>
+            <text id="ftxt-2b" x="451" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39">検定</text>
+            <text id="ftxt-2c" x="451" y="88" text-anchor="middle" font-size="10.5" fill="#536571">偶然かを確率で判定</text>
+          </g>
+
+          <!-- Node 4: データ解析法 -->
+          <g class="flow-node" data-step="3" tabindex="0" role="button" aria-label="第4章 データ解析法を選択">
+            <rect id="fnode-3" x="560" y="28" width="136" height="68" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+            <text id="ftxt-3a" x="628" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a86b15">第4章 · 応用</text>
+            <text id="ftxt-3b" x="628" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39">データ解析法</text>
+            <text id="ftxt-3c" x="628" y="88" text-anchor="middle" font-size="10.5" fill="#536571">複雑な構造へ広げる</text>
+          </g>
+
+          <text x="360" y="168" text-anchor="middle" font-size="10.5" fill="#536571">※ 矢印は「確率の計算（順方向）」と「データからの推測（逆方向）」の関係を表します</text>
+        </svg>
+      </div>
+
+      <div class="flow-tabs" role="tablist" aria-label="統計数理の4ステップ">
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-0" aria-controls="flow-panel" aria-selected="true" data-step="0">第1章 確率と分布</button>
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-1" aria-controls="flow-panel" aria-selected="false" data-step="1">第2章 推定</button>
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-2" aria-controls="flow-panel" aria-selected="false" data-step="2">第3章 検定</button>
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-3" aria-controls="flow-panel" aria-selected="false" data-step="3">第4章 データ解析法</button>
+      </div>
+
+      <div class="flow-panel" id="flow-panel" role="tabpanel" aria-labelledby="flow-tab-0" aria-live="polite">
+        <div class="flow-panel-head">
+          <h3 id="fp-title">第1章　確率と分布</h3>
+          <span class="flow-panel-badge" id="fp-role">順方向：ルール → データ</span>
+        </div>
+        <p id="fp-summary" style="margin:.2rem 0 .55rem;font-size:.94rem;"></p>
+        <div class="flow-grid">
+          <div class="flow-cell">
+            <span class="flow-cell-label">分かっているもの／知りたいもの</span>
+            <span id="fp-known"></span>
+          </div>
+          <div class="flow-cell">
+            <span class="flow-cell-label">代表的な式</span>
+            <span class="flow-math" id="fp-formula"></span>
+          </div>
+          <div class="flow-cell">
+            <span class="flow-cell-label">具体例（部品の長さ）</span>
+            <span id="fp-example"></span>
+          </div>
+          <div class="flow-cell">
+            <span class="flow-cell-label">次の章へ渡すもの</span>
+            <span id="fp-next"></span>
+          </div>
+        </div>
+        <div class="flow-link-row">
+          <a id="fp-link" href="../../probability/">→ 第1章「確率と分布」を開く</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- セクション2：インタラクティブ実験（図2） -->
+  <section id="lab">
+    <h2>2. 1つの例で「分布・推定・検定」をつなげて体験する</h2>
+    <p>ある工場で作る部品の長さ（単位：mm）を測るとします。測定値 <i>X</i><sub>1</sub>, …, <i>X</i><sub><i>n</i></sub> は互いに独立に正規分布 <i>N</i>(<i>μ</i>, <i>σ</i><sup>2</sup>) に従い、1個ごとの標準偏差 <b><i>σ</i> = 10 mm</b> は既知、<b>真の平均 <i>μ</i> は未知</b>とします。設計の基準は <b><i>μ</i><sub>0</sub> = 100 mm</b> です。</p>
+
+    <div class="lab-box">
+      <p class="lab-goal"><b>この図で確かめること：</b>同じ標本平均 <i>x̄</i> のずれでも、標本数 <i>n</i> が増えると標準誤差 <i>σ</i>/√<i>n</i> が縮み、「信頼区間（推定）」と「<i>p</i>値（検定）」が連動して結論を反転させる。</p>
+
+      <div class="lab-presets" role="group" aria-label="比較しやすいプリセット">
+        <button class="lab-preset" type="button" data-n="25" data-xbar="103.5" data-alpha="0.05" aria-pressed="true">初期値：n=25, x̄=103.5</button>
+        <button class="lab-preset" type="button" data-n="64" data-xbar="103.5" data-alpha="0.05" aria-pressed="false">① nを64へ増やす</button>
+        <button class="lab-preset" type="button" data-n="4" data-xbar="106.0" data-alpha="0.05" aria-pressed="false">② n=4で+6.0ずれても？</button>
+        <button class="lab-preset" type="button" data-n="100" data-xbar="102.0" data-alpha="0.05" aria-pressed="false">③ n=100で+2.0の差</button>
+      </div>
+
+      <div class="lab-controls">
+        <div class="lab-ctrl">
+          <label for="in-n">標本数 <i>n</i> <span class="lab-ctrl-val" id="val-n">25</span></label>
+          <input id="in-n" type="range" min="4" max="100" step="1" value="25">
+        </div>
+        <div class="lab-ctrl">
+          <label for="in-xbar">標本平均 <i>x̄</i> (mm) <span class="lab-ctrl-val" id="val-xbar">103.5</span></label>
+          <input id="in-xbar" type="range" min="94" max="106" step="0.5" value="103.5">
+        </div>
+        <div class="lab-ctrl">
+          <label>有意水準 <i>α</i>（両側） <span class="lab-ctrl-val" id="val-alpha">5%</span></label>
+          <div class="alpha-toggle" role="group" aria-label="有意水準の選択">
+            <button class="alpha-btn" type="button" data-alpha="0.05" aria-pressed="true">α = 0.05</button>
+            <button class="alpha-btn" type="button" data-alpha="0.01" aria-pressed="false">α = 0.01</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-legend" aria-hidden="true">
+        <span class="legend-item"><span class="legend-swatch" style="background:#185c91;"></span>帰無仮説 <i>H</i><sub>0</sub>: <i>μ</i> = 100 のもとでの <i>X̄</i> の分布</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:rgba(172,60,83,0.38);border:1px solid #ac3c53;"></span>両側の棄却域（面積 <i>α</i>）</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#24765a;"></span>観測した <i>x̄</i> と信頼区間</span>
+      </div>
+
+      <div class="lab-svg-wrap">
+        <svg id="lab-svg" viewBox="0 0 720 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="標本平均の分布と棄却域、および観測平均の信頼区間を上下に揃えて比較する図">
+          <!-- 背景 -->
+          <rect x="0" y="0" width="720" height="305" rx="8" fill="#fbfcfd" stroke="#e3eaed"/>
+
+          <!-- 上段ラベル -->
+          <text x="54" y="24" font-size="11.5" font-weight="700" fill="#185c91">上段（第1章・第3章）　もし真の平均が μ₀ = 100 なら、標本平均 X̄ はこの分布に従う</text>
+
+          <!-- 分布曲線・棄却域（JSで描画） -->
+          <g id="svg-grid"></g>
+          <path id="svg-rej-left" fill="rgba(172,60,83,0.28)" stroke="none"/>
+          <path id="svg-rej-right" fill="rgba(172,60,83,0.28)" stroke="none"/>
+          <path id="svg-curve" fill="none" stroke="#185c91" stroke-width="2.4"/>
+
+          <!-- 軸 -->
+          <line x1="50" y1="185" x2="686" y2="185" stroke="#536571" stroke-width="1.4"/>
+          <g id="svg-ticks"></g>
+
+          <!-- 基準値 μ₀ = 100 の縦線 -->
+          <line id="svg-mu0-line" x1="368" y1="36" x2="368" y2="275" stroke="#536571" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <text x="368" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#536571">基準 μ₀ = 100</text>
+
+          <!-- 観測値 x̄ の縦線・マーカー -->
+          <line id="svg-xbar-line" x1="368" y1="36" x2="368" y2="255" stroke="#24765a" stroke-width="2"/>
+          <circle id="svg-xbar-dot" cx="368" cy="185" r="5" fill="#24765a" stroke="#fff" stroke-width="1.5"/>
+          <text id="svg-xbar-tag" x="368" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#24765a">x̄ = 103.5</text>
+
+          <!-- 下段：信頼区間（第2章） -->
+          <text x="54" y="228" font-size="11.5" font-weight="700" fill="#24765a">下段（第2章）　観測値 x̄ から逆算した 100(1−α)% 信頼区間（μ₀ = 100 を含むか？）</text>
+          <line x1="50" y1="255" x2="686" y2="255" stroke="#d5dfe3" stroke-width="1.2"/>
+          <line id="svg-ci-bar" x1="300" y1="255" x2="450" y2="255" stroke="#24765a" stroke-width="6" stroke-linecap="round"/>
+          <circle id="svg-ci-lo" cx="300" cy="255" r="4" fill="#24765a"/>
+          <circle id="svg-ci-hi" cx="450" cy="255" r="4" fill="#24765a"/>
+          <circle id="svg-ci-mid" cx="368" cy="255" r="5.5" fill="#fff" stroke="#24765a" stroke-width="2.5"/>
+          <text id="svg-ci-lo-txt" x="300" y="276" text-anchor="middle" font-size="10.5" fill="#202e39">99.58</text>
+          <text id="svg-ci-hi-txt" x="450" y="276" text-anchor="middle" font-size="10.5" fill="#202e39">107.42</text>
+        </svg>
+      </div>
+
+      <div class="lab-verdict is-keep" id="lab-verdict" aria-live="polite"></div>
+
+      <div class="lab-calc-grid">
+        <div class="calc-card">
+          <div class="calc-card-title">① 標準誤差（第1章：標本平均のばらつき）</div>
+          <div class="calc-formula">SE = <i>σ</i> / √<i>n</i></div>
+          <div class="calc-result" id="calc-se">10 / √25 = 2.00 mm</div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-card-title">② 信頼区間（第2章：母平均 <i>μ</i> の推定）</div>
+          <div class="calc-formula"><i>x̄</i> ± <i>z</i><sub><i>α</i>/2</sub> · SE</div>
+          <div class="calc-result" id="calc-ci">103.5 ± 1.96 × 2.00 = [99.58, 107.42]</div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-card-title">③ 検定統計量（第3章：基準からの距離）</div>
+          <div class="calc-formula"><i>z</i> = (<i>x̄</i> − <i>μ</i><sub>0</sub>) / SE</div>
+          <div class="calc-result" id="calc-z">(103.5 − 100) / 2.00 = +1.75</div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-card-title">④ 両側 <i>p</i>値（第3章：<i>H</i><sub>0</sub> のもとでこれ以上極端な確率）</div>
+          <div class="calc-formula"><i>p</i> = 2{1 − Φ(|<i>z</i>|)}</div>
+          <div class="calc-result" id="calc-p">2{1 − Φ(1.75)} = 0.0801（≥ 0.05）</div>
+        </div>
+      </div>
+
+      <p class="theory-note" style="margin:.75rem 0 0;">上の2段を上下に揃えているのは、<b>「両側検定で <i>H</i><sub>0</sub>: <i>μ</i> = <i>μ</i><sub>0</sub> が棄却されない ⇔ 100(1−<i>α</i>)% 信頼区間が <i>μ</i><sub>0</sub> を含む」</b>という同じ数式の表裏関係を目で確認するためです（両端の閾値は標準正規分布の臨界値 <i>z</i><sub>0.025</sub> ≈ 1.960、<i>z</i><sub>0.005</sub> ≈ 2.576 を使用）。</p>
+    </div>
+  </section>
+
+  <!-- セクション3：学ぶ順番（既存リンク維持） -->
+  <section id="roadmap">
+    <h2>3. 学ぶ順番（第1〜4章の役割とつながり）</h2>
+    <p>上の実験では「正規分布・<i>σ</i> 既知」という一番シンプルな場合を扱いました。本編の各章では、現実のデータに合わせてこの枠組みを順に拡張していきます。1 → 2 → 3 → 4 の順に進めると、各章が「なぜ今それを学ぶのか」でつながります。</p>
+
+    <ol class="chapter-route tree-cards">
+      <li class="chapter-card">
+        <span class="chapter-card-num">第1章</span>
+        <a class="chapter-title" href="../../probability/">確率と分布</a>
+        <p class="chapter-q">問い：データはどうばらつくか？</p>
+        <p class="chapter-desc">事象・確率から始め、累積分布・同時分布・変数変換・極限近似（大数の法則や中心極限定理）へ進みます。公式範囲の21種類の分布を掲載しています。</p>
+        <p class="chapter-io"><b>次章へ渡すもの：</b>尤度と標本分布の計算道具</p>
+      </li>
+      <li class="chapter-card">
+        <span class="chapter-card-num">第2章</span>
+        <a class="chapter-title" href="../estimation/">推定</a>
+        <p class="chapter-q">問い：未知の母数 θ をどう言い当てるか？</p>
+        <p class="chapter-desc">標本から母数を推測する方法（最尤推定・モーメント法など）と、良い推定量の条件（不偏性・一致性・有効性・クラメール–ラオ下界）、信頼区間を学びます。</p>
+        <p class="chapter-io"><b>受け取るもの：</b>第1章の確率モデルと標本分布</p>
+      </li>
+      <li class="chapter-card">
+        <span class="chapter-card-num">第3章</span>
+        <a class="chapter-title" href="../testing/">検定</a>
+        <p class="chapter-q">問い：その差は偶然とは言いにくいか？</p>
+        <p class="chapter-desc">仮説検定の仕組み（第一種・第二種の過誤、検出力、<i>p</i>値、ネイマン–ピアソンの補題、尤度比検定）を学び、目的に合った検定を選べるようにします。</p>
+        <p class="chapter-io"><b>受け取るもの：</b>第1章の分布と第2章の推定量・信頼区間</p>
+      </li>
+      <li class="chapter-card">
+        <span class="chapter-card-num">第4章</span>
+        <a class="chapter-title" href="../methods/">データ解析法</a>
+        <p class="chapter-q">問い：複数の変数や複雑なデータにどう適用するか？</p>
+        <p class="chapter-desc">第1〜3章の考え方を、分散分析・回帰・分割表・欠測データ・シミュレーション・ベイズ推定など、実際のデータの形に合わせて使い分けます。</p>
+        <p class="chapter-io"><b>受け取るもの：</b>第1〜3章の推測・判定の枠組み全体</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- セクション4：つまずきやすい3つの混同 -->
+  <section id="pitfalls">
+    <h2>4. 最初に整理しておきたい3つの混同</h2>
+    <p>統計数理で話が要領を得なくなりやすい原因の多くは、よく似た言葉の混同です。先に切り分けておくと、第1〜4章の見通しが良くなります。</p>
+
+    <details>
+      <summary>① 個々のデータのばらつき <i>σ</i> と、標本平均のばらつき <i>σ</i> / √<i>n</i></summary>
+      <p><b><i>σ</i></b> は「1個取り出したときにどれくらい散らばるか」（母集団の性質）で、データを増やしても変わりません。一方、<b>標準誤差 SE = <i>σ</i> / √<i>n</i></b> は「<i>n</i> 個の平均をとったとき、その平均値がどれくらいぶれるか」を表し、<i>n</i> を4倍にすると半分になります。</p>
+    </details>
+    <details>
+      <summary>② 確率分布（データが出る前）と、尤度（データが出た後）</summary>
+      <p>同じ式 <i>f</i>(<i>x</i>; <i>θ</i>) を使っていても、<b>母数 <i>θ</i> を固定してデータ <i>x</i> の関数と見る</b>のが確率分布（第1章）、<b>観測されたデータ <i>x</i> を固定して母数 <i>θ</i> の関数と見る</b>のが尤度 <i>L</i>(<i>θ</i>)（第2章）です。</p>
+    </details>
+    <details>
+      <summary>③ 「統計的に有意」と「差が実質的に大きい」</summary>
+      <p>上の実験でプリセット「③ <i>n</i>=100 で +2.0 の差」を押すと、差がたった +2.0 mm でも <i>p</i> = 0.0455 となり有意になります。<i>p</i>値は「差の大きさ」ではなく「<i>H</i><sub>0</sub> のもとで、観測値以上に極端な検定統計量が得られる確率」です。必ず信頼区間と並べて確認します。</p>
+    </details>
+  </section>
+
+  <footer>
+    <a href="../">統計検定1級の目次</a> · <a href="../#scope">出題範囲と教材の対応表</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // ---- 1. 循環マップ（4ステップ切替） ----
+  const STEPS = [
+    {
+      title: '第1章　確率と分布',
+      role: '順方向：ルール → データ',
+      color: '#185c91',
+      soft: '#eef5fa',
+      summary: '真の母数（確率ルール）が分かっているときに、「これから出るデータがどんな確率でばらつくか」を計算する土台を作ります。',
+      known: '固定：母数 θ（分布の形）／ 変動：データ X',
+      formula: 'X₁,…,Xₙ ~ f(x; θ),　X̄ ~ N(μ, σ²/n)',
+      example: '真の平均が μ=100, σ=10 なら、25個測った平均 X̄ はどれくらいぶれるか（SE = 2.00）。',
+      next: '推定に使う「尤度」と、検定に使う「標本分布」',
+      href: '../../probability/',
+      linkText: '→ 第1章「確率と分布」を開く'
+    },
+    {
+      title: '第2章　推定',
+      role: '逆方向：データ → 母数',
+      color: '#24765a',
+      soft: '#edf6f2',
+      summary: '第1章と向きを反転させ、観測されたデータ x を固定して「このデータを生みやすい母数 θ は何か」「どの範囲にありそうか」を推測します。',
+      known: '固定：観測データ x ／ 未知：母数 θ',
+      formula: 'L(θ) = ∏ f(xᵢ; θ),　CI: x̄ ± z_{α/2}·(σ/√n)',
+      example: '25個の平均が x̄=103.5 なら、真の平均 μ は [99.58, 107.42] の範囲にありそう（95%信頼区間）。',
+      next: '推定量の良さの評価（分散・漸近正規性）と区間推定',
+      href: '../estimation/',
+      linkText: '→ 第2章「推定」を開く'
+    },
+    {
+      title: '第3章　検定',
+      role: '判定：仮説を確率でふるい分ける',
+      color: '#ac3c53',
+      soft: '#faeff1',
+      summary: '「差はない（μ = μ₀）」という基準の主張（帰無仮説 H₀）を仮定したとき、手元のデータ x が偶然と呼べる範囲かを確率で判断します。',
+      known: '仮定：H₀ (μ = μ₀) ／ 判断：棄却するかしないか',
+      formula: 'z = (x̄ − μ₀)/(σ/√n),　p = 2{1 − Φ(|z|)}',
+      example: 'μ₀=100 なら x̄=103.5 (n=25) のズレは z=+1.75、両側 p=0.0801。5%基準では偶然と切り分けきれない。',
+      next: '仮説検定の設計（過誤・検出力・尤度比検定）',
+      href: '../testing/',
+      linkText: '→ 第3章「検定」を開く'
+    },
+    {
+      title: '第4章　データ解析法',
+      role: '応用：現実の複雑なデータ構造へ',
+      color: '#a86b15',
+      soft: '#fcf6ea',
+      summary: '第1〜3章は1つの平均 μ の話が中心でした。第4章では、変数が増えたとき・欠測があるとき・事前知識を入れるときへ同じ考え方を広げます。',
+      known: '入力：複数変数・群比較・表・時系列など',
+      formula: 'Y = Xβ + ε（回帰）,　p(θ|x) ∝ p(x|θ)p(θ)',
+      example: '温度や機械の違いも説明変数に入れ、どの条件が部品の長さに効いているかを分解して調べる。',
+      next: '統計応用（共通編・専門4分野）での実データ分析',
+      href: '../methods/',
+      linkText: '→ 第4章「データ解析法」を開く'
+    }
+  ];
+
+  const flowNodes = document.querySelectorAll('.flow-node');
+  const flowTabs = document.querySelectorAll('.flow-tab');
+
+  function selectStep(idx) {
+    const s = STEPS[idx];
+    document.getElementById('flow-panel').setAttribute('aria-labelledby', `flow-tab-${idx}`);
+    document.getElementById('fp-title').textContent = s.title;
+    document.getElementById('fp-title').style.color = s.color;
+    document.getElementById('fp-role').textContent = s.role;
+    document.getElementById('fp-role').style.color = s.color;
+    document.getElementById('fp-role').style.background = s.soft;
+    document.getElementById('fp-summary').textContent = s.summary;
+    document.getElementById('fp-known').textContent = s.known;
+    document.getElementById('fp-formula').textContent = s.formula;
+    document.getElementById('fp-example').textContent = s.example;
+    document.getElementById('fp-next').textContent = s.next;
+    const link = document.getElementById('fp-link');
+    link.href = s.href;
+    link.textContent = s.linkText;
+
+    flowTabs.forEach((btn, i) => {
+      btn.setAttribute('aria-selected', String(i === idx));
+      btn.style.background = i === idx ? s.color : '#fff';
+      btn.style.borderColor = i === idx ? s.color : '#b4c7d0';
+      btn.style.color = i === idx ? '#fff' : 'var(--th-ink)';
+    });
+
+    STEPS.forEach((st, i) => {
+      const rect = document.getElementById(`fnode-${i}`);
+      const ta = document.getElementById(`ftxt-${i}a`);
+      const tb = document.getElementById(`ftxt-${i}b`);
+      const tc = document.getElementById(`ftxt-${i}c`);
+      const active = i === idx;
+      rect.setAttribute('fill', active ? st.color : '#ffffff');
+      rect.setAttribute('stroke', active ? st.color : '#b4c7d0');
+      rect.setAttribute('stroke-width', active ? '2' : '1.5');
+      ta.setAttribute('fill', active ? '#f0f7fb' : st.color);
+      tb.setAttribute('fill', active ? '#ffffff' : '#202e39');
+      tc.setAttribute('fill', active ? '#eaf2f6' : '#536571');
+    });
+  }
+
+  flowTabs.forEach(btn => btn.addEventListener('click', () => selectStep(Number(btn.dataset.step))));
+  flowNodes.forEach(node => {
+    node.addEventListener('click', () => selectStep(Number(node.dataset.step)));
+    node.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectStep(Number(node.dataset.step));
+      }
+    });
+  });
+  selectStep(0);
+
+  // ---- 2. ミニ実験（正規分布・信頼区間・z検定の連動図） ----
+  const MU0 = 100;
+  const SIGMA = 10;
+  const XMIN = 88;
+  const XMAX = 112;
+  const PLOT_L = 50;
+  const PLOT_R = 686;
+  const BASE_Y = 185;
+  const MAX_H = 128;
+
+  // 標準正規分布のCDF（Abramowitz & Stegun 7.1.26、誤差 < 1.5e-7）
+  function erf(x) {
+    const sign = x >= 0 ? 1 : -1;
+    const ax = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * ax);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+    return sign * y;
+  }
+  function stdNormPdf(z) {
+    return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  }
+  function stdNormCdf(z) {
+    return 0.5 * (1 + erf(z / Math.SQRT2));
+  }
+  function xToSvg(x) {
+    return PLOT_L + ((x - XMIN) / (XMAX - XMIN)) * (PLOT_R - PLOT_L);
+  }
+
+  // 目盛りの静的描画
+  const ticksGroup = document.getElementById('svg-ticks');
+  const gridGroup = document.getElementById('svg-grid');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  for (let x = 88; x <= 112; x += 2) {
+    const sx = xToSvg(x);
+    const tick = document.createElementNS(svgNS, 'line');
+    tick.setAttribute('x1', sx);
+    tick.setAttribute('y1', BASE_Y);
+    tick.setAttribute('x2', sx);
+    tick.setAttribute('y2', BASE_Y + 5);
+    tick.setAttribute('stroke', '#536571');
+    ticksGroup.appendChild(tick);
+
+    if (x % 4 === 0) {
+      const gl = document.createElementNS(svgNS, 'line');
+      gl.setAttribute('x1', sx);
+      gl.setAttribute('y1', 40);
+      gl.setAttribute('x2', sx);
+      gl.setAttribute('y2', BASE_Y);
+      gl.setAttribute('stroke', '#edf2f4');
+      gridGroup.appendChild(gl);
+
+      const txt = document.createElementNS(svgNS, 'text');
+      txt.setAttribute('x', sx);
+      txt.setAttribute('y', BASE_Y + 19);
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-size', '10.5');
+      txt.setAttribute('fill', '#536571');
+      txt.textContent = String(x);
+      ticksGroup.appendChild(txt);
+    }
+  }
+
+  const inN = document.getElementById('in-n');
+  const inXbar = document.getElementById('in-xbar');
+  const alphaBtns = document.querySelectorAll('.alpha-btn');
+  const presetBtns = document.querySelectorAll('.lab-preset');
+  let currentAlpha = 0.05;
+
+  function buildAreaPath(xFrom, xTo, se, scaleY) {
+    if (xTo <= xFrom) return '';
+    const steps = 60;
+    let d = `M ${xToSvg(xFrom).toFixed(2)} ${BASE_Y}`;
+    for (let i = 0; i <= steps; i++) {
+      const x = xFrom + (xTo - xFrom) * (i / steps);
+      const z = (x - MU0) / se;
+      const y = BASE_Y - (stdNormPdf(z) / se) * scaleY;
+      d += ` L ${xToSvg(x).toFixed(2)} ${y.toFixed(2)}`;
+    }
+    d += ` L ${xToSvg(xTo).toFixed(2)} ${BASE_Y} Z`;
+    return d;
+  }
+
+  function updateLab() {
+    const n = Number(inN.value);
+    const xbar = Number(inXbar.value);
+    const alpha = currentAlpha;
+    const zCrit = alpha === 0.05 ? 1.959963984540054 : 2.5758293035489004;
+    const se = SIGMA / Math.sqrt(n);
+    const lo = xbar - zCrit * se;
+    const hi = xbar + zCrit * se;
+    const z = (xbar - MU0) / se;
+    const pVal = Math.max(0, Math.min(1, 2 * (1 - stdNormCdf(Math.abs(z)))));
+    const reject = Math.abs(z) >= zCrit;
+
+    document.getElementById('val-n').textContent = String(n);
+    document.getElementById('val-xbar').textContent = xbar.toFixed(1);
+    document.getElementById('val-alpha').textContent = alpha === 0.05 ? '5%' : '1%';
+
+    // 曲線は現在の n でのピークが MAX_H になるよう見やすく正規化（横軸は固定で比較！）
+    // 比較しやすいよう最大ピークを固定スケール（n=100 のとき約 MAX_H、小さい n でもはっきり見えるよう適度に調整）
+    const peakCur = stdNormPdf(0) / se;
+    const scaleY = MAX_H / peakCur;
+
+    // 曲線パス
+    let curveD = '';
+    const NSTEPS = 160;
+    for (let i = 0; i <= NSTEPS; i++) {
+      const x = XMIN + (XMAX - XMIN) * (i / NSTEPS);
+      const y = BASE_Y - (stdNormPdf((x - MU0) / se) / se) * scaleY;
+      curveD += (i === 0 ? 'M ' : ' L ') + `${xToSvg(x).toFixed(2)} ${y.toFixed(2)}`;
+    }
+    document.getElementById('svg-curve').setAttribute('d', curveD);
+
+    // 棄却域
+    const critLo = MU0 - zCrit * se;
+    const critHi = MU0 + zCrit * se;
+    document.getElementById('svg-rej-left').setAttribute('d', buildAreaPath(XMIN, Math.min(XMAX, critLo), se, scaleY));
+    document.getElementById('svg-rej-right').setAttribute('d', buildAreaPath(Math.max(XMIN, critHi), XMAX, se, scaleY));
+
+    // 観測平均 x̄ マーカー
+    const sx = xToSvg(xbar);
+    const obsColor = reject ? '#ac3c53' : '#24765a';
+    document.getElementById('svg-xbar-line').setAttribute('x1', sx);
+    document.getElementById('svg-xbar-line').setAttribute('x2', sx);
+    document.getElementById('svg-xbar-line').setAttribute('stroke', obsColor);
+    document.getElementById('svg-xbar-dot').setAttribute('cx', sx);
+    document.getElementById('svg-xbar-dot').setAttribute('fill', obsColor);
+    const xTag = document.getElementById('svg-xbar-tag');
+    xTag.setAttribute('x', Math.max(84, Math.min(648, sx)));
+    xTag.setAttribute('fill', obsColor);
+    xTag.textContent = `x̄ = ${xbar.toFixed(1)}`;
+
+    // 信頼区間バー
+    const cLo = Math.max(XMIN, Math.min(XMAX, lo));
+    const cHi = Math.max(XMIN, Math.min(XMAX, hi));
+    const sLo = xToSvg(cLo);
+    const sHi = xToSvg(cHi);
+    const ciBar = document.getElementById('svg-ci-bar');
+    ciBar.setAttribute('x1', sLo);
+    ciBar.setAttribute('x2', sHi);
+    ciBar.setAttribute('stroke', obsColor);
+    document.getElementById('svg-ci-lo').setAttribute('cx', sLo);
+    document.getElementById('svg-ci-lo').setAttribute('fill', obsColor);
+    document.getElementById('svg-ci-hi').setAttribute('cx', sHi);
+    document.getElementById('svg-ci-hi').setAttribute('fill', obsColor);
+    document.getElementById('svg-ci-mid').setAttribute('cx', sx);
+    document.getElementById('svg-ci-mid').setAttribute('stroke', obsColor);
+
+    const loTxt = document.getElementById('svg-ci-lo-txt');
+    const hiTxt = document.getElementById('svg-ci-hi-txt');
+    loTxt.setAttribute('x', Math.max(66, Math.min(sLo, 610)));
+    loTxt.textContent = lo < XMIN ? `← ${lo.toFixed(2)}` : lo.toFixed(2);
+    hiTxt.setAttribute('x', Math.min(670, Math.max(sHi, sLo + 48)));
+    hiTxt.textContent = hi > XMAX ? `${hi.toFixed(2)} →` : hi.toFixed(2);
+
+    // 計算カード更新（一般式 → 代入 → 結果）
+    const pct = alpha === 0.05 ? '95%' : '99%';
+    const zSign = z >= 0 ? '+' : '';
+    document.getElementById('calc-se').textContent = `${SIGMA} / √${n} = ${se.toFixed(2)} mm`;
+    const ciEl = document.getElementById('calc-ci');
+    ciEl.textContent = `${xbar.toFixed(1)} ± ${zCrit.toFixed(2)} × ${se.toFixed(2)} = [${lo.toFixed(2)}, ${hi.toFixed(2)}]`;
+    ciEl.className = 'calc-result ' + (reject ? 'is-reject' : 'is-keep');
+
+    const zEl = document.getElementById('calc-z');
+    zEl.textContent = `(${xbar.toFixed(1)} − ${MU0}) / ${se.toFixed(2)} = ${zSign}${z.toFixed(2)}`;
+    zEl.className = 'calc-result ' + (reject ? 'is-reject' : 'is-keep');
+
+    const pEl = document.getElementById('calc-p');
+    const pCmp = reject ? `< ${alpha}` : `≥ ${alpha}`;
+    const pStr = pVal < 0.0001 ? '< 0.0001' : pVal.toFixed(4);
+    pEl.textContent = `2{1 − Φ(${Math.abs(z).toFixed(2)})} = ${pStr}（${pCmp}）`;
+    pEl.className = 'calc-result ' + (reject ? 'is-reject' : 'is-keep');
+
+    // 判定バナー
+    const verdict = document.getElementById('lab-verdict');
+    if (reject) {
+      verdict.className = 'lab-verdict is-reject';
+      verdict.innerHTML = `<strong>判定：有意水準 ${alpha === 0.05 ? '5%' : '1%'} で H₀（μ = 100）を棄却する</strong><br>` +
+        `観測値 <i>x̄</i> = ${xbar.toFixed(1)} は棄却域に入り（<i>p</i> ${pVal < 0.0001 ? '< 0.0001' : '= ' + pVal.toFixed(4)}）、同時に ${pct}信頼区間 [${lo.toFixed(2)}, ${hi.toFixed(2)}] も基準値 100 を<b>含みません</b>。`;
+    } else {
+      verdict.className = 'lab-verdict is-keep';
+      verdict.innerHTML = `<strong>判定：有意水準 ${alpha === 0.05 ? '5%' : '1%'} では H₀（μ = 100）を棄却できない</strong><br>` +
+        `観測値 <i>x̄</i> = ${xbar.toFixed(1)} は偶然でも起こりやすい範囲にあり（<i>p</i> = ${pVal.toFixed(4)}）、同時に ${pct}信頼区間 [${lo.toFixed(2)}, ${hi.toFixed(2)}] も基準値 100 を<b>含みます</b>。`;
+    }
+
+    // プリセットのアクティブ状態同期
+    presetBtns.forEach(btn => {
+      const match = Number(btn.dataset.n) === n && Number(btn.dataset.xbar) === xbar && Number(btn.dataset.alpha) === alpha;
+      btn.setAttribute('aria-pressed', String(match));
+    });
+  }
+
+  inN.addEventListener('input', updateLab);
+  inXbar.addEventListener('input', updateLab);
+  alphaBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentAlpha = Number(btn.dataset.alpha);
+      alphaBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      updateLab();
+    });
+  });
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      inN.value = btn.dataset.n;
+      inXbar.value = btn.dataset.xbar;
+      currentAlpha = Number(btn.dataset.alpha);
+      alphaBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.alpha) === currentAlpha)));
+      updateLab();
+    });
+  });
+
+  updateLab();
+})();
+</script>
+</body>
+</html>
