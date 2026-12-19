@@ -149,24 +149,25 @@ E[\hat T]&amp;=\sum_i y_i.
 </section>
 
 <section id="experimental-design" data-topic="experimental-design"><h2>5.3　実験計画法</h2><p class="topic-keywords">フィッシャーの3原則、反復、無作為化、局所管理、一元配置法、二元配置法、ブロック化、乱塊法、一部実施要因計画</p>
-<p>処理AとBの差を見たいのに、Aは朝、Bは夕方にしか測らなかったとします。見えた差には処理だけでなく環境も含まれます。<strong>どの比較なら処理の違いを切り出せるか</strong>を、実験前に決めます。</p>
+<p>この節では、処理の違いによる差だけを取り出して比べるための、実験の組み方を学びます。前半はフィッシャーの3原則（反復・無作為化・局所管理）とブロックの考え方、後半は要因を2つ以上動かす設計と、実験の数を減らす一部実施要因計画を扱います。</p>
+<p>処理AとBの差を見たいのに、Aは朝だけ、Bは夕方だけ測ったとします。見えた差には、処理の効果だけでなく、朝と夕方の環境の違いも混ざってしまいます。そこで、<strong>どんな比べ方なら処理の違いだけを取り出せるか</strong>を、実験の前に決めておきます。それを助けるのが、次の3つの原則です。</p>
 <ul>
-  <li><strong>反復：</strong>独立の実験単位を増やし、同じ処理でも出るばらつきを測る。同じ試料を何度測っても、試料間のばらつきは分からない。</li>
-  <li><strong>無作為化：</strong>処理の割付や実施順をランダムにし、時間などと処理が系統的に結び付くのを防ぐ。</li>
-  <li><strong>局所管理：</strong>環境が似た単位をブロックにまとめ、ブロック内で比べる。乱塊法では各ブロックに全処理を無作為に割り付ける。</li>
+  <li><strong>反復：</strong>同じ処理を、独立した実験単位（別々の試料や被験者など）に繰り返し行い、同じ処理でも生じるばらつき（誤差）の大きさを測る。同じ試料を何度測っても、分かるのは測定のばらつきだけで、試料どうしのばらつきは分からない。</li>
+  <li><strong>無作為化：</strong>処理の割り付けや実施する順番をくじ引きなどで決め、時間帯などの条件と処理が系統的に結び付くのを防ぐ。</li>
+  <li><strong>局所管理：</strong>環境が似た単位を「ブロック」にまとめ、ブロックの中で比べる。乱塊法では、各ブロックにすべての処理を入れ、割り付けを無作為に決める。</li>
 </ul>
-<p>ブロック1でAが11、Bが14、環境が異なるブロック2ではAが21、Bが24とします。同じ処理でもブロックが違えば10ずれますが、<strong>同じブロック内</strong>の差は <span class="inline-math" data-tex="14-11=3">14-11=3</span> と <span class="inline-math" data-tex="24-21=3">24-21=3</span>。この例では環境による一様なずれが引き算で消えます。</p>
+<p>具体例です。ブロック1では測定値がAで11、Bで14でした。環境が異なるブロック2では、Aで21、Bで24でした。同じ処理でもブロックが違うと値は10ずれますが、<strong>同じブロック内</strong>の差は <span class="inline-math" data-tex="14-11=3">14-11=3</span> と <span class="inline-math" data-tex="24-21=3">24-21=3</span>。ブロックごとの環境の違いが、どの処理にも同じだけ（ここでは10）上乗せされるなら、その違いは、同じブロック内で引き算をすると消えます。だから、処理の差だけを取り出せます。</p>
 <h3>要因と交互作用</h3>
-<p>一元配置では調べる要因を一つ、二元配置では二つ動かします。二つの場合、例えば教材の差が授業時間の長短で変わるかを「差の差」で測れます。平均の違いを誤差と比較する手順は、<a href="../methods/#analysis-of-variance">分散分析</a>に戻って確認できます。</p>
-<p>ここからは別の設計です。3つの要因A・B・Cに各2水準あり、その低・高水準をそれぞれ <span class="inline-math" data-tex="-1,+1">-1,+1</span> とします。計 <span class="inline-math" data-tex="2^3=8">2^3=8</span> 通りのうち、AとBの水準の積と一致するCだけを選ぶと、<span class="inline-math" data-tex="C=AB">C=AB</span> の4通りで済みます。一方、Cの係数を <span class="inline-math" data-tex="\beta_C">\beta_C</span>、AとBの交互作用の係数を <span class="inline-math" data-tex="\beta_{AB}">\beta_{AB}</span> とすると、</p>
+<p>一元配置法では調べる要因（処理を分ける条件）を1つ、二元配置法では2つ同時に動かします。要因が2つあると、「ある要因の効果が、もう1つの要因の水準によって変わるか」、つまり<strong>交互作用</strong>を調べられます。例えば、教材の違いによる成績の差が、授業時間の長短で変わるかを、「差の差」で測れます。平均の違いを誤差と比べる手順は、<a href="../methods/#analysis-of-variance">分散分析</a>に戻って確認できます。</p>
+<p>ここからは、実験の数を減らす設計（一部実施要因計画）の例です。3つの要因A・B・Cに各2水準があり、低水準と高水準をそれぞれ <span class="inline-math" data-tex="-1,+1">-1,+1</span> とします。計 <span class="inline-math" data-tex="2^3=8">2^3=8</span> 通りの組み合わせのうち、Cの水準がAとBの水準の積に等しい条件だけを選ぶと、<span class="inline-math" data-tex="C=AB">C=AB</span> の4通りで済み、実験の数は半分になります。その代わり、Cの係数を <span class="inline-math" data-tex="\beta_C">\beta_C</span>、AとBの交互作用の係数を <span class="inline-math" data-tex="\beta_{AB}">\beta_{AB}</span> とすると、</p>
 <div class="equation" data-tex="\beta_CC+\beta_{AB}(AB)=(\beta_C+\beta_{AB})C.">\beta_CC+\beta_{AB}(AB)=(\beta_C+\beta_{AB})C.</div>
-<p>選んだ行では2列が同じため、当てはめから分かるのは係数の<strong>和</strong>だけです。5.1の背景による交絡とは場面が異なり、ここでは設計上、二つの効果に同じデータ列が割り当てられています。</p>
+<p>選んだ4行では、Cの列とABの列がまったく同じ値になります。そのため、当てはめから分かるのは2つの係数の<strong>和</strong>だけで、それぞれの値は分けられません。5.1の背景による交絡とは場面が異なり、ここでは設計の段階で、2つの効果に同じデータ列が割り当てられています。何を区別できなくなるかを実験の前に決めておくことが、この設計のポイントです。</p>
 <details id="fractional-design-pair"><summary>導出：残り4条件を加えると、なぜ二つの効果が分かれる？</summary>
-<p>初めの4条件は <span class="inline-math" data-tex="AB=C">AB=C</span>。ここで他の列と一緒に当てはめた <span class="inline-math" data-tex="C">C</span> の係数は <span class="inline-math" data-tex="g_+=\beta_C+\beta_{AB}">g_+=\beta_C+\beta_{AB}</span> です。残り4条件では <span class="inline-math" data-tex="AB=-C">AB=-C</span> なので、同じ手順で <span class="inline-math" data-tex="g_-=\beta_C-\beta_{AB}">g_-=\beta_C-\beta_{AB}</span> が分かります。</p>
+<p>考え方は、「4条件ずつの2組で別々に当てはめ、結果の和と差から2つの係数を取り出す」ことです。初めの4条件は <span class="inline-math" data-tex="AB=C">AB=C</span>。ここで他の列と一緒に当てはめた <span class="inline-math" data-tex="C">C</span> の係数は <span class="inline-math" data-tex="g_+=\beta_C+\beta_{AB}">g_+=\beta_C+\beta_{AB}</span> です。残り4条件では <span class="inline-math" data-tex="AB=-C">AB=-C</span> なので、同じ手順で <span class="inline-math" data-tex="g_-=\beta_C-\beta_{AB}">g_-=\beta_C-\beta_{AB}</span> が分かります。</p>
 <div class="equation" data-tex="\begin{aligned}g_++g_-&amp;=2\beta_C,\\g_+-g_-&amp;=2\beta_{AB}.\end{aligned}">\begin{aligned}g_++g_-&amp;=2\beta_C,\\g_+-g_-&amp;=2\beta_{AB}.\end{aligned}</div>
 <p>例えば二つが4と2なら、<span class="inline-math" data-tex="\beta_C=(4+2)/2=3">\beta_C=(4+2)/2=3</span>、<span class="inline-math" data-tex="\beta_{AB}=(4-2)/2=1">\beta_{AB}=(4-2)/2=1</span>。同じ4条件を繰り返すだけでは2本目の式は手に入りません。</p>
 </details>
-<details class="review"><summary>確認：同じ4条件を2回ずつ実施すれば、2つの係数を分けられる？</summary><p>分けられません。反復で誤差は測れますが、列は同じままです。この例では未実施の <span class="inline-math" data-tex="C=-AB">C=-AB</span> の4条件も加えれば、CとABを分離できます。</p></details>
+<details class="review"><summary>確認：同じ4条件を2回ずつ実施すれば、2つの係数を分けられる？</summary><p>分けられません。反復で誤差の大きさは測れますが、Cの列とABの列は同じままなので、どちらの効果かは区別できません。この例では未実施の <span class="inline-math" data-tex="C=-AB">C=-AB</span> の4条件も加えれば、CとABを分離できます。</p></details>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
       <video controls playsinline preload="none" aria-label="実験計画：条件以外のばらつきを抑えるの動画">
