@@ -114,7 +114,78 @@ m_{c,a}&amp;=E[Y\mid C=c,A=a].
 <p>具体例です。母集団では都市が80%、地方が20%を占めます。標本での「はい」の比率は、都市が50%、地方が30%でした。このとき、母集団全体の比率の推定値 <span class="inline-math" data-tex="\hat p_{\rm st}">\hat p_{\rm st}</span> は、</p>
 <div class="equation" data-tex="\begin{aligned}\hat p_{\rm st}&amp;=\sum_h W_h\bar y_h\\&amp;=0.8\cdot0.50+0.2\cdot0.30=0.46.\end{aligned}">\begin{aligned}\hat p_{\rm st}&amp;=\sum_h W_h\bar y_h\\&amp;=0.8\cdot0.50+0.2\cdot0.30=0.46.\end{aligned}</div>
 <p>層ごとの標本数が同じでも、推定値は単純平均の40%ではなく46%です。母集団で多い都市の値に、大きな重みをかけるためです。5.1では構成比の違いが群の比較をゆがめましたが、ここでは、既知の母集団構成比を使って、知りたい集団（母集団全体）の平均になるように調整しています。</p>
+<!-- textbook diagram: viz-stratified-weights -->
+<figure id="viz-stratified-weights" class="snapshot textbook-viz">
+<strong>標本は同数でも、母集団の構成比で重みをかける</strong>
+<svg role="img" aria-label="標本は都市と地方が同数。母集団は都市80パーセント、地方20パーセント。「はい」の比率は都市50パーセント、地方30パーセント。母集団の構成比をかけて足すと、0.8×0.50=0.40と0.2×0.30=0.06で、合計0.46。" viewBox="0 0 340 252" data-panel="viz-stratified-weights" focusable="false">
+<text x="25" y="17" text-anchor="start" class="tv-label">標本は同数でも、母集団の構成比で重みをかける</text>
+<text x="100" y="31" text-anchor="start" class="tv-label">都市 →</text>
+<text x="318" y="31" text-anchor="end" class="tv-label">← 地方</text>
+<text x="25" y="52" text-anchor="start" class="tv-label">標本</text>
+<rect x="100" y="36" width="109" height="23" class="tv-primary tv-area"/>
+<rect x="209" y="36" width="109" height="23" class="tv-secondary tv-area"/>
+<rect x="100" y="36" width="218" height="23" class="tv-axis" fill="none"/>
+<line x1="209" y1="36" x2="209" y2="59" class="tv-guide"/>
+<text x="154.5" y="52" text-anchor="middle" class="tv-number">同数</text>
+<text x="263.5" y="52" text-anchor="middle" class="tv-number">同数</text>
+<line x1="209" y1="59" x2="274.4" y2="90" class="tv-guide"/>
+<text x="25" y="106" text-anchor="start" class="tv-label">母集団</text>
+<rect x="100" y="90" width="174.4" height="23" class="tv-primary tv-area"/>
+<rect x="274.4" y="90" width="43.6" height="23" class="tv-secondary tv-area"/>
+<rect x="100" y="90" width="218" height="23" class="tv-axis" fill="none"/>
+<line x1="274.4" y1="90" x2="274.4" y2="113" class="tv-guide"/>
+<text x="187.2" y="106" text-anchor="middle" class="tv-number">80%</text>
+<text x="296.2" y="106" text-anchor="middle" class="tv-number">20%</text>
+<text x="100" y="135" text-anchor="start" class="tv-label">「はい」の比率：都市50%、地方30%</text>
+<text x="25" y="166" text-anchor="start" class="tv-label">推定値</text>
+<rect x="100" y="150" width="87.2" height="23" class="tv-primary tv-area"/>
+<rect x="187.2" y="150" width="13.08" height="23" class="tv-secondary tv-area"/>
+<rect x="100" y="150" width="218" height="23" class="tv-axis" fill="none"/>
+<text x="143.6" y="166" text-anchor="middle" class="tv-number">0.40</text>
+<line x1="100" y1="173" x2="100" y2="177" class="tv-axis"/>
+<text x="100" y="190" text-anchor="middle" class="tv-tick">0%</text>
+<line x1="318" y1="173" x2="318" y2="177" class="tv-axis"/>
+<text x="318" y="190" text-anchor="end" class="tv-tick">100%</text>
+<circle cx="106" cy="204" r="4" class="tv-primary tv-dot"/>
+<text x="118" y="208" text-anchor="start" class="tv-label">都市：0.8 × 0.50 = 0.40</text>
+<circle cx="106" cy="220" r="4" class="tv-secondary tv-dot"/>
+<text x="118" y="224" text-anchor="start" class="tv-label">地方：0.2 × 0.30 = 0.06</text>
+<text x="118" y="240" text-anchor="start" class="tv-number">合計：0.46（46%）</text>
+</svg>
+<figcaption><p>帯の長さは割合です。標本は都市と地方が同数ですが、母集団では都市が80%、地方が20%です。推定値は、各層の「はい」の比率に、<strong>母集団での構成比</strong>をかけて足します。</p><p>都市は <span class="inline-math" data-tex="0.8\times0.50=0.40">0.8\times0.50=0.40</span>、地方は <span class="inline-math" data-tex="0.2\times0.30=0.06">0.2\times0.30=0.06</span>。合わせて0.46です。単純平均の40%より大きくなるのは、母集団で多い都市の値に、大きな重みがかかるからです。</p></figcaption>
+</figure>
 <p>次に二段階抽出の例です。まず学校を選び、選ばれた学校の中から生徒を選びます。生徒 <span class="inline-math" data-tex="i">i</span> の包含確率 <span class="inline-math" data-tex="\pi_i">\pi_i</span> は「学校が選ばれる確率 × 選ばれた学校内で本人が選ばれる条件付き確率」です。例えば <span class="inline-math" data-tex="\pi_i=(1/4)(1/5)=1/20">\pi_i=(1/4)(1/5)=1/20</span>。標本に入った生徒の集合を <span class="inline-math" data-tex="s">s</span>、生徒 <span class="inline-math" data-tex="i">i</span> の値を <span class="inline-math" data-tex="y_i">y_i</span> とすれば、母集団の総計の推定値は <span class="inline-math" data-tex="\hat T=\sum_{i\in s}y_i/\pi_i">\hat T=\sum_{i\in s}y_i/\pi_i</span>。つまり、この生徒1人の回答は、母集団の20人分を代表するものとして、重み20を掛けて足し合わせます。同じ学校の生徒は似ている場合があるので、分散を計算するときは、学校というまとまりを無視できません。</p>
+<!-- textbook diagram: viz-two-stage-tree -->
+<figure id="viz-two-stage-tree" class="snapshot textbook-viz">
+<strong>生徒が選ばれる確率は、段階ごとの確率の積</strong>
+<svg role="img" aria-label="4校のうち1校が選ばれる確率は4分の1。選ばれた学校の5人のうち1人が選ばれる確率は5分の1。生徒が標本に入る確率は4分の1掛ける5分の1で20分の1。重みは20。" viewBox="0 0 340 215" data-panel="viz-two-stage-tree" focusable="false">
+<text x="25" y="17" text-anchor="start" class="tv-label">生徒が選ばれる確率は、段階ごとの確率の積</text>
+<text x="25" y="40" text-anchor="start" class="tv-label">① 学校を選ぶ（各校が選ばれる確率 1/4）</text>
+<text x="70" y="56" text-anchor="middle" class="tv-label">学校A</text>
+<text x="130" y="56" text-anchor="middle" class="tv-label">学校B</text>
+<text x="190" y="56" text-anchor="middle" class="tv-label">学校C</text>
+<text x="250" y="56" text-anchor="middle" class="tv-label">学校D</text>
+<circle cx="70" cy="72" r="10" class="tv-secondary tv-open"/>
+<circle cx="130" cy="72" r="10" class="tv-primary tv-dot"/>
+<circle cx="190" cy="72" r="10" class="tv-secondary tv-open"/>
+<circle cx="250" cy="72" r="10" class="tv-secondary tv-open"/>
+<line x1="130" y1="82" x2="70" y2="125" class="tv-guide"/>
+<line x1="130" y1="82" x2="100" y2="125" class="tv-guide"/>
+<line x1="130" y1="82" x2="130" y2="125" class="tv-guide"/>
+<line x1="130" y1="82" x2="160" y2="125" class="tv-guide"/>
+<line x1="130" y1="82" x2="190" y2="125" class="tv-guide"/>
+<circle cx="70" cy="130" r="5" class="tv-secondary tv-open"/>
+<circle cx="100" cy="130" r="5" class="tv-secondary tv-open"/>
+<circle cx="130" cy="130" r="5" class="tv-secondary tv-open"/>
+<circle cx="160" cy="130" r="5" class="tv-primary tv-dot"/>
+<circle cx="190" cy="130" r="5" class="tv-secondary tv-open"/>
+<text x="215" y="128" text-anchor="start" class="tv-label">② 生徒を選ぶ</text>
+<text x="215" y="144" text-anchor="start" class="tv-label">（各生徒 1/5）</text>
+<text x="25" y="178" text-anchor="start" class="tv-label">この生徒の包含確率：1/4 × 1/5 = 1/20</text>
+<text x="25" y="198" text-anchor="start" class="tv-number">重み = 1 ÷ (1/20) = 20（20人分を代表）</text>
+</svg>
+<figcaption><p>塗りつぶした丸が選ばれた学校と生徒、中空の丸は選ばれなかった学校と生徒です。ここでは例として、4校から1校を選び、その学校の5人から1人を選ぶとします。</p><p>生徒1人が標本に入る確率は <span class="inline-math" data-tex="\pi_i=(1/4)(1/5)=1/20">\pi_i=(1/4)(1/5)=1/20</span> なので、重みは <span class="inline-math" data-tex="1/\pi_i=20">1/\pi_i=20</span> です。標本に入った生徒の値に、それぞれ重みをかけて足したものが、母集団の総計の推定値 <span class="inline-math" data-tex="\hat T">\hat T</span> です。</p></figcaption>
+</figure>
 <details id="inverse-probability-mean"><summary>導出：逆確率を掛けると、なぜ総計の期待値が正しく戻る？</summary>
 <p>母集団の名簿は固定し、抽出だけを何度も繰り返す場面を考えます。人 <span class="inline-math" data-tex="i">i</span> が入れば1、入らなければ0の変数を <span class="inline-math" data-tex="I_i">I_i</span> とすれば、<span class="inline-math" data-tex="E[I_i]=\pi_i&gt;0">E[I_i]=\pi_i&gt;0</span> です。1人分の寄与は、入ったときだけ <span class="inline-math" data-tex="y_i/\pi_i">y_i/\pi_i</span> なので、</p>
 <div class="equation" data-tex="\begin{aligned}
