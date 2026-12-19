@@ -107,15 +107,16 @@ m_{c,a}&amp;=E[Y\mid C=c,A=a].
 </section>
 
 <section id="sampling-design" data-topic="sampling-design"><h2>5.2　標本調査法</h2><p class="topic-keywords">完全無作為抽出、層化抽出、二段階抽出、サンプルサイズ設計</p>
-<p>都市と地方から同数の回答を集めても、母集団の人数は同数とは限りません。<strong>どの人がどれくらい選ばれやすかったか</strong>を使って、母集団の比率や合計を推定します。</p>
+<p>この節では、標本調査で「誰がどれくらい選ばれやすいか」を考えて、母集団全体の比率や合計を推定する方法を学びます。最後に、調査に必要な人数の見積もり方も扱います。</p>
+<p>都市と地方から同じ数の回答を集めても、実際の人口が同じ数とは限りません。そこで、<strong>各人がどれくらい選ばれやすかったか</strong>を使って回答を補正し、母集団全体の比率や合計を推定します。</p>
 <h3>単純無作為抽出・層化抽出・二段階抽出</h3>
-<p>単純無作為抽出（非復元）では、サイズ <span class="inline-math" data-tex="n">n</span> のすべての標本の選択確率が等しくなります。層化抽出では層ごとに抽出し、その層の推定値を<strong>母集団での構成比</strong>で平均します。層 <span class="inline-math" data-tex="h">h</span> の母集団比率を <span class="inline-math" data-tex="W_h">W_h</span>、層の標本平均を <span class="inline-math" data-tex="\bar y_h">\bar y_h</span> とします。各人の値が0か1なら、平均は「1」の比率です。</p>
-<p>母集団では都市80%、地方20%。それぞれの標本の比率が50%、30%のとき、母集団全体の比率の推定値 <span class="inline-math" data-tex="\hat p_{\rm st}">\hat p_{\rm st}</span> は、</p>
+<p>単純無作為抽出（非復元）では、サイズ <span class="inline-math" data-tex="n">n</span> のすべての標本の選択確率が等しくなります。層化抽出では、母集団を都市・地方のような「層」に分け、層ごとに抽出します。各層の推定値は、<strong>母集団での各層の構成比</strong>で重みづけして平均します。層 <span class="inline-math" data-tex="h">h</span> の母集団比率を <span class="inline-math" data-tex="W_h">W_h</span>、層の標本平均を <span class="inline-math" data-tex="\bar y_h">\bar y_h</span> とします。各人の値が「はい=1、いいえ=0」のように0か1なら、平均は「1」の人の比率になります。</p>
+<p>具体例です。母集団では都市が80%、地方が20%を占めます。標本での「はい」の比率は、都市が50%、地方が30%でした。このとき、母集団全体の比率の推定値 <span class="inline-math" data-tex="\hat p_{\rm st}">\hat p_{\rm st}</span> は、</p>
 <div class="equation" data-tex="\begin{aligned}\hat p_{\rm st}&amp;=\sum_h W_h\bar y_h\\&amp;=0.8\cdot0.50+0.2\cdot0.30=0.46.\end{aligned}">\begin{aligned}\hat p_{\rm st}&amp;=\sum_h W_h\bar y_h\\&amp;=0.8\cdot0.50+0.2\cdot0.30=0.46.\end{aligned}</div>
-<p>層の標本数が同じでも、40%という単純平均ではなく46%です。5.1では構成比の違いが群の比較をゆがめましたが、ここでは既知の母集団構成比を使って、意図した集団の平均を作っています。</p>
-<p>二段階抽出なら、まず学校を選び、その学校の生徒を選びます。生徒 <span class="inline-math" data-tex="i">i</span> の包含確率 <span class="inline-math" data-tex="\pi_i">\pi_i</span> は「学校が選ばれる確率 × 選ばれた学校内で本人が選ばれる条件付き確率」です。例えば <span class="inline-math" data-tex="\pi_i=(1/4)(1/5)=1/20">\pi_i=(1/4)(1/5)=1/20</span>。標本に入った生徒の集合を <span class="inline-math" data-tex="s">s</span>、生徒 <span class="inline-math" data-tex="i">i</span> の値を <span class="inline-math" data-tex="y_i">y_i</span> とすれば、母集団の総計の推定値は <span class="inline-math" data-tex="\hat T=\sum_{i\in s}y_i/\pi_i">\hat T=\sum_{i\in s}y_i/\pi_i</span>。この生徒の値には重み20を掛けます。同じ学校の生徒は似る場合があるので、分散の計算では学校のまとまりを無視しません。</p>
-<details id="inverse-probability-mean"><summary>導出：逆確率を掛けると、平均として何が戻る？</summary>
-<p>名簿を固定し、抽出だけを繰り返します。人 <span class="inline-math" data-tex="i">i</span> が入れば1、入らなければ0の変数を <span class="inline-math" data-tex="I_i">I_i</span> とすれば、<span class="inline-math" data-tex="E[I_i]=\pi_i&gt;0">E[I_i]=\pi_i&gt;0</span> です。1人分の寄与は、入ったときだけ <span class="inline-math" data-tex="y_i/\pi_i">y_i/\pi_i</span> なので、</p>
+<p>層ごとの標本数が同じでも、推定値は単純平均の40%ではなく46%です。母集団で多い都市の値に、大きな重みをかけるためです。5.1では構成比の違いが群の比較をゆがめましたが、ここでは、既知の母集団構成比を使って、知りたい集団（母集団全体）の平均になるように調整しています。</p>
+<p>次に二段階抽出の例です。まず学校を選び、選ばれた学校の中から生徒を選びます。生徒 <span class="inline-math" data-tex="i">i</span> の包含確率 <span class="inline-math" data-tex="\pi_i">\pi_i</span> は「学校が選ばれる確率 × 選ばれた学校内で本人が選ばれる条件付き確率」です。例えば <span class="inline-math" data-tex="\pi_i=(1/4)(1/5)=1/20">\pi_i=(1/4)(1/5)=1/20</span>。標本に入った生徒の集合を <span class="inline-math" data-tex="s">s</span>、生徒 <span class="inline-math" data-tex="i">i</span> の値を <span class="inline-math" data-tex="y_i">y_i</span> とすれば、母集団の総計の推定値は <span class="inline-math" data-tex="\hat T=\sum_{i\in s}y_i/\pi_i">\hat T=\sum_{i\in s}y_i/\pi_i</span>。つまり、この生徒1人の回答は、母集団の20人分を代表するものとして、重み20を掛けて足し合わせます。同じ学校の生徒は似ている場合があるので、分散を計算するときは、学校というまとまりを無視できません。</p>
+<details id="inverse-probability-mean"><summary>導出：逆確率を掛けると、なぜ総計の期待値が正しく戻る？</summary>
+<p>母集団の名簿は固定し、抽出だけを何度も繰り返す場面を考えます。人 <span class="inline-math" data-tex="i">i</span> が入れば1、入らなければ0の変数を <span class="inline-math" data-tex="I_i">I_i</span> とすれば、<span class="inline-math" data-tex="E[I_i]=\pi_i&gt;0">E[I_i]=\pi_i&gt;0</span> です。1人分の寄与は、入ったときだけ <span class="inline-math" data-tex="y_i/\pi_i">y_i/\pi_i</span> なので、</p>
 <div class="equation" data-tex="\begin{aligned}
 E[I_i y_i/\pi_i]&amp;=(y_i/\pi_i)E[I_i]\\
 &amp;=(y_i/\pi_i)\pi_i=y_i,\\
@@ -125,16 +126,16 @@ E[I_i y_i/\pi_i]&amp;=(y_i/\pi_i)E[I_i]\\
 &amp;=(y_i/\pi_i)\pi_i=y_i,\\
 E[\hat T]&amp;=\sum_i y_i.
 \end{aligned}</div>
-<p>最後は期待値が足し算に分かれるためです。選出が独立でなくても総計の<strong>期待値</strong>には使えますが、分散では同じ学校から一緒に選ばれることも考えます。</p>
+<p>最後の式は、期待値が足し算に分けられるためです。選ばれ方が独立でなくても、総計の<strong>期待値</strong>にはこの結果を使えます。ただし分散では、同じ学校の生徒が一緒に選ばれやすいことも考える必要があります。</p>
 </details>
 <h3>比率のサンプルサイズ</h3>
-<p>大きな母集団の単純無作為抽出で有限修正を無視し、母比率 <span class="inline-math" data-tex="p">p</span> の95%信頼区間を正規近似で設計します。標本数は <span class="inline-math" data-tex="n">n</span>、許容する半幅は <span class="inline-math" data-tex="d&gt;0">d&gt;0</span>、1.96は標準正規分布の97.5%点です。</p>
+<p>ここでは、母集団が十分に大きく、単純無作為抽出で調べるとします（有限修正は無視します）。母比率 <span class="inline-math" data-tex="p">p</span> の95%信頼区間を正規近似で設計します。標本数は <span class="inline-math" data-tex="n">n</span>、許容する半幅は <span class="inline-math" data-tex="d&gt;0">d&gt;0</span>、1.96は標準正規分布の97.5%点です。</p>
 <div class="equation" data-tex="\begin{aligned}1.96\sqrt{p(1-p)/n}\le d\\
 \Longleftrightarrow \frac{1.96^2p(1-p)}{d^2}\le n.\end{aligned}">\begin{aligned}1.96\sqrt{p(1-p)/n}\le d\\
 \Longleftrightarrow \frac{1.96^2p(1-p)}{d^2}\le n.\end{aligned}</div>
 <p>両辺が非負なので二乗でき、<span class="inline-math" data-tex="n">n</span> と <span class="inline-math" data-tex="d^2">d^2</span> は正なので不等号の向きは変わりません。<span class="inline-math" data-tex="p">p</span> が不明なら <span class="inline-math" data-tex="p(1-p)=1/4-(p-1/2)^2\le1/4">p(1-p)=1/4-(p-1/2)^2\le1/4</span> を使います。半幅を5百分率ポイントにする場合は、</p>
 <div class="equation" data-tex="n\ge\frac{1.96^2}{4(0.05)^2}=384.16.">n\ge\frac{1.96^2}{4(0.05)^2}=384.16.</div>
-<p>切り上げて385件が近似の目安です。小さい母集団、非回答や集落抽出によるばらつきには別途対応します。</p>
+<p>切り上げて385件が、近似としての目安です。母比率が0.5のときに必要数が最大になる性質を使っているため、安全側の見積もりです。母集団が小さい場合や、非回答・集落抽出によるばらつきがある場合は、別に考えます。</p>
 <details class="review"><summary>確認：許容半幅を5から2.5百分率ポイントにすると？</summary><p><span class="inline-math" data-tex="d^2">d^2</span> が1/4になるので、丸める前の必要数は4倍です。<span class="inline-math" data-tex="384.16\times4=1536.64">384.16\times4=1536.64</span> を切り上げて1537件。</p></details>
 <details class="topic-film">
       <summary>解説動画（日本語音声・字幕）</summary>
