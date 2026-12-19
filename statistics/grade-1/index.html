@@ -3,29 +3,959 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>統計検定1級 · 数学の可視化</title>
+<title>統計検定1級｜統計学 · 数学の可視化</title>
 <link rel="stylesheet" href="../../assets/lesson.css">
 <link rel="stylesheet" href="../../assets/math-layout.css">
 <link rel="stylesheet" href="../../assets/site-tree.css">
-
 <link rel="stylesheet" href="../study-route.css">
+<style>
+  :root {
+    --g1-blue: var(--blue, #185c91);
+    --g1-red: var(--red, #ac3c53);
+    --g1-green: var(--green, #24765a);
+    --g1-ink: var(--ink, #202e39);
+    --g1-muted: var(--muted, #536571);
+    --g1-line: var(--line, #d5dfe3);
+    --g1-paper: var(--paper, #fff);
+    --g1-wash: var(--wash, #f1f6f7);
+    --g1-amber: #a86b15;
+    --g1-amber-bg: #fcf6ea;
+    --g1-blue-bg: #eef5fa;
+    --g1-red-bg: #faeff1;
+    --g1-green-bg: #edf6f2;
+  }
+
+  /* 単独プレビューでも同じ見た目になるための基本設定 */
+  body {
+    max-width: 54rem;
+    margin: 0 auto;
+    padding: 1.1rem 1.2rem 4rem;
+    background: var(--g1-paper);
+    color: var(--g1-ink);
+    font: 16px/1.85 system-ui, -apple-system, 'Noto Sans JP', sans-serif;
+    overflow-wrap: break-word;
+  }
+
+  .g1-lead-box {
+    background: var(--g1-wash);
+    border-left: 4px solid var(--g1-blue);
+    border-radius: 0 8px 8px 0;
+    padding: .9rem 1.1rem;
+    margin: 1rem 0 1.2rem;
+  }
+  .g1-lead-box strong {
+    display: block;
+    color: var(--g1-blue);
+    font-size: .86rem;
+    letter-spacing: .04em;
+    margin-bottom: .2rem;
+  }
+  .g1-lead-box p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .exam-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1rem 0 .6rem;
+  }
+  .exam-pill {
+    border: 1px solid var(--g1-line);
+    border-radius: 8px;
+    padding: .65rem .8rem;
+    background: #fff;
+  }
+  .exam-pill-label {
+    display: block;
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--g1-muted);
+    letter-spacing: .04em;
+  }
+  .exam-pill-val {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--g1-ink);
+    margin-top: .1rem;
+  }
+  .exam-pill-sub {
+    display: block;
+    font-size: .82rem;
+    color: var(--g1-muted);
+    line-height: 1.45;
+  }
+
+  /* 全体マップ（インタラクティブ図1） */
+  .map-box {
+    border: 1px solid var(--g1-line);
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+    margin: 1rem 0 1.4rem;
+  }
+  .map-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .map-node {
+    cursor: pointer;
+  }
+  .map-node rect {
+    transition: fill .15s ease, stroke .15s ease, stroke-width .15s ease;
+  }
+  .map-node:focus-visible {
+    outline: 3px solid #e7ac47;
+    outline-offset: 2px;
+  }
+  .map-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .4rem;
+    margin: .6rem 0 .85rem;
+  }
+  .map-tab {
+    font: inherit;
+    font-size: .86rem;
+    min-height: 42px;
+    padding: .42rem .45rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--g1-ink);
+    cursor: pointer;
+    text-align: center;
+  }
+  .map-tab[aria-selected="true"] {
+    background: var(--g1-blue);
+    border-color: var(--g1-blue);
+    color: #fff;
+    font-weight: 700;
+  }
+  .map-detail {
+    background: var(--g1-wash);
+    border: 1px solid var(--g1-line);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    font-size: .92rem;
+    line-height: 1.65;
+  }
+  .map-detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .3rem .8rem;
+    margin-bottom: .35rem;
+  }
+  .map-detail-head h3 {
+    margin: 0;
+    font-size: 1.06rem;
+    color: var(--g1-blue);
+  }
+  .map-badge {
+    font-size: .76rem;
+    font-weight: 700;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    background: var(--g1-blue-bg);
+    color: var(--g1-blue);
+  }
+
+  /* 既存ID付き目次カード（#theory, #applied, #foundations, #memorization） */
+  .g1-cards.tree-cards {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+  }
+  .g1-cards > li {
+    border: 1px solid var(--g1-line);
+    border-radius: 9px;
+    padding: .9rem 1rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+  .g1-card-tag {
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--g1-green);
+    letter-spacing: .05em;
+  }
+  .g1-cards > li > a {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--g1-blue);
+    text-decoration: none;
+  }
+  .g1-cards > li > a:hover {
+    color: var(--g1-red);
+    text-decoration: underline;
+  }
+  .g1-cards > li > p {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--g1-muted);
+    line-height: 1.6;
+  }
+  .g1-card-meta {
+    margin-top: auto;
+    padding-top: .45rem;
+    border-top: 1px dashed var(--g1-line);
+    font-size: .8rem;
+    color: var(--g1-muted);
+  }
+
+  /* 専門4分野ナビ（インタラクティブ図2） */
+  .spec-box {
+    border: 1px solid var(--g1-line);
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+    margin: 1rem 0 1.4rem;
+  }
+  .spec-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .4rem;
+    margin: 0 0 .85rem;
+  }
+  .spec-tab {
+    font: inherit;
+    font-size: .88rem;
+    min-height: 42px;
+    padding: .4rem .45rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--g1-ink);
+    cursor: pointer;
+    text-align: center;
+  }
+  .spec-tab[aria-selected="true"] {
+    background: var(--g1-green);
+    border-color: var(--g1-green);
+    color: #fff;
+    font-weight: 700;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem .9rem;
+    margin-top: .6rem;
+  }
+  .spec-cell {
+    background: var(--g1-wash);
+    border: 1px solid var(--g1-line);
+    border-radius: 7px;
+    padding: .6rem .75rem;
+    font-size: .89rem;
+    line-height: 1.55;
+  }
+  .spec-cell-label {
+    display: block;
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--g1-muted);
+    margin-bottom: .15rem;
+  }
+  .spec-link-row {
+    margin-top: .75rem;
+    font-size: .92rem;
+    font-weight: 700;
+  }
+
+  /* 学習順 */
+  .route-steps {
+    list-style: none;
+    padding: 0;
+    margin: .9rem 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65rem;
+  }
+  .route-step {
+    border: 1px solid var(--g1-line);
+    border-top: 3px solid var(--g1-blue);
+    border-radius: 0 0 8px 8px;
+    padding: .7rem .75rem;
+    background: #fff;
+    font-size: .86rem;
+    line-height: 1.55;
+  }
+  .route-step strong {
+    display: block;
+    color: var(--g1-blue);
+    font-size: .8rem;
+    margin-bottom: .2rem;
+  }
+
+  /* 出題範囲と教材の対応表（#scope）の検索・絞り込み */
+  .scope-tools {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    margin: .8rem 0 1rem;
+    padding: .75rem .85rem;
+    background: var(--g1-wash);
+    border-radius: 8px;
+    border: 1px solid var(--g1-line);
+  }
+  .scope-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+  }
+  .scope-search-row input[type="search"] {
+    flex: 1 1 14rem;
+    min-height: 40px;
+    padding: .4rem .7rem;
+    font: inherit;
+    font-size: .92rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--g1-ink);
+  }
+  .scope-count {
+    font-size: .83rem;
+    color: var(--g1-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .scope-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+  }
+  .scope-chip {
+    font: inherit;
+    font-size: .8rem;
+    padding: .25rem .6rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--g1-ink);
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .scope-chip[aria-pressed="true"] {
+    background: var(--g1-blue);
+    border-color: var(--g1-blue);
+    color: #fff;
+    font-weight: 700;
+  }
+  .tree-scope h3 {
+    font-size: 1.02rem;
+    margin: 1.1rem 0 .4rem;
+    padding-bottom: .2rem;
+    border-bottom: 1px solid var(--g1-line);
+    color: var(--g1-blue);
+  }
+  .tree-scope ul {
+    padding-left: 1.25rem;
+    margin: .3rem 0 .6rem;
+  }
+  .tree-scope li {
+    margin: .22rem 0;
+    font-size: .92rem;
+    line-height: 1.6;
+  }
+  .scope-empty {
+    padding: .8rem;
+    background: var(--g1-amber-bg);
+    border-radius: 6px;
+    font-size: .9rem;
+    color: var(--g1-ink);
+  }
+
+  .wide-figure { overflow-x: auto; max-width: 100%; }
+  .mobile-figure-note { display: none; font-size: .82rem; color: var(--g1-muted); margin: 0 0 .4rem; }
+  .scope-search-row input[type="search"] { min-width: 0; max-width: 100%; }
+
+  @media (max-width: 680px) {
+    .mobile-figure-note { display: block; }
+    .wide-figure svg { min-width: 720px; }
+    body {
+      padding: .75rem .85rem 3rem;
+      font-size: 15px;
+    }
+    .exam-strip,
+    .g1-cards.tree-cards,
+    .spec-grid,
+    .route-steps {
+      grid-template-columns: 1fr;
+    }
+    .map-tabs,
+    .spec-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
 </head>
-<body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">統計学</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">統計検定1級</span></nav>
-<header><p class="eyebrow">統計学 / 学習順と出題範囲</p><h1>統計検定1級</h1>
-<p class="lead">統計数理で確率モデル・推定・検定を学び、統計応用で研究データに適用します。準1級の知識が必要な箇所は基礎・補講で復習できます。</p>
-</header>
-<section aria-label="学習の目次"><ul class="tree-cards">
-<li id="theory"><a href="theory/">統計数理</a><p>第1〜4章。確率・分布から、推定、検定、データ解析法へ。</p></li>
-<li id="applied"><a href="applied/">統計応用</a><p>第5章の共通編から、興味や受験分野に合う専門編へ。</p></li>
-<li id="foundations"><a href="foundations/">基礎・補講</a><p>本編を読む前の復習と、非心分布・因果推論などの追加の解説。</p></li>
-<li id="memorization"><a href="memorization/">覚え方</a><p>覚える出発点と使える条件を押さえ、主要な式を自分で組み直す練習。</p></li>
-</ul></section>
-<section aria-labelledby="study-cycle" class="study-route"><h2 id="study-cycle">学習順</h2>
-<ol><li><strong>確率と分布</strong> — モデル・期待値・分散・標本分布。</li><li><strong>推定</strong> — 尤度から推定量を作り、精度と信頼区間を求める。</li><li><strong>検定</strong> — 帰無分布・棄却域・検出力。</li><li><strong>データ解析法</strong> — 観測の構造に合う推測方法を選ぶ。</li><li><strong>統計応用</strong> — 共通編から選択分野へ。人文科学なら研究設計・多変量解析を経て因子分析と項目反応理論へ。</li></ol>
-<p>公式試験では統計数理・統計応用とも5問から3問を選び、各90分の論述式です。下記の対応表は学習順や暗記優先度とは別です。準1級の内容も範囲に含まれます。</p>
-<p><a href="https://www.toukei-kentei.jp/grade/grade1/">公式試験案内</a></p></section>
-<details id="scope" class="tree-scope"><summary>出題範囲と教材の対応表</summary><p>公式の出題項目ごとに、学習する節を確認できます。1級に含まれる基礎範囲は<a href="foundations/#coverage">基礎の出題項目と教材の対応表</a> <span class="scope-keywords">— 基礎・補講の対応表</span>にまとめています。</p><h3>確率・分布</h3><ul><li><a href="../probability/#events">2. 事象と条件付き確率</a> <span class="scope-keywords">— 事象と確率</span> </li><li><a href="../probability/#counts">1. 確率関数と累積分布関数</a> <span class="scope-keywords">— 確率分布の関数</span> </li><li><a href="../probability/#waiting">3. 確率密度関数・生存関数・危険率</a> <span class="scope-keywords">— 生存・危険率</span> </li><li><a href="../probability/#generating">母関数と独立な確率変数の和</a> <span class="scope-keywords">— 母関数</span> </li><li><a href="../probability/#moments">4. 期待値・分散・分布の特性値</a> <span class="scope-keywords">— 分布の特性値</span> </li><li><a href="../probability/#joint">5. 同時分布・周辺分布・条件付き分布・相関</a> <span class="scope-keywords">— 同時・周辺・条件付きと相関</span> </li><li><a href="../probability/#transforms">6. 確率変数の変換・線形結合・母関数</a> <span class="scope-keywords">— 変数変換</span> </li><li><a href="../probability/#approximation">7. 大数の法則・中心極限定理・分布の近似</a> <span class="scope-keywords">— 極限定理と近似</span> </li><li><a href="../probability/#discrete">離散型分布</a> <span class="scope-keywords">— 離散型８種</span> </li><li><a href="../probability/#continuous">連続型分布</a> <span class="scope-keywords">— 連続型10種</span> </li><li><a href="../probability/#sampling">標本分布：カイ二乗分布・t分布・F分布</a> <span class="scope-keywords">— 標本分布３種</span> </li></ul><h3>推定</h3><ul><li><a href="estimation/#statistics">2.1　十分統計量・順序統計量</a> <span class="scope-keywords">— 母集団、無作為標本、統計量、十分性、ネイマンの分解定理、順序統計量</span> </li><li><a href="estimation/#likelihood">2.2　尤度・スコア・最尤推定</a> <span class="scope-keywords">— 尤度、対数尤度、スコア、有効スコア、最尤推定</span> </li><li><a href="estimation/#estimators">2.3　モーメント法・最小二乗法・BLUE</a> <span class="scope-keywords">— モーメント法、最小二乗推定、線形推定、BLUE、頑健な推定</span> </li><li><a href="estimation/#properties">2.4　不偏性・一致性・相対効率</a> <span class="scope-keywords">— 不偏性、一致性、十分性、有効性、相対効率、平均二乗誤差</span> </li><li><a href="estimation/#model-evaluation">2.5　KL情報量・AIC・交差検証</a> <span class="scope-keywords">— カルバック・ライブラー情報量、AIC、交差検証</span> </li><li><a href="estimation/#information">2.6　フィッシャー情報量・クラメール–ラオの不等式・漸近正規性</a> <span class="scope-keywords">— フィッシャー情報量、クラメール・ラオ不等式、最尤推定量の漸近正規性、デルタ法</span> </li><li><a href="estimation/#confidence">2.7　信頼区間と被覆確率</a> <span class="scope-keywords">— 信頼係数、信頼区間、被覆確率、ピボット</span> </li></ul><h3>検定</h3><ul><li><a href="testing/#principles">3.1　仮説検定・p値・検出力</a> <span class="scope-keywords">— 仮説、検定統計量、p値、有意水準、棄却域、第一種と第二種の過誤、検出力曲線</span> </li><li><a href="testing/#test-design">3.2　ネイマン–ピアソンの基本定理・尤度比検定・ワルド検定・スコア検定</a> <span class="scope-keywords">— ネイマン・ピアソンの基本定理、尤度比検定、ワルド型検定、スコア型検定</span> </li><li><a href="testing/#normal-tests">3.3　正規母集団の平均・分散と複数群の平均の検定</a> <span class="scope-keywords">— 正規母集団、平均値の検定、分散の検定、複数の平均、Welchのt検定、F検定</span> </li><li><a href="testing/#other-tests">3.4　離散分布の検定・適合度検定・ノンパラメトリック検定</a> <span class="scope-keywords">— 二項・ポアソンに関する検定、適合度の検定、符号検定、順位に基づく検定</span> </li></ul><h3>データ解析法</h3><ul><li><a href="methods/#analysis-of-variance">4.1　分散分析・共分散分析・多重比較</a> <span class="scope-keywords">— 一元配置分散分析、二元配置分散分析、交互作用、共分散分析、多重比較</span> </li><li><a href="methods/#linear-regression">4.2　線形回帰分析</a> <span class="scope-keywords">— 線形単回帰、線形重回帰、最小二乗推定、回帰の分散分析、重相関係数、決定係数、残差、変数変換、平均への回帰</span> </li><li><a href="methods/#contingency">4.3　分割表の解析</a> <span class="scope-keywords">— 分割表、カイ二乗検定、フィッシャーの正確検定、マクネマー検定、イェーツの補正</span> </li><li><a href="methods/#rank-tests">4.4　ノンパラメトリック検定と順位相関</a> <span class="scope-keywords">— 符号検定、ウィルコクソン順位和検定、マン・ホイットニーU検定、ウィルコクソン符号付き順位和検定、スピアマンの順位相関、ケンドールの順位相関</span> </li><li><a href="methods/#incomplete-data">4.5　欠測・打ち切り・切断</a> <span class="scope-keywords">— 欠測、欠損、MCAR、MAR、MNAR、打ち切り、トランケーション</span> </li><li><a href="methods/#simulation">4.6　シミュレーション・MCMC・ブートストラップ</a> <span class="scope-keywords">— 乱数、モンテカルロシミュレーション、MCMC、メトロポリス法、ブートストラップ</span> </li><li><a href="methods/#bayesian">4.7　ベイズ法と階層ベイズモデル</a> <span class="scope-keywords">— 事前分布、事後分布、階層ベイズモデル、ギブスサンプリング</span> </li></ul><h3>統計応用・共通</h3><ul><li><a href="applied-common/#research-design">5.1　研究デザイン：実験・観察・調査</a> <span class="scope-keywords">— 実験研究、観察研究、調査、交絡</span> </li><li><a href="applied-common/#sampling-design">5.2　標本調査法</a> <span class="scope-keywords">— 完全無作為抽出、層化抽出、二段階抽出、サンプルサイズ設計</span> </li><li><a href="applied-common/#experimental-design">5.3　実験計画法</a> <span class="scope-keywords">— フィッシャーの3原則、反復、無作為化、局所管理、一元配置法、二元配置法、ブロック化、乱塊法、一部実施要因計画</span> </li><li><a href="applied-common/#regression-diagnostics">5.4　重回帰分析と回帰診断</a> <span class="scope-keywords">— 重回帰モデル、変数選択、残差分析、一般化最小二乗推定、ガウス・マルコフの定理、多重共線性、L1正則化法、回帰診断法</span> </li><li><a href="applied-common/#multivariate-projection">5.5　多変量解析と分類</a> <span class="scope-keywords">— 主成分分析、因子分析、判別分析、クラスター分析、サポートベクターマシン</span> </li><li><a href="applied-common/#response-models">5.6　一般化線形モデルと非線形回帰</a> <span class="scope-keywords">— ロジスティック回帰、プロビット分析、一般化線形モデル、非線形回帰モデル</span> </li><li><a href="applied-common/#stochastic-processes">5.7　確率過程</a> <span class="scope-keywords">— 確率過程、マルコフ連鎖、ランダムウォーク、ポアソン過程、ブラウン運動</span> </li><li><a href="applied-common/#time-series">5.8　時系列解析と状態空間モデル</a> <span class="scope-keywords">— AR、MA、差分、ARIMAモデル、状態空間モデル</span> </li></ul><h3>人文科学</h3><ul><li><a href="humanities/#design">6.1　実験・準実験・質問紙調査</a> <span class="scope-keywords">— 実験、準実験、アンケート調査の設計と実践</span> </li><li><a href="humanities/#cross-tab">6.2　クロス集計・独立性の検定・連関</a> <span class="scope-keywords">— クロス集計、独立性の検定、連関の指標、四分相関</span> </li><li><a href="humanities/#categorical-maps">6.3　数量化理論とコレスポンデンス分析</a> <span class="scope-keywords">— 数量化理論、コレスポンデンス分析</span> </li><li><a href="humanities/#mds">6.4　多次元尺度構成法</a> <span class="scope-keywords">— 多次元尺度構成法、ストレス、古典的尺度構成法</span> </li><li><a href="humanities/#sem">6.5　パス解析と構造方程式モデル</a> <span class="scope-keywords">— パス解析、構造方程式モデル、共分散構造分析</span> </li><li><a href="humanities/#factor">6.6　探索的・確証的因子分析</a> <span class="scope-keywords">— 探索的因子分析、確証的因子分析、因子負荷、共通性</span> </li><li><a href="humanities/#latent">6.7　潜在特性モデルと潜在クラス分析</a> <span class="scope-keywords">— 潜在特性、潜在クラス分析、局所独立、混合モデル</span> </li><li><a href="humanities/#reliability">6.8　テストの信頼性と妥当性</a> <span class="scope-keywords">— 信頼性、妥当性、内的妥当性、外的妥当性、クロンバックのアルファ</span> </li><li><a href="humanities/#irt">6.9　項目反応理論</a> <span class="scope-keywords">— 項目反応理論、困難度、識別力、項目特性曲線</span> </li></ul><h3>社会科学</h3><ul><li><a href="social-science/#sampling">7.1　調査設計・標本誤差・非標本誤差</a> <span class="scope-keywords">— 標本誤差、非標本誤差、センサス、無作為抽出、系統抽出、二段階抽出、集落抽出</span> </li><li><a href="social-science/#regression-errors">7.2　重回帰分析と一般化最小二乗法</a> <span class="scope-keywords">— 重回帰分析、多重共線性、一般化最小二乗法、系列相関、不均一分散、変数選択</span> </li><li><a href="social-science/#iv">7.3　同時方程式と操作変数</a> <span class="scope-keywords">— 外生変数、内生変数、同時方程式モデル、連立方程式モデル、操作変数法、二段階最小二乗法</span> </li><li><a href="social-science/#selection-breaks">7.4　構造変化の検定・質的選択モデル・切断回帰</a> <span class="scope-keywords">— 構造変化検定、質的選択モデル、切断回帰モデル</span> </li><li><a href="social-science/#time-patterns">7.5　時系列のトレンド・季節性・自己相関</a> <span class="scope-keywords">— トレンド、季節調整、自己相関、自己回帰、移動平均、指数平滑化法</span> </li><li><a href="social-science/#time-integration">7.6　単位根・共和分・ARCHモデル</a> <span class="scope-keywords">— 単位根、共和分、ARCHモデル</span> </li><li><a href="social-science/#panel">7.7　パネルデータの固定効果と変量効果</a> <span class="scope-keywords">— 固定効果モデル、変量効果モデル、ハウスマン検定</span> </li><li><a href="social-science/#indices">7.8　経済指数・ローレンツ曲線・ジニ係数</a> <span class="scope-keywords">— 総合指数、景気判断指数、ラスパイレス指数、パーシェ指数、フィッシャー指数、ジニ係数、ローレンツ曲線</span> </li></ul><h3>理工学</h3><ul><li><a href="science/#multivariate-normal">8.1　多変量正規分布と共分散行列</a> <span class="scope-keywords">— 多変量正規分布、平均ベクトル、分散共分散行列、相関行列、固有値・固有ベクトル</span> </li><li><a href="science/#stochastic-models">8.2　ランダムウォーク・マルコフ過程・ポアソン過程</a> <span class="scope-keywords">— ランダムウォーク、マルコフ過程、マルコフ連鎖、ポアソン過程</span> </li><li><a href="science/#time-series">8.3　時系列解析：AR・MA・ARIMA</a> <span class="scope-keywords">— 時系列解析、自己回帰過程、移動平均過程、ARIMA過程</span> </li><li><a href="science/#linear-inference">8.4　線形モデル・線形対比・線形制約</a> <span class="scope-keywords">— 線形モデル、一般化線形モデル、線形結合の分布、線形対比、線形制約</span> </li><li><a href="science/#large-sample">8.5　推定量の漸近理論</a> <span class="scope-keywords">— 大数の法則、中心極限定理、最尤推定量の漸近正規性、漸近分散、一致性、デルタ法</span> </li><li><a href="science/#quality">8.6　品質管理・信頼性・保全性</a> <span class="scope-keywords">— 管理図、信頼性、保全性、プロセス管理、工程能力指数</span> </li><li><a href="science/#experimental-design">8.7　実験計画：固定効果・変量効果・交絡</a> <span class="scope-keywords">— 実験の計画と実施、固定効果、変量効果、交絡因子、ブロック化、直交表、交絡法</span> </li></ul><h3>医薬生物学</h3><ul><li><a href="medical/#design">9.1　研究デザイン：介入研究と観察研究</a> <span class="scope-keywords">— 介入研究、観察研究、コホート研究、ケース・コントロール研究（症例対照研究）、臨床試験</span> </li><li><a href="medical/#allocation">9.2　無作為抽出・無作為割付・盲検化</a> <span class="scope-keywords">— 無作為抽出、無作為割り付け、盲検化、ダブルブラインド（二重盲検）、プラセボ対照</span> </li><li><a href="medical/#effect-design">9.3　処置効果・代替評価項目・標本サイズ</a> <span class="scope-keywords">— 効果の大きさ、サロゲートエンドポイント、サンプルサイズ設計</span> </li><li><a href="medical/#effect-measures">9.4　効果指標：リスク差・リスク比・オッズ比・ハザード比</a> <span class="scope-keywords">— 変化量、変化率、リスク比、リスク差、相対リスク、オッズ、オッズ比、対数オッズ比、ハザード、ハザード比</span> </li><li><a href="medical/#categorical">9.5　カテゴリデータの解析</a> <span class="scope-keywords">— カイ二乗検定、残差、標準化残差、順序カテゴリカルデータ、分割表の解析、フィッシャー検定、多重ロジスティック回帰分析、対数線形モデル</span> </li><li><a href="medical/#ranks-pairs">9.6　ノンパラメトリック検定と対応のあるデータ</a> <span class="scope-keywords">— ウィルコクソン順位和検定（マン・ホイットニーU検定）、ウィルコクソン符号付き順位和検定、順位相関係数、マクネマー検定</span> </li><li><a href="medical/#confounding">9.7　層別解析と標準化</a> <span class="scope-keywords">— 交絡、層別解析、直接標準化、間接標準化、SMR（標準化死亡比）</span> </li><li><a href="medical/#survival">9.8　生存時間解析と繰り返し測定</a> <span class="scope-keywords">— 生存時間解析、繰り返し測定データの解析、カプラン・マイヤー法、打ち切りデータ、LOCF（最終観察値繰り越し）、比例ハザード</span> </li><li><a href="medical/#diagnostics">9.9　検査の感度・特異度とROC曲線</a> <span class="scope-keywords">— 検査の感度・特異度、ROC曲線</span> </li></ul></details>
-<footer><a href="https://www.toukei-kentei.jp/hubfs/files/grade_range/grade1_hani_20150508_2.pdf">統計検定1級・公式出題範囲表（PDF）</a> · <a href="../../sitemap/">サイト全体の構成</a></footer>
-</main></body>
+<body>
+<main>
+  <nav class="course-crumb" aria-label="現在地">
+    <a href="../../">トップ</a>
+    <span aria-hidden="true">›</span>
+    <a href="../">統計学</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">1級</span>
+  </nav>
+
+  <header>
+    <p class="eyebrow">統計学</p>
+    <h1>統計検定1級</h1>
+    <p class="lead">統計数理で<strong>確率モデル・推定・検定の仕組み</strong>を論述できるまで固め、統計応用で<strong>自分の専門分野の研究データに適用</strong>します。準1級の知識が必要な箇所は基礎・補講で復習できます。</p>
+    <div class="g1-lead-box">
+      <strong>このページで最初に掴むこと</strong>
+      <p>1級は「道具を作る<strong>統計数理</strong>（第1〜4章）」と「現場で使う<strong>統計応用</strong>（第5章＋選択1分野）」の2本立てです。</p>
+    </div>
+
+    <div class="exam-strip" aria-label="公式試験の形式">
+      <div class="exam-pill">
+        <span class="exam-pill-label">統計数理</span>
+        <span class="exam-pill-val">5問から3問選択・90分</span>
+        <span class="exam-pill-sub">論述式（導出・条件・結論を説明）</span>
+      </div>
+      <div class="exam-pill">
+        <span class="exam-pill-label">統計応用</span>
+        <span class="exam-pill-val">5問から3問選択・90分</span>
+        <span class="exam-pill-sub">論述式（4分野から1分野を選択）</span>
+      </div>
+      <div class="exam-pill">
+        <span class="exam-pill-label">出題範囲の前提</span>
+        <span class="exam-pill-val">準1級の内容を含む</span>
+        <span class="exam-pill-sub">微積分・線形代数・確率の基礎</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 全体マップ（インタラクティブ図1） -->
+  <section id="overview-map">
+    <h2>1級の全体マップと4つの入口</h2>
+    <p>図のブロックかボタンを選ぶと、それぞれの役割とおすすめの使い方が分かります。カードから各教材へそのまま進めます。</p>
+
+    <div class="map-box">
+      <p class="mobile-figure-note">図は横にスクロールできます。</p>
+      <div class="wide-figure" tabindex="0" role="region" aria-label="全体マップ（横スクロール可能）">
+      <svg viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="基礎・補講から統計数理へ進み、統計応用（共通編と専門4分野）へ展開し、覚え方で確認する全体図">
+        <defs>
+          <marker id="g1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#185c91"/>
+          </marker>
+          <marker id="g1-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#536571"/>
+          </marker>
+        </defs>
+        <rect x="8" y="8" width="704" height="169" rx="10" fill="#f9fbfc" stroke="#d5dfe3"/>
+
+        <!-- 接続線 -->
+        <line x1="168" y1="68" x2="196" y2="68" stroke="#185c91" stroke-width="2" marker-end="url(#g1-arr)"/>
+        <line x1="364" y1="68" x2="392" y2="68" stroke="#185c91" stroke-width="2" marker-end="url(#g1-arr)"/>
+        <path d="M 280 106 L 280 142 L 548 142" fill="none" stroke="#536571" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g1-arr-m)"/>
+        <path d="M 480 106 L 480 142" fill="none" stroke="#536571" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+        <!-- ノード0: 基礎・補講 -->
+        <g class="map-node" data-part="0" tabindex="0" role="button" aria-label="基礎・補講を選択">
+          <rect id="mnode-0" x="22" y="30" width="144" height="76" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="mtxt-0a" x="94" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#24765a" style="fill:#24765a;font-size:10.5px;font-weight:700">土台（準1級含む）</text>
+          <text id="mtxt-0b" x="94" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:14px;font-weight:700">基礎・補講</text>
+          <text id="mtxt-0c" x="94" y="93" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">つまずいたら戻る</text>
+        </g>
+
+        <!-- ノード1: 統計数理 -->
+        <g class="map-node" data-part="1" tabindex="0" role="button" aria-label="統計数理を選択">
+          <rect id="mnode-1" x="198" y="30" width="164" height="76" rx="8" fill="#185c91" stroke="#185c91" stroke-width="2"/>
+          <text id="mtxt-1a" x="280" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d9ebf8" style="fill:#d9ebf8;font-size:10.5px;font-weight:700">第1〜4章 · 90分</text>
+          <text id="mtxt-1b" x="280" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" style="fill:#ffffff;font-size:14px;font-weight:700">統計数理</text>
+          <text id="mtxt-1c" x="280" y="93" text-anchor="middle" font-size="10.5" fill="#e8f3fa" style="fill:#e8f3fa;font-size:10.5px">確率・推定・検定・解析法</text>
+        </g>
+
+        <!-- ノード2: 統計応用 -->
+        <g class="map-node" data-part="2" tabindex="0" role="button" aria-label="統計応用を選択">
+          <rect id="mnode-2" x="394" y="30" width="174" height="76" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="mtxt-2a" x="481" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ac3c53" style="fill:#ac3c53;font-size:10.5px;font-weight:700">第5章＋1分野 · 90分</text>
+          <text id="mtxt-2b" x="481" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:14px;font-weight:700">統計応用</text>
+          <text id="mtxt-2c" x="481" y="93" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">共通編→人文/社会/理工/医薬</text>
+        </g>
+
+        <!-- ノード3: 覚え方 -->
+        <g class="map-node" data-part="3" tabindex="0" role="button" aria-label="覚え方を選択">
+          <rect id="mnode-3" x="588" y="30" width="110" height="76" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="mtxt-3a" x="643" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a86b15" style="fill:#a86b15;font-size:10.5px;font-weight:700">定着・復習</text>
+          <text id="mtxt-3b" x="643" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:14px;font-weight:700">覚え方</text>
+          <text id="mtxt-3c" x="643" y="93" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">式と流れの確認</text>
+        </g>
+
+        <text x="275" y="160" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">導出や定義を思い出すときは、いつでも基礎・補講や覚え方へ往復できます</text>
+      </svg>
+      </div>
+
+      <div class="map-tabs" role="tablist" aria-label="1級の4領域">
+        <button class="map-tab" type="button" role="tab" id="map-tab-0" aria-controls="map-detail" aria-selected="false" data-part="0">基礎・補講</button>
+        <button class="map-tab" type="button" role="tab" id="map-tab-1" aria-controls="map-detail" aria-selected="true" data-part="1">統計数理</button>
+        <button class="map-tab" type="button" role="tab" id="map-tab-2" aria-controls="map-detail" aria-selected="false" data-part="2">統計応用</button>
+        <button class="map-tab" type="button" role="tab" id="map-tab-3" aria-controls="map-detail" aria-selected="false" data-part="3">覚え方</button>
+      </div>
+
+      <div class="map-detail" id="map-detail" role="tabpanel" aria-labelledby="map-tab-1" aria-live="polite">
+        <div class="map-detail-head">
+          <h3 id="md-title">統計数理（第1〜4章）</h3>
+          <span class="map-badge" id="md-badge">最初に通して学ぶ中心パート</span>
+        </div>
+        <p id="md-desc" style="margin:.2rem 0 .45rem;"></p>
+        <p id="md-tip" style="margin:0;color:var(--g1-muted);font-size:.87rem;"></p>
+        <div style="margin-top:.55rem;font-weight:700;"><a id="md-link" href="theory/">→ 統計数理を開く</a></div>
+      </div>
+    </div>
+
+    <ul class="g1-cards tree-cards">
+      <li id="theory">
+        <span class="g1-card-tag">第1〜4章 · 試験 90分</span>
+        <a href="theory/">統計数理</a>
+        <p>確率・分布から、推定、検定、データ解析法へ。論述で「式の意味・条件・途中式」を説明するための土台です。</p>
+        <div class="g1-card-meta">まずはここから（4章構成・21分布を収録）</div>
+      </li>
+      <li id="applied">
+        <span class="g1-card-tag">第5章＋選択1分野 · 試験 90分</span>
+        <a href="applied/">統計応用</a>
+        <p>共通編（調査・実験・重回帰・多変量・時系列）のあと、人文科学・社会科学・理工学・医薬生物学から1分野を選びます。</p>
+        <div class="g1-card-meta">研究データへのモデリングと解釈</div>
+      </li>
+      <li id="foundations">
+        <span class="g1-card-tag">準1級の確認・補講</span>
+        <a href="foundations/">基礎・補講</a>
+        <p>数理や応用の途中でつまずきやすい、確率・線形代数・微積分などの前提を短く復習できます。</p>
+        <div class="g1-card-meta">最初から全読せず、必要な箇所だけ参照</div>
+      </li>
+      <li id="memorization">
+        <span class="g1-card-tag">横断復習・定着</span>
+        <a href="memorization/">覚え方</a>
+        <p>導出の節目やよく使う分布・検定の対応関係を、思い出しやすい形で整理しています。</p>
+        <div class="g1-card-meta">各章を一周した後の確認・試験直前に</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 専門4分野ナビ（インタラクティブ図2） -->
+  <section id="specialty-guide">
+    <h2>統計応用：4つの専門分野の違いを比較する</h2>
+    <p>統計応用は、共通編（第5章）を土台に<strong>4分野から1分野だけ</strong>を選んで解きます。扱うデータとよく出る手法がどう違うか、切り替えながら確認できます。</p>
+
+    <div class="spec-box">
+      <div class="spec-tabs" role="tablist" aria-label="統計応用の専門4分野">
+        <button class="spec-tab" type="button" role="tab" id="spec-tab-0" aria-controls="spec-panel" aria-selected="true" data-spec="0">人文科学</button>
+        <button class="spec-tab" type="button" role="tab" id="spec-tab-1" aria-controls="spec-panel" aria-selected="false" data-spec="1">社会科学</button>
+        <button class="spec-tab" type="button" role="tab" id="spec-tab-2" aria-controls="spec-panel" aria-selected="false" data-spec="2">理工学</button>
+        <button class="spec-tab" type="button" role="tab" id="spec-tab-3" aria-controls="spec-panel" aria-selected="false" data-spec="3">医薬生物学</button>
+      </div>
+
+      <div id="spec-panel" role="tabpanel" aria-labelledby="spec-tab-0" aria-live="polite">
+        <p id="sp-summary" style="margin:.15rem 0 .4rem;font-size:.94rem;"></p>
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <span class="spec-cell-label">よく扱うデータ</span>
+            <span id="sp-data"></span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell-label">核になる手法</span>
+            <span id="sp-methods"></span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell-label">先に押さえたい数理の土台</span>
+            <span id="sp-prereq"></span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell-label">学習項目の数（対応表）</span>
+            <span id="sp-count"></span>
+          </div>
+        </div>
+        <div class="spec-link-row">
+          <a id="sp-link" href="humanities/#design">→ 人文科学の最初の節（6.1）を開く</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 学習順（#study-cycle 維持） -->
+  <section class="study-route" aria-labelledby="study-cycle">
+    <h2 id="study-cycle">学習順</h2>
+    <p>公式試験では統計数理・統計応用とも5問から3問を選び、各90分の論述式です。下記の4ステップで進めると、途中式と現実のデータ解釈が切れずにつながります（<a href="https://www.toukei-kentei.jp/grade/grade1/">公式試験案内</a>）。</p>
+    <ol class="route-steps">
+      <li class="route-step"><strong>Step 1｜統計数理 第1〜4章</strong>確率・分布 → 推定 → 検定 → データ解析法。まずは式の流れと仮定を1周します。</li>
+      <li class="route-step"><strong>Step 2｜基礎・補講（随時）</strong>途中で止まった準1級の内容だけ戻り、解消したら元の章に戻ります。</li>
+      <li class="route-step"><strong>Step 3｜統計応用 共通編＋1分野</strong>第5章の共通手法を終えたら、選んだ1分野（第6〜9章）に集中します。</li>
+      <li class="route-step"><strong>Step 4｜覚え方＆対応表で総点検</strong>下の対応表で抜けている項目を検索し、論述で説明できるか確認します。</li>
+    </ol>
+  </section>
+
+  <!-- 出題範囲と教材の対応表（#scope と全70リンクを維持＋検索フィルタ追加） -->
+  <section id="scope-section">
+    <details id="scope" class="tree-scope">
+      <summary>出題範囲と教材の対応表（全70項目・キーワード検索対応）</summary>
+      <p>下記の対応表は学習順や暗記優先度とは別です。準1級の内容も範囲に含まれます（<a href="foundations/#coverage">基礎の出題項目と教材の対応表</a> <span class="scope-keywords">— 基礎・補講の対応表</span>）。</p>
+
+      <div class="scope-tools" role="region" aria-label="対応表の絞り込み">
+        <div class="scope-search-row">
+          <input id="scope-search" type="search" placeholder="キーワードで絞り込む（例：AIC、ROC、共和分、MCMC、尤度）" aria-label="対応表のキーワード検索">
+          <span class="scope-count" id="scope-count">70 / 70 件表示</span>
+        </div>
+        <div class="scope-chips" id="scope-chips" role="group" aria-label="カテゴリ絞り込み"></div>
+      </div>
+
+      <p class="scope-empty" id="scope-empty" hidden>該当する項目が見つかりませんでした。別のキーワードか「すべて」を選んでください。</p>
+
+      <h3>確率・分布</h3>
+      <ul>
+        <li><a href="../probability/#events">2. 事象と条件付き確率</a></li>
+        <li><a href="../probability/#counts">1. 確率関数と累積分布関数</a></li>
+        <li><a href="../probability/#waiting">3. 確率密度関数・生存関数・危険率</a></li>
+        <li><a href="../probability/#generating">母関数と独立な確率変数の和</a></li>
+        <li><a href="../probability/#moments">4. 期待値・分散・分布の特性値</a></li>
+        <li><a href="../probability/#joint">5. 同時分布・周辺分布・条件付き分布・相関</a></li>
+        <li><a href="../probability/#transforms">6. 確率変数の変換・線形結合・母関数</a></li>
+        <li><a href="../probability/#approximation">7. 大数の法則・中心極限定理・分布の近似</a></li>
+        <li><a href="../probability/#discrete">離散型分布</a></li>
+        <li><a href="../probability/#continuous">連続型分布</a></li>
+        <li><a href="../probability/#sampling">標本分布：カイ二乗分布・t分布・F分布</a></li>
+      </ul>
+
+      <h3>推定</h3>
+      <ul>
+        <li><a href="estimation/#statistics">2.1　十分統計量・順序統計量</a></li>
+        <li><a href="estimation/#likelihood">2.2　尤度・スコア・最尤推定</a></li>
+        <li><a href="estimation/#estimators">2.3　モーメント法・最小二乗法・BLUE</a></li>
+        <li><a href="estimation/#properties">2.4　不偏性・一致性・相対効率</a></li>
+        <li><a href="estimation/#model-evaluation">2.5　KL情報量・AIC・交差検証</a></li>
+        <li><a href="estimation/#information">2.6　フィッシャー情報量・クラメール–ラオの不等式・漸近正規性</a></li>
+        <li><a href="estimation/#confidence">2.7　信頼区間と被覆確率</a></li>
+      </ul>
+
+      <h3>検定</h3>
+      <ul>
+        <li><a href="testing/#principles">3.1　仮説検定・p値・検出力</a></li>
+        <li><a href="testing/#test-design">3.2　ネイマン–ピアソンの基本定理・尤度比検定・ワルド検定・スコア検定</a></li>
+        <li><a href="testing/#normal-tests">3.3　正規母集団の平均・分散と複数群の平均の検定</a></li>
+        <li><a href="testing/#other-tests">3.4　離散分布の検定・適合度検定・ノンパラメトリック検定</a></li>
+      </ul>
+
+      <h3>データ解析法</h3>
+      <ul>
+        <li><a href="methods/#analysis-of-variance">4.1　分散分析・共分散分析・多重比較</a></li>
+        <li><a href="methods/#linear-regression">4.2　線形回帰分析</a></li>
+        <li><a href="methods/#contingency">4.3　分割表の解析</a></li>
+        <li><a href="methods/#rank-tests">4.4　ノンパラメトリック検定と順位相関</a></li>
+        <li><a href="methods/#incomplete-data">4.5　欠測・打ち切り・切断</a></li>
+        <li><a href="methods/#simulation">4.6　シミュレーション・MCMC・ブートストラップ</a></li>
+        <li><a href="methods/#bayesian">4.7　ベイズ法と階層ベイズモデル</a></li>
+      </ul>
+
+      <h3>統計応用・共通</h3>
+      <ul>
+        <li><a href="applied-common/#research-design">5.1　研究デザイン：実験・観察・調査</a></li>
+        <li><a href="applied-common/#sampling-design">5.2　標本調査法</a></li>
+        <li><a href="applied-common/#experimental-design">5.3　実験計画法</a></li>
+        <li><a href="applied-common/#regression-diagnostics">5.4　重回帰分析と回帰診断</a></li>
+        <li><a href="applied-common/#multivariate-projection">5.5　多変量解析と分類</a></li>
+        <li><a href="applied-common/#response-models">5.6　一般化線形モデルと非線形回帰</a></li>
+        <li><a href="applied-common/#stochastic-processes">5.7　確率過程</a></li>
+        <li><a href="applied-common/#time-series">5.8　時系列解析と状態空間モデル</a></li>
+      </ul>
+
+      <h3>人文科学</h3>
+      <ul>
+        <li><a href="humanities/#design">6.1　実験・準実験・質問紙調査</a></li>
+        <li><a href="humanities/#cross-tab">6.2　クロス集計・独立性の検定・連関</a></li>
+        <li><a href="humanities/#categorical-maps">6.3　数量化理論とコレスポンデンス分析</a></li>
+        <li><a href="humanities/#mds">6.4　多次元尺度構成法</a></li>
+        <li><a href="humanities/#sem">6.5　パス解析と構造方程式モデル</a></li>
+        <li><a href="humanities/#factor">6.6　探索的・確証的因子分析</a></li>
+        <li><a href="humanities/#latent">6.7　潜在特性モデルと潜在クラス分析</a></li>
+        <li><a href="humanities/#reliability">6.8　テストの信頼性と妥当性</a></li>
+        <li><a href="humanities/#irt">6.9　項目反応理論</a></li>
+      </ul>
+
+      <h3>社会科学</h3>
+      <ul>
+        <li><a href="social-science/#sampling">7.1　調査設計・標本誤差・非標本誤差</a></li>
+        <li><a href="social-science/#regression-errors">7.2　重回帰分析と一般化最小二乗法</a></li>
+        <li><a href="social-science/#iv">7.3　同時方程式と操作変数</a></li>
+        <li><a href="social-science/#selection-breaks">7.4　構造変化の検定・質的選択モデル・切断回帰</a></li>
+        <li><a href="social-science/#time-patterns">7.5　時系列のトレンド・季節性・自己相関</a></li>
+        <li><a href="social-science/#time-integration">7.6　単位根・共和分・ARCHモデル</a></li>
+        <li><a href="social-science/#panel">7.7　パネルデータの固定効果と変量効果</a></li>
+        <li><a href="social-science/#indices">7.8　経済指数・ローレンツ曲線・ジニ係数</a></li>
+      </ul>
+
+      <h3>理工学</h3>
+      <ul>
+        <li><a href="science/#multivariate-normal">8.1　多変量正規分布と共分散行列</a></li>
+        <li><a href="science/#stochastic-models">8.2　ランダムウォーク・マルコフ過程・ポアソン過程</a></li>
+        <li><a href="science/#time-series">8.3　時系列解析：AR・MA・ARIMA</a></li>
+        <li><a href="science/#linear-inference">8.4　線形モデル・線形対比・線形制約</a></li>
+        <li><a href="science/#large-sample">8.5　推定量の漸近理論</a></li>
+        <li><a href="science/#quality">8.6　品質管理・信頼性・保全性</a></li>
+        <li><a href="science/#experimental-design">8.7　実験計画：固定効果・変量効果・交絡</a></li>
+      </ul>
+
+      <h3>医薬生物学</h3>
+      <ul>
+        <li><a href="medical/#design">9.1　研究デザイン：介入研究と観察研究</a></li>
+        <li><a href="medical/#allocation">9.2　無作為抽出・無作為割付・盲検化</a></li>
+        <li><a href="medical/#effect-design">9.3　処置効果・代替評価項目・標本サイズ</a></li>
+        <li><a href="medical/#effect-measures">9.4　効果指標：リスク差・リスク比・オッズ比・ハザード比</a></li>
+        <li><a href="medical/#categorical">9.5　カテゴリデータの解析</a></li>
+        <li><a href="medical/#ranks-pairs">9.6　ノンパラメトリック検定と対応のあるデータ</a></li>
+        <li><a href="medical/#confounding">9.7　層別解析と標準化</a></li>
+        <li><a href="medical/#survival">9.8　生存時間解析と繰り返し測定</a></li>
+        <li><a href="medical/#diagnostics">9.9　検査の感度・特異度とROC曲線</a></li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>
+    <a href="https://www.toukei-kentei.jp/hubfs/files/grade_range/grade1_hani_20150508_2.pdf">統計検定1級・公式出題範囲表（PDF）</a> · <a href="../../sitemap/">サイト全体の構成</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // ---- 1. 全体マップ切替 ----
+  const PARTS = [
+    {
+      title: '基礎・補講（準1級の内容を含む）',
+      badge: 'いつでも戻れる土台',
+      color: '#24765a',
+      soft: '#edf6f2',
+      desc: '統計数理や応用の途中で出てくる、確率の基礎・期待値・線形代数・微積分などの前提を短く確認できます。',
+      tip: '最初から全部読み切るより、本編で手が止まった箇所だけを辞書のように引く使い方が効率的です。',
+      href: 'foundations/',
+      linkText: '→ 基礎・補講を開く'
+    },
+    {
+      title: '統計数理（第1〜4章）',
+      badge: '最初に通して学ぶ中心パート',
+      color: '#185c91',
+      soft: '#eef5fa',
+      desc: '確率と分布（第1章）→ 推定（第2章）→ 検定（第3章）→ データ解析法（第4章）の順で、推測統計の仕組みを自分の言葉と式で追えるようにします。',
+      tip: '公式試験は5問から3問選択・90分の論述式。まずは「なぜその式を使うのか」の1本道をつかみましょう。',
+      href: 'theory/',
+      linkText: '→ 統計数理を開く'
+    },
+    {
+      title: '統計応用（第5章＋専門1分野）',
+      badge: '現実のデータに当てはめる',
+      color: '#ac3c53',
+      soft: '#faeff1',
+      desc: '共通編（第5章：調査・実験・重回帰・多変量・GLM・時系列）のうえで、人文科学・社会科学・理工学・医薬生物学から1分野を選んで深掘りします。',
+      tip: '公式試験は5問から3問選択・90分の論述式。選んだ分野の言葉で結論を解釈できるかが鍵です。',
+      href: 'applied/',
+      linkText: '→ 統計応用を開く'
+    },
+    {
+      title: '覚え方（横断復習）',
+      badge: '一周後の定着・直前確認',
+      color: '#a86b15',
+      soft: '#fcf6ea',
+      desc: '分布同士の関係、推定量・検定の選び方、導出の節目など、バラバラになりがちな知識をつなげて思い出せる形にまとめています。',
+      tip: '各章を読み終えたあとや、問題を解く前にサッと見返すと抜けが見つかります。',
+      href: 'memorization/',
+      linkText: '→ 覚え方を開く'
+    }
+  ];
+
+  const mapTabs = document.querySelectorAll('.map-tab');
+  const mapNodes = document.querySelectorAll('.map-node');
+
+  function selectPart(idx) {
+    const p = PARTS[idx];
+    document.getElementById("map-detail").setAttribute("aria-labelledby", `map-tab-${idx}`);
+    const titleEl = document.getElementById('md-title');
+    titleEl.textContent = p.title;
+    titleEl.style.color = p.color;
+    const badgeEl = document.getElementById('md-badge');
+    badgeEl.textContent = p.badge;
+    badgeEl.style.color = p.color;
+    badgeEl.style.background = p.soft;
+    document.getElementById('md-desc').textContent = p.desc;
+    document.getElementById('md-tip').textContent = p.tip;
+    const linkEl = document.getElementById('md-link');
+    linkEl.href = p.href;
+    linkEl.textContent = p.linkText;
+
+    mapTabs.forEach((btn, i) => {
+      const on = i === idx;
+      btn.setAttribute('aria-selected', String(on));
+      btn.style.background = on ? p.color : '#fff';
+      btn.style.borderColor = on ? p.color : '#b4c7d0';
+      btn.style.color = on ? '#fff' : 'var(--g1-ink)';
+    });
+
+    PARTS.forEach((st, i) => {
+      const active = i === idx;
+      const rect = document.getElementById(`mnode-${i}`);
+      const ta = document.getElementById(`mtxt-${i}a`);
+      const tb = document.getElementById(`mtxt-${i}b`);
+      const tc = document.getElementById(`mtxt-${i}c`);
+      rect.setAttribute('fill', active ? st.color : '#ffffff');
+      rect.setAttribute('stroke', active ? st.color : '#b4c7d0');
+      rect.setAttribute('stroke-width', active ? '2' : '1.5');
+      ta.style.fill = active ? '#f0f7fb' : st.color;
+      tb.style.fill = active ? '#ffffff' : '#202e39';
+      tc.style.fill = active ? '#eaf2f6' : '#536571';
+    });
+  }
+
+  mapTabs.forEach(btn => btn.addEventListener('click', () => selectPart(Number(btn.dataset.part))));
+  mapNodes.forEach(node => {
+    node.addEventListener('click', () => selectPart(Number(node.dataset.part)));
+    node.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPart(Number(node.dataset.part));
+      }
+    });
+  });
+  selectPart(1);
+
+  // ---- 2. 専門4分野ナビ ----
+  const SPECS = [
+    {
+      summary: 'アンケート・心理尺度・教育テストなど、直接測れない「潜在的な特徴」をデータから読み解く分野です。',
+      data: '質問紙・クロス集計・テスト得点・反応パターン',
+      methods: '数量化理論、コレスポンデンス分析、MDS、因子分析、SEM、項目反応理論（IRT）',
+      prereq: 'カテゴリ分布、相関・共分散行列、固有値分解',
+      count: '9節（6.1〜6.9）',
+      href: 'humanities/#design',
+      linkText: '→ 人文科学の最初の節（6.1）を開く'
+    },
+    {
+      summary: '経済データ・パネルデータ・社会調査など、観測上の制約（内生性・自己相関・欠測）を踏まえて因果や動向を扱う分野です。',
+      data: 'マクロ/ミクロ経済指標・パネルデータ・時系列・抽出調査',
+      methods: 'GLS、操作変数法（IV）、質的選択・切断回帰、単位根・共和分、ARCH、固定/変量効果',
+      prereq: '重回帰・線形モデル、漸近理論、標本調査の誤差',
+      count: '8節（7.1〜7.8）',
+      href: 'social-science/#sampling',
+      linkText: '→ 社会科学の最初の節（7.1）を開く'
+    },
+    {
+      summary: '物理・工学の測定・実験・品質管理など、確率過程や多変量正規モデルを使って現象と制御を数理的に記述する分野です。',
+      data: '実験計画データ・時系列波形・故障/寿命データ・多変量計測',
+      methods: '多変量正規分布、マルコフ/ポアソン過程、AR/MA/ARIMA、線形対比、品質管理・信頼性',
+      prereq: '線形代数（射影・二次形式）、最尤推定と漸近正規性、実験計画',
+      count: '7節（8.1〜8.7）',
+      href: 'science/#multivariate-normal',
+      linkText: '→ 理工学の最初の節（8.1）を開く'
+    },
+    {
+      summary: '臨床試験や疫学研究など、介入の効果や診断の精度をバイアス・交絡・打ち切りに配慮しながら評価する分野です。',
+      data: '介入/観察研究・2×2分割表・対応のあるデータ・生存時間データ',
+      methods: '無作為割付・標本サイズ、オッズ比/ハザード比、層別解析、生存時間解析、感度・特異度・ROC',
+      prereq: '仮説検定と検出力、尤度・カテゴリデータ、打ち切りと生存関数',
+      count: '9節（9.1〜9.9）',
+      href: 'medical/#design',
+      linkText: '→ 医薬生物学の最初の節（9.1）を開く'
+    }
+  ];
+
+  const specTabs = document.querySelectorAll('.spec-tab');
+  function selectSpec(idx) {
+    const s = SPECS[idx];
+    document.getElementById("spec-panel").setAttribute("aria-labelledby", `spec-tab-${idx}`);
+    document.getElementById('sp-summary').textContent = s.summary;
+    document.getElementById('sp-data').textContent = s.data;
+    document.getElementById('sp-methods').textContent = s.methods;
+    document.getElementById('sp-prereq').textContent = s.prereq;
+    document.getElementById('sp-count').textContent = s.count;
+    const link = document.getElementById('sp-link');
+    link.href = s.href;
+    link.textContent = s.linkText;
+    specTabs.forEach((btn, i) => btn.setAttribute('aria-selected', String(i === idx)));
+  }
+  specTabs.forEach(btn => btn.addEventListener('click', () => selectSpec(Number(btn.dataset.spec))));
+  selectSpec(0);
+
+  // ---- 3. 出題範囲と教材の対応表（#scope）の検索・カテゴリ絞り込み ----
+  const scope = document.getElementById('scope');
+  const searchInput = document.getElementById('scope-search');
+  const countEl = document.getElementById('scope-count');
+  const chipsWrap = document.getElementById('scope-chips');
+  const emptyEl = document.getElementById('scope-empty');
+
+  const groups = [];
+  scope.querySelectorAll(':scope > h3').forEach(h3 => {
+    const ul = h3.nextElementSibling;
+    if (ul && ul.tagName === 'UL') {
+      groups.push({
+        name: h3.textContent.trim(),
+        h3,
+        ul,
+        items: Array.from(ul.querySelectorAll('li'))
+      });
+    }
+  });
+  const totalItems = groups.reduce((acc, g) => acc + g.items.length, 0);
+  let activeCategory = 'すべて';
+
+  const chipNames = ['すべて', ...groups.map(g => g.name)];
+  chipNames.forEach(name => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'scope-chip';
+    btn.textContent = name;
+    btn.setAttribute('aria-pressed', String(name === activeCategory));
+    btn.addEventListener('click', () => {
+      activeCategory = name;
+      chipsWrap.querySelectorAll('.scope-chip').forEach(c => {
+        c.setAttribute('aria-pressed', String(c.textContent === name));
+      });
+      filterScope();
+    });
+    chipsWrap.appendChild(btn);
+  });
+
+  function filterScope() {
+    const q = searchInput.value.trim().toLowerCase();
+    let shown = 0;
+    groups.forEach(g => {
+      const catOk = activeCategory === 'すべて' || g.name === activeCategory;
+      let groupShown = 0;
+      g.items.forEach(li => {
+        const text = (g.name + ' ' + li.textContent).toLowerCase();
+        const match = catOk && (!q || text.includes(q));
+        li.hidden = !match;
+        if (match) groupShown++;
+      });
+      g.h3.hidden = groupShown === 0;
+      g.ul.hidden = groupShown === 0;
+      shown += groupShown;
+    });
+    countEl.textContent = `${shown} / ${totalItems} 件表示`;
+    emptyEl.hidden = shown > 0;
+  }
+
+  searchInput.addEventListener('input', filterScope);
+  filterScope();
+
+  // #scope へ直接リンクされたときに自動展開
+  if (location.hash === '#scope') {
+    scope.open = true;
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#scope') scope.open = true;
+  });
+})();
+</script>
+</body>
 </html>

@@ -421,7 +421,13 @@
     color: var(--th-ink);
   }
 
+  .flow-svg-wrap, .lab-svg-wrap { overflow-x: auto; max-width: 100%; }
+  .mobile-figure-note { display: none; font-size: .82rem; color: var(--th-muted); margin: 0 0 .4rem; }
+
   @media (max-width: 680px) {
+    .mobile-figure-note { display: block; }
+    .flow-svg-wrap svg, .lab-svg-wrap svg { min-width: 720px; }
+    .lab-ctrl, .calc-card, .flow-cell { min-width: 0; }
     body {
       padding: .75rem .85rem 3rem;
       font-size: 15px;
@@ -470,7 +476,8 @@
     <p>統計数理の第1〜4章はバラバラの分野ではありません。<strong>「見えない全体」と「手元のデータ」を行き来する1つの循環</strong>を、4つの役割に分けて学びます。図のブロックかボタンを選ぶと、その章で何を扱うかが表示されます。</p>
 
     <div class="flow-box">
-      <div class="flow-svg-wrap" role="img" aria-label="母集団のルールから第1章の確率モデルを経て標本が得られ、第2章の推定・第3章の検定で母集団を推測し、第4章のデータ解析法で複雑なデータに広げる循環図">
+      <p class="mobile-figure-note">図は横にスクロールできます。</p>
+      <div tabindex="0" class="flow-svg-wrap" role="img" aria-label="母集団のルールから第1章の確率モデルを経て標本が得られ、第2章の推定・第3章の検定で母集団を推測し、第4章のデータ解析法で複雑なデータに広げる循環図">
         <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -491,46 +498,46 @@
 
           <!-- フィードバック矢印（推定・検定 → 母集団を推測） -->
           <path d="M 450 96 L 450 144 L 88 144 L 88 100" fill="none" stroke="#536571" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
-          <text x="270" y="137" text-anchor="middle" font-size="11.5" fill="#536571">標本から「見えない母数 θ」を逆向きに推測し、判断する</text>
+          <text x="270" y="137" text-anchor="middle" font-size="11.5" fill="#536571" style="fill:#536571;font-size:11.5px">標本から「見えない母数 θ」を逆向きに推測し、判断する</text>
 
           <!-- 矢印ラベル -->
-          <text x="177" y="51" text-anchor="middle" font-size="10.5" fill="#536571">抽出</text>
-          <text x="359" y="51" text-anchor="middle" font-size="10.5" fill="#536571">要約</text>
-          <text x="540" y="51" text-anchor="middle" font-size="10.5" fill="#536571">拡張</text>
+          <text x="177" y="51" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">抽出</text>
+          <text x="359" y="51" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">要約</text>
+          <text x="540" y="51" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">拡張</text>
 
           <!-- Node 1: 確率と分布 -->
           <g class="flow-node" data-step="0" tabindex="0" role="button" aria-label="第1章 確率と分布を選択">
             <rect id="fnode-0" x="24" y="28" width="134" height="68" rx="8" fill="#185c91" stroke="#185c91" stroke-width="2"/>
-            <text id="ftxt-0a" x="91" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d9ebf8">第1章 · 順方向</text>
-            <text id="ftxt-0b" x="91" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">確率と分布</text>
-            <text id="ftxt-0c" x="91" y="88" text-anchor="middle" font-size="10.5" fill="#e8f3fa">モデルでばらつきを表す</text>
+            <text id="ftxt-0a" x="91" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d9ebf8" style="fill:#d9ebf8;font-size:10.5px;font-weight:700">第1章 · 順方向</text>
+            <text id="ftxt-0b" x="91" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" style="fill:#ffffff;font-size:14px;font-weight:700">確率と分布</text>
+            <text id="ftxt-0c" x="91" y="88" text-anchor="middle" font-size="10.5" fill="#e8f3fa" style="fill:#e8f3fa;font-size:10.5px">モデルでばらつきを表す</text>
           </g>
 
           <!-- Node 2: 推定 -->
           <g class="flow-node" data-step="1" tabindex="0" role="button" aria-label="第2章 推定を選択">
             <rect id="fnode-1" x="198" y="28" width="142" height="68" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
-            <text id="ftxt-1a" x="269" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#24765a">第2章 · 逆方向</text>
-            <text id="ftxt-1b" x="269" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39">推定</text>
-            <text id="ftxt-1c" x="269" y="88" text-anchor="middle" font-size="10.5" fill="#536571">母数を点と幅で当てる</text>
+            <text id="ftxt-1a" x="269" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#24765a" style="fill:#24765a;font-size:10.5px;font-weight:700">第2章 · 逆方向</text>
+            <text id="ftxt-1b" x="269" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:14px;font-weight:700">推定</text>
+            <text id="ftxt-1c" x="269" y="88" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">母数を点と幅で当てる</text>
           </g>
 
           <!-- Node 3: 検定 -->
           <g class="flow-node" data-step="2" tabindex="0" role="button" aria-label="第3章 検定を選択">
             <rect id="fnode-2" x="380" y="28" width="142" height="68" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
-            <text id="ftxt-2a" x="451" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ac3c53">第3章 · 判定</text>
-            <text id="ftxt-2b" x="451" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39">検定</text>
-            <text id="ftxt-2c" x="451" y="88" text-anchor="middle" font-size="10.5" fill="#536571">偶然かを確率で判定</text>
+            <text id="ftxt-2a" x="451" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ac3c53" style="fill:#ac3c53;font-size:10.5px;font-weight:700">第3章 · 判定</text>
+            <text id="ftxt-2b" x="451" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:14px;font-weight:700">検定</text>
+            <text id="ftxt-2c" x="451" y="88" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">偶然かを確率で判定</text>
           </g>
 
           <!-- Node 4: データ解析法 -->
           <g class="flow-node" data-step="3" tabindex="0" role="button" aria-label="第4章 データ解析法を選択">
             <rect id="fnode-3" x="560" y="28" width="136" height="68" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
-            <text id="ftxt-3a" x="628" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a86b15">第4章 · 応用</text>
-            <text id="ftxt-3b" x="628" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39">データ解析法</text>
-            <text id="ftxt-3c" x="628" y="88" text-anchor="middle" font-size="10.5" fill="#536571">複雑な構造へ広げる</text>
+            <text id="ftxt-3a" x="628" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a86b15" style="fill:#a86b15;font-size:10.5px;font-weight:700">第4章 · 応用</text>
+            <text id="ftxt-3b" x="628" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:14px;font-weight:700">データ解析法</text>
+            <text id="ftxt-3c" x="628" y="88" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">複雑な構造へ広げる</text>
           </g>
 
-          <text x="360" y="168" text-anchor="middle" font-size="10.5" fill="#536571">※ 矢印は「確率の計算（順方向）」と「データからの推測（逆方向）」の関係を表します</text>
+          <text x="360" y="168" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">※ 矢印は「確率の計算（順方向）」と「データからの推測（逆方向）」の関係を表します</text>
         </svg>
       </div>
 
@@ -611,13 +618,14 @@
         <span class="legend-item"><span class="legend-swatch" style="background:#24765a;"></span>観測した <i>x̄</i> と信頼区間</span>
       </div>
 
-      <div class="lab-svg-wrap">
+      <p class="mobile-figure-note">図は横にスクロールできます。</p>
+      <div class="lab-svg-wrap" tabindex="0" role="region" aria-label="標本分布と信頼区間（横スクロール可能）">
         <svg id="lab-svg" viewBox="0 0 720 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="標本平均の分布と棄却域、および観測平均の信頼区間を上下に揃えて比較する図">
           <!-- 背景 -->
           <rect x="0" y="0" width="720" height="305" rx="8" fill="#fbfcfd" stroke="#e3eaed"/>
 
           <!-- 上段ラベル -->
-          <text x="54" y="24" font-size="11.5" font-weight="700" fill="#185c91">上段（第1章・第3章）　もし真の平均が μ₀ = 100 なら、標本平均 X̄ はこの分布に従う</text>
+          <text x="54" y="24" font-size="11.5" font-weight="700" fill="#185c91" style="fill:#185c91;font-size:11.5px;font-weight:700">上段（第1章・第3章）　もし真の平均が μ₀ = 100 なら、標本平均 X̄ はこの分布に従う</text>
 
           <!-- 分布曲線・棄却域（JSで描画） -->
           <g id="svg-grid"></g>
@@ -631,22 +639,22 @@
 
           <!-- 基準値 μ₀ = 100 の縦線 -->
           <line id="svg-mu0-line" x1="368" y1="36" x2="368" y2="275" stroke="#536571" stroke-width="1.4" stroke-dasharray="4 4"/>
-          <text x="368" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#536571">基準 μ₀ = 100</text>
+          <text x="368" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#536571" style="fill:#536571;font-size:11px;font-weight:700">基準 μ₀ = 100</text>
 
           <!-- 観測値 x̄ の縦線・マーカー -->
           <line id="svg-xbar-line" x1="368" y1="36" x2="368" y2="255" stroke="#24765a" stroke-width="2"/>
           <circle id="svg-xbar-dot" cx="368" cy="185" r="5" fill="#24765a" stroke="#fff" stroke-width="1.5"/>
-          <text id="svg-xbar-tag" x="368" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#24765a">x̄ = 103.5</text>
+          <text id="svg-xbar-tag" x="368" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#24765a" style="fill:#24765a;font-size:11px;font-weight:700">x̄ = 103.5</text>
 
           <!-- 下段：信頼区間（第2章） -->
-          <text x="54" y="228" font-size="11.5" font-weight="700" fill="#24765a">下段（第2章）　観測値 x̄ から逆算した 100(1−α)% 信頼区間（μ₀ = 100 を含むか？）</text>
+          <text x="54" y="228" font-size="11.5" font-weight="700" fill="#24765a" style="fill:#24765a;font-size:11.5px;font-weight:700">下段（第2章）　観測値 x̄ から逆算した 100(1−α)% 信頼区間（μ₀ = 100 を含むか？）</text>
           <line x1="50" y1="255" x2="686" y2="255" stroke="#d5dfe3" stroke-width="1.2"/>
           <line id="svg-ci-bar" x1="300" y1="255" x2="450" y2="255" stroke="#24765a" stroke-width="6" stroke-linecap="round"/>
           <circle id="svg-ci-lo" cx="300" cy="255" r="4" fill="#24765a"/>
           <circle id="svg-ci-hi" cx="450" cy="255" r="4" fill="#24765a"/>
           <circle id="svg-ci-mid" cx="368" cy="255" r="5.5" fill="#fff" stroke="#24765a" stroke-width="2.5"/>
-          <text id="svg-ci-lo-txt" x="300" y="276" text-anchor="middle" font-size="10.5" fill="#202e39">99.58</text>
-          <text id="svg-ci-hi-txt" x="450" y="276" text-anchor="middle" font-size="10.5" fill="#202e39">107.42</text>
+          <text id="svg-ci-lo-txt" x="300" y="276" text-anchor="middle" font-size="10.5" fill="#202e39" style="fill:#202e39;font-size:10.5px">99.58</text>
+          <text id="svg-ci-hi-txt" x="450" y="276" text-anchor="middle" font-size="10.5" fill="#202e39" style="fill:#202e39;font-size:10.5px">107.42</text>
         </svg>
       </div>
 
@@ -834,9 +842,9 @@
       rect.setAttribute('fill', active ? st.color : '#ffffff');
       rect.setAttribute('stroke', active ? st.color : '#b4c7d0');
       rect.setAttribute('stroke-width', active ? '2' : '1.5');
-      ta.setAttribute('fill', active ? '#f0f7fb' : st.color);
-      tb.setAttribute('fill', active ? '#ffffff' : '#202e39');
-      tc.setAttribute('fill', active ? '#eaf2f6' : '#536571');
+      ta.style.fill = active ? '#f0f7fb' : st.color;
+      tb.style.fill = active ? '#ffffff' : '#202e39';
+      tc.style.fill = active ? '#eaf2f6' : '#536571';
     });
   }
 
@@ -908,7 +916,8 @@
       txt.setAttribute('y', BASE_Y + 19);
       txt.setAttribute('text-anchor', 'middle');
       txt.setAttribute('font-size', '10.5');
-      txt.setAttribute('fill', '#536571');
+      txt.style.fill = '#536571';
+      txt.style.fontSize = '10.5px';
       txt.textContent = String(x);
       ticksGroup.appendChild(txt);
     }
@@ -981,7 +990,7 @@
     document.getElementById('svg-xbar-dot').setAttribute('fill', obsColor);
     const xTag = document.getElementById('svg-xbar-tag');
     xTag.setAttribute('x', Math.max(84, Math.min(648, sx)));
-    xTag.setAttribute('fill', obsColor);
+    xTag.style.fill = obsColor;
     xTag.textContent = `x̄ = ${xbar.toFixed(1)}`;
 
     // 信頼区間バー
