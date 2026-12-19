@@ -162,6 +162,45 @@ E[\hat T]&amp;=\sum_i y_i.
 <p>ここからは、実験の数を減らす設計（一部実施要因計画）の例です。3つの要因A・B・Cに各2水準があり、低水準と高水準をそれぞれ <span class="inline-math" data-tex="-1,+1">-1,+1</span> とします。計 <span class="inline-math" data-tex="2^3=8">2^3=8</span> 通りの組み合わせのうち、Cの水準がAとBの水準の積に等しい条件だけを選ぶと、<span class="inline-math" data-tex="C=AB">C=AB</span> の4通りで済み、実験の数は半分になります。その代わり、Cの係数を <span class="inline-math" data-tex="\beta_C">\beta_C</span>、AとBの交互作用の係数を <span class="inline-math" data-tex="\beta_{AB}">\beta_{AB}</span> とすると、</p>
 <div class="equation" data-tex="\beta_CC+\beta_{AB}(AB)=(\beta_C+\beta_{AB})C.">\beta_CC+\beta_{AB}(AB)=(\beta_C+\beta_{AB})C.</div>
 <p>選んだ4行では、Cの列とABの列がまったく同じ値になります。そのため、当てはめから分かるのは2つの係数の<strong>和</strong>だけで、それぞれの値は分けられません。5.1の背景による交絡とは場面が異なり、ここでは設計の段階で、2つの効果に同じデータ列が割り当てられています。何を区別できなくなるかを実験の前に決めておくことが、この設計のポイントです。</p>
+<!-- textbook diagram: viz-fractional-cube -->
+<figure id="viz-fractional-cube" class="snapshot textbook-viz">
+<strong>8通りのうち、C=ABの4通りだけを実施する</strong>
+<svg role="img" aria-label="A、B、Cの各2水準を頂点とする立方体。8つの頂点のうち、C=ABを満たす(−,−,+)(−,+,−)(+,−,−)(+,+,+)の4つを実施する。この4つはどれも辺でつながっていない。残りの4つはC=−ABで、実施しない。" viewBox="0 0 340 245" data-panel="viz-fractional-cube" focusable="false">
+<text x="25" y="17" text-anchor="start" class="tv-label">頂点は、A・B・Cの水準（−1か＋1）の組み合わせ</text>
+<line x1="60" y1="170" x2="170" y2="170" class="tv-axis"/>
+<line x1="170" y1="170" x2="170" y2="80" class="tv-axis"/>
+<line x1="170" y1="80" x2="60" y2="80" class="tv-axis"/>
+<line x1="60" y1="80" x2="60" y2="170" class="tv-axis"/>
+<line x1="110" y1="45" x2="220" y2="45" class="tv-axis"/>
+<line x1="220" y1="45" x2="220" y2="135" class="tv-axis"/>
+<line x1="60" y1="80" x2="110" y2="45" class="tv-axis"/>
+<line x1="170" y1="80" x2="220" y2="45" class="tv-axis"/>
+<line x1="170" y1="170" x2="220" y2="135" class="tv-axis"/>
+<line x1="110" y1="135" x2="220" y2="135" class="tv-guide"/>
+<line x1="110" y1="135" x2="110" y2="45" class="tv-guide"/>
+<line x1="110" y1="135" x2="60" y2="170" class="tv-guide"/>
+<circle cx="60" cy="170" r="5" class="tv-secondary tv-open"/>
+<circle cx="220" cy="135" r="5" class="tv-secondary tv-open"/>
+<circle cx="170" cy="80" r="5" class="tv-secondary tv-open"/>
+<circle cx="110" cy="45" r="5" class="tv-secondary tv-open"/>
+<circle cx="60" cy="80" r="5" class="tv-primary tv-dot"/>
+<circle cx="110" cy="135" r="5" class="tv-primary tv-dot"/>
+<circle cx="170" cy="170" r="5" class="tv-primary tv-dot"/>
+<circle cx="220" cy="45" r="5" class="tv-primary tv-dot"/>
+<text x="52" y="76" text-anchor="end" class="tv-label">(−,−,+)</text>
+<text x="116" y="150" text-anchor="start" class="tv-label">(−,+,−)</text>
+<text x="170" y="187" text-anchor="middle" class="tv-label">(+,−,−)</text>
+<text x="228" y="49" text-anchor="start" class="tv-label">(+,+,+)</text>
+<text x="105" y="190" text-anchor="middle" class="tv-label">A →</text>
+<text x="48" y="128" text-anchor="end" class="tv-label">C ↑</text>
+<text x="230" y="131" text-anchor="start" class="tv-label">B ↗</text>
+<circle cx="32" cy="208" r="5" class="tv-primary tv-dot"/>
+<text x="44" y="212" text-anchor="start" class="tv-label">実施する4条件（C = AB）</text>
+<circle cx="32" cy="228" r="5" class="tv-secondary tv-open"/>
+<text x="44" y="232" text-anchor="start" class="tv-label">実施しない4条件（C = −AB）</text>
+</svg>
+<figcaption><p>黒丸は <span class="inline-math" data-tex="C=AB">C=AB</span> を満たす4条件、白丸は残りの4条件（<span class="inline-math" data-tex="C=-AB">C=-AB</span>）です。括弧の中は、頂点の（A, B, C）の水準です。</p><p>黒丸の4点は、どの2点も辺でつながっていない「1つおきの頂点」です。この4条件ではCの列とABの列が同じ値になるので、分かるのは <span class="inline-math" data-tex="\beta_C+\beta_{AB}">\beta_C+\beta_{AB}</span> の和だけです。白丸の4条件を加えると、2つの係数を分けられます。</p></figcaption>
+</figure>
 <details id="fractional-design-pair"><summary>導出：残り4条件を加えると、なぜ二つの効果が分かれる？</summary>
 <p>考え方は、「4条件ずつの2組で別々に当てはめ、結果の和と差から2つの係数を取り出す」ことです。初めの4条件は <span class="inline-math" data-tex="AB=C">AB=C</span>。ここで他の列と一緒に当てはめた <span class="inline-math" data-tex="C">C</span> の係数は <span class="inline-math" data-tex="g_+=\beta_C+\beta_{AB}">g_+=\beta_C+\beta_{AB}</span> です。残り4条件では <span class="inline-math" data-tex="AB=-C">AB=-C</span> なので、同じ手順で <span class="inline-math" data-tex="g_-=\beta_C-\beta_{AB}">g_-=\beta_C-\beta_{AB}</span> が分かります。</p>
 <div class="equation" data-tex="\begin{aligned}g_++g_-&amp;=2\beta_C,\\g_+-g_-&amp;=2\beta_{AB}.\end{aligned}">\begin{aligned}g_++g_-&amp;=2\beta_C,\\g_+-g_-&amp;=2\beta_{AB}.\end{aligned}</div>
