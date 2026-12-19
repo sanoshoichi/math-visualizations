@@ -535,13 +535,13 @@
       </div>
 
       <div class="flow-tabs" role="tablist" aria-label="統計数理の4ステップ">
-        <button class="flow-tab" type="button" role="tab" aria-selected="true" data-step="0">第1章 確率と分布</button>
-        <button class="flow-tab" type="button" role="tab" aria-selected="false" data-step="1">第2章 推定</button>
-        <button class="flow-tab" type="button" role="tab" aria-selected="false" data-step="2">第3章 検定</button>
-        <button class="flow-tab" type="button" role="tab" aria-selected="false" data-step="3">第4章 データ解析法</button>
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-0" aria-controls="flow-panel" aria-selected="true" data-step="0">第1章 確率と分布</button>
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-1" aria-controls="flow-panel" aria-selected="false" data-step="1">第2章 推定</button>
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-2" aria-controls="flow-panel" aria-selected="false" data-step="2">第3章 検定</button>
+        <button class="flow-tab" type="button" role="tab" id="flow-tab-3" aria-controls="flow-panel" aria-selected="false" data-step="3">第4章 データ解析法</button>
       </div>
 
-      <div class="flow-panel" id="flow-panel" aria-live="polite">
+      <div class="flow-panel" id="flow-panel" role="tabpanel" aria-labelledby="flow-tab-0" aria-live="polite">
         <div class="flow-panel-head">
           <h3 id="fp-title">第1章　確率と分布</h3>
           <span class="flow-panel-badge" id="fp-role">順方向：ルール → データ</span>
@@ -803,6 +803,7 @@
 
   function selectStep(idx) {
     const s = STEPS[idx];
+    document.getElementById('flow-panel').setAttribute('aria-labelledby', `flow-tab-${idx}`);
     document.getElementById('fp-title').textContent = s.title;
     document.getElementById('fp-title').style.color = s.color;
     document.getElementById('fp-role').textContent = s.role;
