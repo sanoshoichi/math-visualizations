@@ -46,6 +46,204 @@
   <h1>第1章　確率と分布</h1>
   <p class="lead">コインを8回投げて、表が「ちょうど3回」と「3回以下」。同じ数字の3でも、どの確率を足すかが変わります。</p>
   <p><strong>読み方：</strong>まず記号が「回数」「時間」「確率」のどれかを確かめ、図の初期値を手で1つ計算します。次に条件を一つだけ変え、同じ式が使えるかを確かめてください。分布を覚える順番は<a href="#guide">分布一覧の冒頭</a>にまとめました。</p>
+
+<!-- INSERT START: statistics/probability/index.html の <header> 直下にそのまま挿入 -->
+<style>
+  .ch1-mod{margin:1.1rem 0 1.6rem}
+  .ch1-q{background:var(--wash,#f1f6f7);border-left:4px solid var(--blue,#185c91);border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:0 0 1rem}
+  .ch1-q strong{display:block;color:var(--blue,#185c91);font-size:.82rem;letter-spacing:.04em}
+  .ch1-q p{margin:.15rem 0 0;font-weight:600;line-height:1.6}
+  .ch1-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:.9rem 0}
+  .ch1-box h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--blue,#185c91)}
+  .ch1-note{font-size:.87rem;color:var(--muted,#536571);margin:.2rem 0 .65rem}
+  .ch1-mod .mobile-figure-note{display:none;font-size:.79rem;color:var(--muted,#536571);margin:0 0 .3rem}
+  .ch1-mod .figure-scroll{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ch1-mod .figure-scroll svg{width:100%;min-width:480px;height:auto;display:block}
+  .ch1-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.6rem 0 .7rem}
+  .ch1-tab{font:inherit;font-size:.79rem;min-height:40px;padding:.35rem;border:1px solid #b4c7d0;border-radius:7px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch1-tab[aria-selected="true"]{background:var(--blue,#185c91);border-color:var(--blue,#185c91);color:#fff;font-weight:700}
+  .ch1-detail{background:var(--wash,#f1f6f7);border:1px solid var(--line,#d5dfe3);border-radius:8px;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+  .ch1-detail a{color:var(--blue,#185c91);font-weight:600;text-decoration:none}
+  .ch1-detail a:hover{text-decoration:underline}
+  .ch1-ctrl{display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;align-items:center;background:var(--wash,#f1f6f7);padding:.65rem .85rem;border-radius:8px;margin-bottom:.65rem;font-size:.9rem}
+  .ch1-ctrl label{display:flex;align-items:center;gap:.45rem;flex:1 1 13rem}
+  .ch1-ctrl input[type="range"]{flex:1 1 7rem;accent-color:var(--blue,#185c91)}
+  .ch1-stats{display:flex;flex-wrap:wrap;gap:.45rem .9rem;font-size:.86rem;color:var(--ink,#202e39);margin:.45rem 0 0}
+  .ch1-badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.8rem;font-weight:700}
+  .ch1-ok{background:#e7f3ee;color:#24765a;border:1px solid #b9dacb}
+  .ch1-warn{background:#fcf6ea;color:#8a560f;border:1px solid #e6d1a3}
+  @media(max-width:680px){.ch1-mod .mobile-figure-note{display:block}.ch1-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="ch1-intro">
+<section class="ch1-mod" id="probability-guide" aria-label="第1章の見取り図と二項分布の正規近似ラボ">
+  <div class="ch1-q">
+    <strong>第1章が答えるひとつの問い</strong>
+    <p>「ばらつきのある現象を確率のルールで数式化し、たくさんの標本を足したり平均したりしたとき何に近づくかを、どう予測するか？」</p>
+  </div>
+  <div class="ch1-box">
+    <h3>見取り図：第1章（確率・確率分布・標本分布）の役割</h3>
+    <p class="ch1-note">「事象と確率 → 分布の要約 → 変数変換・極限 → 標本分布」の順につなげて読むと、第2章以降の推定・検定でなぜその分布を使うのかが見えます。</p>
+    <div class="ch1-tabs" role="tablist" aria-label="第1章の各項目">
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-0" aria-controls="ch1-detail" aria-selected="true" data-ch1="0">1. 確率関数とCDF</button>
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-1" aria-controls="ch1-detail" aria-selected="false" data-ch1="1">2. 事象と条件付き</button>
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-2" aria-controls="ch1-detail" aria-selected="false" data-ch1="2">3. 密度・生存・危険率</button>
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-3" aria-controls="ch1-detail" aria-selected="false" data-ch1="3">4. 期待値・分散</button>
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-4" aria-controls="ch1-detail" aria-selected="false" data-ch1="4">5. 同時・周辺・相関</button>
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-5" aria-controls="ch1-detail" aria-selected="false" data-ch1="5">6. 変数変換・母関数</button>
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-6" aria-controls="ch1-detail" aria-selected="false" data-ch1="6">7. 大数の法則・CLT</button>
+      <button class="ch1-tab" type="button" role="tab" id="ch1-tab-7" aria-controls="ch1-detail" aria-selected="false" data-ch1="7">代表分布・標本分布</button>
+    </div>
+    <div class="ch1-detail" id="ch1-detail" role="tabpanel" aria-labelledby="ch1-tab-0" aria-live="polite"></div>
+  </div>
+  <div class="ch1-box">
+    <h3>二項分布 Bin(<i>n</i>, <i>p</i>) と正規近似を重ねて見る</h3>
+    <p class="ch1-note">試行回数 <i>n</i> を増やすか成功確率 <i>p</i> を 0.5 に近づけると、離散の棒グラフ（青）が同じ平均 <i>np</i>・分散 <i>np</i>(1−<i>p</i>) の正規曲線（赤）に重なります。<b><i>np</i> ≥ 5 かつ <i>n</i>(1−<i>p</i>) ≥ 5</b> が正規近似の目安です。</p>
+    <div class="ch1-ctrl">
+      <label for="ch1-n"><strong><i>n</i> = <span id="ch1-nv" style="color:var(--blue,#185c91);">20</span></strong><input id="ch1-n" type="range" min="5" max="60" step="1" value="20"></label>
+      <label for="ch1-p"><strong><i>p</i> = <span id="ch1-pv" style="color:var(--red,#ac3c53);">0.30</span></strong><input id="ch1-p" type="range" min="0.10" max="0.90" step="0.05" value="0.30"></label>
+    </div>
+    <p class="mobile-figure-note">※ 図は横にスクロールして確認できます。</p>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="二項分布と正規近似の比較グラフ（横スクロール可能）">
+      <svg id="ch1-svg" viewBox="0 0 600 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二項分布Bin(n,p)の棒グラフと同じ平均・分散の正規分布曲線">
+        <rect x="0" y="0" width="600" height="205" rx="8" fill="#fbfcfd" stroke="#e3eaed"/>
+        <line x1="42" y1="170" x2="578" y2="170" stroke="#536571" stroke-width="1.3"/>
+        <g id="ch1-bars"></g>
+        <path id="ch1-curve" fill="none" stroke="#ac3c53" stroke-width="2.4"/>
+        <g id="ch1-xaxis"></g>
+        <rect x="400" y="14" width="12" height="10" rx="2" fill="#185c91" fill-opacity="0.72"/>
+        <text x="417" y="23" font-size="11" fill="#202e39" style="font-size:11px;fill:#202e39">二項分布 Bin(n, p)</text>
+        <line x1="400" y1="34" x2="412" y2="34" stroke="#ac3c53" stroke-width="2.4"/>
+        <text x="417" y="38" font-size="11" fill="#202e39" style="font-size:11px;fill:#202e39">正規近似 N(np, np(1−p))</text>
+      </svg>
+    </div>
+    <div class="ch1-stats" id="ch1-stats" aria-live="polite"></div>
+  </div>
+</section>
+</div>
+<script>
+(() => {
+  const S = [
+    ['1. 確率関数と累積分布関数', '離散の確率の割り当て <i>P</i>(<i>X</i> = <i>k</i>) と、左から足し上げた累積分布関数 <i>F</i>(<i>x</i>) = <i>P</i>(<i>X</i> ≤ <i>x</i>) の行き来を押さえる。', [['#counts', '→ この節へ移動']]],
+    ['2. 事象と条件付き確率', '情報が増えたときの確率の更新ルール。乗法定理・全確率の法則・ベイズの定理で原因側の確率を逆算する。', [['#events', '→ この節へ移動']]],
+    ['3. 確率密度関数・生存関数・危険率', '連続値では「点」ではなく「面積」が確率になる。生存関数 <i>S</i>(<i>t</i>) = 1 − <i>F</i>(<i>t</i>) とハザード <i>h</i>(<i>t</i>) = <i>f</i>(<i>t</i>)/<i>S</i>(<i>t</i>) を結びつける。', [['#waiting', '→ この節へ移動']]],
+    ['4. 期待値・分散・分布の特性値', '分布の中心（期待値）と散らばり（分散・標準偏差）、さらに歪度・尖度・分位点で形を数値化する。', [['#moments', '→ この節へ移動']]],
+    ['5. 同時分布・周辺分布・条件付き分布・相関', '2つ以上の確率変数を並べて見て、独立性の判定、共分散・相関係数、条件付き期待値を使い分ける。', [['#joint', '→ この節へ移動']]],
+    ['6. 確率変数の変換・線形結合・母関数', 'ヤコビアンによる変数変換と、独立な和を掛け算に変える積率母関数（MGF）・確率母関数（PGF）を扱う。', [['#transforms', '→ この節へ移動'], ['#generating', '→ 母関数へ']]],
+    ['7. 大数の法則・中心極限定理・分布の近似', '標本平均が母平均へ近づく仕組み（大数の法則）と、和や平均が正規分布へ近づく仕組み（CLT）をつかむ。', [['#approximation', '→ この節へ移動']]],
+    ['代表分布・標本分布（離散／連続／χ²・t・F）', '二項・ポアソン・幾何などの離散分布、正規・指数・ガンマ・ベータなどの連続分布、検定で使う χ²・<i>t</i>・<i>F</i> 分布を整理する。', [['#discrete', '→ 離散型'], ['#continuous', '→ 連続型'], ['#sampling', '→ 標本分布']]]
+  ];
+  const tabs = document.querySelectorAll('.ch1-tab');
+  const detail = document.getElementById('ch1-detail');
+  function sel(i) {
+    const [t, d, links] = S[i];
+    const linkHtml = links.map(([h, label]) => `<a href="${h}">${label}</a>`).join(' ／ ');
+    detail.innerHTML = `<strong>${t}</strong><br>${d} ${linkHtml}`;
+    tabs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
+    detail.setAttribute('aria-labelledby', tabs[i].id);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => sel(Number(b.dataset.ch1))));
+  sel(0);
+
+  const inN = document.getElementById('ch1-n');
+  const inP = document.getElementById('ch1-p');
+  const gBars = document.getElementById('ch1-bars');
+  const gAxis = document.getElementById('ch1-xaxis');
+  const pathC = document.getElementById('ch1-curve');
+  const stats = document.getElementById('ch1-stats');
+  const ns = 'http://www.w3.org/2000/svg';
+
+  function logFact(k) {
+    let s = 0;
+    for (let i = 2; i <= k; i++) s += Math.log(i);
+    return s;
+  }
+  function binomPmf(n, k, p) {
+    return Math.exp(logFact(n) - logFact(k) - logFact(n - k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  }
+  function normPdf(x, mu, sd) {
+    const z = (x - mu) / sd;
+    return Math.exp(-0.5 * z * z) / (sd * Math.sqrt(2 * Math.PI));
+  }
+  function upd() {
+    const n = Number(inN.value);
+    const p = Number(inP.value);
+    const mu = n * p;
+    const varX = n * p * (1 - p);
+    const sd = Math.sqrt(varX);
+    document.getElementById('ch1-nv').textContent = String(n);
+    document.getElementById('ch1-pv').textContent = p.toFixed(2);
+
+    const kMin = Math.max(0, Math.floor(mu - 4 * sd));
+    const kMax = Math.min(n, Math.ceil(mu + 4 * sd));
+    const span = Math.max(1, kMax - kMin + 1);
+
+    let maxY = 0;
+    const probs = [];
+    for (let k = kMin; k <= kMax; k++) {
+      const pr = binomPmf(n, k, p);
+      probs.push([k, pr]);
+      if (pr > maxY) maxY = pr;
+    }
+    const peakNorm = normPdf(mu, mu, sd);
+    if (peakNorm > maxY) maxY = peakNorm;
+    const yScale = 118 / (maxY * 1.08);
+    const xLeft = 48, xRight = 570, yBase = 170;
+    const step = (xRight - xLeft) / span;
+    const barW = Math.max(2, step * 0.72);
+
+    gBars.innerHTML = '';
+    gAxis.innerHTML = '';
+    const tickEvery = span > 24 ? 5 : span > 14 ? 2 : 1;
+    probs.forEach(([k, pr], idx) => {
+      const cx = xLeft + (idx + 0.5) * step;
+      const h = pr * yScale;
+      const r = document.createElementNS(ns, 'rect');
+      r.setAttribute('x', (cx - barW / 2).toFixed(1));
+      r.setAttribute('y', (yBase - h).toFixed(1));
+      r.setAttribute('width', barW.toFixed(1));
+      r.setAttribute('height', h.toFixed(1));
+      r.setAttribute('rx', '1.5');
+      r.setAttribute('fill', '#185c91');
+      r.setAttribute('fill-opacity', '0.72');
+      gBars.appendChild(r);
+
+      if (k % tickEvery === 0 || k === kMin || k === kMax) {
+        const t = document.createElementNS(ns, 'text');
+        t.setAttribute('x', cx.toFixed(1));
+        t.setAttribute('y', '187');
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', '10');
+        t.setAttribute('fill', '#536571'); t.style.fill='#536571'; t.style.fontSize='10px';
+        t.textContent = String(k);
+        gAxis.appendChild(t);
+      }
+    });
+
+    const pts = [];
+    const samples = 120;
+    for (let i = 0; i <= samples; i++) {
+      const x = (kMin - 0.5) + (kMax - kMin + 1) * (i / samples);
+      const px = xLeft + ((x - (kMin - 0.5)) / span) * (xRight - xLeft);
+      const py = yBase - normPdf(x, mu, sd) * yScale;
+      pts.push(`${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)}`);
+    }
+    pathC.setAttribute('d', pts.join(' '));
+
+    const np = n * p, nq = n * (1 - p);
+    const ok = np >= 5 && nq >= 5;
+    stats.innerHTML =
+      `<span><i>E</i>[<i>X</i>] = <b>${mu.toFixed(2)}</b></span>` +
+      `<span>Var(<i>X</i>) = <b>${varX.toFixed(2)}</b></span>` +
+      `<span>SD = <b>${sd.toFixed(2)}</b></span>` +
+      `<span><i>np</i> = ${np.toFixed(1)}, <i>n</i>(1−<i>p</i>) = ${nq.toFixed(1)}</span>` +
+      `<span class="ch1-badge ${ok ? 'ch1-ok' : 'ch1-warn'}">${ok ? '正規近似の目安クリア（≥5）' : 'やや偏りあり（5未満）'}</span>`;
+  }
+  inN.addEventListener('input', upd);
+  inP.addEventListener('input', upd);
+  upd();
+})();
+</script>
+<!-- INSERT END -->
   <div class="chapter-bar">
     <label for="chapter-select">目次</label>
     <select id="chapter-select">

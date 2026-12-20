@@ -551,7 +551,7 @@ test('Grade 1 foundations reach six supplementary chapters and map all 39 ground
 test('old statistics section URLs keep their anchor but course links stay on the hub', () => {
   const script = readFileSync(join(root,'statistics/legacy-probability.js'),'utf8');
   const { document } = pages.get('statistics/probability/index.html').window;
-  const preexisting = [...document.querySelectorAll('[id]')].filter(el=>!el.closest('.textbook-viz'));
+  const preexisting = [...document.querySelectorAll('[id]')].filter(el=>!el.closest('.textbook-viz, .ch1-intro'));
   for (const id of preexisting.map(el=>el.id)) {
     for (const path of ['statistics/','statistics/index.html']) {
       const location = new URL(path+'?q=review#'+id, base);
@@ -562,7 +562,7 @@ test('old statistics section URLs keep their anchor but course links stay on the
       assert.deepEqual(calls, [[target.href]], id);
     }
   }
-  const newHashes = [...document.querySelectorAll('.textbook-viz[id], .textbook-viz [id]')].map(el=>'#'+el.id);
+  const newHashes = [...document.querySelectorAll('.textbook-viz[id], .textbook-viz [id], .ch1-intro [id]')].map(el=>'#'+el.id);
   for (const suffix of ['', '#coverage', '#pre-1', '#grade-1', ...newHashes]) {
     const location = new URL('statistics/'+suffix,base);
     location.replace = () => { throw new Error('hub redirected: '+suffix); };
