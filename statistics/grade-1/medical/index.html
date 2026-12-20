@@ -14,7 +14,97 @@
 <link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第9章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第9章　医薬生物学</h1><p class="lead">同じ架空データでも、対象をどう集め、何を分母にするかで答えは変わります。研究の設計から効果の比較、生存時間、検査の評価までを、表と小さな計算でつなぎます。医療判断ではなく統計の演習です。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">9.1　研究デザイン：介入研究と観察研究</a></li><li><a href="#allocation">9.2　無作為抽出・無作為割付・盲検化</a></li><li><a href="#effect-design">9.3　処置効果・代替評価項目・標本サイズ</a></li><li><a href="#effect-measures">9.4　効果指標：リスク差・リスク比・オッズ比・ハザード比</a></li><li><a href="#categorical">9.5　カテゴリデータの解析</a></li><li><a href="#ranks-pairs">9.6　ノンパラメトリック検定と対応のあるデータ</a></li><li><a href="#confounding">9.7　層別解析と標準化</a></li><li><a href="#survival">9.8　生存時間解析と繰り返し測定</a></li><li><a href="#diagnostics">9.9　検査の感度・特異度とROC曲線</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第9章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第9章　医薬生物学</h1><p class="lead">同じ架空データでも、対象をどう集め、何を分母にするかで答えは変わります。研究の設計から効果の比較、生存時間、検査の評価までを、表と小さな計算でつなぎます。医療判断ではなく統計の演習です。</p></header>
+<!-- INSERT START: statistics/grade-1/medical/index.html の <header> 直下にそのまま挿入 -->
+<style>
+  .ch9-mod{margin:1.1rem 0 1.6rem}
+  .ch9-q{background:var(--wash,#f1f6f7);border-left:4px solid var(--red,#ac3c53);border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:0 0 1rem}
+  .ch9-q strong{display:block;color:var(--red,#ac3c53);font-size:.82rem;letter-spacing:.04em}
+  .ch9-q p{margin:.15rem 0 0;font-weight:600;line-height:1.6}
+  .ch9-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:.9rem 0}
+  .ch9-box h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--red,#ac3c53)}
+  .ch9-note{font-size:.87rem;color:var(--muted,#536571);margin:.2rem 0 .65rem}
+  .ch9-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.6rem 0 .7rem}
+  .ch9-tab{font:inherit;font-size:.79rem;min-height:40px;padding:.35rem;border:1px solid #b4c7d0;border-radius:7px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch9-tab[aria-selected="true"]{background:var(--red,#ac3c53);border-color:var(--red,#ac3c53);color:#fff;font-weight:700}
+  .ch9-detail{background:var(--wash,#f1f6f7);border:1px solid var(--line,#d5dfe3);border-radius:8px;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+  .ch9-ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem .9rem;background:var(--wash,#f1f6f7);padding:.7rem .85rem;border-radius:8px;margin-bottom:.7rem;font-size:.86rem}
+  .ch9-ctrls label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.15rem}
+  .ch9-ctrls input[type="range"]{width:100%;accent-color:var(--red,#ac3c53)}
+  .ch9-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:.5rem}
+  .ch9-card{border:1px solid var(--line,#d5dfe3);border-radius:7px;padding:.55rem .7rem;background:#fff;font-size:.85rem}
+  .ch9-card b{display:block;font-size:.75rem;color:var(--muted,#536571)}
+  .ch9-card span{display:block;font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:.1rem}
+  @media(max-width:680px){.ch9-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ch9-ctrls,.ch9-cards{grid-template-columns:1fr}}
+</style>
+<div class="ch9-intro">
+<section class="ch9-mod" id="medical-guide" aria-label="第9章の見取り図と陽性的中率ラボ">
+  <div class="ch9-q">
+    <strong>第9章が答えるひとつの問い</strong>
+    <p>「交絡や打ち切りがある臨床・疫学データで、治療や診断検査の効果をバイアスなしにどう比較・解釈するか？」</p>
+  </div>
+  <div class="ch9-box">
+    <h3>見取り図：9.1〜9.9 の役割</h3>
+    <div class="ch9-tabs" role="tablist" aria-label="第9章の各節">
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-0" aria-controls="ch9-detail" aria-selected="true" data-ch9="0">9.1 研究デザイン</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-1" aria-controls="ch9-detail" aria-selected="false" data-ch9="1">9.2 割付・盲検</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-2" aria-controls="ch9-detail" aria-selected="false" data-ch9="2">9.3 標本サイズ</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-3" aria-controls="ch9-detail" aria-selected="false" data-ch9="3">9.4 効果指標</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-4" aria-controls="ch9-detail" aria-selected="false" data-ch9="4">9.5 カテゴリ解析</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-5" aria-controls="ch9-detail" aria-selected="false" data-ch9="5">9.6 順位・対応</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-6" aria-controls="ch9-detail" aria-selected="false" data-ch9="6">9.7 層別・標準化</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-7" aria-controls="ch9-detail" aria-selected="false" data-ch9="7">9.8 生存時間</button>
+      <button class="ch9-tab" type="button" role="tab" id="ch9-tab-8" aria-controls="ch9-detail" aria-selected="false" data-ch9="8">9.9 感度・ROC</button>
+    </div>
+    <div class="ch9-detail" id="ch9-detail" role="tabpanel" aria-labelledby="ch9-tab-0" aria-live="polite"></div>
+  </div>
+  <div class="ch9-box">
+    <h3>感度・特異度・有病率 → 陽性的中率（PPV）</h3>
+    <p class="ch9-note">「陽性と出たとき、本当に罹患している確率（PPV）」は検査性能だけでなく<b>有病率</b>で劇的に変わります。有病率 1% では、感度・特異度がどちらも95%でも PPV は約16%です。</p>
+    <div class="ch9-ctrls">
+      <div><label for="ch9-prev">有病率 <span id="ch9-pv" style="color:var(--red,#ac3c53);">1%</span></label><input id="ch9-prev" type="range" min="1" max="50" step="1" value="1"></div>
+      <div><label for="ch9-sens">感度 <span id="ch9-sv" style="color:var(--blue,#185c91);">95%</span></label><input id="ch9-sens" type="range" min="50" max="99" step="1" value="95"></div>
+      <div><label for="ch9-spec">特異度 <span id="ch9-spv" style="color:var(--green,#24765a);">95%</span></label><input id="ch9-spec" type="range" min="50" max="99" step="1" value="95"></div>
+    </div>
+    <div class="ch9-cards">
+      <div class="ch9-card"><b>陽性的中率 PPV（陽性時に真に罹患）</b><span id="ch9-ppv" style="color:var(--red,#ac3c53);">16.1%</span></div>
+      <div class="ch9-card"><b>陰性的中率 NPV（陰性時に真に非罹患）</b><span id="ch9-npv" style="color:var(--green,#24765a);">99.9%</span></div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(() => {
+  const S = [
+    ['9.1 研究デザイン：介入研究と観察研究','コホート・症例対照・RCTの違いを、因果推論の強さと限界から比べる。','#design'],
+    ['9.2 無作為抽出・無作為割付・盲検化','選択バイアス・交絡・情報バイアスを防ぐ仕組みを切り分ける。','#allocation'],
+    ['9.3 処置効果・代替評価項目・標本サイズ','検出力を保つために必要な人数と、ITT解析の意味を押さえる。','#effect-design'],
+    ['9.4 リスク差・リスク比・オッズ比・ハザード比','研究デザインに合わせて適切な効果指標を選び、分母の違いを区別する。','#effect-measures'],
+    ['9.5 カテゴリデータの解析','2×2表の検定やロジスティック回帰で、割合の差を評価する。','#categorical'],
+    ['9.6 ノンパラメトリック検定と対応のあるデータ','分布が歪むときや前後比較（ペア）に合う検定を選ぶ。','#ranks-pairs'],
+    ['9.7 層別解析と標準化','シンプソンのパラドックスを防ぎ、年齢構成などをそろえて比較する。','#confounding'],
+    ['9.8 生存時間解析と繰り返し測定','右打ち切りを考慮して Kaplan–Meier 曲線とログランク検定・Cox回帰を読む。','#survival'],
+    ['9.9 検査の感度・特異度とROC曲線','カットオフの移動によるトレードオフと、有病率を踏まえた適中率を評価する。','#diagnostics']
+  ];
+  const tabs=document.querySelectorAll('.ch9-tab'), detail=document.getElementById('ch9-detail');
+  function sel(i){const [t,d,h]=S[i]; detail.innerHTML=`<strong>${t}</strong><br>${d} <a href="${h}">→ この節へ移動</a>`; tabs.forEach((b,j)=>b.setAttribute('aria-selected',String(i===j))); detail.setAttribute('aria-labelledby',tabs[i].id);}
+  tabs.forEach(b=>b.addEventListener('click',()=>sel(Number(b.dataset.ch9)))); sel(0);
+  const ip=document.getElementById('ch9-prev'), is=document.getElementById('ch9-sens'), isp=document.getElementById('ch9-spec');
+  function upd(){
+    const prev=Number(ip.value)/100, sens=Number(is.value)/100, spec=Number(isp.value)/100;
+    const tp=prev*sens, fp=(1-prev)*(1-spec), tn=(1-prev)*spec, fn=prev*(1-sens);
+    const ppv=tp/(tp+fp), npv=tn/(tn+fn);
+    document.getElementById('ch9-pv').textContent=`${Math.round(prev*100)}%`;
+    document.getElementById('ch9-sv').textContent=`${Math.round(sens*100)}%`;
+    document.getElementById('ch9-spv').textContent=`${Math.round(spec*100)}%`;
+    document.getElementById('ch9-ppv').textContent=`${(ppv*100).toFixed(1)}%`;
+    document.getElementById('ch9-npv').textContent=`${(npv*100).toFixed(1)}%`;
+  }
+  ip.addEventListener('input',upd); is.addEventListener('input',upd); isp.addEventListener('input',upd); upd();
+})();
+</script>
+<!-- INSERT END -->
+<details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#design">9.1　研究デザイン：介入研究と観察研究</a></li><li><a href="#allocation">9.2　無作為抽出・無作為割付・盲検化</a></li><li><a href="#effect-design">9.3　処置効果・代替評価項目・標本サイズ</a></li><li><a href="#effect-measures">9.4　効果指標：リスク差・リスク比・オッズ比・ハザード比</a></li><li><a href="#categorical">9.5　カテゴリデータの解析</a></li><li><a href="#ranks-pairs">9.6　ノンパラメトリック検定と対応のあるデータ</a></li><li><a href="#confounding">9.7　層別解析と標準化</a></li><li><a href="#survival">9.8　生存時間解析と繰り返し測定</a></li><li><a href="#diagnostics">9.9　検査の感度・特異度とROC曲線</a></li></ol></details>
 <aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>研究デザインに合う効果指標を求め、検査・生存時間を解釈する。</p><ol><li>研究デザインを区別する</li><li>抽出・割付・盲検を区別する</li><li>評価項目と標本サイズを設計する</li><li>効果指標の分母を選ぶ</li><li>カテゴリの関係を推測する</li><li>対応や順位を利用する</li><li>交絡を層別と標準化で扱う</li><li>打ち切りのある時間データを扱う</li><li>検査しきい値と誤分類の関係を読む</li></ol><p class="prereq">前提を復習：<a href="../applied-common/#research-design">5.1　研究デザイン：実験・観察・調査</a> ・ <a href="../methods/#contingency">4.3　分割表の解析</a></p></aside>
 <section id="design" data-topic="design"><h2>9.1　研究デザイン：介入研究と観察研究</h2><p class="topic-keywords">介入研究、観察研究、コホート研究、ケース・コントロール研究（症例対照研究）、臨床試験</p>
 <p class="section-question">曝露の有無から人を追った研究と、事象が起きた人を先に集めた研究では、同じ指標を計算できるでしょうか。</p>

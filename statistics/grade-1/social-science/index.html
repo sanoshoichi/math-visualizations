@@ -12,7 +12,108 @@
 <link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第7章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第7章　社会科学</h1><p class="lead">社会調査で母集団を捉え、回帰の前提が崩れたときの対処を学びます。そのあと、時間の並び・同じ対象の追跡・経済指数へ。使う数値だけでなく、どの変動を比べるための方法かを確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#sampling">7.1　調査設計・標本誤差・非標本誤差</a></li><li><a href="#regression-errors">7.2　重回帰分析と一般化最小二乗法</a></li><li><a href="#iv">7.3　同時方程式と操作変数</a></li><li><a href="#selection-breaks">7.4　構造変化の検定・質的選択モデル・切断回帰</a></li><li><a href="#time-patterns">7.5　時系列のトレンド・季節性・自己相関</a></li><li><a href="#time-integration">7.6　単位根・共和分・ARCHモデル</a></li><li><a href="#panel">7.7　パネルデータの固定効果と変量効果</a></li><li><a href="#indices">7.8　経済指数・ローレンツ曲線・ジニ係数</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第7章</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・専門</p><h1>第7章　社会科学</h1><p class="lead">社会調査で母集団を捉え、回帰の前提が崩れたときの対処を学びます。そのあと、時間の並び・同じ対象の追跡・経済指数へ。使う数値だけでなく、どの変動を比べるための方法かを確かめます。</p></header>
+<!-- INSERT START: statistics/grade-1/social-science/index.html の <header> 直下にそのまま挿入 -->
+<style>
+  .ch7-mod{margin:1.1rem 0 1.6rem}
+  .ch7-q{background:var(--wash,#f1f6f7);border-left:4px solid #a86b15;border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:0 0 1rem}
+  .ch7-q strong{display:block;color:#a86b15;font-size:.82rem;letter-spacing:.04em}
+  .ch7-q p{margin:.15rem 0 0;font-weight:600;line-height:1.6}
+  .ch7-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:.9rem 0}
+  .ch7-box h3{margin:0 0 .35rem;font-size:1.05rem;color:#a86b15}
+  .ch7-note{font-size:.87rem;color:var(--muted,#536571);margin:.2rem 0 .65rem}
+  .ch7-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.6rem 0 .7rem}
+  .ch7-tab{font:inherit;font-size:.79rem;min-height:40px;padding:.35rem;border:1px solid #b4c7d0;border-radius:7px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch7-tab[aria-selected="true"]{background:#a86b15;border-color:#a86b15;color:#fff;font-weight:700}
+  .ch7-detail{background:var(--wash,#f1f6f7);border:1px solid var(--line,#d5dfe3);border-radius:8px;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+  .ch7-ctrl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;background:var(--wash,#f1f6f7);padding:.65rem .85rem;border-radius:8px;margin-bottom:.7rem;font-size:.9rem}
+  .ch7-ctrl input[type="range"]{flex:1 1 12rem;accent-color:#a86b15}
+  .ch7-row{display:grid;grid-template-columns:14rem 1fr;gap:1rem;align-items:center}
+  @media(max-width:680px){.ch7-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ch7-row{grid-template-columns:1fr}}
+</style>
+<div class="ch7-intro">
+<section class="ch7-mod" id="social-guide" aria-label="第7章の見取り図とローレンツ曲線ラボ">
+  <div class="ch7-q">
+    <strong>第7章が答えるひとつの問い</strong>
+    <p>「実験できない社会・経済データで、OLSが崩れる条件（内生性・自己相関・非定常）をどう見抜き、どう対処するか？」</p>
+  </div>
+  <div class="ch7-box">
+    <h3>見取り図：7.1〜7.8（崩れる条件 → 対処法）</h3>
+    <div class="ch7-tabs" role="tablist" aria-label="第7章の各節">
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-0" aria-controls="ch7-detail" aria-selected="true" data-ch7="0">7.1 調査誤差</button>
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-1" aria-controls="ch7-detail" aria-selected="false" data-ch7="1">7.2 GLS</button>
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-2" aria-controls="ch7-detail" aria-selected="false" data-ch7="2">7.3 操作変数</button>
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-3" aria-controls="ch7-detail" aria-selected="false" data-ch7="3">7.4 質的/切断</button>
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-4" aria-controls="ch7-detail" aria-selected="false" data-ch7="4">7.5 時系列成分</button>
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-5" aria-controls="ch7-detail" aria-selected="false" data-ch7="5">7.6 単位根/共和分</button>
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-6" aria-controls="ch7-detail" aria-selected="false" data-ch7="6">7.7 パネル</button>
+      <button class="ch7-tab" type="button" role="tab" id="ch7-tab-7" aria-controls="ch7-detail" aria-selected="false" data-ch7="7">7.8 経済指数/ジニ</button>
+    </div>
+    <div class="ch7-detail" id="ch7-detail" role="tabpanel" aria-labelledby="ch7-tab-0" aria-live="polite"></div>
+  </div>
+  <div class="ch7-box">
+    <h3>ローレンツ曲線とジニ係数を動かす（<i>L</i>(<i>u</i>) = <i>u<sup>p</sup></i> モデル）</h3>
+    <p class="ch7-note">偏りの強さ <i>p</i>（1なら完全平等）を動かすと、<b>完全平等線とローレンツ曲線の間の面積×2 = ジニ係数 (<i>p</i>−1)/(<i>p</i>+1)</b> がどう広がるか確認できます。</p>
+    <div class="ch7-ctrl">
+      <label for="ch7-p"><strong>偏りパラメータ <i>p</i>：</strong><span id="ch7-pv" style="color:#a86b15;font-weight:700;">2.0</span></label>
+      <input id="ch7-p" type="range" min="1.0" max="6.0" step="0.1" value="2.0">
+    </div>
+    <div class="ch7-row">
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="完全平等線とローレンツ曲線の比較" style="width:100%;max-width:220px;display:block;margin:0 auto;">
+        <rect x="26" y="16" width="176" height="176" fill="#fbfcfd" stroke="#536571" stroke-width="1.2"/>
+        <path id="ch7-gap" fill="rgba(168,107,21,0.22)" stroke="none"/>
+        <line x1="26" y1="192" x2="202" y2="16" stroke="#536571" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path id="ch7-curve" fill="none" stroke="#a86b15" stroke-width="2.6"/>
+        <text x="114" y="212" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">累積人口比 u</text>
+        <text x="14" y="106" text-anchor="middle" font-size="10.5" fill="#536571" transform="rotate(-90 14 106)" style="fill:#536571;font-size:10.5px">累積所得比</text>
+      </svg>
+      <div style="font-size:.92rem;line-height:1.7;">
+        <div><strong>ジニ係数 G = (p − 1) / (p + 1)</strong>：<span id="ch7-g" style="font-size:1.2rem;font-weight:700;color:#a86b15;">0.333</span></div>
+        <div><strong>下位50%の所得シェア L(0.5)</strong>：<span id="ch7-s" style="font-weight:700;color:#185c91;">25.0%</span></div>
+        <p class="ch7-note" style="margin:.4rem 0 0;"><i>p</i> = 1 で <i>G</i> = 0（全員同じ所得）、<i>p</i> が大きくなるほど下位層の取り分が減り、<i>G</i> は 1 に近づきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(() => {
+  const S = [
+    ['7.1 調査設計・標本誤差・非標本誤差','抽出のばらつき（標本誤差）と、回答漏れ・測定ずれ（非標本誤差）を切り分ける。','#sampling'],
+    ['7.2 重回帰分析と一般化最小二乗法（GLS）','不均一分散や自己相関があるとき、誤差構造を織り込んで効率よく推定する。','#regression-errors'],
+    ['7.3 同時方程式と操作変数（IV）','説明変数と誤差が相関する（内生性）ときに、外生的な操作変数で因果を取り出す。','#iv'],
+    ['7.4 構造変化・質的選択・切断回帰','制度変更の前後差、0/1選択（プロビット）、一定値で切れるデータ（トービット）を扱う。','#selection-breaks'],
+    ['7.5 時系列のトレンド・季節性・自己相関','見かけの傾向と季節周期を分け、残差に自己相関が残っていないか調べる。','#time-patterns'],
+    ['7.6 単位根・共和分・ARCHモデル','非定常同士の「見せかけの回帰」を避け、長期均衡（共和分）と分散変動を扱う。','#time-integration'],
+    ['7.7 パネルデータの固定効果と変量効果','同じ対象を複数時点追い、観測できない個体差を取り除いて推定する。','#panel'],
+    ['7.8 経済指数・ローレンツ曲線・ジニ係数','ラスパイレス/パーシェ指数と、所得の不平等度を測る指標を計算・解釈する。','#indices']
+  ];
+  const tabs=document.querySelectorAll('.ch7-tab'), detail=document.getElementById('ch7-detail');
+  function sel(i){const [t,d,h]=S[i]; detail.innerHTML=`<strong>${t}</strong><br>${d} <a href="${h}">→ この節へ移動</a>`; tabs.forEach((b,j)=>b.setAttribute('aria-selected',String(i===j))); detail.setAttribute('aria-labelledby',tabs[i].id);}
+  tabs.forEach(b=>b.addEventListener('click',()=>sel(Number(b.dataset.ch7)))); sel(0);
+  const inp=document.getElementById('ch7-p');
+  function upd(){
+    const p=Number(inp.value);
+    const G=(p-1)/(p+1), share=Math.pow(0.5,p);
+    document.getElementById('ch7-pv').textContent=p.toFixed(1);
+    document.getElementById('ch7-g').textContent=G.toFixed(3);
+    document.getElementById('ch7-s').textContent=`${(share*100).toFixed(1)}%`;
+    let dc='', dg='M 26 192';
+    for(let i=0;i<=80;i++){
+      const u=i/80, l=Math.pow(u,p);
+      const x=26+u*176, y=192-l*176;
+      dc+=(i===0?'M ':' L ')+`${x.toFixed(1)} ${y.toFixed(1)}`;
+      dg+=` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    dg+=' L 202 16 Z';
+    document.getElementById('ch7-curve').setAttribute('d',dc);
+    document.getElementById('ch7-gap').setAttribute('d',dg);
+  }
+  inp.addEventListener('input',upd); upd();
+})();
+</script>
+<!-- INSERT END -->
+<details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#sampling">7.1　調査設計・標本誤差・非標本誤差</a></li><li><a href="#regression-errors">7.2　重回帰分析と一般化最小二乗法</a></li><li><a href="#iv">7.3　同時方程式と操作変数</a></li><li><a href="#selection-breaks">7.4　構造変化の検定・質的選択モデル・切断回帰</a></li><li><a href="#time-patterns">7.5　時系列のトレンド・季節性・自己相関</a></li><li><a href="#time-integration">7.6　単位根・共和分・ARCHモデル</a></li><li><a href="#panel">7.7　パネルデータの固定効果と変量効果</a></li><li><a href="#indices">7.8　経済指数・ローレンツ曲線・ジニ係数</a></li></ol></details>
 <aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>社会・経済データの選択や時間依存を考慮して関係を推定する。</p><ol><li>調査の偏り・誤差を区別する</li><li>誤差構造に応じた回帰を選ぶ</li><li>説明変数と誤差の相関に対処する</li><li>標本選択や構造の変化を考える</li><li>時間方向の依存を記述する</li><li>非定常性と分散の変化を扱う</li><li>個体内の変化と個体差を分ける</li><li>集計値・価格・不平等を測る</li></ol><p class="prereq">前提を復習：<a href="../applied-common/#regression-diagnostics">5.4　重回帰分析と回帰診断</a> ・ <a href="../applied-common/#time-series">5.8　時系列解析と状態空間モデル</a></p></aside>
 <section id="sampling" data-topic="sampling"><h2>7.1　調査設計・標本誤差・非標本誤差</h2>
 <p class="topic-keywords">基本の説明：<a href="../applied-common/#sampling-design">標本調査の共通事項</a>。</p><p class="topic-keywords">標本誤差、非標本誤差、センサス、無作為抽出、系統抽出、二段階抽出、集落抽出</p>

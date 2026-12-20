@@ -13,7 +13,96 @@
 <link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">復習するときは、教科書を見ずに、まず「何を固定して、どの量を比べるか」と出発点の式を書き出します。数値は暗記せず、節末の例に代入し直して確かめます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">5.1　研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">5.2　標本調査法</a></li><li><a href="#experimental-design">5.3　実験計画法</a></li><li><a href="#regression-diagnostics">5.4　重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">5.5　多変量解析と分類</a></li><li><a href="#response-models">5.6　一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">5.7　確率過程</a></li><li><a href="#time-series">5.8　時系列解析と状態空間モデル</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../applied/">統計応用</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">研究設計とデータ解析</span></nav><header><p class="eyebrow">統計検定1級 / 統計応用・共通</p><h1>研究設計とデータ解析</h1><p class="lead">「何を比べれば答えになるか」から始めます。データの集め方を決め、目的に合うモデルを選び、出てきた係数・図・確率を読み取ります。</p><p class="scope">復習するときは、教科書を見ずに、まず「何を固定して、どの量を比べるか」と出発点の式を書き出します。数値は暗記せず、節末の例に代入し直して確かめます。</p></header>
+<!-- INSERT START: statistics/grade-1/applied-common/index.html の <header> 直下にそのまま挿入 -->
+<style>
+  .ch5-mod{margin:1.1rem 0 1.6rem}
+  .ch5-q{background:var(--wash,#f1f6f7);border-left:4px solid var(--blue,#185c91);border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:0 0 1rem}
+  .ch5-q strong{display:block;color:var(--blue,#185c91);font-size:.82rem;letter-spacing:.04em}
+  .ch5-q p{margin:.15rem 0 0;font-weight:600;line-height:1.6}
+  .ch5-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:.9rem 0}
+  .ch5-box h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--blue,#185c91)}
+  .ch5-note{font-size:.87rem;color:var(--muted,#536571);margin:.2rem 0 .65rem}
+  .ch5-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.6rem 0 .7rem}
+  .ch5-tab{font:inherit;font-size:.79rem;min-height:40px;padding:.35rem;border:1px solid #b4c7d0;border-radius:7px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch5-tab[aria-selected="true"]{background:var(--blue,#185c91);border-color:var(--blue,#185c91);color:#fff;font-weight:700}
+  .ch5-detail{background:var(--wash,#f1f6f7);border:1px solid var(--line,#d5dfe3);border-radius:8px;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+  .ch5-ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem;background:var(--wash,#f1f6f7);padding:.7rem .85rem;border-radius:8px;margin-bottom:.7rem;font-size:.88rem}
+  .ch5-ctrls label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.15rem}
+  .ch5-ctrls input[type="range"]{width:100%;accent-color:var(--blue,#185c91)}
+  .ch5-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.55rem}
+  .ch5-card{border:1px solid var(--line,#d5dfe3);border-radius:7px;padding:.5rem .65rem;background:#fff;font-size:.84rem}
+  .ch5-card b{display:block;font-size:.75rem;color:var(--muted,#536571)}
+  .ch5-card span{display:block;font-size:.98rem;font-weight:700;color:var(--blue,#185c91);font-variant-numeric:tabular-nums;margin-top:.1rem}
+  @media(max-width:680px){.ch5-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ch5-ctrls,.ch5-cards{grid-template-columns:1fr}}
+</style>
+<div class="ch5-intro">
+<section class="ch5-mod" id="applied-common-guide" aria-label="第5章の見取り図と有限母集団修正ラボ">
+  <div class="ch5-q">
+    <strong>第5章が答えるひとつの問い</strong>
+    <p>「どの専門分野を選ぶとしても、データを集める設計から回帰・多変量・時系列の解析まで、どうやってバイアスを抑えて筋道を通すか？」</p>
+  </div>
+  <div class="ch5-box">
+    <h3>見取り図：5.1〜5.8 の役割</h3>
+    <div class="ch5-tabs" role="tablist" aria-label="第5章の各節">
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-0" aria-controls="ch5-detail" aria-selected="true" data-ch5="0">5.1 研究デザイン</button>
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-1" aria-controls="ch5-detail" aria-selected="false" data-ch5="1">5.2 標本調査法</button>
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-2" aria-controls="ch5-detail" aria-selected="false" data-ch5="2">5.3 実験計画法</button>
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-3" aria-controls="ch5-detail" aria-selected="false" data-ch5="3">5.4 重回帰診断</button>
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-4" aria-controls="ch5-detail" aria-selected="false" data-ch5="4">5.5 多変量・分類</button>
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-5" aria-controls="ch5-detail" aria-selected="false" data-ch5="5">5.6 GLM/非線形</button>
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-6" aria-controls="ch5-detail" aria-selected="false" data-ch5="6">5.7 確率過程</button>
+      <button class="ch5-tab" type="button" role="tab" id="ch5-tab-7" aria-controls="ch5-detail" aria-selected="false" data-ch5="7">5.8 時系列解析</button>
+    </div>
+    <div class="ch5-detail" id="ch5-detail" role="tabpanel" aria-labelledby="ch5-tab-0" aria-live="polite"></div>
+  </div>
+  <div class="ch5-box">
+    <h3>標本調査：有限母集団修正（FPC）で標準誤差がどう縮むか</h3>
+    <p class="ch5-note">母集団サイズ <i>N</i> から非復元抽出で <i>n</i> 個選ぶとき、標準誤差は無限母集団の <i>σ</i>/√<i>n</i> に修正係数 √{(<i>N</i>−<i>n</i>)/(<i>N</i>−1)} を掛けた値になります（<i>σ</i> = 10 固定）。抽出率 <i>n</i>/<i>N</i> が大きいほど効きます。</p>
+    <div class="ch5-ctrls">
+      <div><label for="ch5-N">母集団サイズ <i>N</i> <span id="ch5-Nv" style="color:var(--blue,#185c91);">200</span></label><input id="ch5-N" type="range" min="50" max="2000" step="50" value="200"></div>
+      <div><label for="ch5-n">標本数 <i>n</i> <span id="ch5-nv" style="color:var(--green,#24765a);">50</span></label><input id="ch5-n" type="range" min="10" max="200" step="5" value="50"></div>
+    </div>
+    <div class="ch5-cards">
+      <div class="ch5-card"><b>抽出率 f = n / N</b><span id="ch5-f">25.0%</span></div>
+      <div class="ch5-card"><b>有限修正 √{(N−n)/(N−1)}</b><span id="ch5-fpc">0.868</span></div>
+      <div class="ch5-card"><b>SE（修正後 / 修正なし）</b><span id="ch5-se">1.23 / 1.41</span></div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(() => {
+  const S = [
+    ['5.1 研究デザイン：実験・観察・調査', '介入できるか（実験）と、既存の変化を見るか（観察・調査）を切り分け、交絡と選択バイアスを見抜く。', '#research-design'],
+    ['5.2 標本調査法', '単純無作為・層化・集落・2段抽出の分散とコストを比較し、有限母集団修正で標準誤差を求める。', '#sampling-design'],
+    ['5.3 実験計画法', '無作為化・反復・局所管理の三原則で、誤差を小さくしながら因子と交互作用の効果を切り分ける。', '#experimental-design'],
+    ['5.4 重回帰分析と回帰診断', '決定係数だけでなく、残差プロット・多重共線性・レバレッジ・Cookの距離で前提崩れを診断する。', '#regression-diagnostics'],
+    ['5.5 多変量解析と分類', '主成分分析で情報を圧縮し、判別分析・クラスター分析で群の構造を捉える。', '#multivariate-projection'],
+    ['5.6 一般化線形モデルと非線形回帰', '2値データ（ロジスティック）や件数データ（ポアソン）を、リンク関数と指数型分布族で統一的に扱う。', '#response-models'],
+    ['5.7 確率過程', '時刻ごとに変わるランダムな現象を、マルコフ連鎖やポアソン過程の推移規則でモデル化する。', '#stochastic-processes'],
+    ['5.8 時系列解析と状態空間モデル', '自己相関・定常性を確かめ、AR/MA/ARIMA や状態空間モデルで予測と構造分解を行う。', '#time-series']
+  ];
+  const tabs = document.querySelectorAll('.ch5-tab'), detail = document.getElementById('ch5-detail');
+  function sel(i){ const [t,d,h]=S[i]; detail.innerHTML=`<strong>${t}</strong><br>${d} <a href="${h}">→ この節へ移動</a>`; tabs.forEach((b,j)=>b.setAttribute('aria-selected',String(i===j))); detail.setAttribute('aria-labelledby',tabs[i].id); }
+  tabs.forEach(b=>b.addEventListener('click',()=>sel(Number(b.dataset.ch5)))); sel(0);
+  const inN=document.getElementById('ch5-N'), inn=document.getElementById('ch5-n');
+  function upd(){
+    const N=Number(inN.value);
+    inn.max=String(N);
+    let n=Math.min(Number(inn.value),N); inn.value=String(n);
+    const f=n/N, fpc=Math.sqrt((N-n)/(N-1)), se0=10/Math.sqrt(n), se1=se0*fpc;
+    document.getElementById('ch5-Nv').textContent=String(N);
+    document.getElementById('ch5-nv').textContent=String(n);
+    document.getElementById('ch5-f').textContent=`${(f*100).toFixed(1)}%`;
+    document.getElementById('ch5-fpc').textContent=fpc.toFixed(3);
+    document.getElementById('ch5-se').textContent=`${se1.toFixed(2)} / ${se0.toFixed(2)}`;
+  }
+  inN.addEventListener('input',upd); inn.addEventListener('input',upd); upd();
+})();
+</script>
+<!-- INSERT END -->
+<details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#research-design">5.1　研究デザイン：実験・観察・調査</a></li><li><a href="#sampling-design">5.2　標本調査法</a></li><li><a href="#experimental-design">5.3　実験計画法</a></li><li><a href="#regression-diagnostics">5.4　重回帰分析と回帰診断</a></li><li><a href="#multivariate-projection">5.5　多変量解析と分類</a></li><li><a href="#response-models">5.6　一般化線形モデルと非線形回帰</a></li><li><a href="#stochastic-processes">5.7　確率過程</a></li><li><a href="#time-series">5.8　時系列解析と状態空間モデル</a></li></ol></details>
 <aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>研究の目的に合わせて、データの集め方、モデル、結果の読み方を選べるようになります。</p><ol><li>何を推定したいかと研究デザインを決める</li><li>母集団から誰を選ぶか決める</li><li>処置の割付と誤差を管理する</li><li>回帰モデルの仮定を点検する</li><li>複数の変数の構造を調べる</li><li>応答の型に合う分布を使う</li><li>時点間の依存を表す</li><li>過去の観測から予測する</li></ol><p class="prereq">前提を復習：<a href="../methods/#linear-regression">4.2　線形回帰分析</a></p></aside>
 <section id="research-design" data-topic="research-design"><h2>5.1　研究デザイン：実験・観察・調査</h2><p class="topic-keywords">実験研究、観察研究、調査、交絡</p>
 <p>この節では、データの集め方（実験・観察・調査）によって、何が言えるかが変わることを学びます。また、群の差が介入の効果ではなく「交絡」から生じる例を、数値で確かめます。</p>
