@@ -12,7 +12,170 @@
 <link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第4章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第4章　データ解析法</h1><p class="lead">同じ「差」でも、群平均、対応のあるデータ、推定量の揺れでは使う手法が違います。データの取り方を確認してから、何をどの分布と比べるかを決めます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#analysis-of-variance">4.1　分散分析・共分散分析・多重比較</a></li><li><a href="#linear-regression">4.2　線形回帰分析</a></li><li><a href="#contingency">4.3　分割表の解析</a></li><li><a href="#rank-tests">4.4　ノンパラメトリック検定と順位相関</a></li><li><a href="#incomplete-data">4.5　欠測・打ち切り・切断</a></li><li><a href="#simulation">4.6　シミュレーション・MCMC・ブートストラップ</a></li><li><a href="#bayesian">4.7　ベイズ法と階層ベイズモデル</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第4章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第4章　データ解析法</h1><p class="lead">同じ「差」でも、群平均、対応のあるデータ、推定量の揺れでは使う手法が違います。データの取り方を確認してから、何をどの分布と比べるかを決めます。</p></header>
+<!-- INSERT START: statistics/grade-1/methods/index.html の <header> 直下にそのまま挿入 -->
+<style>
+  .ch4-mod{margin:1.1rem 0 1.6rem}
+  .ch4-q{background:var(--wash,#f1f6f7);border-left:4px solid var(--green,#24765a);border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:0 0 1rem}
+  .ch4-q strong{display:block;color:var(--green,#24765a);font-size:.82rem;letter-spacing:.04em}
+  .ch4-q p{margin:.15rem 0 0;font-weight:600;line-height:1.6}
+  .ch4-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:.9rem 0}
+  .ch4-box h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--blue,#185c91)}
+  .ch4-note{font-size:.87rem;color:var(--muted,#536571);margin:.2rem 0 .65rem}
+  .ch4-mod .mobile-figure-note{display:none;font-size:.79rem;color:var(--muted,#536571);margin:0 0 .3rem}
+  .ch4-mod .figure-scroll{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ch4-mod .figure-scroll svg{width:100%;min-width:520px;height:auto;display:block}
+  .ch4-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.6rem 0 .7rem}
+  .ch4-tab{font:inherit;font-size:.8rem;min-height:40px;padding:.35rem;border:1px solid #b4c7d0;border-radius:7px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch4-tab[aria-selected="true"]{background:var(--green,#24765a);border-color:var(--green,#24765a);color:#fff;font-weight:700}
+  .ch4-detail{background:var(--wash,#f1f6f7);border:1px solid var(--line,#d5dfe3);border-radius:8px;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+  .ch4-ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem;background:var(--wash,#f1f6f7);padding:.7rem .85rem;border-radius:8px;margin-bottom:.7rem;font-size:.88rem}
+  .ch4-ctrls label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.15rem}
+  .ch4-ctrls input[type="range"]{width:100%;accent-color:var(--green,#24765a)}
+  .ch4-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
+  .ch4-card{border:1px solid var(--line,#d5dfe3);border-radius:7px;padding:.55rem .65rem;background:#fff;font-size:.84rem}
+  .ch4-card b{display:block;font-size:.75rem;color:var(--muted,#536571)}
+  .ch4-card span{display:block;font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:.1rem}
+  @media(max-width:680px){
+    .ch4-mod .mobile-figure-note{display:block}
+    .ch4-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ch4-ctrls,.ch4-cards{grid-template-columns:1fr}
+  }
+</style>
+
+<div class="ch4-intro">
+<section class="ch4-mod" id="methods-guide" aria-label="第4章の見取り図とベイズ更新ラボ">
+  <div class="ch4-q">
+    <strong>第4章が答えるひとつの問い</strong>
+    <p>「データの形（群比較・回帰・表・順位・欠測・計算・事前知識）に合わせて、第1〜3章の考え方をどう使い分けるか？」</p>
+  </div>
+
+  <div class="ch4-box">
+    <h3>見取り図：4.1〜4.7 の選び方</h3>
+    <div class="ch4-tabs" role="tablist" aria-label="第4章の各節">
+      <button class="ch4-tab" type="button" role="tab" id="ch4-tab-0" aria-controls="ch4-detail" aria-selected="true" data-ch4="0">4.1 分散分析</button>
+      <button class="ch4-tab" type="button" role="tab" id="ch4-tab-1" aria-controls="ch4-detail" aria-selected="false" data-ch4="1">4.2 線形回帰</button>
+      <button class="ch4-tab" type="button" role="tab" id="ch4-tab-2" aria-controls="ch4-detail" aria-selected="false" data-ch4="2">4.3 分割表</button>
+      <button class="ch4-tab" type="button" role="tab" id="ch4-tab-3" aria-controls="ch4-detail" aria-selected="false" data-ch4="3">4.4 順位検定</button>
+      <button class="ch4-tab" type="button" role="tab" id="ch4-tab-4" aria-controls="ch4-detail" aria-selected="false" data-ch4="4">4.5 欠測・打切</button>
+      <button class="ch4-tab" type="button" role="tab" id="ch4-tab-5" aria-controls="ch4-detail" aria-selected="false" data-ch4="5">4.6 MCMC/BS</button>
+      <button class="ch4-tab" type="button" role="tab" id="ch4-tab-6" aria-controls="ch4-detail" aria-selected="false" data-ch4="6">4.7 ベイズ法</button>
+    </div>
+    <div class="ch4-detail" id="ch4-detail" role="tabpanel" aria-labelledby="ch4-tab-0" aria-live="polite"></div>
+  </div>
+
+  <div class="ch4-box">
+    <h3>ベイズ更新を体験する（事前 Beta(2, 2) ＋ 観測データ）</h3>
+    <p class="ch4-note">「たぶん半々くらい（事前分布 <b>Beta(2, 2)</b>、灰色破線）」という考えに、<b>表 <i>k</i> 回・裏 <i>t</i> 回</b>のデータを足すと、事後分布 <b>Beta(2+<i>k</i>, 2+<i>t</i>)</b>（緑実線）がデータ側へ寄りながら細くなります。</p>
+    <div class="ch4-ctrls">
+      <div>
+        <label for="ch4-k">表の回数 <i>k</i> <span id="ch4-kv" style="color:var(--green,#24765a);">8</span></label>
+        <input id="ch4-k" type="range" min="0" max="20" step="1" value="8">
+      </div>
+      <div>
+        <label for="ch4-t">裏の回数 <i>t</i> <span id="ch4-tv" style="color:var(--blue,#185c91);">2</span></label>
+        <input id="ch4-t" type="range" min="0" max="20" step="1" value="2">
+      </div>
+    </div>
+    <p class="mobile-figure-note">※ 図は横にスクロールして確認できます。</p>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="ベータ事後分布の更新グラフ（横スクロール可能）">
+      <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="事前分布Beta(2,2)と観測後の事後分布Beta(2+k,2+t)の比較曲線">
+        <rect x="0" y="0" width="640" height="190" rx="8" fill="#fbfcfd" stroke="#e3eaed"/>
+        <line x1="48" y1="152" x2="610" y2="152" stroke="#536571" stroke-width="1.4"/>
+        <path id="ch4-prior" fill="none" stroke="#536571" stroke-width="2" stroke-dasharray="5 4"/>
+        <path id="ch4-post-area" fill="rgba(36,118,90,0.16)" stroke="none"/>
+        <path id="ch4-post" fill="none" stroke="#24765a" stroke-width="2.5"/>
+        <text x="48" y="171" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">0.0</text>
+        <text x="329" y="171" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">0.5</text>
+        <text x="610" y="171" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">1.0</text>
+        <text x="329" y="185" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">成功確率 θ（灰破線：事前 Beta(2,2)、緑実線：更新後の事後分布）</text>
+      </svg>
+    </div>
+    <div class="ch4-cards">
+      <div class="ch4-card"><b>事後分布</b><span id="ch4-out-dist" style="color:var(--green,#24765a);">Beta(10, 4)</span></div>
+      <div class="ch4-card"><b>標本比率 k / (k+t)</b><span id="ch4-out-mle">0.800</span></div>
+      <div class="ch4-card"><b>事後平均 (2+k) / (4+k+t)</b><span id="ch4-out-post" style="color:var(--green,#24765a);">0.714</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(() => {
+  const STEPS = [
+    ['4.1 分散分析・共分散分析・多重比較', '3群以上の平均差を「群間のばらつき ÷ 群内のばらつき（F比）」で分解して調べる。', '#analysis-of-variance'],
+    ['4.2 線形回帰分析', '説明変数から目的変数を直線で予測し、残差の二乗和を最小化して係数を推定・検定する。', '#linear-regression'],
+    ['4.3 分割表の解析', 'カテゴリ同士の関連を調べる。独立2群と対応あり（マクネマー）で数えるマスが変わる点に注意。', '#contingency'],
+    ['4.4 ノンパラメトリック検定と順位相関', '分布の形を仮定せず、符号や順位に置き換えて差や相関を評価する。', '#rank-tests'],
+    ['4.5 欠測・打ち切り・切断', '「見えないデータ」を3種類に分け、尤度の書き方（積分するか分母を割るか）を切り替える。', '#incomplete-data'],
+    ['4.6 シミュレーション・MCMC・ブートストラップ', '解析的に積分できないときに、乱数や再標本化で期待値・分布・標準誤差を近似する。', '#simulation'],
+    ['4.7 ベイズ法と階層ベイズモデル', '事前分布 × 尤度 ∝ 事後分布の規則で、データが増えるたびに母数の確信を更新する。', '#bayesian']
+  ];
+  const tabs = document.querySelectorAll('.ch4-tab');
+  const detail = document.getElementById('ch4-detail');
+  function sel(i) {
+    const [t, d, href] = STEPS[i];
+    detail.innerHTML = `<strong>${t}</strong><br>${d} <a href="${href}">→ この節へ移動</a>`;
+    tabs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
+    detail.setAttribute('aria-labelledby', tabs[i].id);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => sel(Number(b.dataset.ch4))));
+  sel(0);
+
+  // log-gamma via Lanczos (small integers only needed here, factorial exact!)
+  function logFact(m) {
+    let s = 0;
+    for (let i = 2; i <= m; i++) s += Math.log(i);
+    return s;
+  }
+  function betaPdf(x, a, b) {
+    if (x <= 0 || x >= 1) return 0;
+    const logB = logFact(a - 1) + logFact(b - 1) - logFact(a + b - 1);
+    return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - logB);
+  }
+  const XL = 48, XR = 610, YB = 152, MH = 122;
+  const inK = document.getElementById('ch4-k');
+  const inT = document.getElementById('ch4-t');
+  function update() {
+    const k = Number(inK.value), t = Number(inT.value);
+    const a = 2 + k, b = 2 + t;
+    let maxY = 1.5;
+    const xs = [], ys0 = [], ys1 = [];
+    for (let i = 0; i <= 120; i++) {
+      const x = 0.004 + 0.992 * (i / 120);
+      const y0 = betaPdf(x, 2, 2);
+      const y1 = betaPdf(x, a, b);
+      xs.push(x); ys0.push(y0); ys1.push(y1);
+      if (y1 > maxY) maxY = y1;
+    }
+    const sy = MH / maxY;
+    let d0 = '', d1 = '', da = `M ${XL} ${YB}`;
+    for (let i = 0; i <= 120; i++) {
+      const sx = XL + xs[i] * (XR - XL);
+      const sy0 = YB - ys0[i] * sy;
+      const sy1 = YB - ys1[i] * sy;
+      d0 += (i === 0 ? 'M ' : ' L ') + `${sx.toFixed(1)} ${sy0.toFixed(1)}`;
+      d1 += (i === 0 ? 'M ' : ' L ') + `${sx.toFixed(1)} ${sy1.toFixed(1)}`;
+      da += ` L ${sx.toFixed(1)} ${sy1.toFixed(1)}`;
+    }
+    da += ` L ${XR} ${YB} Z`;
+    document.getElementById('ch4-prior').setAttribute('d', d0);
+    document.getElementById('ch4-post').setAttribute('d', d1);
+    document.getElementById('ch4-post-area').setAttribute('d', da);
+
+    document.getElementById('ch4-kv').textContent = String(k);
+    document.getElementById('ch4-tv').textContent = String(t);
+    document.getElementById('ch4-out-dist').textContent = `Beta(${a}, ${b})`;
+    document.getElementById('ch4-out-mle').textContent = (k + t) > 0 ? (k / (k + t)).toFixed(3) : '—（データ0）';
+    document.getElementById('ch4-out-post').textContent = (a / (a + b)).toFixed(3);
+  }
+  inK.addEventListener('input', update);
+  inT.addEventListener('input', update);
+  update();
+})();
+</script>
+<!-- INSERT END -->
+<details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#analysis-of-variance">4.1　分散分析・共分散分析・多重比較</a></li><li><a href="#linear-regression">4.2　線形回帰分析</a></li><li><a href="#contingency">4.3　分割表の解析</a></li><li><a href="#rank-tests">4.4　ノンパラメトリック検定と順位相関</a></li><li><a href="#incomplete-data">4.5　欠測・打ち切り・切断</a></li><li><a href="#simulation">4.6　シミュレーション・MCMC・ブートストラップ</a></li><li><a href="#bayesian">4.7　ベイズ法と階層ベイズモデル</a></li></ol></details>
 <aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>データの構造と仮定から適切な解析・推測方法を選ぶ。</p><ol><li>平均差を群内と群間の変動に分ける</li><li>説明変数との関係を残差で評価する</li><li>カテゴリの度数から独立性を調べる</li><li>分布の仮定を変え、符号・順位を使う</li><li>観測されなかった値が生む偏りを考える</li><li>反復計算で標本分布などを近似する</li><li>尤度と事前分布から事後分布を作る</li></ol><p class="prereq">前提を復習：<a href="../testing/#normal-tests">3.3　正規母集団の平均・分散と複数群の平均の検定</a></p></aside>
 <section id="analysis-of-variance" data-topic="analysis-of-variance"><h2>4.1　分散分析・共分散分析・多重比較</h2><p class="topic-keywords">一元配置分散分析、二元配置分散分析、交互作用、共分散分析、多重比較</p>
 <p class="reading"><strong>まず押さえる：</strong> 分散分析の分子は群平均のずれ、分母は同じ群の中でのばらつきです。何を自由度で割るかを確認しましょう。</p>

@@ -13,7 +13,179 @@
 <link rel="stylesheet" href="../../study-route.css">
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第3章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第3章　検定</h1><p class="lead">何を棄却するかを決め、誤りと検出力の意味を確認してから、分布・データに応じた検定を組み立てます。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#testing-flow">検定統計量を選ぶフローチャート</a></li><li><a href="#principles">3.1　仮説検定・p値・検出力</a></li><li><a href="#test-design">3.2　ネイマン–ピアソンの基本定理・尤度比検定・ワルド検定・スコア検定</a></li><li><a href="#normal-tests">3.3　正規母集団の平均・分散と複数群の平均の検定</a></li><li><a href="#other-tests">3.4　離散分布の検定・適合度検定・ノンパラメトリック検定</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第3章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第3章　検定</h1><p class="lead">何を棄却するかを決め、誤りと検出力の意味を確認してから、分布・データに応じた検定を組み立てます。</p></header>
+<!-- INSERT START: statistics/grade-1/testing/index.html の <header> 直下にそのまま挿入 -->
+<style>
+  .ch3-mod{margin:1.1rem 0 1.6rem}
+  .ch3-q{background:var(--wash,#f1f6f7);border-left:4px solid var(--red,#ac3c53);border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:0 0 1rem}
+  .ch3-q strong{display:block;color:var(--red,#ac3c53);font-size:.82rem;letter-spacing:.04em}
+  .ch3-q p{margin:.15rem 0 0;font-weight:600;line-height:1.6}
+  .ch3-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:.9rem 0}
+  .ch3-box h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--blue,#185c91)}
+  .ch3-note{font-size:.87rem;color:var(--muted,#536571);margin:.2rem 0 .65rem}
+  .ch3-mod .mobile-figure-note{display:none;font-size:.79rem;color:var(--muted,#536571);margin:0 0 .3rem}
+  .ch3-mod .figure-scroll{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ch3-mod .figure-scroll svg{width:100%;min-width:520px;height:auto;display:block}
+  .ch3-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.6rem 0 .7rem}
+  .ch3-tab{font:inherit;font-size:.8rem;min-height:40px;padding:.35rem;border:1px solid #b4c7d0;border-radius:7px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch3-tab[aria-selected="true"]{background:var(--red,#ac3c53);border-color:var(--red,#ac3c53);color:#fff;font-weight:700}
+  .ch3-detail{background:var(--wash,#f1f6f7);border:1px solid var(--line,#d5dfe3);border-radius:8px;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+  .ch3-ctrl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;background:var(--wash,#f1f6f7);padding:.65rem .85rem;border-radius:8px;margin-bottom:.7rem;font-size:.9rem}
+  .ch3-ctrl label{font-weight:700;min-width:11rem}
+  .ch3-ctrl input[type="range"]{flex:1 1 12rem;accent-color:var(--blue,#185c91)}
+  .ch3-presets{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.65rem}
+  .ch3-preset{font:inherit;font-size:.8rem;min-height:34px;padding:.25rem .6rem;border:1px solid #b4c7d0;border-radius:999px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch3-preset[aria-pressed="true"]{background:#faeff1;border-color:var(--red,#ac3c53);color:var(--red,#ac3c53);font-weight:700}
+  .ch3-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
+  .ch3-card{border:1px solid var(--line,#d5dfe3);border-radius:7px;padding:.55rem .65rem;background:#fff;font-size:.84rem}
+  .ch3-card b{display:block;font-size:.75rem;color:var(--muted,#536571)}
+  .ch3-card span{display:block;font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:.1rem}
+  @media(max-width:680px){
+    .ch3-mod .mobile-figure-note{display:block}
+    .ch3-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ch3-cards{grid-template-columns:1fr}
+  }
+</style>
+
+<div class="ch3-intro">
+<section class="ch3-mod" id="testing-guide" aria-label="第3章の見取り図と検出力ラボ">
+  <div class="ch3-q">
+    <strong>第3章が答えるひとつの問い</strong>
+    <p>「『効果はない』という仮説をどれくらい厳しく疑い、本当の効果を見逃さない確率（検出力）をどう最大化するか？」</p>
+  </div>
+
+  <div class="ch3-box">
+    <h3>見取り図：3.1〜3.4 の使い分け</h3>
+    <div class="ch3-tabs" role="tablist" aria-label="第3章の各節">
+      <button class="ch3-tab" type="button" role="tab" id="ch3-tab-0" aria-controls="ch3-detail" aria-selected="true" data-ch3="0">3.1 原理・p値・検出力</button>
+      <button class="ch3-tab" type="button" role="tab" id="ch3-tab-1" aria-controls="ch3-detail" aria-selected="false" data-ch3="1">3.2 NP・3検定</button>
+      <button class="ch3-tab" type="button" role="tab" id="ch3-tab-2" aria-controls="ch3-detail" aria-selected="false" data-ch3="2">3.3 正規母集団</button>
+      <button class="ch3-tab" type="button" role="tab" id="ch3-tab-3" aria-controls="ch3-detail" aria-selected="false" data-ch3="3">3.4 離散・適合度</button>
+    </div>
+    <div class="ch3-detail" id="ch3-detail" role="tabpanel" aria-labelledby="ch3-tab-0" aria-live="polite"></div>
+  </div>
+
+  <div class="ch3-box">
+    <h3>標本数 n を増やすと、検出力（1 − β）はどう上がるか？</h3>
+    <p class="ch3-note">設定：帰無 <i>H</i><sub>0</sub>: <i>μ</i> = 0、対立 <i>H</i><sub>1</sub>: <i>μ</i> = 0.5、標準偏差 <i>σ</i> = 1（既知）、片側有意水準 <i>α</i> = 0.05。<i>n</i> を増やすと2つの分布の幅（<i>σ</i>/√<i>n</i>）が縮み、<b>赤（α）を5%に保ったまま青（検出力 1−β）が増えていきます</b>。</p>
+    <div class="ch3-presets" role="group" aria-label="標本数のプリセット">
+      <button type="button" class="ch3-preset" data-n="10" aria-pressed="false">n = 10（まだ曖昧）</button>
+      <button type="button" class="ch3-preset" data-n="25" aria-pressed="true">n = 25（検出力 約80%）</button>
+      <button type="button" class="ch3-preset" data-n="36" aria-pressed="false">n = 36（約91%）</button>
+      <button type="button" class="ch3-preset" data-n="64" aria-pressed="false">n = 64（約99%）</button>
+    </div>
+    <div class="ch3-ctrl">
+      <label for="ch3-n">標本数 <i>n</i>：<span id="ch3-nv" style="color:var(--blue,#185c91);">25</span></label>
+      <input id="ch3-n" type="range" min="4" max="80" step="1" value="25">
+    </div>
+    <p class="mobile-figure-note">※ 図は横にスクロールして確認できます。</p>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="帰無分布と対立分布の重なり（横スクロール可能）">
+      <svg viewBox="0 0 640 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="H0分布とH1分布、棄却域の境界線、第1種の過誤αと検出力1−βの領域">
+        <rect x="0" y="0" width="640" height="198" rx="8" fill="#fbfcfd" stroke="#e3eaed"/>
+        <path id="ch3-area-pow" fill="rgba(24,92,145,0.22)" stroke="none"/>
+        <path id="ch3-area-a" fill="rgba(172,60,83,0.34)" stroke="none"/>
+        <path id="ch3-c0" fill="none" stroke="#536571" stroke-width="2"/>
+        <path id="ch3-c1" fill="none" stroke="#185c91" stroke-width="2.4"/>
+        <line x1="48" y1="158" x2="610" y2="158" stroke="#536571" stroke-width="1.4"/>
+        <line id="ch3-crit" x1="300" y1="26" x2="300" y2="158" stroke="#ac3c53" stroke-width="2" stroke-dasharray="4 3"/>
+        <text id="ch3-crit-lbl" x="300" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#ac3c53" style="fill:#ac3c53;font-size:11px;font-weight:700">境界 c = 0.329</text>
+        <text x="223.625" y="177" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">0.0（H₀）</text>
+        <text x="399.25" y="177" text-anchor="middle" font-size="10.5" fill="#185c91" style="fill:#185c91;font-size:10.5px">0.5（H₁）</text>
+        <text x="329" y="191" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">標本平均 x̄ の値（右側の青塗りが検出力 1−β、赤塗りが α = 0.05）</text>
+      </svg>
+    </div>
+    <div class="ch3-cards">
+      <div class="ch3-card"><b>棄却域の境界 c = 1.645·σ/√n</b><span id="ch3-out-c" style="color:var(--red,#ac3c53);">0.329</span></div>
+      <div class="ch3-card"><b>第2種の過誤 β（見逃し率）</b><span id="ch3-out-b" style="color:var(--amber,#a86b15);">19.6%</span></div>
+      <div class="ch3-card"><b>検出力 1 − β（検出率）</b><span id="ch3-out-p" style="color:var(--blue,#185c91);">80.4%</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(() => {
+  const STEPS = [
+    ['3.1 仮説検定・p値・検出力', '「何を固定している確率か」を区別する（α：H₀真での誤棄却上限、p値：観測以上に極端な確率、検出力：H₁真での検出率）。', '#principles'],
+    ['3.2 ネイマン–ピアソン・尤度比・ワルド・スコア', '最強力検定の導出（NP補題）と、一般のモデルで大標本的に使う3つの代表検定を比べる。', '#test-design'],
+    ['3.3 正規母集団の平均・分散・複数群', 'σ既知ならz、σ未知ならt、分散比ならF、3群以上なら分散分析のF比を選ぶ。', '#normal-tests'],
+    ['3.4 離散分布・適合度・ノンパラメトリック', '正規分布を仮定できない度数データや順位データに、カイ二乗適合度検定や順位検定を当てる。', '#other-tests']
+  ];
+  const tabs = document.querySelectorAll('.ch3-tab');
+  const detail = document.getElementById('ch3-detail');
+  function sel(i) {
+    const [t, d, href] = STEPS[i];
+    detail.innerHTML = `<strong>${t}</strong><br>${d} <a href="${href}">→ この節へ移動</a>`;
+    tabs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
+    detail.setAttribute('aria-labelledby', tabs[i].id);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => sel(Number(b.dataset.ch3))));
+  sel(0);
+
+  function erf(x) {
+    const s = x >= 0 ? 1 : -1, ax = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * ax);
+    return s * (1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-ax*ax));
+  }
+  const phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  const pdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+
+  const XL = 48, XR = 610, YB = 158, MH = 118, XMIN = -0.5, XMAX = 1.1;
+  const x2s = x => XL + ((x - XMIN) / (XMAX - XMIN)) * (XR - XL);
+  const inN = document.getElementById('ch3-n');
+  const presets = document.querySelectorAll('.ch3-preset');
+  const ZA = 1.6448536269514722;
+
+  function curve(mu, se, sy) {
+    let d = '';
+    for (let i = 0; i <= 140; i++) {
+      const x = XMIN + (XMAX - XMIN) * (i / 140);
+      const y = YB - (pdf((x - mu) / se) / se) * sy;
+      d += (i === 0 ? 'M ' : ' L ') + `${x2s(x).toFixed(1)} ${y.toFixed(1)}`;
+    }
+    return d;
+  }
+  function areaRight(mu, se, x0, sy) {
+    const a = Math.max(XMIN, Math.min(XMAX, x0));
+    let d = `M ${x2s(a).toFixed(1)} ${YB}`;
+    for (let i = 0; i <= 70; i++) {
+      const x = a + (XMAX - a) * (i / 70);
+      const y = YB - (pdf((x - mu) / se) / se) * sy;
+      d += ` L ${x2s(x).toFixed(1)} ${y.toFixed(1)}`;
+    }
+    return d + ` L ${XR} ${YB} Z`;
+  }
+  function update() {
+    const n = Number(inN.value);
+    const se = 1 / Math.sqrt(n);
+    const crit = ZA * se;
+    const beta = phi((crit - 0.5) / se);
+    const pow = 1 - beta;
+    const sy = MH / (pdf(0) / se);
+
+    document.getElementById('ch3-nv').textContent = String(n);
+    document.getElementById('ch3-c0').setAttribute('d', curve(0, se, sy));
+    document.getElementById('ch3-c1').setAttribute('d', curve(0.5, se, sy));
+    document.getElementById('ch3-area-a').setAttribute('d', areaRight(0, se, crit, sy));
+    document.getElementById('ch3-area-pow').setAttribute('d', areaRight(0.5, se, crit, sy));
+    const cx = x2s(crit);
+    document.getElementById('ch3-crit').setAttribute('x1', cx);
+    document.getElementById('ch3-crit').setAttribute('x2', cx);
+    const lbl = document.getElementById('ch3-crit-lbl');
+    lbl.setAttribute('x', Math.max(85, Math.min(555, cx)));
+    lbl.textContent = `境界 c = ${crit.toFixed(3)}`;
+    document.getElementById('ch3-out-c').textContent = crit.toFixed(3);
+    document.getElementById('ch3-out-b').textContent = `${(beta * 100).toFixed(1)}%`;
+    document.getElementById('ch3-out-p').textContent = `${(pow * 100).toFixed(1)}%`;
+    presets.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)));
+  }
+  inN.addEventListener('input', update);
+  presets.forEach(b => b.addEventListener('click', () => { inN.value = b.dataset.n; update(); }));
+  update();
+})();
+</script>
+<!-- INSERT END -->
+<details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#testing-flow">検定統計量を選ぶフローチャート</a></li><li><a href="#principles">3.1　仮説検定・p値・検出力</a></li><li><a href="#test-design">3.2　ネイマン–ピアソンの基本定理・尤度比検定・ワルド検定・スコア検定</a></li><li><a href="#normal-tests">3.3　正規母集団の平均・分散と複数群の平均の検定</a></li><li><a href="#other-tests">3.4　離散分布の検定・適合度検定・ノンパラメトリック検定</a></li></ol></details>
 <aside class="study-route" aria-label="この章の学習の流れ"><h2>この章でできるようになること</h2><p>帰無仮説の下で棄却域を作り、別の母数で検出力を評価する。</p><ol><li>棄却のルール、p値、2種類の過誤を区別する</li><li>尤度で棄却域を選ぶ</li><li>標本分布から正規母集団の検定を選ぶ</li><li>離散値や順位に合わせて検定統計量を作る</li></ol><p class="prereq">前提を復習：<a href="../estimation/#confidence">2.7　信頼区間と被覆確率</a> ・ <a href="../../probability/#sampling">標本分布：カイ二乗分布・t分布・F分布</a></p></aside>
 <section class="choice-section" id="testing-flow"><h2>検定統計量を選ぶフローチャート</h2>
 <p>最初に帰無仮説 H₀ と対立仮説 H₁ を決めます。その上で、データの分布・標本の構造・既知条件から検定統計量を選びます。各箱の分布は原則として H₀ の下での分布です（漸近・近似の場合は明記）。</p>

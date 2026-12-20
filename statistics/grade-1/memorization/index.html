@@ -12,6 +12,268 @@
 <link rel="stylesheet" href="memorization.css?v=compact-spacing">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="../../../assets/lesson.js"></script>
+<style>
+  :root {
+    --mm-blue: var(--blue, #185c91);
+    --mm-red: var(--red, #ac3c53);
+    --mm-green: var(--green, #24765a);
+    --mm-ink: var(--ink, #202e39);
+    --mm-muted: var(--muted, #536571);
+    --mm-line: var(--line, #d5dfe3);
+    --mm-wash: var(--wash, #f1f6f7);
+    --mm-amber: #a86b15;
+    --mm-amber-bg: #fcf6ea;
+    --mm-blue-bg: #eef5fa;
+    --mm-red-bg: #faeff1;
+    --mm-green-bg: #edf6f2;
+  }
+
+  /* 進捗バー（見ずに言えたチェック） */
+  .memo-progress-bar {
+    border: 1px solid var(--mm-line);
+    border-radius: 9px;
+    background: var(--mm-wash);
+    padding: .7rem .95rem;
+    margin: .9rem 0 1.1rem;
+  }
+  .memo-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .6rem;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+  }
+  .memo-progress-count {
+    font-weight: 700;
+    color: var(--mm-green);
+    font-variant-numeric: tabular-nums;
+  }
+  .memo-progress-track {
+    width: 100%;
+    height: 8px;
+    background: #dce5e9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .memo-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--mm-green);
+    border-radius: 999px;
+    transition: width .2s ease;
+  }
+  .memo-check-row {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin: .45rem 0 .2rem;
+    padding: .3rem .65rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 999px;
+    background: #fff;
+    font-size: .85rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .memo-check-row input {
+    accent-color: var(--mm-green);
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+  .memo-check-row.is-done {
+    background: var(--mm-green-bg);
+    border-color: var(--mm-green);
+    color: var(--mm-green);
+    font-weight: 700;
+  }
+
+  /* 第1種・第2種の過誤 2×2 インタラクティブマトリクス */
+  .err-box {
+    border: 1px solid var(--mm-line);
+    border-radius: 9px;
+    padding: .85rem;
+    background: #fff;
+    margin: .8rem 0 1rem;
+  }
+  .err-grid {
+    display: grid;
+    grid-template-columns: 5.5rem repeat(2, minmax(0, 1fr));
+    gap: .35rem;
+    align-items: stretch;
+  }
+  .err-head {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--mm-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: .25rem;
+    line-height: 1.3;
+  }
+  .err-cell {
+    font: inherit;
+    border: 1.5px solid #b4c7d0;
+    border-radius: 7px;
+    padding: .55rem .5rem;
+    background: #fff;
+    color: var(--mm-ink);
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.35;
+    min-height: 62px;
+  }
+  .err-cell strong {
+    display: block;
+    font-size: .88rem;
+  }
+  .err-cell span {
+    display: block;
+    font-size: .78rem;
+    color: var(--mm-muted);
+  }
+  .err-cell[data-kind="ok"][aria-pressed="true"] {
+    background: var(--mm-green-bg);
+    border-color: var(--mm-green);
+    color: var(--mm-ink);
+  }
+  .err-cell[data-kind="e1"][aria-pressed="true"] {
+    background: var(--mm-red-bg);
+    border-color: var(--mm-red);
+    color: var(--mm-ink);
+  }
+  .err-cell[data-kind="e2"][aria-pressed="true"] {
+    background: var(--mm-amber-bg);
+    border-color: var(--mm-amber);
+    color: var(--mm-ink);
+  }
+  .err-cell[data-kind="pw"][aria-pressed="true"] {
+    background: var(--mm-blue-bg);
+    border-color: var(--mm-blue);
+    color: var(--mm-ink);
+  }
+  .err-detail {
+    margin-top: .65rem;
+    background: var(--mm-wash);
+    border-radius: 7px;
+    padding: .65rem .85rem;
+    font-size: .89rem;
+    line-height: 1.6;
+  }
+
+  /* リスク差・リスク比・オッズ比 連動ラボ */
+  .or-box {
+    border: 1px solid var(--mm-line);
+    border-radius: 9px;
+    padding: .9rem;
+    background: #fff;
+    margin: .8rem 0 1rem;
+  }
+  .or-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-bottom: .7rem;
+  }
+  .or-preset {
+    font: inherit;
+    font-size: .8rem;
+    min-height: 34px;
+    padding: .25rem .6rem;
+    border: 1px solid #b4c7d0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--mm-ink);
+    cursor: pointer;
+  }
+  .or-preset[aria-pressed="true"] {
+    background: var(--mm-blue-bg);
+    border-color: var(--mm-blue);
+    color: var(--mm-blue);
+    font-weight: 700;
+  }
+  .or-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem 1rem;
+    background: var(--mm-wash);
+    padding: .65rem .8rem;
+    border-radius: 7px;
+    margin-bottom: .7rem;
+    font-size: .89rem;
+  }
+  .or-controls label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: .2rem;
+  }
+  .or-controls input[type="range"] {
+    width: 100%;
+    accent-color: var(--mm-blue);
+  }
+  .or-val {
+    color: var(--mm-blue);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .or-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    margin-top: .5rem;
+  }
+  .or-card {
+    border: 1px solid var(--mm-line);
+    border-radius: 7px;
+    padding: .5rem .6rem;
+    background: #fff;
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+  .or-card b {
+    display: block;
+    font-size: .76rem;
+    color: var(--mm-muted);
+  }
+  .or-card .or-num {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--mm-blue);
+    font-variant-numeric: tabular-nums;
+    margin-top: .1rem;
+  }
+  .or-note {
+    font-size: .85rem;
+    color: var(--mm-muted);
+    margin: .5rem 0 0;
+  }
+  .figure-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .figure-scroll svg {
+    width: 100%;
+    min-width: 440px;
+    height: auto;
+    display: block;
+  }
+  .mobile-figure-note {
+    display: none;
+    font-size: .78rem;
+    color: var(--mm-muted);
+    margin: 0 0 .25rem;
+  }
+  @media (max-width: 680px) {
+    .mobile-figure-note { display: block; }
+    .err-grid { grid-template-columns: 4.2rem repeat(2, minmax(0, 1fr)); }
+    .or-controls, .or-cards { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 <main class="memorization">
@@ -21,6 +283,15 @@
   <h1>覚え方</h1>
   <p class="lead">何も見ずに「最初に書く式」と「使える条件」を言い、そこから残りの式を戻します。まずは正規密度で、標準形から一般形を作ってみます。</p>
 </header>
+
+<div class="memo-progress-bar" role="region" aria-label="組み直し練習の進捗">
+  <div class="memo-progress-head">
+    <span><strong>練習の進み具合</strong>（各セクションで見ずに言えたらチェック）</span>
+    <span class="memo-progress-count" id="memo-prog-count">0 / 5 完了</span>
+  </div>
+  <div class="memo-progress-track" aria-hidden="true"><div class="memo-progress-fill" id="memo-prog-fill"></div></div>
+</div>
+
 <nav class="memo-toc" aria-label="覚え方のページ内目次">
   <ul>
     <li><a href="#normal-reconstruction">正規分布：標準の形から一般の密度を作る</a></li>
@@ -34,6 +305,7 @@
 
 <section class="memo-block" id="normal-reconstruction">
   <h2>正規分布：標準の形から一般の密度を作る</h2>
+  <label class="memo-check-row"><input type="checkbox" class="memo-done-chk" data-sec="normal"> <span>見ずに言えた（正規分布）</span></label>
   <div class="memo-prompt"><strong>最初に書く：</strong> 標準形 <span class="inline-math" data-tex="\varphi(z)=e^{-z^2/2}/\sqrt{2\pi}">\varphi(z)=e^{-z^2/2}/\sqrt{2\pi}</span>。<span class="inline-math" data-tex="z">z</span> は平均0・分散1の標準正規変数の値。</div>
   <ol class="memo-steps">
     <li><strong>中心をそろえる</strong><span>元の値 <span class="inline-math" data-tex="x">x</span> から平均 <span class="inline-math" data-tex="\mu">\mu</span> を引く。</span></li>
@@ -61,6 +333,7 @@
 
 <section class="memo-block" id="count-and-wait">
   <h2>二項・ポアソン・ガンマ・ベータ：まず何を数えているか</h2>
+  <label class="memo-check-row"><input type="checkbox" class="memo-done-chk" data-sec="count"> <span>見ずに言えた（4つの分布の対応）</span></label>
   <div class="memo-prompt"><strong>最初に書く：</strong> 固定回数の成功数か、固定時間内の発生数か、決まった回数が起きるまでの時間か、割合そのものか。</div>
   <h3>二項分布：特定の並び × 並びの個数</h3>
   <p>独立な <span class="inline-math" data-tex="n">n</span> 試行で共通の成功確率を <span class="inline-math" data-tex="p">p</span> とします。成功 <span class="inline-math" data-tex="k">k</span> 回の一つの並びは <span class="inline-math" data-tex="p^k(1-p)^{n-k}">p^k(1-p)^{n-k}</span>、成功する位置の選び方は <span class="inline-math" data-tex="\binom nk">\binom nk</span> 個。掛ければ <span class="inline-math" data-tex="P(K=k)=\binom nk p^k(1-p)^{n-k}">P(K=k)=\binom nk p^k(1-p)^{n-k}</span>。どの並びにも同じ確率を使える条件が「独立・共通の <span class="inline-math" data-tex="p">p</span>」です。</p>
@@ -89,6 +362,7 @@
 
 <section class="memo-block" id="estimation-recall">
   <h2>推定量の期待値・分散を復元する</h2>
+  <label class="memo-check-row"><input type="checkbox" class="memo-done-chk" data-sec="est"> <span>見ずに言えた（推定量の期待値・分散）</span></label>
   <p class="memo-prompt">最初に：1回の期待値と分散を思い出し、標本平均の分散がなぜ 1/n 倍になるかを説明する。</p>
 
   <p>独立なベルヌーイ観測 <span class="inline-math" data-tex="X_i">X_i</span> の母比率 <span class="inline-math" data-tex="p">p</span> を推定するなら、表の総数 <span class="inline-math" data-tex="K=\sum_{i=1}^nX_i">K=\sum_{i=1}^nX_i</span> から <span class="inline-math" data-tex="\hat p=K/n">\hat p=K/n</span>。1回分の期待値 <span class="inline-math" data-tex="E_p[X_i]=p">E_p[X_i]=p</span>・分散 <span class="inline-math" data-tex="\operatorname{Var}_p(X_i)=p(1-p)">\operatorname{Var}_p(X_i)=p(1-p)</span> を出発点にします。</p>
@@ -114,6 +388,7 @@
 
 <section class="memo-block" id="testing-and-intervals">
   <h2>検定と信頼区間：差を標準誤差で割ってから考える</h2>
+  <label class="memo-check-row"><input type="checkbox" class="memo-done-chk" data-sec="test"> <span>見ずに言えた（検定と信頼区間）</span></label>
   <div class="memo-prompt"><strong>最初に書く：</strong> 統計量の形は「推定値 − 帰無の値」を標準誤差で割る。次に、帰無の下でどの分布か、片側か両側かを決める。</div>
   <h3>検定・分散分析で優先して覚えるもの</h3>
   <ul>
@@ -122,8 +397,39 @@
     <li><strong>暗記対象外：</strong> バートレットの検定。1級の公式出題範囲表で名称の明記を確認できていないため、この教材では公式の暗記を優先しない。</li>
   </ul>
   <p>この優先度は学習上の判断です。Aや暗記対象外の手法が出題されないという保証ではありません。</p>
+
   <h3 id="type-errors-recall">第1種・第2種の過誤の覚え方</h3>
-  <p>帰無仮説 <span class="inline-math" data-tex="H_0">H_0</span> を「効果なし」とし、棄却を「陽性」と呼びます。迷ったら <strong>「第1種は、正しい帰無仮説を棄却」</strong> を先に思い出します。</p>
+  <p>帰無仮説 <span class="inline-math" data-tex="H_0">H_0</span> を「効果なし」とし、棄却を「陽性」と呼びます。迷ったら <strong>「第1種は、正しい帰無仮説を棄却」</strong> を先に思い出します。下の4マスを押して意味を確認できます。</p>
+
+  <div class="err-box" role="region" aria-label="第1種・第2種の過誤の2×2マトリクス">
+    <div class="err-grid">
+      <div class="err-head" aria-hidden="true"></div>
+      <div class="err-head">本当は H₀ が真<br>（効果なし）</div>
+      <div class="err-head">本当は H₁ が真<br>（効果あり）</div>
+
+      <div class="err-head">H₀ を<br>棄却しない</div>
+      <button type="button" class="err-cell" data-kind="ok" aria-pressed="false">
+        <strong>正しい判断</strong>
+        <span>確率 1 − α</span>
+      </button>
+      <button type="button" class="err-cell" data-kind="e2" aria-pressed="false">
+        <strong>第2種の過誤</strong>
+        <span>偽陰性 · β</span>
+      </button>
+
+      <div class="err-head">H₀ を<br>棄却する</div>
+      <button type="button" class="err-cell" data-kind="e1" aria-pressed="true">
+        <strong>第1種の過誤</strong>
+        <span>偽陽性 · α</span>
+      </button>
+      <button type="button" class="err-cell" data-kind="pw" aria-pressed="false">
+        <strong>検出力</strong>
+        <span>真陽性 · 1 − β</span>
+      </button>
+    </div>
+    <div class="err-detail" id="err-detail" aria-live="polite"></div>
+  </div>
+
   <ul>
     <li><strong>第1種の過誤＝偽陽性。</strong> 実際には効果がないのに、棄却して「効果あり」と判定する。ない効果を見つけたつもりになる。</li>
     <li><strong>第2種の過誤＝偽陰性。</strong> 実際には効果があるのに、棄却できずに見逃す。</li>
@@ -153,11 +459,53 @@
 
 <section class="memo-block" id="applied-decisions">
   <h2>統計応用：数式より先に、観測の単位と分母を決める</h2>
+  <label class="memo-check-row"><input type="checkbox" class="memo-done-chk" data-sec="applied"> <span>見ずに言えた（単位・分母・標準化）</span></label>
   <div class="memo-prompt"><strong>最初に言う：</strong> 同じ人を追ったのか別々の人か、何人の中での割合か、条件をそろえた比較か。</div>
   <h3>対応のある分割表：前後で変化した人だけを数える</h3>
   <p>同じ人の前後の二値データでは、人ごとに1組です。前後の成功率が等しいという帰無の下では、成功への変化と失敗への変化が等確率。人どうしの組が独立なら、変化した総数 <span class="inline-math" data-tex="b+c">b+c</span> を固定した改善数は <span class="inline-math" data-tex="\operatorname{Bin}(b+c,1/2)">\operatorname{Bin}(b+c,1/2)</span>。例えば失敗→成功が8、成功→失敗が2なら、試行回数は <span class="inline-math" data-tex="8+2=10">8+2=10</span>、観測した改善数は8です。不変の人をこの10に加えません。</p>
   <h3>リスクとオッズ：分子が同じでも分母が違う</h3>
   <p>発生者数 <span class="inline-math" data-tex="a">a</span>、非発生者数 <span class="inline-math" data-tex="b">b</span> なら、リスクは <span class="inline-math" data-tex="a/(a+b)">a/(a+b)</span>、オッズは <span class="inline-math" data-tex="a/b">a/b</span>。例えば20人と80人なら、同じ20人を使ってリスクは <span class="inline-math" data-tex="20/(20+80)=0.20">20/(20+80)=0.20</span>、オッズは <span class="inline-math" data-tex="20/80=0.25">20/80=0.25</span>。比を取るときは、両群で同じ種類の分母を使います。</p>
+
+  <div class="or-box" role="region" aria-label="リスク差・リスク比・オッズ比の連動実験">
+    <p style="margin:0 0 .5rem;font-size:.88rem;"><strong>連動実験：</strong>対照群リスク <i>p</i><sub>0</sub> と処置群リスク <i>p</i><sub>1</sub> を動かすと、<b>リスク比（RR）とオッズ比（OR）の開き方</b>が一目で分かります。</p>
+    <div class="or-presets" role="group" aria-label="リスク比較のプリセット">
+      <button type="button" class="or-preset" data-p0="0.02" data-p1="0.04" aria-pressed="false">希少（0.02 vs 0.04）→ OR ≈ RR</button>
+      <button type="button" class="or-preset" data-p0="0.20" data-p1="0.35" aria-pressed="true">中程度（0.20 vs 0.35）</button>
+      <button type="button" class="or-preset" data-p0="0.20" data-p1="0.40" aria-pressed="false">高頻度（0.20 vs 0.40）→ ORが大きく出る</button>
+    </div>
+    <div class="or-controls">
+      <div>
+        <label for="or-p0">対照群リスク <i>p</i><sub>0</sub> <span class="or-val" id="or-v0">0.20</span></label>
+        <input id="or-p0" type="range" min="0.02" max="0.80" step="0.01" value="0.20">
+      </div>
+      <div>
+        <label for="or-p1">処置群リスク <i>p</i><sub>1</sub> <span class="or-val" id="or-v1">0.35</span></label>
+        <input id="or-p1" type="range" min="0.02" max="0.80" step="0.01" value="0.35">
+      </div>
+    </div>
+    <p class="mobile-figure-note">※ 図は横にスクロールできます。</p>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="リスク比とオッズ比の比較図（横スクロール可能）">
+      <svg viewBox="0 0 560 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="対照群と処置群のリスクおよびオッズ比とリスク比の比較バー">
+        <rect x="0" y="0" width="560" height="92" rx="7" fill="#fbfcfd" stroke="#e3eaed"/>
+        <text x="14" y="34" font-size="11.5" font-weight="700" fill="#536571" style="fill:#536571;font-size:11.5px;font-weight:700">リスク比 RR</text>
+        <rect x="108" y="21" width="380" height="16" rx="4" fill="#e9eff2"/>
+        <rect id="bar-rr" x="108" y="21" width="120" height="16" rx="4" fill="#185c91"/>
+        <text id="lbl-rr" x="500" y="34" font-size="11.5" font-weight="700" fill="#185c91" style="fill:#185c91;font-size:11.5px;font-weight:700">1.75</text>
+
+        <text x="14" y="66" font-size="11.5" font-weight="700" fill="#536571" style="fill:#536571;font-size:11.5px;font-weight:700">オッズ比 OR</text>
+        <rect x="108" y="53" width="380" height="16" rx="4" fill="#e9eff2"/>
+        <rect id="bar-or" x="108" y="53" width="150" height="16" rx="4" fill="#ac3c53"/>
+        <text id="lbl-or" x="500" y="66" font-size="11.5" font-weight="700" fill="#ac3c53" style="fill:#ac3c53;font-size:11.5px;font-weight:700">2.15</text>
+      </svg>
+    </div>
+    <div class="or-cards">
+      <div class="or-card"><b>リスク差 RD = p₁ − p₀</b><span class="or-num" id="or-rd">+0.15</span></div>
+      <div class="or-card"><b>リスク比 RR = p₁ / p₀</b><span class="or-num" id="or-rr">1.75</span></div>
+      <div class="or-card"><b>オッズ比 OR</b><span class="or-num" id="or-or" style="color:#ac3c53;">2.15</span></div>
+    </div>
+    <p class="or-note" id="or-explain"></p>
+  </div>
+
   <h3>層別と標準化：層の中の値と混ぜる重みを分ける</h3>
   <p>層 <span class="inline-math" data-tex="c">c</span> ごとの平均を <span class="inline-math" data-tex="m_c">m_c</span>、構成比を <span class="inline-math" data-tex="w_c">w_c</span> とすると、全体平均は <span class="inline-math" data-tex="\sum_c w_c m_c">\sum_c w_c m_c</span>。層別平均がどちらも80点・60点でも、高い層が80%の群では <span class="inline-math" data-tex="0.8\cdot80+0.2\cdot60=76">0.8\cdot80+0.2\cdot60=76</span> 点、20%の群では <span class="inline-math" data-tex="0.2\cdot80+0.8\cdot60=64">0.2\cdot80+0.8\cdot60=64</span> 点。共通の重み0.5ずつで標準化するとどちらも <span class="inline-math" data-tex="0.5\cdot80+0.5\cdot60=70">0.5\cdot80+0.5\cdot60=70</span>。この例で動いたのは層の中の得点ではなく、混ぜ方です。</p>
   <div class="memo-exercise">
@@ -173,5 +521,102 @@
 </section>
 <footer><a href="../">統計検定1級の目次</a> · <a href="../#scope">出題範囲と教材の対応表</a></footer>
 </main>
+
+<script>
+(() => {
+  // ---- 1. セルフチェック進捗 ----
+  const chks = document.querySelectorAll('.memo-done-chk');
+  const progCount = document.getElementById('memo-prog-count');
+  const progFill = document.getElementById('memo-prog-fill');
+  function updateProg() {
+    let done = 0;
+    chks.forEach(c => {
+      c.closest('.memo-check-row').classList.toggle('is-done', c.checked);
+      if (c.checked) done++;
+    });
+    progCount.textContent = `${done} / ${chks.length} 完了`;
+    progFill.style.width = `${(done / chks.length) * 100}%`;
+  }
+  chks.forEach(c => c.addEventListener('change', updateProg));
+  updateProg();
+
+  // ---- 2. 第1種・第2種の過誤 2×2 マトリクス ----
+  const ERR_INFO = {
+    ok: {
+      title: '正しい判断（確率 1 − α）',
+      body: '本当は効果がない（H₀真）ときに、正しく「効果なし（棄却しない）」と判断する状態です。有意水準 α = 0.05 なら、この確率は 0.95 です。'
+    },
+    e1: {
+      title: '第1種の過誤＝偽陽性（確率 α）',
+      body: '本当は効果がない（H₀真）のに、偶然のばらつきで棄却し「効果あり」と誤判定する状態です。有意水準 α はこの上限（例：5%）を決めます。'
+    },
+    e2: {
+      title: '第2種の過誤＝偽陰性（確率 β）',
+      body: '本当は効果がある（H₁真）のに、サンプル不足やばらつきで見逃してしまう状態です。β を小さくするには、標本数 n を増やすのが基本です。'
+    },
+    pw: {
+      title: '検出力＝真陽性（確率 1 − β）',
+      body: '本当は効果がある（H₁真）ときに、正しく棄却して「効果あり」と検出できる確率です。対立仮説の特定の母数値を固定して計算します。'
+    }
+  };
+  const errBtns = document.querySelectorAll('.err-cell');
+  const errDetail = document.getElementById('err-detail');
+  function selectErr(kind) {
+    const info = ERR_INFO[kind];
+    errDetail.innerHTML = `<strong>${info.title}</strong><br>${info.body}`;
+    errBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
+  }
+  errBtns.forEach(b => b.addEventListener('click', () => selectErr(b.dataset.kind)));
+  selectErr('e1');
+
+  // ---- 3. リスク差・リスク比・オッズ比 連動ラボ ----
+  const inP0 = document.getElementById('or-p0');
+  const inP1 = document.getElementById('or-p1');
+  const orPresets = document.querySelectorAll('.or-preset');
+  const BAR_MAX_W = 380;
+
+  function updateOr() {
+    const p0 = Number(inP0.value);
+    const p1 = Number(inP1.value);
+    const rd = p1 - p0;
+    const rr = p1 / p0;
+    const odds0 = p0 / (1 - p0);
+    const odds1 = p1 / (1 - p1);
+    const or = odds1 / odds0;
+
+    document.getElementById('or-v0').textContent = p0.toFixed(2);
+    document.getElementById('or-v1').textContent = p1.toFixed(2);
+    document.getElementById('or-rd').textContent = (rd >= 0 ? '+' : '') + rd.toFixed(2);
+    document.getElementById('or-rr').textContent = rr.toFixed(2);
+    document.getElementById('or-or').textContent = or.toFixed(2);
+
+    const scaleMax = Math.max(2.5, rr, or) * 1.08;
+    document.getElementById('bar-rr').setAttribute('width', Math.max(4, (rr / scaleMax) * BAR_MAX_W).toFixed(1));
+    document.getElementById('bar-or').setAttribute('width', Math.max(4, (or / scaleMax) * BAR_MAX_W).toFixed(1));
+    document.getElementById('lbl-rr').textContent = rr.toFixed(2);
+    document.getElementById('lbl-or').textContent = or.toFixed(2);
+
+    const diffNote = Math.max(p0,p1) <= 0.08 && Math.abs(or - rr) / Math.max(0.01, rr) < 0.08
+      ? 'どちらも発生がまれなため、オッズ比 OR とリスク比 RR がほぼ同じ値になります（希少疾患の近似）。'
+      : p0 === p1 ? '両群のリスクが等しいため、OR と RR はともに 1 です。' : 'OR は RR より 1 から離れた値を示します。OR を「リスクが○倍」と読み替えないよう注意します。';
+    document.getElementById('or-explain').textContent =
+      `代入：オッズ₀ = ${p0.toFixed(2)}/${(1 - p0).toFixed(2)} = ${odds0.toFixed(3)}、オッズ₁ = ${p1.toFixed(2)}/${(1 - p1).toFixed(2)} = ${odds1.toFixed(3)} → OR = ${or.toFixed(2)}。${diffNote}`;
+
+    orPresets.forEach(b => {
+      const m = Math.abs(Number(b.dataset.p0) - p0) < 0.001 && Math.abs(Number(b.dataset.p1) - p1) < 0.001;
+      b.setAttribute('aria-pressed', String(m));
+    });
+  }
+
+  inP0.addEventListener('input', updateOr);
+  inP1.addEventListener('input', updateOr);
+  orPresets.forEach(b => b.addEventListener('click', () => {
+    inP0.value = b.dataset.p0;
+    inP1.value = b.dataset.p1;
+    updateOr();
+  }));
+  updateOr();
+})();
+</script>
 </body>
 </html>

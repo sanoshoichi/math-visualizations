@@ -12,81 +12,499 @@
   <link rel="stylesheet" href="../../course.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../../../assets/lesson.js"></script>
-<link rel="stylesheet" href="../../../assets/site-tree.css">
+  <link rel="stylesheet" href="../../../assets/site-tree.css">
+  <style>
+    :root {
+      --fd-blue: var(--blue, #185c91);
+      --fd-red: var(--red, #ac3c53);
+      --fd-green: var(--green, #24765a);
+      --fd-ink: var(--ink, #202e39);
+      --fd-muted: var(--muted, #536571);
+      --fd-line: var(--line, #d5dfe3);
+      --fd-wash: var(--wash, #f1f6f7);
+      --fd-amber: #a86b15;
+      --fd-amber-bg: #fcf6ea;
+      --fd-blue-bg: #eef5fa;
+      --fd-green-bg: #edf6f2;
+    }
+    .found-guide {
+      background: var(--fd-wash);
+      border-left: 4px solid var(--fd-blue);
+      border-radius: 0 8px 8px 0;
+      padding: .8rem 1rem;
+      margin: .9rem 0 1rem;
+      font-size: .95rem;
+      line-height: 1.65;
+    }
+    .found-guide strong {
+      color: var(--fd-blue);
+    }
+    .mobile-figure-note {
+      display: none;
+      font-size: .8rem;
+      color: var(--fd-muted);
+      margin: 0 0 .35rem;
+    }
+    .figure-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .figure-scroll svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .dep-box {
+      border: 1px solid var(--fd-line);
+      border-radius: 10px;
+      padding: .95rem;
+      background: #fff;
+      margin: .8rem 0 1.2rem;
+    }
+    .dep-node { cursor: pointer; }
+    .dep-node rect { transition: fill .15s ease, stroke .15s ease; }
+    .dep-node:focus-visible { outline: 3px solid #e7ac47; outline-offset: 2px; }
+    .dep-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .35rem;
+      margin: .6rem 0 .75rem;
+    }
+    .dep-tab {
+      font: inherit;
+      font-size: .82rem;
+      line-height: 1.3;
+      min-height: 42px;
+      padding: .35rem .45rem;
+      border: 1px solid #b4c7d0;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--fd-ink);
+      cursor: pointer;
+    }
+    .dep-tab[aria-selected="true"] {
+      background: var(--fd-blue);
+      border-color: var(--fd-blue);
+      color: #fff;
+      font-weight: 700;
+    }
+    .dep-detail {
+      background: var(--fd-wash);
+      border: 1px solid var(--fd-line);
+      border-radius: 8px;
+      padding: .8rem .95rem;
+      font-size: .91rem;
+      line-height: 1.65;
+    }
+    .dep-detail h3 {
+      margin: 0 0 .25rem;
+      font-size: 1.03rem;
+      color: var(--fd-blue);
+    }
+    .dep-detail p { margin: .25rem 0; }
+
+    /* 対応表検索・絞り込み */
+    .cov-tools {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      margin: .8rem 0 1rem;
+      padding: .75rem .85rem;
+      background: var(--fd-wash);
+      border: 1px solid var(--fd-line);
+      border-radius: 8px;
+    }
+    .cov-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center;
+    }
+    .cov-row input[type="search"] {
+      flex: 1 1 14rem;
+      min-height: 40px;
+      padding: .4rem .7rem;
+      font: inherit;
+      font-size: .92rem;
+      border: 1px solid #b4c7d0;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--fd-ink);
+    }
+    .cov-count {
+      font-size: .83rem;
+      color: var(--fd-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .cov-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+    .cov-chip {
+      font: inherit;
+      font-size: .8rem;
+      min-height: 32px;
+      padding: .25rem .6rem;
+      border: 1px solid #b4c7d0;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--fd-ink);
+      cursor: pointer;
+    }
+    .cov-chip[aria-pressed="true"] {
+      background: var(--fd-blue);
+      border-color: var(--fd-blue);
+      color: #fff;
+      font-weight: 700;
+    }
+    .cov-empty {
+      padding: .75rem .9rem;
+      background: var(--fd-amber-bg);
+      border-radius: 6px;
+      font-size: .9rem;
+    }
+    @media (max-width: 680px) {
+      .mobile-figure-note { display: block; }
+      .dep-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body><main class="course-frame">
 <nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><span aria-current="page">基礎・補講</span></nav>
-<header class="course-intro"><p class="eyebrow">統計検定1級 / 本編を読むための前提</p><h1>基礎・補講</h1><p class="lead">ここでは統計数理・統計応用の前提と、本編で詳しく扱わない手法を学びます。すでに知っている内容は飛ばして構いません。</p><a href="../">1級の目次に戻る</a></header>
+<header class="course-intro">
+  <p class="eyebrow">統計検定1級 / 本編を読むための前提</p>
+  <h1>基礎・補講</h1>
+  <p class="lead">ここでは統計数理・統計応用の前提と、本編で詳しく扱わない手法を学びます。すでに知っている内容は飛ばして構いません。</p>
+  <div class="found-guide"><strong>このページの使い方：</strong>最初から全部通読する必要はありません。本編で手が止まった前提だけ、下の依存マップか「39項目の検索」から逆引きして元の章へ戻ってください。</div>
+  <a href="../">1級の目次に戻る</a>
+</header>
+
 <section id="pre-1">
-    <h2>基礎から順番に読む</h2>
-    <p>初めて学ぶなら補講1から。分布の基礎を説明できるなら補講2へ。回帰・多変量・調査の章は、準備ができた分野から読み進められます。</p>
-    <ol class="course-cards">
+  <h2>基礎から順番に読む</h2>
+  <p>初めて学ぶなら補講1から。分布の基礎を説明できるなら補講2へ。回帰・多変量・調査の章は、準備ができた分野から読み進められます。</p>
+
+  <div class="dep-box">
+    <p class="mobile-figure-note">※ 図は横にスクロールして全体を確認できます。</p>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="6補講の依存マップ（横スクロール可能）">
+      <svg viewBox="0 0 720 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="補講1の確率・分布と近似から補講2の推定と検定へ進み、補講3から補講6の4分野へ展開する図">
+        <defs>
+          <marker id="fd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#185c91"/>
+          </marker>
+        </defs>
+        <rect x="8" y="8" width="704" height="182" rx="10" fill="#f9fbfc" stroke="#d5dfe3"/>
+
+        <!-- 矢印 -->
+        <line x1="168" y1="98" x2="196" y2="98" stroke="#185c91" stroke-width="2" marker-end="url(#fd-arr)"/>
+        <path d="M 340 98 L 366 98 L 366 42 L 386 42" fill="none" stroke="#185c91" stroke-width="1.6" marker-end="url(#fd-arr)"/>
+        <path d="M 366 98 L 366 80 L 386 80" fill="none" stroke="#185c91" stroke-width="1.6" marker-end="url(#fd-arr)"/>
+        <path d="M 366 98 L 366 118 L 386 118" fill="none" stroke="#185c91" stroke-width="1.6" marker-end="url(#fd-arr)"/>
+        <path d="M 366 98 L 366 156 L 386 156" fill="none" stroke="#185c91" stroke-width="1.6" marker-end="url(#fd-arr)"/>
+
+        <!-- 補講1 -->
+        <g class="dep-node" data-idx="0" tabindex="0" role="button" aria-label="補講1 確率・分布と近似を選択">
+          <rect id="dnode-0" x="24" y="66" width="144" height="64" rx="8" fill="#185c91" stroke="#185c91" stroke-width="2"/>
+          <text id="dtxt-0a" x="96" y="87" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d9ebf8" style="fill:#d9ebf8;font-size:10.5px;font-weight:700">補講1 · 共通土台</text>
+          <text id="dtxt-0b" x="96" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" style="fill:#ffffff;font-size:13px;font-weight:700">確率・分布と近似</text>
+        </g>
+
+        <!-- 補講2 -->
+        <g class="dep-node" data-idx="1" tabindex="0" role="button" aria-label="補講2 推定と検定を選択">
+          <rect id="dnode-1" x="198" y="66" width="142" height="64" rx="8" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="dtxt-1a" x="269" y="87" text-anchor="middle" font-size="10.5" font-weight="700" fill="#24765a" style="fill:#24765a;font-size:10.5px;font-weight:700">補講2 · 推測の核</text>
+          <text id="dtxt-1b" x="269" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:13px;font-weight:700">推定と検定</text>
+        </g>
+
+        <!-- 補講3〜6 -->
+        <g class="dep-node" data-idx="2" tabindex="0" role="button" aria-label="補講3 回帰と実験計画を選択">
+          <rect id="dnode-2" x="388" y="24" width="308" height="33" rx="7" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="dtxt-2a" x="404" y="45" font-size="12" font-weight="700" fill="#185c91" style="fill:#185c91;font-size:12px;font-weight:700">補講3</text>
+          <text id="dtxt-2b" x="454" y="39" font-size="12.5" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:12.5px;font-weight:700">回帰と実験計画<tspan x="454" dy="13" font-size="10.5">（診断・GLM・生存解析）</tspan></text>
+        </g>
+        <g class="dep-node" data-idx="3" tabindex="0" role="button" aria-label="補講4 多変量・時系列・確率過程を選択">
+          <rect id="dnode-3" x="388" y="63" width="308" height="33" rx="7" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="dtxt-3a" x="404" y="84" font-size="12" font-weight="700" fill="#a86b15" style="fill:#a86b15;font-size:12px;font-weight:700">補講4</text>
+          <text id="dtxt-3b" x="454" y="78" font-size="12.5" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:12.5px;font-weight:700">多変量・時系列・確率過程<tspan x="454" dy="13" font-size="10.5">（PCA・マルコフ）</tspan></text>
+        </g>
+        <g class="dep-node" data-idx="4" tabindex="0" role="button" aria-label="補講5 標本調査とデータ分析を選択">
+          <rect id="dnode-4" x="388" y="102" width="308" height="33" rx="7" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="dtxt-4a" x="404" y="123" font-size="12" font-weight="700" fill="#24765a" style="fill:#24765a;font-size:12px;font-weight:700">補講5</text>
+          <text id="dtxt-4b" x="454" y="117" font-size="12.5" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:12.5px;font-weight:700">標本調査とデータ分析<tspan x="454" dy="13" font-size="10.5">（有限修正・EM・BIC）</tspan></text>
+        </g>
+        <g class="dep-node" data-idx="5" tabindex="0" role="button" aria-label="補講6 ベイズ・計算・因果推論を選択">
+          <rect id="dnode-5" x="388" y="141" width="308" height="33" rx="7" fill="#ffffff" stroke="#b4c7d0" stroke-width="1.5"/>
+          <text id="dtxt-5a" x="404" y="162" font-size="12" font-weight="700" fill="#ac3c53" style="fill:#ac3c53;font-size:12px;font-weight:700">補講6</text>
+          <text id="dtxt-5b" x="454" y="156" font-size="12.5" font-weight="700" fill="#202e39" style="fill:#202e39;font-size:12.5px;font-weight:700">ベイズ・計算・因果推論<tspan x="454" dy="13" font-size="10.5">（MCMC・DAG）</tspan></text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="dep-tabs" role="tablist" aria-label="補講1から6の切り替え">
+      <button class="dep-tab" type="button" role="tab" id="dep-tab-0" aria-controls="dep-detail" aria-selected="true" data-idx="0">補講1 確率・分布</button>
+      <button class="dep-tab" type="button" role="tab" id="dep-tab-1" aria-controls="dep-detail" aria-selected="false" data-idx="1">補講2 推定・検定</button>
+      <button class="dep-tab" type="button" role="tab" id="dep-tab-2" aria-controls="dep-detail" aria-selected="false" data-idx="2">補講3 回帰・実験</button>
+      <button class="dep-tab" type="button" role="tab" id="dep-tab-3" aria-controls="dep-detail" aria-selected="false" data-idx="3">補講4 多変量・時系列</button>
+      <button class="dep-tab" type="button" role="tab" id="dep-tab-4" aria-controls="dep-detail" aria-selected="false" data-idx="4">補講5 標本調査</button>
+      <button class="dep-tab" type="button" role="tab" id="dep-tab-5" aria-controls="dep-detail" aria-selected="false" data-idx="5">補講6 ベイズ・因果</button>
+    </div>
+
+    <div class="dep-detail" id="dep-detail" role="tabpanel" aria-labelledby="dep-tab-0" aria-live="polite">
+      <h3 id="dd-title">補講1　確率・分布と近似</h3>
+      <p><b>こんなとき戻る：</b><span id="dd-when"></span></p>
+      <p><b>扱う内容：</b><span id="dd-what"></span></p>
+      <p style="margin-top:.45rem;font-weight:700;"><a id="dd-link" href="../../pre-1/probability/">→ 補講1「確率・分布と近似」を開く</a></p>
+    </div>
+  </div>
+
+  <ol class="course-cards">
     <li><a class="path-card" data-course="probability" href="../../pre-1/probability/"><span class="number">補講1</span><b>確率・分布と近似</b><p>データの要約から、変数変換・極限定理・非心分布まで。</p></a></li>
     <li><a class="path-card" data-course="inference" href="../../pre-1/inference/"><span class="number">補講2</span><b>推定と検定</b><p>十分統計量、推定量の評価、信頼区間、検定の選び方。</p></a></li>
     <li><a class="path-card" data-course="regression" href="../../pre-1/regression/"><span class="number">補講3</span><b>回帰と実験計画</b><p>回帰式の読み方から、モデル診断、分散分析・実験計画へ。</p></a></li>
     <li><a class="path-card" data-course="multivariate" href="../../pre-1/multivariate/"><span class="number">補講4</span><b>多変量・時系列・確率過程</b><p>変数が多いデータを整理し、時間や状態に沿う変化を見る。</p></a></li>
     <li><a class="path-card" data-course="survey" href="../../pre-1/survey/"><span class="number">補講5</span><b>標本調査とデータ分析</b><p>標本の取り方、カテゴリの関係、欠測、モデル比較。</p></a></li>
     <li><a class="path-card" data-course="computation" href="../../pre-1/computation/"><span class="number">補講6</span><b>ベイズ・計算・因果推論</b><p>事前・事後分布、再標本化、因果図からの効果の識別。</p></a></li>
-    </ol>
-  </section><section id="coverage">
-    <h2>基礎の出題項目と教材の対応表</h2>
-    <p><a href="https://www.toukei-kentei.jp/hubfs/files/20.grade/grade_range/grade1semi_hani_20270101.pdf">1級に含まれる準1級の公式出題範囲表（2027年1月1日以降）</a>の記載を、教材への39項目の索引に整理しました。基本の説明は本編、補足や別の計算例は補講に分けています。</p>
-    <p class="scope">データの要約など、1級に必要な基礎から復習したい場合は補講1から読んでください。</p>
-    <details><summary>確率・分布（8項目）</summary>
-      <ul class="syllabus-list">
-        <li data-syllabus="events"><a href="../../probability/#events">事象と確率</a><br><span>条件付き確率、独立、ベイズの定理、包除原理</span></li>
-        <li data-syllabus="distributions"><a href="../../probability/#joint">確率分布と母関数</a> ／ <a href="../../probability/#counts">確率とCDF</a> ／ <a href="../../probability/#waiting">密度と生存関数</a> ／ <a href="../../probability/#generating">母関数</a><br><span>確率関数・密度・CDF・生存関数、同時・周辺・条件付き分布、確率母関数・積率母関数</span></li>
-        <li data-syllabus="moments"><a href="../../probability/#moments">分布の特性</a> ／ <a href="../../probability/#shape">分位点と分布の形</a> ／ <a href="../../probability/#conditional">条件付き期待値・分散</a> ／ <a href="../../probability/#partial">偏相関</a><br><span>モーメント、歪度・尖度、変動係数、相関・偏相関、分位点、条件付き期待値・分散</span></li>
-        <li data-syllabus="transformation"><a href="../../pre-1/probability/#box-cox">変数変換</a> ／ <a href="../../probability/#transforms">変換の導出</a><br><span>線形結合、ヤコビアン、Box–Cox変換</span></li>
-        <li data-syllabus="limits"><a href="../../pre-1/probability/#convergence">極限定理・漸近理論</a> ／ <a href="../../pre-1/probability/#extreme">極値と分布近似</a> ／ <a href="../../probability/#approximation">二項分布の近似</a><br><span>概収束・確率収束・分布収束、大数・中心極限・少数法則、連続写像・Slutsky・デルタ法、極値と連続修正</span></li>
-        <li data-syllabus="discrete"><a href="../../probability/#discrete">離散型分布</a><br><span>離散一様、ベルヌーイ、二項、超幾何、ポアソン、幾何、負の二項、多項</span></li>
-        <li data-syllabus="continuous"><a href="../../probability/#continuous">連続型分布</a><br><span>一様、正規、指数、ガンマ、ベータ、コーシー、対数正規、多変量正規</span></li>
-        <li data-syllabus="sampling-distributions"><a href="../../pre-1/probability/#noncentral">標本分布</a> ／ <a href="../../probability/#sampling">中心分布</a><br><span>t・カイ二乗・F、非心分布</span></li>
-      </ul>
-    </details>
-    <details><summary>統計的推測（10項目）</summary>
-      <ul class="syllabus-list">
-        <li data-syllabus="statistics"><a href="../estimation/#statistics">十分性・順序統計量</a> ／ <a href="../../pre-1/inference/#statistics">一様分布の最大値の例</a><br><span>十分性、分解定理、順序統計量</span></li>
-        <li data-syllabus="estimating-methods"><a href="../estimation/#likelihood">尤度・最尤推定</a> ／ <a href="../estimation/#estimators">モーメント法・最小二乗法・BLUE</a><br><span>最尤法、モーメント法、最小二乗法、線形模型</span></li>
-        <li data-syllabus="estimating-properties"><a href="../estimation/#properties">点推定量の性質</a> ／ <a href="../../pre-1/inference/#estimation">推定量の精度を比較する例</a><br><span>MSEの分解、不偏性・一致性・効率、Gauss–Markov、Cramér–Rao</span></li>
-        <li data-syllabus="estimating-asymptotics"><a href="../estimation/#information">情報量と推定の漸近理論</a> ／ <a href="../../pre-1/inference/#asymptotic">詳しい計算例</a> ／ <a href="../../pre-1/computation/#resampling">ジャックナイフ</a><br><span>Fisher情報、最尤推定の漸近正規性、KL、ジャックナイフ</span></li>
-        <li data-syllabus="intervals"><a href="../estimation/#confidence">信頼区間</a> ／ <a href="../../pre-1/inference/#intervals">母比率や対応のある標本の計算例</a><br><span>母平均・母分散・母比率、分散比・2標本・片側、被覆確率</span></li>
-        <li data-syllabus="testing"><a href="../testing/#principles">検定の基礎</a> ／ <a href="../../pre-1/inference/#testing">標本数と検出力の比較</a><br><span>帰無・対立仮説、P値、棄却域、誤り、検出力、サンプルサイズ、多重比較</span></li>
-        <li data-syllabus="test-derivations"><a href="../testing/#test-design">検定法の導出</a> ／ <a href="../../pre-1/inference/#test-choice">複数の検定で比較する例</a><br><span>Neyman–Pearson、Wald・スコア・尤度比</span></li>
-        <li data-syllabus="normal-tests"><a href="../testing/#normal-tests">正規分布の検定</a> ／ <a href="../../pre-1/inference/#test-choice">母相関係数を検定する例</a><br><span>平均・分散、2標本・対応あり、母相関</span></li>
-        <li data-syllabus="other-tests"><a href="../testing/#other-tests">離散分布と適合度の検定</a> ／ <a href="../methods/#contingency">分割表とイェーツの補正</a><br><span>二項・ポアソン、適合度、Yatesの補正</span></li>
-        <li data-syllabus="nonparametric"><a href="../methods/#rank-tests">順位・符号の検定</a> ／ <a href="../../pre-1/inference/#nonparametric">並べ替え検定・クラスカル・ウォリス検定</a><br><span>Wilcoxon、並べ替え、符号付き順位、Kruskal–Wallis、順位相関</span></li>
-      </ul>
-    </details>
-    <details><summary>モデル・実験・調査（10項目）</summary>
-      <ul class="syllabus-list">
-        <li data-syllabus="multiple-regression"><a href="../applied-common/#regression-diagnostics">重回帰の基本</a> ／ <a href="../../pre-1/regression/#linear">L₂正則化とMallowsのCp</a><br><span>決定係数、GLS、変数選択、共線性、L₁/L₂、MallowsのCp</span></li>
-        <li data-syllabus="regression-diagnostics"><a href="../applied-common/#regression-diagnostics">回帰診断の基本</a> ／ <a href="../../pre-1/regression/#diagnostics">レバレッジとCookの距離</a><br><span>外れ値、残差・Q–Qプロット、レバレッジ、Cook距離</span></li>
-        <li data-syllabus="qualitative-regression"><a href="../applied-common/#response-models">二値応答と一般化線形モデル</a> ／ <a href="../../pre-1/regression/#glm">観測時間が異なる件数の回帰</a><br><span>ロジット・プロビット・ポアソン回帰</span></li>
-        <li data-syllabus="other-regression"><a href="../../pre-1/regression/#survival">生存解析とニューラルネット</a> ／ <a href="../../pre-1/regression/#neural">ニューラルネット</a><br><span>打ち切り、Kaplan–Meier、比例ハザード、ニューラルネットワーク</span></li>
-        <li data-syllabus="design"><a href="../methods/#analysis-of-variance">分散分析の基本</a> ／ <a href="../applied-common/#experimental-design">実験計画の基本</a> ／ <a href="../../pre-1/regression/#design">一部実施要因計画などの計算例</a><br><span>一元・二元配置、交互作用、三原則、乱塊・直交配列・一部実施・ブロック計画</span></li>
-        <li data-syllabus="survey"><a href="../applied-common/#sampling-design">標本調査の基本</a> ／ <a href="../../pre-1/survey/#sampling">有限母集団の標準誤差</a><br><span>有限母集団・有限修正、標本抽出法</span></li>
-        <li data-syllabus="contingency"><a href="../methods/#contingency">分割表の検定</a> ／ <a href="../../pre-1/survey/#contingency">オッズ比と連関の指標</a><br><span>オッズ比、正確検定、連関係数、φ、残差</span></li>
-        <li data-syllabus="loglinear"><a href="../../pre-1/survey/#loglinear">分割表のモデル</a><br><span>対数線形、階層性、条件付き独立とグラフィカルモデル</span></li>
-        <li data-syllabus="missing"><a href="../methods/#incomplete-data">欠測・打ち切り・切断</a> ／ <a href="../../pre-1/survey/#missing">EMアルゴリズムと多重代入</a><br><span>欠測の仕組み、削除・代入、EM</span></li>
-        <li data-syllabus="model-selection"><a href="../estimation/#model-evaluation">AICと交差検証</a> ／ <a href="../../pre-1/survey/#selection">BICと比較例</a><br><span>AIC・BIC・交差検証</span></li>
-      </ul>
-    </details>
-    <details><summary>多変量・時系列・計算（11項目）</summary>
-      <ul class="syllabus-list">
-        <li data-syllabus="markov"><a href="../applied-common/#stochastic-processes">マルコフ連鎖の基本</a> ／ <a href="../../pre-1/multivariate/#markov">定常分布と連鎖の分類</a><br><span>推移、既約性、再帰性、定常分布</span></li>
-        <li data-syllabus="processes"><a href="../applied-common/#stochastic-processes">確率過程の基本</a> ／ <a href="../../pre-1/multivariate/#markov">確率過程の比較</a><br><span>ランダムウォーク・ポアソン過程・ブラウン運動</span></li>
-        <li data-syllabus="pca"><a href="../applied-common/#multivariate-projection">主成分分析の基本</a> ／ <a href="../../pre-1/multivariate/#pca">寄与率と固有値の計算</a><br><span>スコア・負荷量・寄与率</span></li>
-        <li data-syllabus="discrimination"><a href="../applied-common/#multivariate-projection">判別分析の基本</a> ／ <a href="../../pre-1/multivariate/#discrimination">ROC・AUCと正準判別</a><br><span>線形・二次・正準判別、SVM、混同行列・ROC/AUC</span></li>
-        <li data-syllabus="clustering"><a href="../applied-common/#multivariate-projection">クラスター分析の基本</a> ／ <a href="../../pre-1/multivariate/#clustering">樹形図とウォード法</a><br><span>距離行列、階層型・樹形図・k-means</span></li>
-        <li data-syllabus="factor"><a href="../humanities/#factor">探索的・確証的因子分析</a> ／ <a href="../../pre-1/multivariate/#factor">構造方程式・グラフィカルモデル・操作変数</a><br><span>パス図、因子、共通性と独自性、回転、操作変数、ガウス型グラフィカルモデル</span></li>
-        <li data-syllabus="other-multivariate"><a href="../humanities/#categorical-maps">数量化理論と対応分析</a> ／ <a href="../../pre-1/multivariate/#other-multivariate">正準相関分析などの比較例</a><br><span>MDS・正準相関・対応分析・数量化法</span></li>
-        <li data-syllabus="time-series"><a href="../applied-common/#time-series">時系列解析の基本</a> ／ <a href="../../pre-1/multivariate/#time-series">自己相関・周期・残差診断</a><br><span>ACF・PACF・スペクトラム・ピリオドグラム、定常性・階差・ARIMA・状態空間・DW比</span></li>
-        <li data-syllabus="bayes"><a href="../methods/#bayesian">ベイズ法の基本</a> ／ <a href="../../pre-1/computation/#bayes">階層モデルとMCMCの計算例</a><br><span>事前と事後、階層モデル、MCMC・MH・Gibbs</span></li>
-        <li data-syllabus="simulation"><a href="../methods/#simulation">モンテカルロ法・ブートストラップの基本</a> ／ <a href="../../pre-1/computation/#simulation">乱数の生成法と再標本化の例</a> ／ <a href="../../pre-1/computation/#resampling">再標本化</a><br><span>乱数、採択・棄却、モンテカルロ、ジャックナイフ・ブートストラップ</span></li>
-        <li data-syllabus="causal"><a href="../../pre-1/computation/#causal">統計的因果推論</a><br><span>因果効果、DAG・d分離・構造方程式、直接・間接効果、バックドア・フロントドア</span></li>
-      </ul>
-    </details>
-  </section>
+  </ol>
+</section>
+
+<section id="coverage">
+  <h2>基礎の出題項目と教材の対応表</h2>
+  <p><a href="https://www.toukei-kentei.jp/hubfs/files/20.grade/grade_range/grade1semi_hani_20270101.pdf">1級に含まれる準1級の公式出題範囲表（2027年1月1日以降）</a>の記載を、教材への39項目の索引に整理しました。基本の説明は本編、補足や別の計算例は補講に分けています。</p>
+  <p class="scope">データの要約など、1級に必要な基礎から復習したい場合は補講1から読んでください。</p>
+
+  <div class="cov-tools" role="region" aria-label="基礎項目39件の絞り込み">
+    <div class="cov-row">
+      <input id="cov-search" type="search" placeholder="キーワードで絞り込む（例：ヤコビアン、EM、ROC、DAG）" aria-label="基礎項目のキーワード検索">
+      <span class="cov-count" id="cov-count">39 / 39 項目表示</span>
+    </div>
+    <div class="cov-chips" id="cov-chips" role="group" aria-label="カテゴリ絞り込み"></div>
+  </div>
+  <p class="cov-empty" id="cov-empty" hidden>該当する項目が見つかりませんでした。別のキーワードか「すべて」を選んでください。</p>
+
+  <details><summary>確率・分布（8項目）</summary>
+    <ul class="syllabus-list">
+      <li data-syllabus="events"><a href="../../probability/#events">事象と確率</a><br><span>条件付き確率、独立、ベイズの定理、包除原理</span></li>
+      <li data-syllabus="distributions"><a href="../../probability/#joint">確率分布と母関数</a> ／ <a href="../../probability/#counts">確率とCDF</a> ／ <a href="../../probability/#waiting">密度と生存関数</a> ／ <a href="../../probability/#generating">母関数</a><br><span>確率関数・密度・CDF・生存関数、同時・周辺・条件付き分布、確率母関数・積率母関数</span></li>
+      <li data-syllabus="moments"><a href="../../probability/#moments">分布の特性</a> ／ <a href="../../probability/#shape">分位点と分布の形</a> ／ <a href="../../probability/#conditional">条件付き期待値・分散</a> ／ <a href="../../probability/#partial">偏相関</a><br><span>モーメント、歪度・尖度、変動係数、相関・偏相関、分位点、条件付き期待値・分散</span></li>
+      <li data-syllabus="transformation"><a href="../../pre-1/probability/#box-cox">変数変換</a> ／ <a href="../../probability/#transforms">変換の導出</a><br><span>線形結合、ヤコビアン、Box–Cox変換</span></li>
+      <li data-syllabus="limits"><a href="../../pre-1/probability/#convergence">極限定理・漸近理論</a> ／ <a href="../../pre-1/probability/#extreme">極値と分布近似</a> ／ <a href="../../probability/#approximation">二項分布の近似</a><br><span>概収束・確率収束・分布収束、大数・中心極限・少数法則、連続写像・Slutsky・デルタ法、極値と連続修正</span></li>
+      <li data-syllabus="discrete"><a href="../../probability/#discrete">離散型分布</a><br><span>離散一様、ベルヌーイ、二項、超幾何、ポアソン、幾何、負の二項、多項</span></li>
+      <li data-syllabus="continuous"><a href="../../probability/#continuous">連続型分布</a><br><span>一様、正規、指数、ガンマ、ベータ、コーシー、対数正規、多変量正規</span></li>
+      <li data-syllabus="sampling-distributions"><a href="../../pre-1/probability/#noncentral">標本分布</a> ／ <a href="../../probability/#sampling">中心分布</a><br><span>t・カイ二乗・F、非心分布</span></li>
+    </ul>
+  </details>
+  <details><summary>統計的推測（10項目）</summary>
+    <ul class="syllabus-list">
+      <li data-syllabus="statistics"><a href="../estimation/#statistics">十分性・順序統計量</a> ／ <a href="../../pre-1/inference/#statistics">一様分布の最大値の例</a><br><span>十分性、分解定理、順序統計量</span></li>
+      <li data-syllabus="estimating-methods"><a href="../estimation/#likelihood">尤度・最尤推定</a> ／ <a href="../estimation/#estimators">モーメント法・最小二乗法・BLUE</a><br><span>最尤法、モーメント法、最小二乗法、線形模型</span></li>
+      <li data-syllabus="estimating-properties"><a href="../estimation/#properties">点推定量の性質</a> ／ <a href="../../pre-1/inference/#estimation">推定量の精度を比較する例</a><br><span>MSEの分解、不偏性・一致性・効率、Gauss–Markov、Cramér–Rao</span></li>
+      <li data-syllabus="estimating-asymptotics"><a href="../estimation/#information">情報量と推定の漸近理論</a> ／ <a href="../../pre-1/inference/#asymptotic">詳しい計算例</a> ／ <a href="../../pre-1/computation/#resampling">ジャックナイフ</a><br><span>Fisher情報、最尤推定の漸近正規性、KL、ジャックナイフ</span></li>
+      <li data-syllabus="intervals"><a href="../estimation/#confidence">信頼区間</a> ／ <a href="../../pre-1/inference/#intervals">母比率や対応のある標本の計算例</a><br><span>母平均・母分散・母比率、分散比・2標本・片側、被覆確率</span></li>
+      <li data-syllabus="testing"><a href="../testing/#principles">検定の基礎</a> ／ <a href="../../pre-1/inference/#testing">標本数と検出力の比較</a><br><span>帰無・対立仮説、P値、棄却域、誤り、検出力、サンプルサイズ、多重比較</span></li>
+      <li data-syllabus="test-derivations"><a href="../testing/#test-design">検定法の導出</a> ／ <a href="../../pre-1/inference/#test-choice">複数の検定で比較する例</a><br><span>Neyman–Pearson、Wald・スコア・尤度比</span></li>
+      <li data-syllabus="normal-tests"><a href="../testing/#normal-tests">正規分布の検定</a> ／ <a href="../../pre-1/inference/#test-choice">母相関係数を検定する例</a><br><span>平均・分散、2標本・対応あり、母相関</span></li>
+      <li data-syllabus="other-tests"><a href="../testing/#other-tests">離散分布と適合度の検定</a> ／ <a href="../methods/#contingency">分割表とイェーツの補正</a><br><span>二項・ポアソン、適合度、Yatesの補正</span></li>
+      <li data-syllabus="nonparametric"><a href="../methods/#rank-tests">順位・符号の検定</a> ／ <a href="../../pre-1/inference/#nonparametric">並べ替え検定・クラスカル・ウォリス検定</a><br><span>Wilcoxon、並べ替え、符号付き順位、Kruskal–Wallis、順位相関</span></li>
+    </ul>
+  </details>
+  <details><summary>モデル・実験・調査（10項目）</summary>
+    <ul class="syllabus-list">
+      <li data-syllabus="multiple-regression"><a href="../applied-common/#regression-diagnostics">重回帰の基本</a> ／ <a href="../../pre-1/regression/#linear">L₂正則化とMallowsのCp</a><br><span>決定係数、GLS、変数選択、共線性、L₁/L₂、MallowsのCp</span></li>
+      <li data-syllabus="regression-diagnostics"><a href="../applied-common/#regression-diagnostics">回帰診断の基本</a> ／ <a href="../../pre-1/regression/#diagnostics">レバレッジとCookの距離</a><br><span>外れ値、残差・Q–Qプロット、レバレッジ、Cook距離</span></li>
+      <li data-syllabus="qualitative-regression"><a href="../applied-common/#response-models">二値応答と一般化線形モデル</a> ／ <a href="../../pre-1/regression/#glm">観測時間が異なる件数の回帰</a><br><span>ロジット・プロビット・ポアソン回帰</span></li>
+      <li data-syllabus="other-regression"><a href="../../pre-1/regression/#survival">生存解析とニューラルネット</a> ／ <a href="../../pre-1/regression/#neural">ニューラルネット</a><br><span>打ち切り、Kaplan–Meier、比例ハザード、ニューラルネットワーク</span></li>
+      <li data-syllabus="design"><a href="../methods/#analysis-of-variance">分散分析の基本</a> ／ <a href="../applied-common/#experimental-design">実験計画の基本</a> ／ <a href="../../pre-1/regression/#design">一部実施要因計画などの計算例</a><br><span>一元・二元配置、交互作用、三原則、乱塊・直交配列・一部実施・ブロック計画</span></li>
+      <li data-syllabus="survey"><a href="../applied-common/#sampling-design">標本調査の基本</a> ／ <a href="../../pre-1/survey/#sampling">有限母集団の標準誤差</a><br><span>有限母集団・有限修正、標本抽出法</span></li>
+      <li data-syllabus="contingency"><a href="../methods/#contingency">分割表の検定</a> ／ <a href="../../pre-1/survey/#contingency">オッズ比と連関の指標</a><br><span>オッズ比、正確検定、連関係数、φ、残差</span></li>
+      <li data-syllabus="loglinear"><a href="../../pre-1/survey/#loglinear">分割表のモデル</a><br><span>対数線形、階層性、条件付き独立とグラフィカルモデル</span></li>
+      <li data-syllabus="missing"><a href="../methods/#incomplete-data">欠測・打ち切り・切断</a> ／ <a href="../../pre-1/survey/#missing">EMアルゴリズムと多重代入</a><br><span>欠測の仕組み、削除・代入、EM</span></li>
+      <li data-syllabus="model-selection"><a href="../estimation/#model-evaluation">AICと交差検証</a> ／ <a href="../../pre-1/survey/#selection">BICと比較例</a><br><span>AIC・BIC・交差検証</span></li>
+    </ul>
+  </details>
+  <details><summary>多変量・時系列・計算（11項目）</summary>
+    <ul class="syllabus-list">
+      <li data-syllabus="markov"><a href="../applied-common/#stochastic-processes">マルコフ連鎖の基本</a> ／ <a href="../../pre-1/multivariate/#markov">定常分布と連鎖の分類</a><br><span>推移、既約性、再帰性、定常分布</span></li>
+      <li data-syllabus="processes"><a href="../applied-common/#stochastic-processes">確率過程の基本</a> ／ <a href="../../pre-1/multivariate/#markov">確率過程の比較</a><br><span>ランダムウォーク・ポアソン過程・ブラウン運動</span></li>
+      <li data-syllabus="pca"><a href="../applied-common/#multivariate-projection">主成分分析の基本</a> ／ <a href="../../pre-1/multivariate/#pca">寄与率と固有値の計算</a><br><span>スコア・負荷量・寄与率</span></li>
+      <li data-syllabus="discrimination"><a href="../applied-common/#multivariate-projection">判別分析の基本</a> ／ <a href="../../pre-1/multivariate/#discrimination">ROC・AUCと正準判別</a><br><span>線形・二次・正準判別、SVM、混同行列・ROC/AUC</span></li>
+      <li data-syllabus="clustering"><a href="../applied-common/#multivariate-projection">クラスター分析の基本</a> ／ <a href="../../pre-1/multivariate/#clustering">樹形図とウォード法</a><br><span>距離行列、階層型・樹形図・k-means</span></li>
+      <li data-syllabus="factor"><a href="../humanities/#factor">探索的・確証的因子分析</a> ／ <a href="../../pre-1/multivariate/#factor">構造方程式・グラフィカルモデル・操作変数</a><br><span>パス図、因子、共通性と独自性、回転、操作変数、ガウス型グラフィカルモデル</span></li>
+      <li data-syllabus="other-multivariate"><a href="../humanities/#categorical-maps">数量化理論と対応分析</a> ／ <a href="../../pre-1/multivariate/#other-multivariate">正準相関分析などの比較例</a><br><span>MDS・正準相関・対応分析・数量化法</span></li>
+      <li data-syllabus="time-series"><a href="../applied-common/#time-series">時系列解析の基本</a> ／ <a href="../../pre-1/multivariate/#time-series">自己相関・周期・残差診断</a><br><span>ACF・PACF・スペクトラム・ピリオドグラム、定常性・階差・ARIMA・状態空間・DW比</span></li>
+      <li data-syllabus="bayes"><a href="../methods/#bayesian">ベイズ法の基本</a> ／ <a href="../../pre-1/computation/#bayes">階層モデルとMCMCの計算例</a><br><span>事前と事後、階層モデル、MCMC・MH・Gibbs</span></li>
+      <li data-syllabus="simulation"><a href="../methods/#simulation">モンテカルロ法・ブートストラップの基本</a> ／ <a href="../../pre-1/computation/#simulation">乱数の生成法と再標本化の例</a> ／ <a href="../../pre-1/computation/#resampling">再標本化</a><br><span>乱数、採択・棄却、モンテカルロ、ジャックナイフ・ブートストラップ</span></li>
+      <li data-syllabus="causal"><a href="../../pre-1/computation/#causal">統計的因果推論</a><br><span>因果効果、DAG・d分離・構造方程式、直接・間接効果、バックドア・フロントドア</span></li>
+    </ul>
+  </details>
+</section>
 <footer><a href="../">1級の目次に戻る</a></footer>
-</main></body></html>
+</main>
+
+<script>
+(() => {
+  // ---- 1. 6補講の依存マップ ----
+  const SUPPS = [
+    {
+      title: '補講1　確率・分布と近似',
+      color: '#185c91',
+      when: '変数変換のヤコビアン、デルタ法・Slutskyの定理、非心分布の意味があいまいなとき。',
+      what: 'データの要約、変数変換（Box–Cox含む）、極限定理と漸近理論、極値・連続修正、非心t/χ²/F分布。',
+      href: '../../pre-1/probability/',
+      linkText: '→ 補講1「確率・分布と近似」を開く'
+    },
+    {
+      title: '補講2　推定と検定',
+      color: '#24765a',
+      when: '十分統計量の具体例や、2標本・対応ありの信頼区間、検定の選び方で迷ったとき。',
+      what: '一様分布の最大値の例、推定量の精度比較、漸近計算、母比率・分散比の信頼区間、ノンパラメトリック検定。',
+      href: '../../pre-1/inference/',
+      linkText: '→ 補講2「推定と検定」を開く'
+    },
+    {
+      title: '補講3　回帰と実験計画',
+      color: '#185c91',
+      when: 'L₂正則化、Cookの距離、ポアソン回帰のオフセット、一部実施要因計画を確認したいとき。',
+      what: '回帰式の読み方、モデル診断（レバレッジ・外れ値）、GLM、生存解析・ニューラルネット、実験計画。',
+      href: '../../pre-1/regression/',
+      linkText: '→ 補講3「回帰と実験計画」を開く'
+    },
+    {
+      title: '補講4　多変量・時系列・確率過程',
+      color: '#a86b15',
+      when: 'マルコフ連鎖の定常分布、PCA寄与率、ROC/AUC、ACF/PACFの計算を手で確かめたいとき。',
+      what: '定常分布と分類、主成分・判別・クラスター、因子分析・SEM・操作変数、時系列・状態空間・DW比。',
+      href: '../../pre-1/multivariate/',
+      linkText: '→ 補講4「多変量・時系列・確率過程」を開く'
+    },
+    {
+      title: '補講5　標本調査とデータ分析',
+      color: '#24765a',
+      when: '有限母集団修正、対数線形モデル、EMアルゴリズム、BICの計算例を引きたいとき。',
+      what: '有限母集団の標準誤差、オッズ比・連関指標、階層性・グラフィカルモデル、多重代入、AIC/BIC比較。',
+      href: '../../pre-1/survey/',
+      linkText: '→ 補講5「標本調査とデータ分析」を開く'
+    },
+    {
+      title: '補講6　ベイズ・計算・因果推論',
+      color: '#ac3c53',
+      when: 'MCMC・MH・Gibbs、ブートストラップ、DAGのd分離・バックドア基準を確認したいとき。',
+      what: '階層ベイズ、乱数生成・採択棄却法、ジャックナイフ・ブートストラップ、統計的因果推論。',
+      href: '../../pre-1/computation/',
+      linkText: '→ 補講6「ベイズ・計算・因果推論」を開く'
+    }
+  ];
+
+  const depTabs = document.querySelectorAll('.dep-tab');
+  const depNodes = document.querySelectorAll('.dep-node');
+
+  function selectSupp(idx) {
+    const s = SUPPS[idx];
+    const titleEl = document.getElementById('dd-title');
+    titleEl.textContent = s.title;
+    titleEl.style.color = s.color;
+    document.getElementById('dd-when').textContent = s.when;
+    document.getElementById('dd-what').textContent = s.what;
+    const link = document.getElementById('dd-link');
+    link.href = s.href;
+    link.textContent = s.linkText;
+
+    document.getElementById('dep-detail').setAttribute('aria-labelledby', depTabs[idx].id);
+    depTabs.forEach((btn, i) => {
+      const on = i === idx;
+      btn.setAttribute('aria-selected', String(on));
+      btn.style.background = on ? s.color : '#fff';
+      btn.style.borderColor = on ? s.color : '#b4c7d0';
+      btn.style.color = on ? '#fff' : 'var(--fd-ink)';
+    });
+
+    SUPPS.forEach((st, i) => {
+      const active = i === idx;
+      const rect = document.getElementById(`dnode-${i}`);
+      const ta = document.getElementById(`dtxt-${i}a`);
+      const tb = document.getElementById(`dtxt-${i}b`);
+      rect.setAttribute('fill', active ? st.color : '#ffffff');
+      rect.setAttribute('stroke', active ? st.color : '#b4c7d0');
+      rect.setAttribute('stroke-width', active ? '2' : '1.5');
+      if (i < 2) {
+        ta.style.fill = active ? '#f0f7fb' : st.color;
+        tb.style.fill = active ? '#ffffff' : '#202e39';
+      } else {
+        ta.style.fill = active ? '#f0f7fb' : st.color;
+        tb.style.fill = active ? '#ffffff' : '#202e39';
+      }
+    });
+  }
+
+  depTabs.forEach(btn => btn.addEventListener('click', () => selectSupp(Number(btn.dataset.idx))));
+  depNodes.forEach(node => {
+    node.addEventListener('click', () => selectSupp(Number(node.dataset.idx)));
+    node.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectSupp(Number(node.dataset.idx));
+      }
+    });
+  });
+  selectSupp(0);
+
+  // ---- 2. #coverage（39項目）検索・絞り込み ----
+  const covSec = document.getElementById('coverage');
+  const covSearch = document.getElementById('cov-search');
+  const covCount = document.getElementById('cov-count');
+  const covChips = document.getElementById('cov-chips');
+  const covEmpty = document.getElementById('cov-empty');
+
+  const detailsGroups = Array.from(covSec.querySelectorAll(':scope > details')).map(det => {
+    const label = det.querySelector('summary').textContent.replace(/（\d+項目）/, '').trim();
+    const items = Array.from(det.querySelectorAll('li[data-syllabus]'));
+    return { det, label, items };
+  });
+  const totalCov = detailsGroups.reduce((a, g) => a + g.items.length, 0);
+  let activeCat = 'すべて';
+
+  ['すべて', ...detailsGroups.map(g => g.label)].forEach(name => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cov-chip';
+    btn.textContent = name;
+    btn.setAttribute('aria-pressed', String(name === activeCat));
+    btn.addEventListener('click', () => {
+      activeCat = name;
+      covChips.querySelectorAll('.cov-chip').forEach(c => {
+        c.setAttribute('aria-pressed', String(c.textContent === name));
+      });
+      filterCov(true);
+    });
+    covChips.appendChild(btn);
+  });
+
+  function filterCov(fromUser) {
+    const q = covSearch.value.trim().toLowerCase();
+    let shown = 0;
+    detailsGroups.forEach(g => {
+      const catOk = activeCat === 'すべて' || g.label === activeCat;
+      let gShown = 0;
+      g.items.forEach(li => {
+        const text = (g.label + ' ' + li.textContent + ' ' + (li.dataset.syllabus || '')).toLowerCase();
+        const match = catOk && (!q || text.includes(q));
+        li.hidden = !match;
+        if (match) gShown++;
+      });
+      g.det.hidden = gShown === 0;
+      if (fromUser && (q || activeCat !== 'すべて') && gShown > 0) {
+        g.det.open = true;
+      }
+      shown += gShown;
+    });
+    covCount.textContent = `${shown} / ${totalCov} 項目表示`;
+    covEmpty.hidden = shown > 0;
+  }
+
+  covSearch.addEventListener('input', () => filterCov(true));
+  filterCov(false);
+})();
+</script>
+</body>
+</html>

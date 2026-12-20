@@ -14,7 +14,169 @@
 <script defer src="../../cr-projection.js"></script>
 </head>
 <body><main>
-<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第2章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第2章　推定</h1><p class="lead">未知の母数を、標本のどの情報から、どの精度で求めるか。まず問題から統計量を選び、なぜその式になるのかを後の節で追います。</p></header><details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#estimation-flow">推定量・信頼区間を選ぶフローチャート</a></li><li><a href="#statistics">2.1　十分統計量・順序統計量</a></li><li><a href="#likelihood">2.2　尤度・スコア・最尤推定</a></li><li><a href="#estimators">2.3　モーメント法・最小二乗法・BLUE</a></li><li><a href="#properties">2.4　不偏性・一致性・相対効率</a></li><li><a href="#model-evaluation">2.5　KL情報量・AIC・交差検証</a></li><li><a href="#information">2.6　フィッシャー情報量・クラメール–ラオの不等式・漸近正規性</a></li><li><a href="#confidence">2.7　信頼区間と被覆確率</a></li></ol></details>
+<nav class="course-crumb" aria-label="現在地"><a href="../../../">トップ</a><span aria-hidden="true">›</span><a href="../../">統計学</a><span aria-hidden="true">›</span><a href="../">1級</a><span aria-hidden="true">›</span><a href="../theory/">統計数理</a><span aria-hidden="true">›</span><span class="tree-here" aria-current="page">第2章</span></nav><header><p class="eyebrow">統計検定1級 / 統計数理</p><h1>第2章　推定</h1><p class="lead">未知の母数を、標本のどの情報から、どの精度で求めるか。まず問題から統計量を選び、なぜその式になるのかを後の節で追います。</p></header>
+<!-- INSERT START: statistics/grade-1/estimation/index.html の <header> 直下にそのまま挿入 -->
+<style>
+  .ch2-mod{margin:1.1rem 0 1.6rem}
+  .ch2-q{background:var(--wash,#f1f6f7);border-left:4px solid var(--blue,#185c91);border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:0 0 1rem}
+  .ch2-q strong{display:block;color:var(--blue,#185c91);font-size:.82rem;letter-spacing:.04em}
+  .ch2-q p{margin:.15rem 0 0;font-weight:600;line-height:1.6}
+  .ch2-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:.9rem 0}
+  .ch2-box h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--blue,#185c91)}
+  .ch2-note{font-size:.87rem;color:var(--muted,#536571);margin:.2rem 0 .65rem}
+  .ch2-mod .mobile-figure-note{display:none;font-size:.79rem;color:var(--muted,#536571);margin:0 0 .3rem}
+  .ch2-mod .figure-scroll{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ch2-mod .figure-scroll svg{width:100%;min-width:520px;height:auto;display:block}
+  .ch2-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.6rem 0 .7rem}
+  .ch2-tab{font:inherit;font-size:.8rem;min-height:40px;padding:.35rem;border:1px solid #b4c7d0;border-radius:7px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch2-tab[aria-selected="true"]{background:var(--blue,#185c91);border-color:var(--blue,#185c91);color:#fff;font-weight:700}
+  .ch2-detail{background:var(--wash,#f1f6f7);border:1px solid var(--line,#d5dfe3);border-radius:8px;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+  .ch2-ctrl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;background:var(--wash,#f1f6f7);padding:.65rem .85rem;border-radius:8px;margin-bottom:.7rem;font-size:.9rem}
+  .ch2-ctrl label{font-weight:700;min-width:11rem}
+  .ch2-ctrl input[type="range"]{flex:1 1 12rem;accent-color:var(--blue,#185c91)}
+  .ch2-presets{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.65rem}
+  .ch2-preset{font:inherit;font-size:.8rem;min-height:34px;padding:.25rem .6rem;border:1px solid #b4c7d0;border-radius:999px;background:#fff;color:var(--ink,#202e39);cursor:pointer}
+  .ch2-preset[aria-pressed="true"]{background:#eef5fa;border-color:var(--blue,#185c91);color:var(--blue,#185c91);font-weight:700}
+  .ch2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
+  .ch2-card{border:1px solid var(--line,#d5dfe3);border-radius:7px;padding:.55rem .65rem;background:#fff;font-size:.84rem}
+  .ch2-card b{display:block;font-size:.75rem;color:var(--muted,#536571)}
+  .ch2-card span{display:block;font-size:.98rem;font-weight:700;color:var(--blue,#185c91);font-variant-numeric:tabular-nums;margin-top:.1rem}
+  @media(max-width:680px){
+    .ch2-mod .mobile-figure-note{display:block}
+    .ch2-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ch2-cards{grid-template-columns:1fr}
+  }
+</style>
+
+<div class="ch2-intro">
+<section class="ch2-mod" id="estimation-guide" aria-label="第2章の見取り図と最尤推定ラボ">
+  <div class="ch2-q">
+    <strong>第2章が答えるひとつの問い</strong>
+    <p>「手元の標本から未知の母数 θ を当てるとき、どの情報を残してどう推定すれば、一番ぶれずに（精密に）当てられるか？」</p>
+  </div>
+
+  <div class="ch2-box">
+    <h3>見取り図：2.1〜2.7 が1本につながる流れ</h3>
+    <p class="ch2-note">節のタブを選ぶと、「その節が解く疑問」と「次の節へ渡すもの」が表示されます。</p>
+    <div class="ch2-tabs" role="tablist" aria-label="第2章の各節">
+      <button class="ch2-tab" type="button" role="tab" id="ch2-tab-0" aria-controls="ch2-detail" aria-selected="true" data-ch2="0">2.1 十分統計量</button>
+      <button class="ch2-tab" type="button" role="tab" id="ch2-tab-1" aria-controls="ch2-detail" aria-selected="false" data-ch2="1">2.2 尤度・MLE</button>
+      <button class="ch2-tab" type="button" role="tab" id="ch2-tab-2" aria-controls="ch2-detail" aria-selected="false" data-ch2="2">2.3 モーメント/LS</button>
+      <button class="ch2-tab" type="button" role="tab" id="ch2-tab-3" aria-controls="ch2-detail" aria-selected="false" data-ch2="3">2.4 性質・MSE</button>
+      <button class="ch2-tab" type="button" role="tab" id="ch2-tab-4" aria-controls="ch2-detail" aria-selected="false" data-ch2="4">2.5 AIC・CV</button>
+      <button class="ch2-tab" type="button" role="tab" id="ch2-tab-5" aria-controls="ch2-detail" aria-selected="false" data-ch2="5">2.6 情報量・CR</button>
+      <button class="ch2-tab" type="button" role="tab" id="ch2-tab-6" aria-controls="ch2-detail" aria-selected="false" data-ch2="6">2.7 信頼区間</button>
+    </div>
+    <div class="ch2-detail" id="ch2-detail" role="tabpanel" aria-labelledby="ch2-tab-0" aria-live="polite"></div>
+  </div>
+
+  <div class="ch2-box">
+    <h3>最尤推定とフィッシャー情報量を動かす（二項分布 n = 10）</h3>
+    <p class="ch2-note">コインを <i>n</i> = 10 回投げて表が <i>k</i> 回出たときの尤度 <i>L</i>(<i>p</i>) ∝ <i>p<sup>k</sup></i>(1−<i>p</i>)<sup>10−<i>k</i></sup> です。<b>山が一番高くなる場所が最尤推定量 <i>p̂</i> = <i>k</i>/10</b>、山の鋭さ（曲率）が情報量 <i>I</i><sub>10</sub>(<i>p̂</i>) に対応します。</p>
+    <div class="ch2-presets" role="group" aria-label="成功数のプリセット">
+      <button type="button" class="ch2-preset" data-k="2" aria-pressed="false">k = 2（p̂ = 0.20）</button>
+      <button type="button" class="ch2-preset" data-k="5" aria-pressed="false">k = 5（p̂ = 0.50）</button>
+      <button type="button" class="ch2-preset" data-k="7" aria-pressed="true">k = 7（p̂ = 0.70）</button>
+    </div>
+    <div class="ch2-ctrl">
+      <label for="ch2-k">表の回数 <i>k</i>（<i>n</i> = 10 固定）：<span id="ch2-kv" style="color:var(--blue,#185c91);">7</span></label>
+      <input id="ch2-k" type="range" min="1" max="9" step="1" value="7">
+    </div>
+    <p class="mobile-figure-note">※ 図は横にスクロールして確認できます。</p>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="二項尤度曲線のグラフ（横スクロール可能）">
+      <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="母数pに対する正規化尤度曲線と最尤推定値pハットの位置">
+        <rect x="0" y="0" width="640" height="190" rx="8" fill="#fbfcfd" stroke="#e3eaed"/>
+        <line x1="48" y1="152" x2="610" y2="152" stroke="#536571" stroke-width="1.4"/>
+        <path id="ch2-area" fill="rgba(24,92,145,0.14)" stroke="none"/>
+        <path id="ch2-curve" fill="none" stroke="#185c91" stroke-width="2.5"/>
+        <line id="ch2-phat-line" x1="441" y1="24" x2="441" y2="152" stroke="#ac3c53" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle id="ch2-phat-dot" cx="441" cy="30" r="5" fill="#ac3c53" stroke="#fff" stroke-width="1.5"/>
+        <text id="ch2-phat-lbl" x="441" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ac3c53" style="fill:#ac3c53;font-size:11.5px;font-weight:700">p̂ = 0.70</text>
+        <text x="48" y="172" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">0.0</text>
+        <text x="188.5" y="172" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">0.25</text>
+        <text x="329" y="172" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">0.50</text>
+        <text x="469.5" y="172" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">0.75</text>
+        <text x="610" y="172" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">1.0</text>
+        <text x="329" y="185" text-anchor="middle" font-size="10.5" fill="#536571" style="fill:#536571;font-size:10.5px">母比率の候補 p（最大値を 1 に正規化して表示）</text>
+      </svg>
+    </div>
+    <div class="ch2-cards">
+      <div class="ch2-card"><b>最尤推定量 p̂ = k / n</b><span id="ch2-out-p">7 / 10 = 0.70</span></div>
+      <div class="ch2-card"><b>情報量 I₁₀(p̂) = n / {p̂(1−p̂)}</b><span id="ch2-out-i">47.62</span></div>
+      <div class="ch2-card"><b>近似標準誤差 √{1 / I₁₀(p̂)}</b><span id="ch2-out-se">0.145</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(() => {
+  const STEPS = [
+    ['2.1 十分統計量・順序統計量', '生データ全部を持ち歩かなくても、母数の情報が落ちない要約（例：合計や最大値）はどう見つけるか？', '#statistics'],
+    ['2.2 尤度・スコア・最尤推定', '観測データを固定して「このデータを最も起こりやすくする母数 θ」を微分（スコア=0）で求める。', '#likelihood'],
+    ['2.3 モーメント法・最小二乗法・BLUE', '分布の形を全部仮定しにくいとき、期待値の一致や残差の最小化でどう推定量を作るか？', '#estimators'],
+    ['2.4 不偏性・一致性・相対効率', '推定量の良さ（偏りのなさ・n→∞で真値へ近づくか・分散の小ささ）を MSE = 分散 + 偏り² で比べる。', '#properties'],
+    ['2.5 KL情報量・AIC・交差検証', '複雑なモデルほどデータには合うが予測は悪くなる。未知データへの予測誤差をどう比べるか？', '#model-evaluation'],
+    ['2.6 フィッシャー情報量・クラメール–ラオ', 'どんな不偏推定量でもこれ以上は分散を縮められない「理論上の限界」を対数尤度の曲率で求める。', '#information'],
+    ['2.7 信頼区間と被覆確率', '点推定の1点だけでなく、標本を取り直す揺れを踏まえて「どの範囲に真値がありそうか」を区間で出す。', '#confidence']
+  ];
+  const tabs = document.querySelectorAll('.ch2-tab');
+  const detail = document.getElementById('ch2-detail');
+  function sel(i) {
+    const [t, d, href] = STEPS[i];
+    detail.innerHTML = `<strong>${t}</strong><br>${d} <a href="${href}">→ この節へ移動</a>`;
+    tabs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
+    detail.setAttribute('aria-labelledby', tabs[i].id);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => sel(Number(b.dataset.ch2))));
+  sel(0);
+
+  const inK = document.getElementById('ch2-k');
+  const presets = document.querySelectorAll('.ch2-preset');
+  const N = 10, XL = 48, XR = 610, YB = 152, MH = 120;
+  function logL(p, k) {
+    return k * Math.log(p) + (N - k) * Math.log(1 - p);
+  }
+  function updateMle() {
+    const k = Number(inK.value);
+    const pHat = k / N;
+    const maxLL = logL(pHat, k);
+    let dCurve = '', dArea = `M ${XL} ${YB}`;
+    for (let i = 0; i <= 100; i++) {
+      const p = 0.005 + 0.99 * (i / 100);
+      const val = Math.exp(logL(p, k) - maxLL);
+      const x = XL + p * (XR - XL);
+      const y = YB - val * MH;
+      dCurve += (i === 0 ? 'M ' : ' L ') + `${x.toFixed(1)} ${y.toFixed(1)}`;
+      dArea += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    dArea += ` L ${XR} ${YB} Z`;
+    document.getElementById('ch2-curve').setAttribute('d', dCurve);
+    document.getElementById('ch2-area').setAttribute('d', dArea);
+    const px = XL + pHat * (XR - XL);
+    document.getElementById('ch2-phat-line').setAttribute('x1', px);
+    document.getElementById('ch2-phat-line').setAttribute('x2', px);
+    document.getElementById('ch2-phat-dot').setAttribute('cx', px);
+    document.getElementById('ch2-phat-dot').setAttribute('cy', YB - MH);
+    const lbl = document.getElementById('ch2-phat-lbl');
+    lbl.setAttribute('x', px);
+    lbl.textContent = `p̂ = ${pHat.toFixed(2)}`;
+
+    const info = N / (pHat * (1 - pHat));
+    const se = Math.sqrt(1 / info);
+    document.getElementById('ch2-kv').textContent = String(k);
+    document.getElementById('ch2-out-p').textContent = `${k} / ${N} = ${pHat.toFixed(2)}`;
+    document.getElementById('ch2-out-i').textContent = info.toFixed(2);
+    document.getElementById('ch2-out-se').textContent = se.toFixed(3);
+    presets.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.k) === k)));
+  }
+  inK.addEventListener('input', updateMle);
+  presets.forEach(b => b.addEventListener('click', () => { inK.value = b.dataset.k; updateMle(); }));
+  updateMle();
+})();
+</script>
+<!-- INSERT END -->
+<details class="tree-toc"><summary>この章の目次</summary><ol><li><a href="#estimation-flow">推定量・信頼区間を選ぶフローチャート</a></li><li><a href="#statistics">2.1　十分統計量・順序統計量</a></li><li><a href="#likelihood">2.2　尤度・スコア・最尤推定</a></li><li><a href="#estimators">2.3　モーメント法・最小二乗法・BLUE</a></li><li><a href="#properties">2.4　不偏性・一致性・相対効率</a></li><li><a href="#model-evaluation">2.5　KL情報量・AIC・交差検証</a></li><li><a href="#information">2.6　フィッシャー情報量・クラメール–ラオの不等式・漸近正規性</a></li><li><a href="#confidence">2.7　信頼区間と被覆確率</a></li></ol></details>
 <aside class="study-route" aria-label="この章の学習の流れ"><h2>推定の学習順</h2><ol><li><a href="#statistics">情報を落とさず標本を要約する</a></li><li><a href="#likelihood">母数を動かし、最も合う値を求める</a></li><li><a href="#estimators">最尤法以外の原理からも推定量を作る</a></li><li><a href="#properties">真値を固定して推定量を評価する</a></li><li><a href="#information">分散の下限と最尤推定量の漸近的な精度を調べる</a></li><li><a href="#confidence">未知母数を覆う区間にする</a></li></ol><p>別の問い：<a href="#model-evaluation">モデル選択・予測性能</a>。推定量の精度とは区別します。</p></aside><section class="choice-section" id="estimation-flow"><h2>推定量・信頼区間を選ぶフローチャート</h2>
 <p>求めたいのは未知の母数（平均・分散・成功確率など）。統計量はその母数を求めるために標本から計算する量です。まず分布を確認し、次に母数と既知条件を決めます。</p>
 <p>以下は独立同分布の1標本（<span class="inline-math" data-tex="X_1,\ldots,X_n,\ n\ge2">X_1,\ldots,X_n,\ n\ge2</span>）の基本ルート。<span class="inline-math" data-tex="\bar X=n^{-1}\sum_i X_i">\bar X=n^{-1}\sum_i X_i</span>、<span class="inline-math" data-tex="S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2">S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2</span>、<span class="inline-math" data-tex="S=\sqrt{S^2}">S=\sqrt{S^2}</span>。分位点の添字は下側累積確率。<span class="inline-math" data-tex="1-\alpha">1-\alpha</span> は信頼係数です。</p>
