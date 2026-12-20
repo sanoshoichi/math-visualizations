@@ -4,23 +4,160 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>統計学 · 数学の可視化</title>
-  <meta name="description" content="統計検定1級の統計数理・統計応用を、学習順にたどる音声動画付き教材。">
+  <meta name="description" content="統計検定1級（統計数理・統計応用）と準1級・確率分布を、学習順と図でたどる統計学教材の全体目次。">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
   <link rel="stylesheet" href="../assets/lesson.css?v=626463f85f">
   <link rel="stylesheet" href="../assets/figure-theme.css">
   <link rel="stylesheet" href="../assets/math-layout.css">
   <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="../assets/site-tree.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script defer src="../assets/lesson.js"></script>
   <script defer src="legacy-probability.js"></script>
-<link rel="stylesheet" href="../assets/site-tree.css">
+  <style>
+    .stat-hub-q{background:var(--wash,#f1f6f7);border-left:4px solid var(--blue,#185c91);border-radius:0 8px 8px 0;padding:.85rem 1.05rem;margin:.8rem 0 1.2rem}
+    .stat-hub-q strong{display:block;color:var(--blue,#185c91);font-size:.82rem;letter-spacing:.04em}
+    .stat-hub-q p{margin:.2rem 0 0;font-weight:600;line-height:1.6}
+    .stat-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.9rem 0 1.4rem}
+    .stat-route-card{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.9rem;background:#fff;display:flex;flex-direction:column;gap:.35rem}
+    .stat-route-card .badge{align-self:flex-start;font-size:.76rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;background:var(--wash,#f1f6f7);color:var(--blue,#185c91)}
+    .stat-route-card.accent{border-color:#9fc0d6;background:#f8fbfd}
+    .stat-route-card h3{margin:.15rem 0 0;font-size:1.02rem;line-height:1.35}
+    .stat-route-card p{margin:0;font-size:.88rem;color:var(--muted,#536571);line-height:1.55;flex:1}
+    .stat-route-card a.go{margin-top:.35rem;font-size:.9rem;font-weight:700;color:var(--blue,#185c91);text-decoration:none}
+    .stat-route-card a.go:hover{text-decoration:underline}
+    .stat-map-box{border:1px solid var(--line,#d5dfe3);border-radius:10px;padding:.95rem;background:#fff;margin:1rem 0 1.4rem}
+    .stat-map-box h2{margin:0 0 .35rem;font-size:1.15rem}
+    .stat-map-note{font-size:.87rem;color:var(--muted,#536571);margin:.15rem 0 .65rem}
+    .mobile-figure-note{display:none;font-size:.79rem;color:var(--muted,#536571);margin:0 0 .3rem}
+    .figure-scroll{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .figure-scroll svg{width:100%;min-width:560px;height:auto;display:block}
+    .stat-table-wrap{max-width:100%;min-width:0;overflow-x:auto;margin:.6rem 0 0}
+    .stat-table{width:100%;min-width:480px;border-collapse:collapse;font-size:.88rem}
+    .stat-table th,.stat-table td{border:1px solid var(--line,#d5dfe3);padding:.5rem .6rem;text-align:left;vertical-align:top}
+    .stat-table th{background:var(--wash,#f1f6f7);color:var(--ink,#202e39);font-weight:700}
+    .stat-table a{color:var(--blue,#185c91);font-weight:600;text-decoration:none}
+    .stat-table a:hover{text-decoration:underline}
+    @media(max-width:680px){
+      .stat-routes{grid-template-columns:1fr}
+      .mobile-figure-note{display:block}
+    }
+  </style>
 </head>
-<body><main class="course-frame">
-<nav class="course-crumb" aria-label="現在地"><a href="../">トップ</a><span aria-hidden="true">›</span><span aria-current="page">統計学</span></nav>
-<header class="course-intro"><p class="eyebrow">統計検定対策</p><h1>統計学</h1><p class="lead">確率でモデルを作り、推定と検定を使って、データから判断する。</p></header>
-<section id="grade-1">
-<h2><a href="grade-1/">統計検定1級の目次へ →</a></h2>
-<p>統計数理と、統計応用の共通・専門分野。出題範囲と学習順をひとつの目次にまとめています。</p>
-</section>
-<footer><p><a href="../sitemap/">サイト全体の構成</a></p></footer>
-</main></body></html>
+<body>
+<main class="course-frame">
+  <nav class="course-crumb" aria-label="現在地"><a href="../">トップ</a><span aria-hidden="true">›</span><span aria-current="page">統計学</span></nav>
+  <header class="course-intro">
+    <p class="eyebrow">統計検定対策（全21ページ）</p>
+    <h1>統計学</h1>
+    <p class="lead">確率でモデルを作り、推定と検定を使って、データから判断する。</p>
+  </header>
+
+  <div class="stat-hub-q">
+    <strong>この分野全体が答える問い</strong>
+    <p>「手元の限られたデータ（標本）から、見えていない全体の仕組み（母集団）をどこまで正確に推測できるか？」</p>
+  </div>
+
+  <section id="grade-1">
+    <h2><a href="grade-1/">統計検定1級の目次へ →</a></h2>
+    <p>統計数理（第1〜4章）と統計応用（第5章＋専門4分野）、基礎・補講、覚え方をひとつの目次にまとめています。どこから始めるか迷うときは、次の3ルートから選んでください。</p>
+
+    <div class="stat-routes">
+      <div class="stat-route-card accent">
+        <span class="badge">おすすめ・全体像</span>
+        <h3>1級を体系的に学ぶ</h3>
+        <p>まず「統計数理」と「統計応用」のつながり、出題範囲70項目の対応表を確認します。</p>
+        <a class="go" href="grade-1/">1級の目次を開く →</a>
+      </div>
+      <div class="stat-route-card">
+        <span class="badge">土台固め</span>
+        <h3>確率・分布から始める</h3>
+        <p>確率関数・期待値・変数変換・中心極限定理・標本分布（χ²・t・F）をまとめて復習します。</p>
+        <a class="go" href="probability/">第1章 確率と分布 →</a>
+      </div>
+      <div class="stat-route-card">
+        <span class="badge">準1級の復習</span>
+        <h3>基礎・補講から入る</h3>
+        <p>1級の前提になる準1級6分野（確率・推測・回帰・多変量・調査・計算）へ逆引きできます。</p>
+        <a class="go" href="grade-1/foundations/">基礎・補講を開く →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-map-box" id="structure-map">
+    <h2>学習のつながり（全体マップ）</h2>
+    <p class="stat-map-note">左から右へ「確率の土台 → 推定・検定の理論 → 分野別の応用」の順につながっています。</p>
+    <p class="mobile-figure-note">※ 図は横にスクロールして確認できます。</p>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="統計学教材4層のつながり図（横スクロール可能）">
+      <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="準1級6分野と第1章確率から統計数理第2〜4章、統計応用第5章と専門第6〜9章へつながる構成図">
+        <rect x="0" y="0" width="680" height="185" rx="8" fill="#fbfcfd" stroke="#e3eaed"/>
+        <rect x="18" y="24" width="142" height="136" rx="8" fill="#f1f6f7" stroke="#b4c7d0"/>
+        <text x="89" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#185c91" style="font-size:12px;font-weight:700;fill:#185c91">土台：準1級（6章）</text>
+        <text x="89" y="72" text-anchor="middle" font-size="10.5" fill="#202e39" textLength="130" lengthAdjust="spacingAndGlyphs" style="font-size:10.5px;fill:#202e39">確率・分布 / 推定と検定</text>
+        <text x="89" y="92" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">回帰・実験計画</text>
+        <text x="89" y="112" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">多変量・時系列</text>
+        <text x="89" y="132" text-anchor="middle" font-size="10.5" fill="#202e39" textLength="130" lengthAdjust="spacingAndGlyphs" style="font-size:10.5px;fill:#202e39">標本調査 / ベイズ・因果</text>
+
+        <line x1="160" y1="92" x2="184" y2="92" stroke="#185c91" stroke-width="2"/>
+        <polygon points="184,87 194,92 184,97" fill="#185c91"/>
+
+        <rect x="194" y="24" width="140" height="136" rx="8" fill="#e8f1f8" stroke="#185c91" stroke-width="1.4"/>
+        <text x="264" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#185c91" style="font-size:12px;font-weight:700;fill:#185c91">第1章 確率と分布</text>
+        <text x="264" y="72" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">事象・条件付き確率</text>
+        <text x="264" y="92" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">期待値・変換・母関数</text>
+        <text x="264" y="112" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">大数の法則・CLT</text>
+        <text x="264" y="132" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">χ²・t・F 標本分布</text>
+
+        <line x1="334" y1="92" x2="358" y2="92" stroke="#185c91" stroke-width="2"/>
+        <polygon points="358,87 368,92 358,97" fill="#185c91"/>
+
+        <rect x="368" y="24" width="136" height="136" rx="8" fill="#e7f3ee" stroke="#24765a" stroke-width="1.4"/>
+        <text x="436" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#24765a" style="font-size:12px;font-weight:700;fill:#24765a">統計数理（2〜4章）</text>
+        <text x="436" y="75" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第2章 推定</text>
+        <text x="436" y="98" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第3章 検定</text>
+        <text x="436" y="121" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第4章 データ解析法</text>
+
+        <line x1="504" y1="92" x2="528" y2="92" stroke="#24765a" stroke-width="2"/>
+        <polygon points="528,87 538,92 528,97" fill="#24765a"/>
+
+        <rect x="538" y="24" width="124" height="136" rx="8" fill="#fcf6ea" stroke="#a86b15" stroke-width="1.4"/>
+        <text x="600" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#8a560f" style="font-size:12px;font-weight:700;fill:#8a560f">統計応用（5〜9章）</text>
+        <text x="600" y="72" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第5章 共通編</text>
+        <text x="600" y="94" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第6章 人文科学</text>
+        <text x="600" y="112" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第7章 社会科学</text>
+        <text x="600" y="130" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第8章 理工学</text>
+        <text x="600" y="148" text-anchor="middle" font-size="10.5" fill="#202e39" style="font-size:10.5px;fill:#202e39">第9章 医薬生物学</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="stat-map-box" id="all-pages">
+    <h2>分野別ショートカット</h2>
+    <div class="stat-table-wrap" tabindex="0" role="region" aria-label="分野別ショートカット（横スクロール可能）">
+      <table class="stat-table">
+        <thead><tr><th>区分</th><th>主なページ</th><th>位置づけ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>統計数理</strong></td>
+            <td><a href="grade-1/theory/">統計数理の目次</a>・<a href="probability/">第1章 確率と分布</a>・<a href="grade-1/estimation/">第2章 推定</a>・<a href="grade-1/testing/">第3章 検定</a>・<a href="grade-1/methods/">第4章 データ解析法</a></td>
+            <td>数式と導出で推測理論を理解する</td>
+          </tr>
+          <tr>
+            <td><strong>統計応用</strong></td>
+            <td><a href="grade-1/applied/">統計応用の目次</a>・<a href="grade-1/applied-common/">第5章 共通編</a>・<a href="grade-1/humanities/">人文</a>・<a href="grade-1/social-science/">社会</a>・<a href="grade-1/science/">理工</a>・<a href="grade-1/medical/">医薬</a></td>
+            <td>共通手法を押さえ、専門1分野を深める</td>
+          </tr>
+          <tr>
+            <td><strong>基礎・復習</strong></td>
+            <td><a href="grade-1/foundations/">基礎・補講</a>・<a href="grade-1/memorization/">覚え方</a>・<a href="pre-1/probability/">準1級 確率</a>〜<a href="pre-1/computation/">計算</a></td>
+            <td>つまずいた前提や公式をピンポイントで確認</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer><p><a href="../sitemap/">サイト全体の構成</a></p></footer>
+</main>
+</body>
+</html>
